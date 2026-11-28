@@ -180,9 +180,11 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
     return lamp_at, R
 
 
-def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, lamp: bool):
+def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, lamp: bool, helmet: bool = True):
     d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], fill=WHITE, outline=LINE, width=lw + 1)
     draw_face(d, hc[0], hc[1], R, expr, face)
+    if not helmet:
+        return (hc[0] + face * R * 0.45, hc[1] - R * 0.78)
     d.chord([hc[0] - R * 1.05, hc[1] - R * 1.18, hc[0] + R * 1.05, hc[1] + R * 0.35], 180, 360, fill=HELMET, outline=LINE, width=lw)
     d.rectangle([hc[0] - R * 1.2, hc[1] - R * 0.43, hc[0] + R * 1.2, hc[1] - R * 0.3], fill=HELMET, outline=LINE, width=max(1, lw - 1))
     lamp_at = (hc[0] + face * R * 0.45, hc[1] - R * 0.78)
@@ -193,7 +195,8 @@ def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, l
 
 
 def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str, t: float, face: int = 1,
-                expr: str = "neutral", thin: float = 0.0, lamp: bool = True):
+                expr: str = "neutral", thin: float = 0.0, lamp: bool = True, suit=SUIT, helmet: bool = True,
+                scarf=BAND):
     """Draw the miner moving with a motion-capture clip (see mocap.py). Same proportions as
     `figure`; only the bone directions come from the recording."""
     from .mocap import pose_at
@@ -237,10 +240,10 @@ def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str,
     px, py = -uy / n, ux / n
     body = [(neck[0] - px * tw, neck[1] - py * tw), (neck[0] + px * tw, neck[1] + py * tw),
             (hip[0] + px * tw * 0.95, hip[1] + py * tw * 0.95 + h * 0.03), (hip[0] - px * tw * 0.95, hip[1] - py * tw * 0.95 + h * 0.03)]
-    d.polygon([jitter(p, 1, 9 + i) for i, p in enumerate(body)], fill=SUIT, outline=LINE, width=lw)
+    d.polygon([jitter(p, 1, 9 + i) for i, p in enumerate(body)], fill=suit, outline=LINE, width=lw)
     leg(near, LINE)
     arm(near, LINE)
     d.polygon([(neck[0] - tw * 1.05, neck[1] - h * 0.01), (neck[0] + tw * 1.05, neck[1] - h * 0.01), (neck[0], neck[1] + h * 0.07)],
-              fill=BAND, outline=LINE)
+              fill=scarf, outline=LINE)
     hc = end(neck, a["neck"], R * 0.85)
-    return _head(d, hc, R, lw, expr, face, lamp), R
+    return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet), R
