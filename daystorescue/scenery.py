@@ -591,3 +591,6 @@ PROPS.update({"solar_still": solar_still, "spear": spear, "flare": flare, "rain"
 PLATE_TINT.update({"sea/sloop_storm": (0.72, 0.78, 0.92), "sea/cabin_flood": (0.9, 0.86, 0.78), "sea/raft_storm": (0.8, 0.84, 0.9),
                    "sea/raft_inside": (1.0, 0.96, 0.9), "sea/ship_night": (0.68, 0.74, 0.95), "sea/island_night": (0.68, 0.74, 0.95),
                    "sea/squall": (0.82, 0.86, 0.92), "sea/fishing_boat": (1.0, 0.98, 0.92), "sea/birds": (1.0, 0.97, 0.9)})
+
+PLATE_TINT.update({"jungle/floor": (0.9, 0.98, 0.86), "jungle/wreck": (0.9, 0.98, 0.86), "jungle/rain": (0.74, 0.84, 0.86),
+                   "jungle/shelter": (0.88, 0.96, 0.84), "jungle/camp": (0.86, 0.92, 0.86), "jungle/clearing": (1.0, 0.98, 0.86)})

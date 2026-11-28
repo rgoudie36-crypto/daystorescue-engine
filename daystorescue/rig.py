@@ -270,12 +270,20 @@ ROLES = {  # outfit presets: who a figure is should be readable at a glance
     "family": {"helmet": False},
     "sailor": {"suit": (196, 84, 66), "helmet": False, "hair": (92, 62, 40), "scarf": (240, 236, 220)},
     "fisherman": {"suit": (232, 196, 70), "helmet": False, "hair": (34, 28, 24), "scarf": (60, 120, 170)},
+    "soldier": {"suit": (92, 108, 68), "helmet_color": (78, 94, 60), "scarf": (60, 72, 44), "stripe_on": False},
+    "searcher": {"suit": (170, 120, 70), "helmet": False, "hair": (28, 24, 22), "scarf": (190, 60, 50)},
+    "girl": {"suit": (214, 92, 120), "helmet": False, "hair": (30, 24, 22), "scarf": (250, 214, 90), "long_hair": True},
+    "girl2": {"suit": (110, 170, 200), "helmet": False, "hair": (30, 24, 22), "scarf": (240, 240, 230), "long_hair": True},
+    "boy": {"suit": (240, 190, 70), "helmet": False, "hair": (30, 24, 22), "scarf": (90, 160, 90)},
+    "baby": {"suit": (250, 236, 210), "helmet": False, "hair": (40, 32, 28), "scarf": (250, 236, 210)},
 }
 FAMILY_COATS = [(120, 60, 90), (60, 110, 120), (150, 110, 60), (90, 90, 130), (130, 70, 50)]
 FAMILY_HAIR = [(40, 30, 26), (70, 50, 36), (30, 26, 24), (110, 80, 50), (60, 60, 60)]
 
 
 def role_style(role: str | None, i: int = 0) -> dict:
+    if role == "kids":  # a group of siblings: alternate the younger children's looks
+        role = ("girl2", "boy")[i % 2]
     st = dict(ROLES.get(role or "miner", {}))
     if role == "family":
         st.update(suit=FAMILY_COATS[i % len(FAMILY_COATS)], hair=FAMILY_HAIR[(i * 3) % len(FAMILY_HAIR)],
@@ -284,7 +292,10 @@ def role_style(role: str | None, i: int = 0) -> dict:
 
 
 def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, lamp: bool, helmet: bool = True,
-          helmet_color=HELMET, hair=None, mustache=None, glasses: bool = False, beard: float = 0.0):
+          helmet_color=HELMET, hair=None, mustache=None, glasses: bool = False, beard: float = 0.0, long_hair: bool = False):
+    if long_hair and hair:  # hair falling behind the shoulders, drawn before the face
+        d.rounded_rectangle([hc[0] - R * 1.12, hc[1] - R * 0.6, hc[0] + R * 1.12, hc[1] + R * 1.55], R * 0.5, fill=hair,
+                            outline=LINE, width=lw)
     d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], fill=WHITE, outline=LINE, width=lw + 1)
     # soft cel shade on the side away from where the figure looks
     sx = hc[0] - face * R * 0.62
@@ -322,7 +333,8 @@ def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, l
         d.chord([mx - R * 0.32, my_ - R * 0.14, mx + R * 0.32, my_ + R * 0.16], 180, 360, fill=mustache, outline=LINE, width=max(1, lw - 1))
     if not helmet:
         if hair:
-            d.chord([hc[0] - R * 1.03, hc[1] - R * 1.06, hc[0] + R * 1.03, hc[1] + R * 0.5], 180, 360, fill=hair, outline=LINE, width=lw)
+            # hairline sits above the brows so every expression stays readable
+            d.chord([hc[0] - R * 1.03, hc[1] - R * 1.06, hc[0] + R * 1.03, hc[1] + R * 0.12], 180, 360, fill=hair, outline=LINE, width=lw)
         return (hc[0] + face * R * 0.45, hc[1] - R * 0.78)
     hcol = helmet_color
     # curved brim first, then the dome over it
@@ -340,7 +352,7 @@ def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, l
 def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str, t: float, face: int = 1,
                 expr: str = "neutral", thin: float = 0.0, lamp: bool = True, suit=SUIT, helmet: bool = True,
                 scarf=BAND, angles: dict | None = None, helmet_color=HELMET, hair=None, mustache=None,
-                glasses: bool = False, stripe_on: bool | None = None, beard: float = 0.0):
+                glasses: bool = False, stripe_on: bool | None = None, beard: float = 0.0, long_hair: bool = False):
     """Draw the miner moving with a motion-capture clip (see mocap.py). Same proportions as
     `figure`; only the bone directions come from the recording."""
     from .mocap import pose_at
@@ -393,7 +405,7 @@ def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str,
               fill=scarf, outline=LINE)
     hc = end(neck, a["neck"], R * 0.85)
     hc = (hc[0], hc[1] + _alive(x, y)[1] * h * 0.006)
-    return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet, helmet_color, hair, mustache, glasses, beard), R
+    return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet, helmet_color, hair, mustache, glasses, beard, long_hair), R
 
 
 # the drawn "stand" pose expressed as clip angles, so a clip can blend in from standing still

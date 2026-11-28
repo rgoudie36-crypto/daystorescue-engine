@@ -90,6 +90,29 @@ def ep02() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
+def ep03() -> Image.Image:
+    """SHE WAS 13: the wreck in the jungle, and Lesly's determined face."""
+    Boil.set_time(0.0)
+    size = (W * K, H * K)
+    bg = scenery.plate_image("jungle/wreck", size).convert("RGB")
+    bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(1.05)).enhance(1.12)
+    img = bg.convert("RGBA")
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = draw(shade)
+    sd.rectangle([0, 0, 640, H], fill=(6, 12, 6, 120))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(80 * K)))
+    cast = Image.new("RGBA", size, (0, 0, 0, 0))
+    figure_clip(draw(cast), 990, 1420, 1120, "walk", 0, face=-1, expr="determined", lamp=False, angles=STAND_ANGLES,
+                thin=0.6, **role_style("girl"))
+    img.alpha_composite(cast)
+    d = draw(img)
+    f = font("display", 110, 700)
+    d.text((48, 70), "SHE WAS", font=f, fill=(250, 196, 46), stroke_width=11, stroke_fill=LINE)
+    f2 = font("display", 330, 700)
+    d.text((40, 180), "13", font=f2, fill=INK, stroke_width=16, stroke_fill=LINE)
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
 def save(thumb: Image.Image, name: str) -> None:
     out = ROOT / "episodes" / f"{name}-thumbnail.jpg"
     thumb.save(out, quality=92)
@@ -105,9 +128,9 @@ def save(thumb: Image.Image, name: str) -> None:
 
 
 def main() -> None:
-    which = sys.argv[1:] or ["ep01", "ep02"]
+    which = sys.argv[1:] or ["ep01", "ep02", "ep03"]
     for name in which:
-        save({"ep01": ep01, "ep02": ep02}[name](), name)
+        save({"ep01": ep01, "ep02": ep02, "ep03": ep03}[name](), name)
 
 
 if __name__ == "__main__":

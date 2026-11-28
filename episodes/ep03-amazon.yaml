@@ -1,0 +1,290 @@
+# Episode 3: 4 Kids Lost in the Amazon for 40 Days (Colombia, 1 May - 9 June 2023).
+# Narration and sources: episodes/ep03-amazon-script.md (sources go in the description).
+# Day counting: the crash (1 May) is Day 0; the children were found on 9 June ("40 days").
+# Only the eldest (Lesly, 13) is named; the mother is never shown.
+title: "4 Kids Lost in the Amazon for 40 Days"
+thumbnail_text: "SHE WAS 13"
+voice: {engine: kokoro, name: am_michael, speed: 0.9}
+music: {generate: ambient, gain: 0.1}
+lead: 0.6
+gap: 0.6
+
+shots:
+  # ---------------------------------------------------------------- 0. cold open
+  - line: "You are thirteen years old. Your sister is nine. Your brother is four. The baby is not yet one."
+    chapter: "Four children, forty days"
+    plate: jungle/floor
+    camera: {zoom: [[0, 1.0], [8, 1.12]], cy: 420}
+    actors:
+      - {x: 330, y: 660, h: 280, role: girl, expr: determined, face: 1, show: [[0, true]]}
+      - {x: 510, y: 660, h: 230, role: girl2, expr: worried, face: 1, show: [[0, false], [2.0, true]]}
+      - {x: 660, y: 660, h: 180, role: boy, expr: worried, face: 1, show: [[0, false], [3.6, true]]}
+      - {x: 780, y: 660, h: 120, role: baby, pose: sit_floor, expr: neutral, face: -1, show: [[0, false], [5.0, true]]}
+    props:
+      - {type: label, text: "13", x: 300, y: 300, size: 34, color: [246, 190, 46]}
+      - {type: label, text: "9", x: 495, y: 360, size: 34, color: [246, 190, 46], show: [[0, false], [2.0, true]]}
+      - {type: label, text: "4", x: 645, y: 410, size: 34, color: [246, 190, 46], show: [[0, false], [3.6, true]]}
+      - {type: label, text: "<1", x: 755, y: 470, size: 34, color: [246, 190, 46], show: [[0, false], [5.0, true]]}
+  - line: "You are in the Amazon rainforest, and the adults who were with you are gone."
+    plate: jungle/floor
+    camera: {zoom: [[0, 1.6], [6, 1.0]], cx: 560, cy: 520}
+    crowds:
+      - {count: 3, x0: 380, dx: 120, y0: 660, h: 220, pose: stand, role: kids, exprs: [worried, scared], face_mode: random}
+    actors:
+      - {x: 300, y: 660, h: 280, role: girl, expr: worried, face: 1}
+  - line: "No one will find you for forty days."
+    plate: jungle/floor
+    dim: 0.32
+    props:
+      - {type: title, text: "40 DAYS", y: 250, size: 140, color: [246, 190, 46], fade: 0.5}
+
+  # ---------------------------------------------------------------- 1. the crash, Day 0
+  - line: "May first, twenty twenty-three. A small single-engine Cessna takes off from Araracuara, a village deep in the Colombian Amazon, bound for the town of San José del Guaviare."
+    chapter: "Day 0: the crash"
+    plate: jungle/flight
+    day: 0
+    day_sub: "MAY 1, 2023"
+    camera: {zoom: [[0, 1.0], [11, 1.25]], cx: 700, cy: 350}
+    props:
+      - {type: label, text: "ARARACUARA TO SAN JOSÉ DEL GUAVIARE", x: 470, y: 640, size: 28, fade: 3.5}
+  - line: "On board are the pilot, two other adults, and four Huitoto children. One of the adults is their mother."
+    plate: jungle/flight
+    day: 0
+    camera: {zoom: [[0, 1.25], [7, 1.6]], cx: 700, cy: 345}
+    props:
+      - {type: label, text: "PILOT · 2 ADULTS · 4 CHILDREN", x: 760, y: 80, size: 30, fade: 1.5}
+  - line: "The plane nose-dives into the rainforest. All three adults die."
+    plate: jungle/wreck
+    day: 0
+    camera: {shake: [[0, 16], [1.5, 8], [4, 0]]}
+    sfx: [{type: rumble, at: 0, dur: 4, gain: 0.45}]
+    props:
+      - {type: debris, start: 0.0, dur: 1.2, x0: 300, x1: 1000, n: 50, front: true}
+      - {type: dust, start: 0.0, peak: 150, gone: 4.5, front: true}
+  - line: "According to the children's family, their mother lived for about four days after the crash, and told them to leave her and look after themselves."
+    plate: jungle/wreck
+    day: [[0, 0], [9, 4]]
+    camera: {zoom: [[0, 1.0], [10, 1.15]], cx: 400, cy: 520}
+    crowds:
+      - {count: 3, x0: 220, dx: 110, y0: 690, h: 190, role: kids, pose: sit_floor, exprs: [tired, worried], face_split: 1}
+    actors:
+      - {x: 120, y: 690, h: 230, role: girl, pose: sit_floor, expr: worried, face: 1}
+  - line: "The oldest, Lesly, is thirteen. Her grandfather says she pulled the baby out of the wreckage after spotting her foot."
+    plate: jungle/wreck
+    day: 4
+    actors:
+      - {x: 330, y: 1100, h: 880, role: girl, expr: determined, face: 1, shadow: false}
+    props:
+      - {type: label, text: "LESLY, 13", x: 760, y: 120, size: 36, color: [246, 190, 46], fade: 1.0}
+  - line: "Now Lesly is in charge."
+    plate: jungle/floor
+    day: 4
+    crowds:
+      - {count: 2, x0: 560, dx: 150, y0: 650, h: 200, role: kids, exprs: [worried, tired], face_split: 0}
+      - {count: 1, x0: 860, y0: 650, h: 115, role: baby, pose: sit_floor, exprs: [neutral], face_split: 0}
+    actors:
+      - {x: 380, y: 680, h: 300, role: girl, expr: determined, face: 1}
+
+  # ---------------------------------------------------------------- 2. what they had, Days 1-16
+  - line: "From the wreck, they take what they can carry. Fariña, a cassava flour that people across the Amazon live on. And some fruit."
+    chapter: "Days 1–16: what they had"
+    plate: jungle/floor
+    day: [[0, 4], [8, 6]]
+    actors:
+      - {x: [[0, 160], [9, 760]], y: 660, h: 280, role: girl, clip: walk, expr: determined, face: 1}
+      - {x: [[0, 20], [9, 600]], y: 665, h: 230, role: girl2, clip: walk, clip_offset: 0.4, expr: worried, face: 1}
+      - {x: [[0, -100], [9, 470]], y: 670, h: 180, role: boy, clip: walk, clip_offset: 0.8, expr: tired, face: 1}
+    props:
+      - {type: label, text: "FARIÑA · CASSAVA FLOUR", x: 780, y: 110, size: 30, color: [246, 190, 46], fade: 3.5}
+  - line: "Authorities believe Lesly also took baby formula from the plane, and fed the baby with it for the first few days."
+    plate: jungle/floor
+    day: [[0, 6], [8, 9]]
+    actors:
+      - {x: 520, y: 690, h: 280, role: girl, pose: sit_floor, expr: neutral, face: 1}
+      - {x: 680, y: 690, h: 115, role: baby, pose: sit_floor, expr: neutral, face: -1}
+    props:
+      - {type: label, text: "BABY FORMULA FROM THE PLANE", x: 680, y: 110, size: 28, fade: 2.0}
+  - line: "It rains. An army general on the search would later say: sixteen hours a day, it's only rain."
+    plate: jungle/rain
+    day: [[0, 9], [8, 15]]
+    sfx: [{type: wind, at: 0, dur: 9, gain: 0.3}]
+    props:
+      - {type: rain, n: 200, slant: 0.1, alpha: 120, front: true}
+      - {type: label, text: "\"16 hours a day, it's only rain.\"", x: 320, y: 110, size: 32, fade: 3.5}
+    crowds:
+      - {count: 3, x0: 520, dx: 100, y0: 650, h: 190, role: kids, pose: sit_floor, exprs: [tired, worried], face_mode: random}
+    actors:
+      - {x: 430, y: 650, h: 230, role: girl, pose: sit_floor, expr: tired, face: 1}
+
+  # ---------------------------------------------------------------- 3. the search, Days 16-38
+  - line: "Colombia launches Operation Hope. More than a hundred soldiers, with dogs, and dozens of Indigenous volunteers who know this forest."
+    chapter: "Days 16–34: the search"
+    plate: jungle/camp
+    day: 16
+    crowds:
+      - {count: 4, x0: 170, dx: 130, y0: 640, h: 210, role: soldier, exprs: [determined, neutral], face_mode: random, jitter: 12}
+      - {count: 3, x0: 780, dx: 150, y0: 660, h: 230, role: searcher, exprs: [determined, neutral], face_mode: random, jitter: 12}
+    props:
+      - {type: label, text: "OPERATION HOPE", x: 470, y: 90, size: 40, color: [246, 190, 46], fade: 1.0}
+  - line: "Sixteen days after the crash, they reach the wreck. The three adults are there. The four children are not."
+    plate: jungle/wreck
+    day: 16
+    crowds:
+      - {count: 3, x0: 160, dx: 140, y0: 680, h: 230, role: soldier, exprs: [worried, shock], face_split: 1}
+  - line: "Instead there is a baby bottle. A tiny pair of shoes. And footprints, leading away from the plane."
+    plate: jungle/clues
+    day: 16
+    camera: {zoom: [[0, 1.0], [8, 1.45]], cx: 640, cy: 330}
+  - line: "Somewhere, a shelter of sticks and leaves, built by small hands. Then scissors, and hair ties."
+    plate: jungle/shelter
+    day: [[0, 16], [7, 18]]
+    crowds:
+      - {count: 1, x0: 300, y0: 670, h: 260, role: soldier, exprs: [shock], face_split: 1}
+      - {count: 1, x0: 470, y0: 680, h: 270, role: searcher, exprs: [determined], face_split: 1}
+    props:
+      - {type: label, text: "SCISSORS · HAIR TIES", x: 760, y: 110, size: 30, fade: 4.0}
+  - line: "Helicopters drop boxes of food into the trees. At night, planes fire flares to light the search."
+    plate: [[0, jungle/helicopter], [4.0, jungle/flares]]
+    day: [[0, 18], [8, 25]]
+    camera: {zoom: [[0, 1.0], [8, 1.15]]}
+  - line: "And from the sky, loudspeakers play a recording. It is the children's grandmother, speaking in their own Huitoto language, telling them to stay in one place."
+    plate: jungle/helicopter
+    day: [[0, 25], [10, 30]]
+    camera: {zoom: [[0, 1.1], [10, 1.4]], cx: 780, cy: 230}
+    props:
+      - {type: label, text: "THEIR GRANDMOTHER'S VOICE", x: 70, y: 120, size: 32, color: [246, 190, 46], fade: 3.0}
+      - {type: label, text: "IN HUITOTO: \"STAY IN ONE PLACE\"", x: 70, y: 185, size: 32, fade: 6.0}
+  - line: "Twice, searchers come within about seventy to a hundred and seventy feet of the children, and never see them."
+    plate: jungle/floor
+    day: [[0, 30], [8, 34]]
+    crowds:
+      - {count: 3, x0: 120, dx: 90, y0: 700, h: 150, role: kids, pose: sit_floor, exprs: [scared, worried], face_split: 1}
+    actors:
+      - {x: [[0, 1350], [8, 950]], y: 640, h: 230, role: soldier, clip: walk, face: -1, expr: worried, lamp: false}
+      - {x: [[0, 1480], [8, 1090]], y: 645, h: 240, role: searcher, clip: walk, clip_offset: 0.5, face: -1, expr: neutral}
+    props:
+      - {type: label, text: "~70–170 FEET AWAY", x: 470, y: 110, size: 34, color: [214, 64, 52], fade: 3.5}
+
+  # ---------------------------------------------------------------- 4. what kept them alive
+  - line: "When the flour and the fruit run out, they eat seeds."
+    chapter: "What kept them alive"
+    plate: jungle/seeds
+    day: 34
+    camera: {zoom: [[0, 1.0], [4, 1.2]], cx: 560, cy: 430}
+  - line: "Seeds, roots and plants they know are safe, because they grew up in this forest."
+    plate: jungle/floor
+    day: [[0, 34], [6, 35]]
+    crowds:
+      - {count: 2, x0: 600, dx: 140, y0: 680, h: 210, role: kids, pose: sit_floor, exprs: [neutral], face_split: 0}
+    actors:
+      - {x: 450, y: 680, h: 280, role: girl, pose: sit_floor, expr: determined, face: 1}
+    props:
+      - {type: label, text: "SEEDS · ROOTS · PLANTS", x: 760, y: 110, size: 30, fade: 2.0}
+  - line: "They are lucky in one way: the jungle is in its harvest season. There is fruit to find."
+    plate: jungle/seeds
+    day: [[0, 35], [6, 36]]
+    camera: {zoom: [[0, 1.2], [6, 1.5]], cx: 860, cy: 430}
+    props:
+      - {type: label, text: "HARVEST SEASON", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 2.0}
+  - line: "And according to their family, Lesly kept her siblings going with games. Survival, turned into play."
+    plate: jungle/floor
+    day: [[0, 36], [7, 37]]
+    actors:
+      - {x: 400, y: 670, h: 290, role: girl, clip: jump, expr: happy, face: 1}
+      - {x: 580, y: 675, h: 230, role: girl2, clip: jump, clip_offset: 0.6, expr: happy, face: -1}
+      - {x: 730, y: 680, h: 180, role: boy, clip: jump, clip_offset: 1.1, expr: happy, face: -1}
+      - {x: 860, y: 690, h: 115, role: baby, pose: sit_floor, expr: happy, face: -1}
+
+  # ---------------------------------------------------------------- 5. Wilson
+  - line: "In the search there is a dog. Wilson, a six-year-old Belgian Shepherd from the army's special forces."
+    chapter: "Days 38–40: Wilson"
+    plate: jungle/dog
+    day: 37
+    camera: {zoom: [[0, 1.0], [7, 1.15]], cx: 600, cy: 380}
+    props:
+      - {type: label, text: "WILSON · BELGIAN SHEPHERD · 6", x: 690, y: 110, size: 30, color: [246, 190, 46], fade: 1.5}
+  - line: "Wilson runs ahead of the soldiers, and gets separated from them. Then he is gone."
+    plate: jungle/dog
+    day: 38
+    camera: {zoom: [[0, 1.3], [6, 1.0]], cx: 600, cy: 380}
+  - line: "Later, a government official says the dog had stayed with the children for a while, and they didn't know where it went. And Lesly will draw a picture of a brown dog."
+    plate: jungle/floor
+    day: 39
+    crowds:
+      - {count: 2, x0: 600, dx: 140, y0: 680, h: 210, role: kids, pose: sit_floor, exprs: [neutral, happy], face_split: 0}
+    actors:
+      - {x: 450, y: 680, h: 280, role: girl, pose: sit_floor, expr: happy, face: 1}
+    props:
+      - {type: label, text: "\"It had accompanied them for a while.\"", x: 300, y: 110, size: 30, fade: 3.0}
+
+  # ---------------------------------------------------------------- 6. found, Day 40
+  - line: "June ninth. Searchers reach a small clearing, about three miles from the wreck."
+    chapter: "Day 40: found"
+    plate: jungle/clearing
+    day: 40
+    day_sub: "JUNE 9, 2023"
+    actors:
+      - {x: [[0, 1400], [6, 960]], y: 650, h: 250, role: searcher, clip: walk, face: -1, expr: determined}
+      - {x: [[0, 1550], [6, 1110]], y: 655, h: 245, role: soldier, clip: walk, clip_offset: 0.5, face: -1, expr: determined, lamp: false}
+    props:
+      - {type: label, text: "~3 MILES FROM THE WRECK", x: 70, y: 150, size: 30, fade: 2.5}
+  - line: "All four children are there. Thin. Weak. Alive."
+    plate: jungle/clearing
+    day: 40
+    crowds:
+      - {count: 2, x0: 520, dx: 130, y0: 680, h: 210, role: kids, pose: sit_floor, exprs: [tired], face_split: 0}
+      - {count: 1, x0: 790, y0: 690, h: 115, role: baby, pose: sit_floor, exprs: [tired], face_split: 0}
+    actors:
+      - {x: 400, y: 680, h: 270, role: girl, pose: sit_floor, expr: [[0, tired], [3, happy]], face: 1, thin: 0.8}
+      - {x: 1000, y: 650, h: 250, role: searcher, expr: happy, face: -1}
+      - {x: 1150, y: 655, h: 245, role: soldier, expr: happy, face: -1, lamp: false}
+  - line: "According to one rescuer, Lesly's first words were: I'm hungry."
+    plate: jungle/clearing
+    day: 40
+    actors:
+      - {x: 640, y: 1110, h: 880, role: girl, expr: tired, face: -1, thin: 0.9, shadow: false}
+    props:
+      - {type: label, text: "\"I'm hungry.\"", x: 70, y: 150, size: 40, color: [246, 190, 46], fade: 2.5}
+  - line: "The helicopter has nowhere to land in the trees. So it winches them up, one by one, on a rope, and flies them to a military hospital in Bogotá."
+    plate: [[0, jungle/clearing], [5.0, jungle/helicopter]]
+    day: 40
+    camera: {zoom: [[0, 1.2], [5, 1.0], [10, 1.2]], cx: 660, cy: 330}
+    actors:
+      - {x: 660, y: [[0, 640], [4.5, 330]], h: 210, role: girl2, expr: worried, face: 1, shadow: false, show: [[0, true], [4.8, false]]}
+    props:
+      - {type: label, text: "WINCHED UP ONE BY ONE", x: 70, y: 150, size: 30, fade: 1.5}
+      - {type: label, text: "TO BOGOTÁ", x: 70, y: 215, size: 30, color: [246, 190, 46], fade: 6.5}
+
+  # ---------------------------------------------------------------- 7. close
+  - line: "The search had everything a country could send. Helicopters, flares, dogs, soldiers."
+    chapter: "What it comes down to"
+    plate: jungle/flares
+    dim: 0.35
+    props:
+      - {type: title, text: "HELICOPTERS · FLARES · DOGS · SOLDIERS", y: 290, size: 44, fade: 1.0}
+  - line: "But for forty days, what kept four children alive was what they already knew: the forest they grew up in, and a thirteen-year-old who would not let go."
+    plate: jungle/floor
+    camera: {zoom: [[0, 1.0], [10, 1.15]], cy: 430}
+    actors:
+      - {x: 400, y: 670, h: 290, role: girl, expr: determined, face: 1}
+      - {x: 570, y: 675, h: 230, role: girl2, expr: neutral, face: 1}
+      - {x: 710, y: 680, h: 180, role: boy, expr: neutral, face: 1}
+      - {x: 820, y: 690, h: 115, role: baby, pose: sit_floor, expr: happy, face: -1}
+  - line: "As for Wilson, the last reports we could find said the army was still looking for him."
+    plate: jungle/dog
+    dim: 0.4
+    props:
+      - {type: title, text: "WILSON", y: 260, size: 110}
+      - {type: title, text: "still being searched for, in the last reports", y: 400, size: 34, color: [246, 190, 46], fade: 2.0}
+  - line: "That was day forty. Next time, a different clock."
+    plate: jungle/clearing
+    dim: 0.3
+    props:
+      - {type: title, text: "DAY 40", y: 240, size: 120}
+  - hold: 4
+    plate: jungle/flight
+    dim: 0.22
+    props:
+      - {type: title, text: "DAY COUNT FILES", y: 230, size: 90}
+      - {type: title, text: "Real survival stories, told one day at a time.", y: 360, size: 34, color: [246, 190, 46]}
+      - {type: title, text: "@DayCountFiles", y: 440, size: 54}
