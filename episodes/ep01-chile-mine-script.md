@@ -1,0 +1,133 @@
+# Episode 1 — "33 Men Trapped 700 Meters Underground for 69 Days"
+
+Status: DRAFT for owner review. Target 6–8 minutes (about 1,050 words at the narrator's pace).
+Day counting: the collapse (5 Aug 2010) is Day 0 → the note is Day 17 (22 Aug), the rescue Day 69 (13 Oct).
+Every claim below carries a source number; the list is at the end and goes in the video description.
+
+Title options (day counter in the title, per the council):
+1. 33 Men Trapped 700 Meters Underground for 69 Days
+2. Day 17: The Note That Came Up From 700 Meters Down
+3. They Had Food for 2 Days. They Were Trapped for 69.
+
+Thumbnail: the red-ink note on the drill bit, big "DAY 17" badge, one worried miner face.
+
+---
+
+## 0. Cold open — DAY 17 (0:00–0:30)
+
+> On day seventeen, a drill bit came back up out of the rock in the Atacama Desert. Taped to it was a scrap of paper, written in red. Seven words in Spanish. [2][3]
+>
+> For seventeen days, almost everyone on the surface had assumed there was no one left to find. The note said they were wrong.
+>
+> This is what happened in those seventeen days, and the fifty-two that came after.
+
+On screen: drill pipe rising out of the ground, close-up of the paper (words hidden), DAY 17 badge. Cut to black.
+
+## 1. The collapse — DAY 0 (0:30–1:30)
+
+> August fifth, twenty ten. The San José mine, near the city of Copiapó in northern Chile. A copper and gold mine where a single tunnel winds down into the mountain, deeper and deeper. [1][4]
+>
+> At around two in the afternoon, the mountain moves. [5]
+>
+> A section of rock gives way and buries the tunnel. One truck driver near the top makes it out. Below the collapse, thirty-three men are still inside. [5]
+>
+> They make their way to the one place built for this: an emergency shelter, about seven hundred meters down. A small, reinforced room with emergency food meant to last around two days. [1][6]
+
+On screen: tunnel walk (motion-capture walk), rumble, rockfall, dust; the 33 counter filling up in the shelter; the FOOD 2 DAYS crate.
+
+## 2. The ladder — DAY 2 (1:30–2:30)
+
+> The men don't just wait. There is a ventilation shaft, a narrow chimney through the rock with an emergency ladder that leads toward the surface. They start to climb. [5]
+>
+> They get about a third of the way. The ladders that should have gone all the way up aren't there. [5][7]
+>
+> Then, on August seventh, the mountain moves again. A second collapse blocks the shaft. Whatever chance they had of climbing out is gone. [5][7]
+
+On screen: miners climbing a ladder that ends in bare rock; second rumble; the shaft fills; DAY 2.
+
+## 3. Two spoonfuls of tuna — DAY 3 to 16 (2:30–4:00)
+
+> Now the problem isn't rock. It's math. Thirty-three men. Food for about two days. And no idea how long it will take anyone to reach them, or whether anyone is even trying.
+>
+> The shift supervisor, Luis Urzúa, gathers everyone in the shelter and takes charge of what they have. [6]
+>
+> The ration they settle on is almost nothing. Every other day, each man gets two spoonfuls of tuna, a sip of milk, a bite of cracker, and a morsel of peach. [6]
+>
+> The oldest miner, Mario Gómez, becomes the group's spiritual guide. [6]
+>
+> Above them, rescuers are drilling probe holes: thin shafts punched down through hundreds of meters of rock, each one a guess at where thirty-three men might still be. [1]
+>
+> Hole after hole misses.
+
+On screen: the tuna can and spoon, figures getting thinner as the counter ticks DAY 3 → DAY 16; split screen with the surface, drills, families waiting with question marks.
+
+## 4. The note — DAY 17 (4:00–5:00)
+
+> August twenty-second. Day seventeen. A drill breaks into a tunnel near the shelter, six hundred and eighty-eight meters down. [1]
+>
+> The men hear it. They tie a note to the drill. When it comes back up, the paper says: "Estamos bien en el refugio los 33." [2][3]
+>
+> "We are fine in the shelter, the thirty-three."
+>
+> It was written in red by a miner named José Ojeda. [3]
+>
+> A camera goes down the hole. On the screen, the men are there. Alive. [8]
+
+On screen: drill breaking through, miners jumping (motion-capture jump), the note close-up with translation; camera view of a waving miner.
+
+## 5. Fifty-two more days — DAY 18 to 65 (5:00–6:15)
+
+> Finding them was the miracle. Getting them out was the engineering problem. The hole that found them is far too narrow for a person.
+>
+> Teams start drilling three separate rescue shafts at the same time, Plan A, Plan B, and Plan C, because no one can be sure which one will work. [9][10]
+>
+> Plans A and C keep drifting off course. Plan B is a machine usually used to drill water wells. [10]
+>
+> On October ninth, day sixty-five, after thirty-three days of drilling, Plan B breaks through, six hundred and twenty-two meters down. [10]
+
+On screen: three drill rigs on the surface with A, B, C labels; B's line reaching the shelter; DAY 18 → DAY 65.
+
+## 6. Out — DAY 69 (6:15–7:15)
+
+> The way up is a narrow steel capsule called the Fénix. One man at a time, a ride of more than six hundred meters through solid rock. [8][9]
+>
+> Just after midnight on October thirteenth, the first man reaches the surface: Florencio Ávalos. [8]
+>
+> Then the next. And the next. Thirty-three times.
+>
+> The last man out is the one who split the tuna on day three: the shift supervisor, Luis Urzúa. [8]
+>
+> Sixty-nine days after the mountain moved, all thirty-three are above ground. [1][8]
+
+On screen: capsule rising, counter 1/33 → 33/33, DAY 69, families cheering.
+
+## 7. What it comes down to (7:15–7:40)
+
+> Food for two days lasted seventeen because thirty-three men agreed, every other day, to take less than they wanted.
+>
+> In twenty thirteen, prosecutors decided that no one would face criminal charges for the collapse. [1]
+>
+> That was day sixty-nine. Next time, a different clock.
+
+On screen: the tuna can, then the DAY badge flipping to "?" for the next episode. End card: @DayCountFiles.
+
+---
+
+## Sources (paste into the video description)
+
+1. Wikipedia, "2010 Copiapó mining accident": https://en.wikipedia.org/wiki/2010_Copiap%C3%B3_mining_accident
+2. Global Voices, "Chile: 33 Trapped Miners Are Alive" (23 Aug 2010): https://globalvoicesonline.org/2010/08/23/chile-33-trapped-miners-are-alive/
+3. The Clinic, on José Ojeda, author of the note (24 Aug 2017): https://www.theclinic.cl/2017/08/24/minero-de-los-33-que-escribio-la-recordada-nota-esta-internado-en-un-psiquiatrico/
+4. Britannica, "Chile mine rescue of 2010": https://www.britannica.com/event/Chile-mine-rescue-of-2010
+5. Interesting Engineering, "The improbable rescue of Los 33": https://interestingengineering.com/culture/improbable-rescue-of-los-33-chilean-miners-trapped-2300-feet-underground
+6. Fox News / AP, "Food rationing kept 33 Chilean miners alive": https://www.foxnews.com/world/food-rationing-kept-33-chilean-miners-alive-but-more-discipline-will-be-needed
+7. The World (PRI), "Poor safety standards led to Chilean mine disaster" (28 Aug 2010): https://theworld.org/stories/2010-08-28/poor-safety-standards-led-chilean-mine-disaster
+8. NBC News / AP, "All 33 Chile miners freed in flawless rescue": https://www.nbcnews.com/id/39625809/ns/world_news-americas/
+9. Christian Science Monitor, "Chilean miners: A way out, at last, as drill punches through" (9 Oct 2010): https://www.csmonitor.com/World/Latest-News-Wires/2010/1009/Chilean-miners-A-way-out-at-last-as-drill-punches-through
+10. Washington Times / AP, "A way out, at last, for Chile's 33 trapped miners" (9 Oct 2010): https://www.washingtontimes.com/news/2010/oct/9/way-out-last-chiles-33-trapped-miners/
+
+## Notes for the owner
+
+- Accounts differ on whether the shaft ladder was missing or unfinished, and on whether the men's climb triggered the second collapse. The script says only that the ladders "aren't there" and that a second collapse blocked the shaft.
+- Left out because I could not confirm them in a source yet: the size of the probe hole, the nickname of the supply tubes, weight lost, and TV audience figures.
+- Depth: the shelter is "about 700 m"; the note's borehole reached 688 m; the Plan B shaft broke through at 622 m. These are different points, and the script keeps them separate.
