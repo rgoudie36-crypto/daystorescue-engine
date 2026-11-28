@@ -1,6 +1,6 @@
 # Day Count Files: channel text
 
-## Description (paste into YouTube Studio → Customization → Basic info; 590 of 1,000 characters)
+## Description (paste into YouTube Studio → Customization → Basic info; 537 of 1,000 characters)
 
 Real survival stories, told one day at a time.
 
