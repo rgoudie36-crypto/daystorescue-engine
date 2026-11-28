@@ -44,10 +44,12 @@ class Boil:
     """Hand-drawn wobble: every line point jitters a little and the jitter changes 8 times a second."""
 
     tick = 0
+    time = 0.0
 
     @classmethod
     def set_time(cls, t: float) -> None:
         cls.tick = int(t * 8)
+        cls.time = t
 
 
 def jitter(p, amt: float, k: int):

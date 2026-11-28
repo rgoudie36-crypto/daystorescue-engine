@@ -43,7 +43,7 @@ shots:
     camera: {shake: [[0, 0], [1.0, 10]]}
     sfx: [{type: rumble, at: 0.3, dur: 9}]
     actors:
-      - {x: 560, h: 300, pose: stand, expr: [[0, neutral], [1.0, shock]], beam: true}
+      - {x: 640, y: 1060, h: 900, pose: stand, expr: [[0, neutral], [1.0, shock]], lamp: true, shadow: false}
   - line: "A section of rock gives way and buries the tunnel. One truck driver near the top makes it out. Below the collapse, thirty-three men are still inside."
     location: tunnel
     location_args: {pan: 700}
@@ -71,14 +71,15 @@ shots:
     location_args: {ladder_top: 300}
     day: 2
     actors:
-      - {x: 640, y: [[0, 760], [10, 560]], h: 160, pose: stand, lamp: true, expr: neutral}
-      - {x: 640, y: [[0, 940], [10, 740]], h: 160, pose: stand, lamp: true, expr: worried}
+      - {x: 640, y: [[0, 760], [10, 560]], h: 160, clip: climb, lamp: true, expr: neutral, shadow: false}
+      - {x: 640, y: [[0, 940], [10, 740]], h: 160, clip: climb, clip_offset: 1.3, lamp: true, expr: worried, shadow: false}
   - line: "They get about a third of the way. The ladders that should have gone all the way up aren't there."
     location: shaft
     location_args: {ladder_top: 300}
     day: 2
     actors:
-      - {x: 640, y: [[0, 560], [2, 420]], h: 160, pose: stand, lamp: true, expr: [[0, worried], [2.5, shock]], face: -1}
+      - {x: 640, y: [[0, 560], [2, 420]], h: 160, clip: [[0, climb], [2, null]], pose: stand, lamp: true,
+         expr: [[0, worried], [2.5, shock]], face: -1, shadow: false}
     props:
       - {type: label, text: "NO LADDER", x: 800, y: 150, size: 40, color: [214, 64, 52], fade: 1.5, front: true}
   - line: "Then, on August seventh, the mountain moves again. A second collapse blocks the shaft. Whatever chance they had of climbing out is gone."
@@ -92,7 +93,7 @@ shots:
       - {type: rockfall, x: 470, start: 0.8, dur: 2.5}
       - {type: dust, start: 0.8, gone: 6.5, front: true}
     actors:
-      - {x: 640, y: 420, h: 160, pose: stand, lamp: true, expr: scared, face: -1}
+      - {x: 640, y: 420, h: 160, pose: stand, lamp: true, expr: scared, face: -1, shadow: false}
 
   # 3. two spoonfuls of tuna, Days 3-16
   - line: "Now the problem isn't rock. It's math. Thirty-three men. Food for about two days. And no idea how long it will take anyone to reach them, or whether anyone is even trying."
@@ -108,7 +109,7 @@ shots:
     day_sub: "SHIFT SUPERVISOR LUIS URZÚA"
     crowd: {count: 10, cols: 10, x0: 180, dx: 95, y0: 585, h: 120, pose: sit, exprs: [worried, tired], face_split: 0.5}
     actors:
-      - {x: 640, y: 470, h: 230, pose: stand, expr: neutral, lamp: false}
+      - {x: 900, y: 1080, h: 880, pose: stand, expr: neutral, lamp: false, shadow: false}
   - line: "The ration they settle on is almost nothing. Every other day, each man gets two spoonfuls of tuna, a sip of milk, a bite of cracker, and a morsel of peach."
     location: surface_split
     day: [[0, 3], [10, 12]]
@@ -278,7 +279,7 @@ shots:
     day: 69
     day_sub: "OCT 13 · JUST AFTER MIDNIGHT"
     actors:
-      - {x: [[0, 860], [3, 720]], h: 220, clip: [[0, walk], [3, jump]], face: -1, expr: happy, lamp: true}
+      - {x: [[0, 860], [3, 720]], h: [[0, 220], [3, 220], [5, 600]], y: [[0, 640], [3, 640], [5, 1000]], clip: [[0, walk], [3, jump]], face: -1, expr: happy, lamp: true}
     crowd: {count: 4, cols: 4, x0: 160, dx: 100, y0: 640, h: 120, clip: jump, exprs: [happy], face_split: 0, lamp: false}
     props:
       - {type: label, text: "1 / 33", x: 1040, y: 80, size: 50, front: true}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import random
 import subprocess
 from pathlib import Path
@@ -10,9 +11,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import scenery
-from .episode import Episode, Shot, at
+from .episode import Episode, Shot, at, last_change
 from .look import DARK, FPS, H, W, Boil
-from .rig import figure, figure_clip
+from .look import ease
+from .mocap import pose_at
+from .rig import STAND_ANGLES, blend, figure, figure_clip
 from .voice import SR
 
 
@@ -20,10 +23,20 @@ def _actor(img: Image.Image, d: ImageDraw.ImageDraw, a: dict, lt: float) -> None
     pose = at(a.get("pose", "stand"), lt)
     face = int(at(a.get("face", 1), lt))
     clip = at(a.get("clip"), lt)
-    if clip:  # motion capture: real human movement (see mocap.py)
-        lamp, R = figure_clip(d, at(a.get("x", W / 2), lt), at(a.get("y", 585), lt), at(a.get("h", 300), lt), clip,
-                              lt * float(a.get("clip_speed", 1.0)) + float(a.get("clip_offset", 0.0)), face=face,
-                              expr=at(a.get("expr", "neutral"), lt), thin=at(a.get("thin", 0.0), lt), lamp=a.get("lamp", True))
+    x, y, h = at(a.get("x", W / 2), lt), at(a.get("y", 585), lt), at(a.get("h", 300), lt)
+    if a.get("shadow", True):
+        shadow(d, x, y, h)
+    if clip or (pose == "stand" and last_change(a.get("clip"), lt)[0]):
+        # motion capture (see mocap.py); blend for BLEND seconds whenever the clip changes
+        ct = lt * float(a.get("clip_speed", 1.0)) + float(a.get("clip_offset", 0.0))
+        cur = pose_at(clip, ct) if clip else STAND_ANGLES
+        prev, tc = last_change(a.get("clip"), lt)
+        w = ease((lt - tc) / BLEND)
+        if w < 1 and (prev or clip):
+            before = pose_at(prev, ct) if prev else STAND_ANGLES
+            cur = blend(before, cur, w)
+        lamp, R = figure_clip(d, x, y, h, clip or "walk", ct, face=face, expr=at(a.get("expr", "neutral"), lt),
+                              thin=at(a.get("thin", 0.0), lt), lamp=a.get("lamp", True), angles=cur)
         if a.get("beam"):
             scenery.beam(img, lamp, R, face)
         return
@@ -32,6 +45,25 @@ def _actor(img: Image.Image, d: ImageDraw.ImageDraw, a: dict, lt: float) -> None
                      expr=at(a.get("expr", "neutral"), lt), thin=at(a.get("thin", 0.0), lt), lamp=a.get("lamp", True))
     if a.get("beam"):
         scenery.beam(img, lamp, R, face)
+
+
+BLEND = 0.35  # seconds to blend from one movement into the next
+
+
+def shadow(d: ImageDraw.ImageDraw, x: float, y: float, h: float) -> None:
+    d.ellipse([x - h * 0.2, y - h * 0.025, x + h * 0.2, y + h * 0.03], fill=(0, 0, 0, 55))
+
+
+def motes(img: Image.Image, t: float, n: int = 22) -> None:
+    """Dust drifting through lamp light underground."""
+    d = ImageDraw.Draw(img, "RGBA")
+    for i in range(n):
+        r = random.Random(i * 7919)
+        x = (r.uniform(0, W) + t * r.uniform(-12, 12)) % W
+        y = (r.uniform(0, H) - t * r.uniform(4, 14)) % H
+        s = r.uniform(1.2, 3.2)
+        a = int(55 + 45 * math.sin(t * r.uniform(0.5, 1.5) + i))
+        d.ellipse([x - s, y - s, x + s, y + s], fill=(255, 236, 190, max(0, a)))
 
 
 def _crowd(d: ImageDraw.ImageDraw, c: dict, lt: float) -> None:
@@ -46,6 +78,7 @@ def _crowd(d: ImageDraw.ImageDraw, c: dict, lt: float) -> None:
         r, col = divmod(i, cols)
         x = c.get("x0", 150) + col * c.get("dx", 80) + (r % 2) * c.get("stagger", 0)
         y = c.get("y0", 585) + r * c.get("dy", 110)
+        shadow(d, x, y, c.get("h", 100))
         face = 1 if col < cols * float(c.get("face_split", 1.0)) else -1
         clip = at(c.get("clip"), lt)
         if clip:
@@ -71,7 +104,9 @@ def _props(img: Image.Image, d: ImageDraw.ImageDraw, shot: Shot, lt: float, fron
 
 def _camera(img: Image.Image, shot: Shot, lt: float, t: float) -> Image.Image:
     cam = shot.spec.get("camera", {})
-    zoom = float(at(cam.get("zoom", 1.0), lt))
+    dur = max(0.5, shot.end - shot.start)
+    default_zoom = 1.0 + float(cam.get("push", 0.06)) * ease(lt / dur)  # every shot drifts in a little
+    zoom = float(at(cam.get("zoom", default_zoom), lt))
     shake = float(at(cam.get("shake", 0.0), lt))
     if zoom == 1.0 and shake == 0.0:
         return img
@@ -86,6 +121,9 @@ def _camera(img: Image.Image, shot: Shot, lt: float, t: float) -> Image.Image:
     return img.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.BICUBIC)
 
 
+UNDERGROUND = {"tunnel", "shelter", "shaft"}
+
+
 def shot_at(ep: Episode, t: float) -> Shot:
     for s in ep.shots:
         if s.start <= t < s.end:
@@ -98,7 +136,7 @@ def frame(ep: Episode, t: float) -> Image.Image:
     shot = shot_at(ep, t)
     lt = t - shot.start
     img = Image.new("RGBA", (W, H), DARK + (255,))
-    d = ImageDraw.Draw(img)
+    d = ImageDraw.Draw(img, "RGBA")
     loc = shot.spec.get("location", "dark")
     scenery.LOCATIONS[loc](d, **{k: at(v, lt) for k, v in shot.spec.get("location_args", {}).items()})
     _props(img, d, shot, lt, front=False)
@@ -106,7 +144,9 @@ def frame(ep: Episode, t: float) -> Image.Image:
         _crowd(d, shot.spec["crowd"], lt)
     for a in shot.spec.get("actors", []):
         _actor(img, d, a, lt)
-    _props(img, ImageDraw.Draw(img), shot, lt, front=True)
+    if loc in UNDERGROUND:
+        motes(img, t)
+    _props(img, ImageDraw.Draw(img, "RGBA"), shot, lt, front=True)
     img = _camera(img, shot, lt, t)
     if "day" in shot.spec:
         scenery.day_box(img, f"DAY {int(at(shot.spec['day'], lt))}", shot.get("day_sub", lt))

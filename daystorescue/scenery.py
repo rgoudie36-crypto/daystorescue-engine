@@ -138,6 +138,8 @@ PROPS = {"rockfall": rockfall, "crate": crate, "tuna": tuna, "drill": drill, "no
 
 
 def beam(img: Image.Image, lamp, R: float, face: int, length: float = 420, alpha: int = 60):
+    from .look import Boil
+    alpha = int(alpha * (0.85 + 0.15 * math.sin(Boil.time * 11) * math.sin(Boil.time * 3.7)))
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
     o = ImageDraw.Draw(ov)
     lx, ly = lamp

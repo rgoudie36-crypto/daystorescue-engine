@@ -100,3 +100,15 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
         for fx in s.spec.get("sfx", []):
             sfx.append({**fx, "at": s.start + float(fx.get("at", 0.0))})
     return Episode(data.get("title", Path(path).stem), shots, audio, duration, sfx)
+
+
+def last_change(v, lt: float):
+    """For a keyed value: (value before the latest key, time of that key). (None, -inf) if constant."""
+    if not is_keyed(v):
+        return None, float("-inf")
+    keys = sorted(v, key=lambda k: k[0])
+    prev, tc = None, float("-inf")
+    for i, (t, _) in enumerate(keys):
+        if t <= lt and i > 0:
+            prev, tc = keys[i - 1][1], t
+    return prev, tc

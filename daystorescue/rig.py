@@ -17,7 +17,7 @@ from dataclasses import dataclass
 
 from PIL import ImageDraw
 
-from .look import BAND, HELMET, LINE, SUIT, WHITE, jitter, wline
+from .look import BAND, HELMET, LINE, SUIT, WHITE, Boil, jitter, wline
 
 FAR = (92, 84, 80)  # the far arm and leg are drawn a little lighter, behind the body
 
@@ -50,8 +50,23 @@ def _end(start, ang: float, length: float, face: int):
     return (start[0] + math.sin(ang) * length * face, start[1] + math.cos(ang) * length)
 
 
+def _alive(cx: float, cy: float) -> tuple[bool, float]:
+    """Blink (eyes shut ~0.12 s every few seconds) and breathing offset, different per figure."""
+    seed = (cx * 0.013 + cy * 0.007) % 3.1
+    t = Boil.time + seed
+    return (t % 3.7) < 0.12, math.sin(t * 2.3)
+
+
 def draw_face(d: ImageDraw.ImageDraw, cx: float, cy: float, R: float, expr: str, look: int = 1) -> None:
     lw = max(2, int(R * 0.07))
+    blink, _ = _alive(cx, cy)
+    if blink and expr not in ("happy", "tired", "shock"):
+        for s in (-1, 1):
+            x = cx + s * R * 0.32
+            wline(d, [(x - R * 0.13, cy - R * 0.06), (x + R * 0.13, cy - R * 0.06)], lw)
+        expr_eyes_done = True
+    else:
+        expr_eyes_done = False
     ex, ey, lx = R * 0.32, cy - R * 0.08, look * R * 0.12
 
     def eye(x: float, big: bool) -> None:
@@ -62,7 +77,7 @@ def draw_face(d: ImageDraw.ImageDraw, cx: float, cy: float, R: float, expr: str,
             d.ellipse([x + lx - R * 0.07, ey - R * 0.11, x + lx + R * 0.07, ey + R * 0.11], fill=LINE)
             d.ellipse([x + lx - R * 0.02, ey - R * 0.08, x + lx + R * 0.03, ey - R * 0.03], fill=WHITE)
 
-    for s in (-1, 1):
+    for s in (-1, 1) if not expr_eyes_done else ():
         x = cx + s * ex
         if expr in ("scared", "shock"):
             eye(x, True)
@@ -79,6 +94,14 @@ def draw_face(d: ImageDraw.ImageDraw, cx: float, cy: float, R: float, expr: str,
         else:
             eye(x, False)
             wline(d, [(x - R * 0.14, ey - R * 0.27), (x + R * 0.14, ey - R * 0.29)], lw)
+    if R > 14 and expr in ("scared", "worried"):  # sweat drop
+        sx, sy = cx + look * R * 0.82, cy - R * 0.35 + (Boil.time * 20 % (R * 0.3))
+        d.polygon([(sx, sy - R * 0.2), (sx - R * 0.09, sy), (sx + R * 0.09, sy)], fill=(150, 200, 240))
+        d.ellipse([sx - R * 0.09, sy - R * 0.09, sx + R * 0.09, sy + R * 0.09], fill=(150, 200, 240), outline=LINE, width=1)
+    if R > 14 and expr == "happy":  # blush
+        for s in (-1, 1):
+            bx = cx + s * R * 0.55
+            d.ellipse([bx - R * 0.14, cy + R * 0.14, bx + R * 0.14, cy + R * 0.3], fill=(240, 160, 160))
     my = cy + R * 0.42
     if expr == "shock":
         d.ellipse([cx - R * 0.16, my - R * 0.17, cx + R * 0.16, my + R * 0.2], fill=LINE)
@@ -162,7 +185,7 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
         wline(d, [sh, (knee[0] - face * h * 0.01, knee[1] + h * 0.05), (knee[0] + face * h * 0.06, knee[1] + h * 0.01)], lw)
     # bandana, head, helmet
     d.polygon([(neck[0] - tw * 1.05, neck[1] - h * 0.01), (neck[0] + tw * 1.05, neck[1] - h * 0.01), (neck[0], neck[1] + h * 0.07)], fill=BAND, outline=LINE)
-    hc = (neck[0], neck[1] - R * 0.85)
+    hc = (neck[0], neck[1] - R * 0.85 + _alive(x, y)[1] * h * 0.006)
     d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], fill=WHITE, outline=LINE, width=lw + 1)
     draw_face(d, hc[0], hc[1], R, expr, face)
     d.chord([hc[0] - R * 1.05, hc[1] - R * 1.18, hc[0] + R * 1.05, hc[1] + R * 0.35], 180, 360, fill=HELMET, outline=LINE, width=lw)
@@ -196,12 +219,12 @@ def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, l
 
 def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str, t: float, face: int = 1,
                 expr: str = "neutral", thin: float = 0.0, lamp: bool = True, suit=SUIT, helmet: bool = True,
-                scarf=BAND):
+                scarf=BAND, angles: dict | None = None):
     """Draw the miner moving with a motion-capture clip (see mocap.py). Same proportions as
     `figure`; only the bone directions come from the recording."""
     from .mocap import pose_at
 
-    a = pose_at(clip, t)
+    a = angles if angles is not None else pose_at(clip, t)
     R, lw, L = h * 0.2, max(2, int(h * 0.022)), h * 0.19
     A1, A2, torso, tw = h * 0.18, h * 0.17, h * 0.28, h * 0.085 * (1 - 0.45 * thin)
 
@@ -246,4 +269,20 @@ def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str,
     d.polygon([(neck[0] - tw * 1.05, neck[1] - h * 0.01), (neck[0] + tw * 1.05, neck[1] - h * 0.01), (neck[0], neck[1] + h * 0.07)],
               fill=scarf, outline=LINE)
     hc = end(neck, a["neck"], R * 0.85)
+    hc = (hc[0], hc[1] + _alive(x, y)[1] * h * 0.006)
     return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet), R
+
+
+# the drawn "stand" pose expressed as clip angles, so a clip can blend in from standing still
+STAND_ANGLES = {"spine": math.pi, "neck": math.pi, "thigh_l": 0.08, "shin_l": 0.06, "thigh_r": -0.06, "shin_r": -0.08,
+                "upper_l": 0.06, "fore_l": 0.25, "upper_r": -0.04, "fore_r": 0.18}
+
+
+def blend(a: dict, b: dict, w: float) -> dict:
+    """Mix two poses (w=0 → a, w=1 → b), taking the short way round each angle."""
+    out = {}
+    for k in b:
+        x, y = a.get(k, b[k]), b[k]
+        dlt = (y - x + math.pi) % (2 * math.pi) - math.pi
+        out[k] = x + dlt * w
+    return out
