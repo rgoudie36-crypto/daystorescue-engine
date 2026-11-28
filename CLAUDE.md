@@ -13,6 +13,13 @@ company library under Business Lanes / Days To Rescue; this repo is the master c
    knees bend back. Keep `make test` green.
 5. Large files (models, voice cache, videos) never go in git.
 
+## Packaging
+- Titles and thumbnails: run `.claude/skills/yt-package/title.py` on every candidate; keep titles
+  inside the mobile cut and never repeat the title on the thumbnail.
+- The yt-* skills (see `.claude/skills/README.md`) read the voice profile at `brand/voice.md`, not
+  `~/.claude/youtube/voice.md`. The hook scorer is a second opinion: it is tuned for how-to videos.
+- Chapters come from `chapter:` on shots; a render writes `out/<episode>.chapters.txt`.
+
 ## Working here
 - `make test` runs the no-network suite. `make proof` renders the proof episode.
 - Commits: imperative subject, body explains why. End with the attribution lines the session gives.

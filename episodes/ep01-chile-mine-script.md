@@ -1,27 +1,28 @@
-# Episode 1 — "33 Men Trapped 700 Meters Underground for 69 Days"
+# Episode 1 — "Trapped 700m Underground for 69 Days"
 
 Status: approved for a Kokoro-voiced render (owner, 2026-11-28). About 6 minutes.
 Day counting: the collapse (5 Aug 2010) is Day 0 → the note is Day 17 (22 Aug), the rescue Day 69 (13 Oct).
 Every claim below carries a source number; the list is at the end and goes in the video description.
 
-Title options (day counter in the title, per the council):
-1. 33 Men Trapped 700 Meters Underground for 69 Days
-2. Day 17: The Note That Came Up From 700 Meters Down
-3. They Had Food for 2 Days. They Were Trapped for 69.
+Title (checked with yt-package: 36 characters, survives the mobile cut, no overlap with the thumbnail):
+**Trapped 700m Underground for 69 Days**
 
-Thumbnail: the red-ink note on the drill bit, big "DAY 17" badge, one worried miner face.
+Thumbnail: big **DAY 17: ALIVE** badge, the red-ink note on the drill bit, one miner's face.
 
 ---
 
-## 0. Cold open — DAY 17 (0:00–0:30)
+## 0. Cold open — stakes first, then DAY 17 (0:00–0:35)
 
-> On day seventeen, a drill bit came back up out of the rock in the Atacama Desert. Taped to it was a scrap of paper, written in red. Seven words in Spanish. [2][3]
+> You have food for two days. You will be trapped for sixty-nine. [1][6]
+>
+> Seven hundred meters under the Atacama Desert, thirty-three men lived it. On day seventeen, a drill bit came back up out of the rock, with a note taped to it, written in red. [1][2][3]
 >
 > For seventeen days, almost everyone on the surface had assumed there was no one left to find. The note said they were wrong.
 >
 > This is what happened in those seventeen days, and the fifty-two that came after.
 
-On screen: drill pipe rising out of the ground, close-up of the paper (words hidden), DAY 17 badge. Cut to black.
+On screen: the buried tunnel, dim, with FOOD: 2 DAYS then TRAPPED: 69; the drill bit with the note in the desert; the note close-up; DAY 0.
+(Revised 2026-11-28: the yt-script review found the old opening gave no stakes until 0:30.)
 
 ## 1. The collapse — DAY 0 (0:30–1:30)
 

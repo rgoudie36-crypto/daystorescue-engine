@@ -95,3 +95,12 @@ def test_blend_and_clip_changes():
     mid = blend(STAND_ANGLES, walk0, 0.5)
     assert mid["thigh_l"] == pytest.approx((STAND_ANGLES["thigh_l"] + 0.5) / 2)
     assert blend(STAND_ANGLES, walk0, 1.0)["spine"] == pytest.approx(STAND_ANGLES["spine"])
+
+
+def test_chapters_follow_youtube_rules(tmp_path):
+    from daystorescue.render import write_chapters
+
+    ep = load(ROOT / "episodes" / "ep01-chile-mine.yaml", tmp_path / "cache", tmp_path / "models", silent=True)
+    out = write_chapters(ep, tmp_path / "c.txt")
+    lines = out.read_text().splitlines()
+    assert lines[0].startswith("0:00 ") and len(lines) >= 3

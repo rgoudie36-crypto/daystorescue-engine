@@ -252,6 +252,19 @@ def write_srt(ep: Episode, path: Path) -> Path:
     return path
 
 
+def write_chapters(ep: Episode, path: Path) -> Path | None:
+    """YouTube chapters from the shots marked `chapter:`. YouTube needs the first at 0:00, at least
+    three, each at least 10 seconds long; returns None (and writes nothing) if the episode fails that."""
+    marks = [(0.0 if i == 0 else s.start, s.spec["chapter"]) for i, s in enumerate(ep.shots) if s.spec.get("chapter")]
+    if len(marks) < 3 or marks[0][0] != 0.0:
+        return None
+    ends = [m[0] for m in marks[1:]] + [ep.duration]
+    if any(e - m[0] < 10 for m, e in zip(marks, ends)):
+        return None
+    path.write_text("\n".join(f"{int(t // 60)}:{int(t % 60):02d} {name}" for t, name in marks) + "\n")
+    return path
+
+
 def _brown(n: int, seed: int) -> np.ndarray:
     rng = np.random.default_rng(seed)
     noise = np.cumsum(rng.standard_normal(n)).astype(np.float32)
@@ -302,6 +315,7 @@ def render(ep: Episode, out: Path, stills: Path | None = None, stills_every: flo
     wav = out.with_suffix(".wav")
     sf.write(wav, mix_audio(ep), SR)
     write_srt(ep, out.with_suffix(".srt"))
+    write_chapters(ep, out.with_suffix(".chapters.txt"))
     total = ep.duration if limit is None else min(limit, ep.duration)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OUT_W}x{OUT_H}", "-r", str(FPS),
            "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p", "-crf", "18",

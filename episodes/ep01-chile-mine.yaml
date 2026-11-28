@@ -1,17 +1,27 @@
-# Episode 1: 33 Men Trapped 700 Meters Underground for 69 Days.
+# Episode 1: Trapped 700m Underground for 69 Days (thumbnail: DAY 17: ALIVE; both checked with yt-package).
 # Narration and sources: episodes/ep01-chile-mine-script.md (sources 1-16 go in the description).
 # Day counting: the collapse (5 Aug 2010) is Day 0; the note is Day 17; the rescue is Day 69.
 # Staging pass 2 (2026-11-28): every shot reworked from a three-reviewer art pass. Backgrounds are
 # illustrated plates (plates/mine); the cast are drawn on top in their scene's light.
-title: "33 Men Trapped 700 Meters Underground for 69 Days"
+title: "Trapped 700m Underground for 69 Days"
+thumbnail_text: "DAY 17: ALIVE"
 voice: {engine: kokoro, name: am_michael, speed: 0.9}
 music: {generate: ambient, gain: 0.1}
 lead: 0.6
 gap: 0.6
 
 shots:
-  # ---------------------------------------------------------------- 0. cold open
-  - line: "On day seventeen, a drill bit came back up out of the rock in the Atacama Desert. Taped to it was a scrap of paper, written in red. Seven words in Spanish."
+  # ---------------------------------------------------------------- 0. cold open (stakes first)
+  - line: "You have food for two days. You will be trapped for sixty-nine."
+    chapter: "Food for 2 days, trapped for 69"
+    plate: mine/tunnel_collapsed
+    dim: 0.4
+    camera: {zoom: [[0, 1.0], [5, 1.08]]}
+    sfx: [{type: rumble, at: 0, dur: 5, gain: 0.18}]
+    props:
+      - {type: title, text: "FOOD: 2 DAYS", y: 210, size: 100, color: [246, 190, 46], fade: 0.4}
+      - {type: title, text: "TRAPPED: 69", y: 360, size: 100, color: [214, 64, 52], fade: 2.2}
+  - line: "Seven hundred meters under the Atacama Desert, thirty-three men lived it. On day seventeen, a drill bit came back up out of the rock, with a note taped to it, written in red."
     plate: mine/drill_note
     day: 17
     day_sub: "ATACAMA DESERT, CHILE"
@@ -24,15 +34,14 @@ shots:
     props:
       - {type: note_paper, y: 150}
   - line: "This is what happened in those seventeen days, and the fifty-two that came after."
-    plate: mine/mine_day
+    plate: mine/tunnel
     dim: 0.3
     props:
-      - {type: title, text: "33 MEN.", y: 200, size: 110, fade: 0.4}
-      - {type: title, text: "FOOD FOR 2 DAYS.", y: 335, size: 70, color: [246, 190, 46], fade: 1.2}
-      - {type: title, text: "69 DAYS.", y: 435, size: 110, fade: 2.4}
+      - {type: title, text: "DAY 0", y: 250, size: 130, fade: 0.8}
 
   # ---------------------------------------------------------------- 1. the collapse, Day 0
   - line: "August fifth, twenty ten. The San José mine, near the city of Copiapó in northern Chile. A copper and gold mine where a single tunnel winds down into the mountain, deeper and deeper."
+    chapter: "Day 0: the collapse"
     plate: mine/tunnel
     day: 0
     day_sub: "AUG 5, 2010 · SAN JOSÉ MINE"
@@ -69,6 +78,7 @@ shots:
 
   # ---------------------------------------------------------------- 2. the ladder, Day 2
   - line: "The men don't just wait. There is a ventilation shaft, a narrow chimney through the rock with an emergency ladder that leads toward the surface. They start to climb."
+    chapter: "Day 2: the ladder"
     plate: mine/shaft_ladder
     day: 2
     camera: {zoom: [[0, 1.0], [11, 1.1]], cy: [[0, 420], [11, 380]]}
@@ -97,6 +107,7 @@ shots:
 
   # ---------------------------------------------------------------- 3. two spoonfuls of tuna, Days 3-16
   - line: "Now the problem isn't rock. It's math. Thirty-three men. Food for about two days. And no idea how long it will take anyone to reach them, or whether anyone is even trying."
+    chapter: "Days 3–16: two spoonfuls of tuna"
     plate: mine/shelter
     dim: 0.3
     day: 3
@@ -155,6 +166,7 @@ shots:
 
   # ---------------------------------------------------------------- 4. the note, Day 17
   - line: "August twenty-second. Day seventeen. A drill breaks into a tunnel near the shelter, six hundred and eighty-eight meters down."
+    chapter: "Day 17: alive"
     plate: mine/cross_rigs
     day: 17
     day_sub: "AUG 22 · 688 m"
@@ -194,6 +206,7 @@ shots:
 
   # ---------------------------------------------------------------- 5. fifty-two more days, Days 17-65
   - line: "Finding them was the miracle. Getting them out would take far longer. The hole that found them is much too narrow for a person. But it is wide enough for a lifeline."
+    chapter: "Days 18–65: the lifeline"
     plate: mine/cross_rigs
     day: 18
     props:
@@ -294,6 +307,7 @@ shots:
 
   # ---------------------------------------------------------------- 6. out, Day 69
   - line: "The way up is a narrow steel capsule called the Fénix. One man at a time, a ride of more than six hundred meters through solid rock."
+    chapter: "Day 69: out"
     plate: mine/cross_rigs
     day: 69
     camera: {zoom: 1.2, cx: 820, cy: 420}
@@ -342,6 +356,7 @@ shots:
 
   # ---------------------------------------------------------------- 7. close
   - line: "Food for two days lasted seventeen because thirty-three men agreed, every other day, to take less than they wanted."
+    chapter: "What it comes down to"
     plate: mine/shelter
     day: 69
     camera: {zoom: [[0, 1.0], [8, 1.12]], cx: 640, cy: 420}
