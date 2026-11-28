@@ -13,7 +13,7 @@ dev = ["pytest>=8"]
 packages = ["daystorescue"]
 
 [tool.setuptools.package-data]
-daystorescue = ["fonts/*"]
+daystorescue = ["fonts/*", "clips/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

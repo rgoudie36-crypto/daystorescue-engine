@@ -178,3 +178,69 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
             wline(d, [(sh[0] + s * tw * 0.7, sh[1]), el, hd], lw)
             d.ellipse([hd[0] - h * 0.025, hd[1] - h * 0.025, hd[0] + h * 0.025, hd[1] + h * 0.025], fill=WHITE, outline=LINE, width=max(1, lw - 1))
     return lamp_at, R
+
+
+def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, lamp: bool):
+    d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], fill=WHITE, outline=LINE, width=lw + 1)
+    draw_face(d, hc[0], hc[1], R, expr, face)
+    d.chord([hc[0] - R * 1.05, hc[1] - R * 1.18, hc[0] + R * 1.05, hc[1] + R * 0.35], 180, 360, fill=HELMET, outline=LINE, width=lw)
+    d.rectangle([hc[0] - R * 1.2, hc[1] - R * 0.43, hc[0] + R * 1.2, hc[1] - R * 0.3], fill=HELMET, outline=LINE, width=max(1, lw - 1))
+    lamp_at = (hc[0] + face * R * 0.45, hc[1] - R * 0.78)
+    if lamp:
+        d.ellipse([lamp_at[0] - R * 0.2, lamp_at[1] - R * 0.2, lamp_at[0] + R * 0.2, lamp_at[1] + R * 0.2],
+                  fill=(255, 250, 205), outline=LINE, width=max(1, lw - 1))
+    return lamp_at
+
+
+def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str, t: float, face: int = 1,
+                expr: str = "neutral", thin: float = 0.0, lamp: bool = True):
+    """Draw the miner moving with a motion-capture clip (see mocap.py). Same proportions as
+    `figure`; only the bone directions come from the recording."""
+    from .mocap import pose_at
+
+    a = pose_at(clip, t)
+    R, lw, L = h * 0.2, max(2, int(h * 0.022)), h * 0.19
+    A1, A2, torso, tw = h * 0.18, h * 0.17, h * 0.28, h * 0.085 * (1 - 0.45 * thin)
+
+    def end(p, ang, ln):
+        return _end(p, ang, ln, face)
+
+    legs = {}
+    for s in ("l", "r"):
+        k = end((0, 0), a[f"thigh_{s}"], L)
+        legs[s] = (k, end(k, a[f"shin_{s}"], L))
+    reach = max(f[1] for _, f in legs.values())
+    hip = (x, y - reach)
+    neck = end(hip, a["spine"], torso)
+    sh = end(neck, a["spine"] + math.pi, h * 0.04)
+
+    def leg(s, color):
+        k, f = legs[s]
+        knee, foot = (hip[0] + k[0], hip[1] + k[1]), (hip[0] + f[0], hip[1] + f[1])
+        wline(d, [hip, knee, foot], lw, fill=color)
+        if color == LINE:
+            d.ellipse([foot[0] - h * 0.025 + face * h * 0.02, foot[1] - h * 0.025, foot[0] + h * 0.04 + face * h * 0.02,
+                       foot[1] + h * 0.005], fill=LINE)
+
+    def arm(s, color):
+        el = end(sh, a[f"upper_{s}"], A1)
+        hd = end(el, a[f"fore_{s}"], A2)
+        wline(d, [sh, el, hd], lw, fill=color)
+        d.ellipse([hd[0] - h * 0.022, hd[1] - h * 0.022, hd[0] + h * 0.022, hd[1] + h * 0.022], fill=WHITE,
+                  outline=LINE, width=max(1, lw - 1))
+
+    near, far = ("l", "r") if face == 1 else ("r", "l")  # walking right, we see the left side
+    leg(far, FAR)
+    arm(far, FAR)
+    ux, uy = neck[0] - hip[0], neck[1] - hip[1]
+    n = math.hypot(ux, uy) or 1
+    px, py = -uy / n, ux / n
+    body = [(neck[0] - px * tw, neck[1] - py * tw), (neck[0] + px * tw, neck[1] + py * tw),
+            (hip[0] + px * tw * 0.95, hip[1] + py * tw * 0.95 + h * 0.03), (hip[0] - px * tw * 0.95, hip[1] - py * tw * 0.95 + h * 0.03)]
+    d.polygon([jitter(p, 1, 9 + i) for i, p in enumerate(body)], fill=SUIT, outline=LINE, width=lw)
+    leg(near, LINE)
+    arm(near, LINE)
+    d.polygon([(neck[0] - tw * 1.05, neck[1] - h * 0.01), (neck[0] + tw * 1.05, neck[1] - h * 0.01), (neck[0], neck[1] + h * 0.07)],
+              fill=BAND, outline=LINE)
+    hc = end(neck, a["neck"], R * 0.85)
+    return _head(d, hc, R, lw, expr, face, lamp), R

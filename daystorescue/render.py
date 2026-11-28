@@ -12,13 +12,21 @@ from PIL import Image, ImageDraw
 from . import scenery
 from .episode import Episode, Shot, at
 from .look import DARK, FPS, H, W, Boil
-from .rig import figure
+from .rig import figure, figure_clip
 from .voice import SR
 
 
 def _actor(img: Image.Image, d: ImageDraw.ImageDraw, a: dict, lt: float) -> None:
     pose = at(a.get("pose", "stand"), lt)
     face = int(at(a.get("face", 1), lt))
+    clip = at(a.get("clip"), lt)
+    if clip:  # motion capture: real human movement (see mocap.py)
+        lamp, R = figure_clip(d, at(a.get("x", W / 2), lt), at(a.get("y", 585), lt), at(a.get("h", 300), lt), clip,
+                              lt * float(a.get("clip_speed", 1.0)) + float(a.get("clip_offset", 0.0)), face=face,
+                              expr=at(a.get("expr", "neutral"), lt), thin=at(a.get("thin", 0.0), lt), lamp=a.get("lamp", True))
+        if a.get("beam"):
+            scenery.beam(img, lamp, R, face)
+        return
     lamp, R = figure(d, at(a.get("x", W / 2), lt), at(a.get("y", 585), lt), at(a.get("h", 300), lt), pose=pose,
                      phase=lt * float(a.get("phase_speed", 6)) + float(a.get("phase", 0)), face=face,
                      expr=at(a.get("expr", "neutral"), lt), thin=at(a.get("thin", 0.0), lt), lamp=a.get("lamp", True))
@@ -39,8 +47,13 @@ def _crowd(d: ImageDraw.ImageDraw, c: dict, lt: float) -> None:
         x = c.get("x0", 150) + col * c.get("dx", 80) + (r % 2) * c.get("stagger", 0)
         y = c.get("y0", 585) + r * c.get("dy", 110)
         face = 1 if col < cols * float(c.get("face_split", 1.0)) else -1
-        figure(d, x, y, c.get("h", 100), pose=pose, phase=lt * 5 + i, face=face, expr=exprs[(i * 7) % len(exprs)],
-               lamp=c.get("lamp", False))
+        clip = at(c.get("clip"), lt)
+        if clip:
+            figure_clip(d, x, y, c.get("h", 100), clip, lt + i * 0.37, face=face, expr=exprs[(i * 7) % len(exprs)],
+                        lamp=c.get("lamp", False))
+        else:
+            figure(d, x, y, c.get("h", 100), pose=pose, phase=lt * 5 + i, face=face, expr=exprs[(i * 7) % len(exprs)],
+                   lamp=c.get("lamp", False))
         if c.get("mark"):
             d.text((x + c.get("h", 100) * 0.15, y - c.get("h", 100) * 1.25), c["mark"],
                    font=scenery.font("display", 22, 700), fill=(30, 30, 30))

@@ -13,7 +13,7 @@ shots:
     day: 1
     day_sub: "AUG 5, 2010 · 700 m DOWN"
     actors:
-      - {x: [[0, 200], [8, 560]], h: 300, pose: walk, expr: neutral, beam: true}
+      - {x: [[0, 200], [8, 560]], h: 300, clip: walk, expr: neutral, beam: true}
 
   - line: "Then the mountain moves. A block of rock heavier than the Empire State Building drops, and seals the only way out."
     location: tunnel
@@ -28,7 +28,8 @@ shots:
     actors:
       - x: [[0, 580], [2.4, 580], [7, 400]]
         h: 300
-        pose: [[0, stand], [2.4, walk]]
+        pose: stand
+        clip: [[0, null], [2.4, walk]]
         face: [[0, 1], [2.4, -1]]
         expr: [[0, neutral], [1.0, shock], [3.5, scared]]
         beam: true
@@ -46,7 +47,7 @@ shots:
   - line: "So they ration. Two spoonfuls of tuna. A sip of milk. Every forty-eight hours. Up on the surface, nobody knows if anyone is still alive."
     location: surface_split
     day: [[0, 2], [9.5, 16]]
-    crowd: {count: 4, cols: 4, x0: 760, dx: 95, y0: 122, h: 80, pose: walk, exprs: [worried], face_split: 0, mark: "?"}
+    crowd: {count: 4, cols: 4, x0: 760, dx: 95, y0: 122, h: 80, clip: walk, exprs: [worried], face_split: 0, mark: "?"}
     actors:
       - {x: 420, y: 600, h: 340, pose: sit, lamp: false, thin: [[0, 0], [9.5, 1]], expr: [[0, worried], [4, tired]]}
     props:
@@ -59,7 +60,7 @@ shots:
     day: 17
     props:
       - {type: drill, x: 640, start: 0.3, dur: 1.6, note_at: 3.2}
-    crowd: {count: 9, cols: 9, x0: 230, dx: 110, y0: 585, h: 170, pose: [[0, sit], [1.9, cheer]],
+    crowd: {count: 9, cols: 9, x0: 230, dx: 110, y0: 585, h: 170, pose: sit, clip: [[0, null], [1.9, jump]],
             exprs: [[0, tired], [1.9, shock], [2.4, happy]], face_split: 0.45}
 
   - line: "We are fine in the shelter. The thirty-three. They would wait fifty-two more days to see the sun."

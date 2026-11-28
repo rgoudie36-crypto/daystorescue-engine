@@ -60,3 +60,25 @@ def test_short_render(tmp_path):
     ep = load(PROOF, tmp_path / "cache", tmp_path / "models", silent=True)
     out = render(ep, tmp_path / "x.mp4", limit=1.0)
     assert out.stat().st_size > 1000
+
+
+def test_motion_clips_load_and_draw():
+    from daystorescue.mocap import available, clip, pose_at
+    from daystorescue.rig import figure_clip
+
+    names = available()
+    assert {"walk", "sit_down", "sit_chair", "crouch", "jump"} <= set(names)
+    img = Image.new("RGB", (400, 400))
+    for n in names:
+        assert len(clip(n)["frames"]) > 5
+        for t in (0.0, 0.5, 1.3):
+            assert set(pose_at(n, t)) >= {"spine", "thigh_l", "upper_l"}
+            figure_clip(ImageDraw.Draw(img), 200, 380, 300, n, t, face=-1)
+
+
+def test_recorded_walk_swings_arms_opposite_the_legs():
+    from daystorescue.mocap import clip
+
+    frames = [f for f in clip("walk")["frames"] if abs(f["thigh_l"]) > 0.2]
+    opposite = sum(math.copysign(1, f["thigh_l"]) != math.copysign(1, f["upper_l"]) for f in frames)
+    assert opposite / len(frames) > 0.8

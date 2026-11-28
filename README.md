@@ -28,10 +28,18 @@ x: [[0, 200], [8, 560]]
 | Piece | Options today |
 |---|---|
 | locations | `tunnel`, `shelter`, `surface_split`, `dark` |
-| poses | `stand`, `walk`, `sit`, `cheer` |
+| poses | `stand`, `walk`, `sit`, `cheer` (drawn) |
+| motion clips | `walk`, `sit_down`, `sit_chair`, `crouch`, `jump` (`clip:` on an actor or crowd) |
 | expressions | `neutral`, `shock`, `scared`, `worried`, `tired`, `happy` |
 | props | `rockfall`, `dust`, `crate`, `tuna`, `drill`, `note_paper`, `label`, `title` |
 | sound effects | `rumble` |
+
+## Motion capture
+
+Movement clips in `daystorescue/clips/` come from the CMU Graphics Lab Motion Capture Database
+(mocap.cs.cmu.edu), which may be copied, modified or redistributed without permission. Thanks to
+CMU and the NSF (EIA-0196217) for making it public. `daystorescue/mocap.py` converts a CMU `.asf`
+skeleton and `.amc` motion into a clip; the rig re-applies the bone angles to its cartoon proportions.
 
 ## Rules
 
