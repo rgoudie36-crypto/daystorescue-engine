@@ -1,6 +1,6 @@
 # Episode 1 — "33 Men Trapped 700 Meters Underground for 69 Days"
 
-Status: DRAFT for owner review. Target 6–8 minutes (about 1,050 words at the narrator's pace).
+Status: approved for a Kokoro-voiced render (owner, 2026-11-28). About 6 minutes.
 Day counting: the collapse (5 Aug 2010) is Day 0 → the note is Day 17 (22 Aug), the rescue Day 69 (13 Oct).
 Every claim below carries a source number; the list is at the end and goes in the video description.
 
@@ -75,17 +75,29 @@ On screen: the tuna can and spoon, figures getting thinner as the counter ticks 
 
 On screen: drill breaking through, miners jumping (motion-capture jump), the note close-up with translation; camera view of a waving miner.
 
-## 5. Fifty-two more days — DAY 18 to 65 (5:00–6:15)
+## 5. Fifty-two more days — DAY 17 to 65 (4:45–7:00)
 
-> Finding them was the miracle. Getting them out was the engineering problem. The hole that found them is far too narrow for a person.
+> Finding them was the miracle. Getting them out would take far longer. The hole that found them is much too narrow for a person. But it is wide enough for a lifeline.
 >
-> Teams start drilling three separate rescue shafts at the same time, Plan A, Plan B, and Plan C, because no one can be sure which one will work. [9][10]
+> Rescuers start sending supplies down in metal tubes about a meter and a half long, nicknamed palomas, Spanish for doves. Each one takes about an hour to reach the bottom. [11][12]
+>
+> The first deliveries aren't meals. After seventeen days on almost nothing, the men get glucose gel and rehydration tablets, so their bodies can learn to eat again. [11]
+>
+> Then come water, medicine, lights, letters from home, and eventually a phone line. [12][13]
+>
+> Even fed, the shelter is brutal. Around ninety degrees Fahrenheit, ninety percent humidity, and nothing to sleep on but hard, damp rock. [14]
+>
+> NASA sends doctors and engineers to advise, because few people know more about keeping a small crew alive in a sealed space. Their advice: regular times to sleep and wake, more vitamin D, and exercise once the men are strong enough. [14][15]
+>
+> Up on the surface, the families wait in tents around the mine entrance, through cold desert nights, with bonfires to keep warm. [12][16]
+>
+> Meanwhile, teams start drilling three separate rescue shafts at the same time, Plan A, Plan B, and Plan C, because no one can be sure which one will work. [9][10]
 >
 > Plans A and C keep drifting off course. Plan B is a machine usually used to drill water wells. [10]
 >
 > On October ninth, day sixty-five, after thirty-three days of drilling, Plan B breaks through, six hundred and twenty-two meters down. [10]
 
-On screen: three drill rigs on the surface with A, B, C labels; B's line reaching the shelter; DAY 18 → DAY 65.
+On screen: a paloma tube sliding down the borehole (1 hour label), glucose gel and letters coming out; heat shimmer with 90°F / 90% labels; tents and a bonfire at night on the surface; three drill rigs labelled A, B, C; B's line reaching the shelter; DAY 17 → DAY 65.
 
 ## 6. Out — DAY 69 (6:15–7:15)
 
@@ -126,8 +138,15 @@ On screen: the tuna can, then the DAY badge flipping to "?" for the next episode
 9. Christian Science Monitor, "Chilean miners: A way out, at last, as drill punches through" (9 Oct 2010): https://www.csmonitor.com/World/Latest-News-Wires/2010/1009/Chilean-miners-A-way-out-at-last-as-drill-punches-through
 10. Washington Times / AP, "A way out, at last, for Chile's 33 trapped miners" (9 Oct 2010): https://www.washingtontimes.com/news/2010/oct/9/way-out-last-chiles-33-trapped-miners/
 
+11. NBC News / AP, "'Palomas' take down supplies" (Aug 2010): https://www.nbcnews.com/id/wbna38807555
+12. NBC News / AP, "Dinner for Chile miners — 2 spoonfuls of tuna" (Aug 2010): https://www.nbcnews.com/id/wbna38830593
+13. Washington Times / AP, "Trapped miners in Chile get Brad Pitt, censored news" (27 Sep 2010): https://www.washingtontimes.com/news/2010/sep/27/trapped-miners-chile-get-brad-pitt-censored-news/
+14. NASA APPEL, "41s Applied" (Jan 2011): https://appel.nasa.gov/2011/01/31/41s_applied-html
+15. Washington Times / AP, "NASA advises Chile on trapped, isolated miners" (3 Sep 2010): https://www.washingtontimes.com/news/2010/sep/3/nasa-advises-chile-on-trapped-isolated-miners/
+16. PBS NewsHour, "Chile dispatch" (7 Sep 2010): https://www.pbs.org/newshour/health/chile-dispatch
+
 ## Notes for the owner
 
 - Accounts differ on whether the shaft ladder was missing or unfinished, and on whether the men's climb triggered the second collapse. The script says only that the ladders "aren't there" and that a second collapse blocked the shaft.
-- Left out because I could not confirm them in a source yet: the size of the probe hole, the nickname of the supply tubes, weight lost, and TV audience figures.
+- Left out because I could not confirm them in a source yet: the size of the probe hole, weight lost, and TV audience figures. Heat figures differ (NASA: 90°F, 90% humidity; National Geographic: 95°F, 98%); the script uses NASA's.
 - Depth: the shelter is "about 700 m"; the note's borehole reached 688 m; the Plan B shaft broke through at 622 m. These are different points, and the script keeps them separate.

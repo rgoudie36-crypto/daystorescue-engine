@@ -184,3 +184,136 @@ def caption(img: Image.Image, line: str, frac: float):
     d = ImageDraw.Draw(img)
     f = font("body", 34, 700)
     d.text(((W - d.textlength(pick, font=f)) / 2, H - 78), pick, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+
+
+# -- episode 1 additions: surface, shaft, cross-section and rescue props -----------------------
+
+SAND = (214, 170, 110)
+HILL = (176, 128, 80)
+
+
+def desert(d: ImageDraw.ImageDraw, night: bool = False, **_):
+    """The surface: sky, a hill with the mine entrance, flat ground at y=560."""
+    sky = (30, 36, 64) if night else SKY
+    d.rectangle([0, 0, W, 560], fill=sky)
+    if night:
+        r = random.Random(3)
+        for _ in range(60):
+            x, y = r.uniform(0, W), r.uniform(0, 330)
+            d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=(240, 236, 220))
+    d.polygon([(560, 560), (860, 250), (1180, 560)], fill=tuple(int(c * (0.55 if night else 1)) for c in HILL), outline=LINE)
+    d.chord([800, 470, 920, 600], 180, 360, fill=(20, 16, 14), outline=LINE, width=4)
+    d.rectangle([0, 560, W, H], fill=tuple(int(c * (0.5 if night else 1)) for c in SAND))
+    wline(d, [(0, 560), (W, 560)], 4)
+
+
+def shaft(d: ImageDraw.ImageDraw, ladder_top: float = 300, **_):
+    """A ventilation chimney seen from the side, with an emergency ladder that stops partway up."""
+    d.rectangle([0, 0, W, H], fill=DARK)
+    d.rectangle([520, 0, 760, H], fill=ROCK, outline=LINE, width=5)
+    for x in (560, 720):
+        wline(d, [(x, ladder_top), (x, H)], 6, fill=(120, 120, 128))
+    y = H - 20
+    while y > ladder_top:
+        wline(d, [(560, y), (720, y)], 5, fill=(120, 120, 128))
+        y -= 46
+
+
+def cross_section(d: ImageDraw.ImageDraw, night: bool = False, **_):
+    """Surface strip on top, 700 m of rock below, the shelter at the bottom right."""
+    d.rectangle([0, 0, W, 120], fill=(30, 36, 64) if night else SKY)
+    d.rectangle([0, 100, W, 140], fill=SAND)
+    wline(d, [(0, 102), (W, 102)], 4)
+    d.rectangle([0, 140, W, H], fill=ROCK2)
+    for (x, y, r, c) in ROCKS[:30]:
+        if y > 160:
+            d.ellipse([x - r * 0.6, y - r * 0.4, x + r * 0.6, y + r * 0.4], fill=c, outline=LINE, width=2)
+    d.rounded_rectangle([780, 540, 1120, 630], 16, fill=ROCK, outline=LINE, width=5)
+    d.text((800, 500), "SHELTER · ~700 m", font=font("display", 22, 700), fill=INK, stroke_width=3, stroke_fill=LINE)
+
+
+LOCATIONS.update({"desert": desert, "shaft": shaft, "cross_section": cross_section})
+
+
+def _path(x0, y0, x1, y1, drift: float, k: float):
+    """A drilled path that can wander off course (drift, in px at the bottom)."""
+    pts = []
+    for i in range(41):
+        f = i / 40 * k
+        pts.append((x0 + (x1 - x0) * f + drift * f * f, y0 + (y1 - y0) * f))
+    return pts
+
+
+def borehole(img, d, lt, x0: float = 400, x1: float = 900, y1: float = 600, progress: float = 1.0, drift: float = 0.0,
+             hit: bool = False, width: int = 6, **_):
+    k = max(0.0, min(1.0, progress))
+    if k <= 0:
+        return
+    pts = _path(x0, 120, x1, y1, drift, k)
+    d.line(pts, fill=(40, 34, 30), width=width + 6)
+    d.line(pts, fill=(255, 220, 120) if hit else (200, 200, 205), width=width)
+
+
+def rig(img, d, lt, x: float = 300, letter: str = "B", y: float = 102, **_):
+    d.polygon([(x - 40, y), (x + 40, y), (x + 8, y - 90), (x - 8, y - 90)], fill=(220, 90, 50), outline=LINE)
+    for i in range(1, 4):
+        yy = y - i * 22
+        d.line([(x - 40 + i * 8, yy), (x + 40 - i * 8, yy)], fill=LINE, width=3)
+    if letter:
+        d.text((x + 46, y - 70), letter, font=font("display", 40, 700), fill=INK, stroke_width=4, stroke_fill=LINE)
+
+
+def paloma(img, d, lt, x0: float = 400, x1: float = 900, y1: float = 600, start: float = 0.0, dur: float = 4.0, **_):
+    f = ease((lt - start) / dur)
+    if f <= 0:
+        return
+    px, py = x0 + (x1 - x0) * f, 120 + (y1 - 120) * f
+    d.rounded_rectangle([px - 9, py - 34, px + 9, py + 10], 8, fill=(230, 230, 235), outline=LINE, width=3)
+
+
+def capsule(img, d, lt, x: float = 640, y_top: float = 120, y_bottom: float = 600, pos: float = 0.0, **_):
+    """The rescue capsule on its shaft. pos 0 = at the shelter, 1 = at the surface."""
+    d.line([(x, y_top), (x, y_bottom + 40)], fill=(40, 34, 30), width=48)
+    cy = y_bottom - (y_bottom - y_top) * max(0.0, min(1.0, pos))
+    d.rounded_rectangle([x - 20, cy - 60, x + 20, cy + 20], 14, fill=(236, 236, 240), outline=LINE, width=4)
+    d.rectangle([x - 20, cy - 30, x + 20, cy - 18], fill=RED)
+
+
+def tents(img, d, lt, xs=(120, 330, 1260 - 170), y: float = 560, **_):
+    for i, x in enumerate(xs):
+        col = [(70, 120, 170), (190, 110, 60), (110, 150, 90)][i % 3]
+        d.polygon([(x - 70, y), (x + 70, y), (x, y - 95)], fill=col, outline=LINE)
+        d.polygon([(x - 14, y), (x + 14, y), (x, y - 40)], fill=(30, 26, 24))
+    fx = 520
+    fl = 1 + 0.15 * math.sin(lt * 9)
+    d.polygon([(fx - 26, y), (fx + 26, y), (fx, y - 70 * fl)], fill=(250, 150, 40))
+    d.polygon([(fx - 12, y), (fx + 12, y), (fx, y - 38 * fl)], fill=(255, 230, 120))
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([fx - 160, y - 160, fx + 160, y + 60], fill=(255, 170, 60, 70))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+
+
+def heat(img, d, lt, **_):
+    for i in range(9):
+        x = 160 + i * 120
+        pts = [(x + 10 * math.sin(lt * 3 + y / 30 + i), y) for y in range(200, 520, 10)]
+        d.line(pts, fill=(255, 200, 140), width=3)
+
+
+def envelopes(img, d, lt, x: float = 860, y: float = 420, count: int = 3, **_):
+    for i in range(count):
+        ex, ey = x + i * 70, y - i * 18 + 6 * math.sin(lt * 2 + i)
+        d.rectangle([ex, ey, ex + 90, ey + 58], fill=(245, 240, 225), outline=LINE, width=3)
+        d.line([(ex, ey), (ex + 45, ey + 32), (ex + 90, ey)], fill=LINE, width=3)
+
+
+def monitor(img, d, lt, x: float = 380, y: float = 160, w: float = 520, h: float = 360, **_):
+    d.rounded_rectangle([x - 18, y - 18, x + w + 18, y + h + 18], 18, fill=(40, 40, 46), outline=LINE, width=5)
+    d.rectangle([x, y, x + w, y + h], fill=(70, 96, 80))
+    for k in range(0, int(h), 6):
+        d.line([(x, y + k), (x + w, y + k)], fill=(62, 86, 72), width=2)
+    d.ellipse([x + w - 40, y + 14, x + w - 20, y + 34], fill=RED if int(lt * 2) % 2 else (120, 40, 36))
+
+
+PROPS.update({"borehole": borehole, "rig": rig, "paloma": paloma, "capsule": capsule, "tents": tents, "heat": heat,
+              "envelopes": envelopes, "monitor": monitor})

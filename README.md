@@ -27,11 +27,11 @@ x: [[0, 200], [8, 560]]
 
 | Piece | Options today |
 |---|---|
-| locations | `tunnel`, `shelter`, `surface_split`, `dark` |
+| locations | `tunnel`, `shelter`, `surface_split`, `dark`, `desert` (`night`), `shaft`, `cross_section` |
 | poses | `stand`, `walk`, `sit`, `cheer` (drawn) |
 | motion clips | `walk`, `sit_down`, `sit_chair`, `crouch`, `jump` (`clip:` on an actor or crowd) |
 | expressions | `neutral`, `shock`, `scared`, `worried`, `tired`, `happy` |
-| props | `rockfall`, `dust`, `crate`, `tuna`, `drill`, `note_paper`, `label`, `title` |
+| props | `rockfall`, `dust`, `crate`, `tuna`, `drill`, `note_paper`, `label`, `title`, `borehole`, `rig`, `paloma`, `capsule`, `tents`, `heat`, `envelopes`, `monitor` |
 | sound effects | `rumble` |
 
 ## Motion capture
