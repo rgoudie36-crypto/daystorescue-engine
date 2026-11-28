@@ -48,10 +48,11 @@ def _actor(img: Image.Image, d: ImageDraw.ImageDraw, a: dict, lt: float) -> None
 
 
 BLEND = 0.35  # seconds to blend from one movement into the next
+PLATE_FADE = 0.8  # seconds to cross-fade when a shot's background changes (hidden under dust)
 
 
 def shadow(d: ImageDraw.ImageDraw, x: float, y: float, h: float) -> None:
-    d.ellipse([x - h * 0.2, y - h * 0.025, x + h * 0.2, y + h * 0.03], fill=(0, 0, 0, 55))
+    d.ellipse([x - h * 0.2, y - h * 0.025, x + h * 0.2, y + h * 0.03], fill=(0, 0, 0, 32))
 
 
 def motes(img: Image.Image, t: float, n: int = 22) -> None:
@@ -93,7 +94,7 @@ def _crowd(d: ImageDraw.ImageDraw, c: dict, lt: float) -> None:
 
 
 def _props(img: Image.Image, d: ImageDraw.ImageDraw, shot: Shot, lt: float, front: bool) -> None:
-    for p in shot.spec.get("props", []):
+    for p in shot.spec.get("props") or []:
         if bool(p.get("front", False)) != front:
             continue
         args = {k: at(v, lt) for k, v in p.items() if k not in ("type", "front")}
@@ -138,7 +139,18 @@ def frame(ep: Episode, t: float) -> Image.Image:
     img = Image.new("RGBA", (W, H), DARK + (255,))
     d = ImageDraw.Draw(img, "RGBA")
     loc = shot.spec.get("location", "dark")
-    scenery.LOCATIONS[loc](d, **{k: at(v, lt) for k, v in shot.spec.get("location_args", {}).items()})
+    largs = {k: at(v, lt) for k, v in shot.spec.get("location_args", {}).items()}
+    plate = at(shot.spec.get("plate"), lt)
+    scenery.SURFACE["y"] = scenery.PLATE_SURFACE.get(plate, 120)
+    if plate:  # illustrated background (plates/), then only the functional bits drawn on top
+        img.alpha_composite(scenery.plate_image(plate))
+        prev, tc = last_change(shot.spec.get("plate"), lt)
+        if prev and lt - tc < PLATE_FADE:  # cross-fade from the previous background
+            img.alpha_composite(Image.blend(scenery.plate_image(prev), scenery.plate_image(plate), (lt - tc) / PLATE_FADE))
+        if loc in scenery.OVERLAYS:
+            scenery.OVERLAYS[loc](d, **largs)
+    else:
+        scenery.LOCATIONS[loc](d, **largs)
     _props(img, d, shot, lt, front=False)
     if "crowd" in shot.spec:
         _crowd(d, shot.spec["crowd"], lt)

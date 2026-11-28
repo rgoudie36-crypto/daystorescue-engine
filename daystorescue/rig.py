@@ -28,6 +28,48 @@ class Limb:
     lower: float  # shin or forearm angle
 
 
+def _shade(d: ImageDraw.ImageDraw, body, color, lw: int, face: int) -> None:
+    """Cel shading: the back half of the coveralls a shade darker, so the body reads as round."""
+    dark = tuple(int(c * 0.78) for c in color)
+    (n0, n1, h1, h0) = body
+    mid_n = ((n0[0] + n1[0]) / 2, (n0[1] + n1[1]) / 2)
+    mid_h = ((h0[0] + h1[0]) / 2, (h0[1] + h1[1]) / 2)
+    back = [n0, mid_n, mid_h, h0] if face == 1 else [mid_n, n1, h1, mid_h]
+    d.polygon(back, fill=dark)
+    d.polygon(body, outline=LINE, width=lw)
+
+
+def _tone(c, k: float):
+    return tuple(int(v * k) for v in c)
+
+
+def limb(d: ImageDraw.ImageDraw, pts, w: float, color) -> None:
+    """A clothed limb: a tube in `color` with a dark ink outline, round at every joint."""
+    o = max(2, int(w * 0.28))
+    wline(d, pts, int(w + 2 * o), fill=LINE)
+    wline(d, pts, int(w), fill=color)
+
+
+def hand(d: ImageDraw.ImageDraw, p, h: float, lw: int) -> None:
+    r = h * 0.038
+    d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=WHITE, outline=LINE, width=max(2, lw - 1))
+
+
+def boot(d: ImageDraw.ImageDraw, p, h: float, face: int, dark: bool = False) -> None:
+    col = (34, 30, 28) if not dark else (60, 54, 50)
+    d.rounded_rectangle([p[0] - h * 0.04 + face * h * 0.015, p[1] - h * 0.04, p[0] + h * 0.055 + face * h * 0.03, p[1] + h * 0.008],
+                        int(h * 0.02), fill=col, outline=LINE, width=2)
+
+
+def stripe(d: ImageDraw.ImageDraw, body, h: float) -> None:
+    """Reflective safety band across the chest of the coveralls."""
+    (n0, n1, h1, h0) = body
+    def lerp(a, b, f):
+        return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+    band = [lerp(n0, h0, 0.34), lerp(n1, h1, 0.34), lerp(n1, h1, 0.46), lerp(n0, h0, 0.46)]
+    d.polygon(band, fill=(226, 226, 120), outline=LINE)
+
+
 def walk_pose(phase: float) -> tuple[list[Limb], list[Limb]]:
     """Leg and arm angles for a walk cycle at `phase` (radians). Index 0 is the near side."""
     legs, arms = [], []
@@ -120,19 +162,22 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
            face: int = 1, expr: str = "neutral", thin: float = 0.0, lamp: bool = True) -> tuple[tuple[float, float], float]:
     """Draw one miner with feet on y. Returns the lamp position and head radius (for the beam)."""
     R = h * 0.2
-    lw = max(2, int(h * 0.022))
+    lw = max(2, int(h * 0.03))
     L = h * 0.19  # thigh = shin
     A1, A2 = h * 0.18, h * 0.17  # upper arm, forearm
     torso = h * 0.28
-    tw = h * 0.085 * (1 - 0.45 * thin)
+    tw = h * 0.11 * (1 - 0.4 * thin)
     bob = 0.0
+    LW, AW = h * 0.07, h * 0.058  # leg and arm thickness
+    pants, far_pants, far_sleeve = _tone(SUIT, 0.8), _tone(SUIT, 0.6), _tone(SUIT, 0.72)
 
     if pose == "sit":  # on the floor, knees up, forearms resting on the knees
         hip = (x, y - h * 0.04)
         neck = (x - face * h * 0.03, hip[1] - torso)
         knee = (x + face * h * 0.18, y - h * 0.2)
         far_knee = (knee[0] - face * h * 0.02, knee[1] + h * 0.01)
-        wline(d, [hip, far_knee, (far_knee[0] + face * h * 0.06, y)], lw, fill=FAR)
+        limb(d, [hip, far_knee, (far_knee[0] + face * h * 0.06, y)], LW, far_pants)
+        boot(d, (far_knee[0] + face * h * 0.06, y), h, face, True)
         legs_near = [hip, knee, (knee[0] + face * h * 0.06, y)]
     else:
         if pose == "walk":
@@ -147,7 +192,9 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
         hip = (x, y - reach + bob)
         neck = (x, hip[1] - torso)
         knee_f = _end(hip, legs[1].upper, L, face)
-        wline(d, [hip, knee_f, _end(knee_f, legs[1].lower, L, face)], lw, fill=FAR)
+        foot_f = _end(knee_f, legs[1].lower, L, face)
+        limb(d, [hip, knee_f, foot_f], LW, far_pants)
+        boot(d, foot_f, h, face, True)
         knee_n = _end(hip, legs[0].upper, L, face)
         legs_near = [hip, knee_n, _end(knee_n, legs[0].lower, L, face)]
 
@@ -161,28 +208,33 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
     else:
         far_arm, near_arm = stand_pose()[1][1], stand_pose()[1][0]
 
-    def arm(limb: Limb, color) -> None:
-        el = _end(sh, limb.upper, A1, face)
-        hd = _end(el, limb.lower, A2, face)
-        wline(d, [sh, el, hd], lw, fill=color)
-        d.ellipse([hd[0] - h * 0.022, hd[1] - h * 0.022, hd[0] + h * 0.022, hd[1] + h * 0.022], fill=WHITE, outline=LINE, width=max(1, lw - 1))
+    def arm(lm: Limb, color) -> None:
+        el = _end(sh, lm.upper, A1, face)
+        hd = _end(el, lm.lower, A2, face)
+        limb(d, [sh, el, hd], AW, color)
+        hand(d, hd, h, lw)
 
     if far_arm:
-        arm(far_arm, FAR)
+        arm(far_arm, far_sleeve)
     if pose == "sit":
-        wline(d, [sh, (knee[0] - face * h * 0.04, knee[1] + h * 0.03), (knee[0] + face * h * 0.03, knee[1] - h * 0.01)], lw, fill=FAR)
+        p2 = (knee[0] + face * h * 0.03, knee[1] - h * 0.01)
+        limb(d, [sh, (knee[0] - face * h * 0.04, knee[1] + h * 0.03), p2], AW, far_sleeve)
+        hand(d, p2, h, lw)
 
     # body: coveralls
     body = [(neck[0] - tw, neck[1]), (neck[0] + tw, neck[1]), (hip[0] + tw * 0.95, hip[1] + h * 0.03), (hip[0] - tw * 0.95, hip[1] + h * 0.03)]
     d.polygon([jitter(p, 1, 9 + i) for i, p in enumerate(body)], fill=SUIT, outline=LINE, width=lw)
-    wline(d, legs_near, lw)
-    foot = legs_near[-1]
-    d.ellipse([foot[0] - h * 0.025 + face * h * 0.02, foot[1] - h * 0.025, foot[0] + h * 0.04 + face * h * 0.02, foot[1] + h * 0.005], fill=LINE)
+    _shade(d, body, SUIT, lw, face)
+    stripe(d, body, h)
+    limb(d, legs_near, LW, pants)
+    boot(d, legs_near[-1], h, face)
 
     if near_arm:
-        arm(near_arm, LINE)
+        arm(near_arm, SUIT)
     elif pose == "sit":
-        wline(d, [sh, (knee[0] - face * h * 0.01, knee[1] + h * 0.05), (knee[0] + face * h * 0.06, knee[1] + h * 0.01)], lw)
+        p2 = (knee[0] + face * h * 0.06, knee[1] + h * 0.01)
+        limb(d, [sh, (knee[0] - face * h * 0.01, knee[1] + h * 0.05), p2], AW, SUIT)
+        hand(d, p2, h, lw)
     # bandana, head, helmet
     d.polygon([(neck[0] - tw * 1.05, neck[1] - h * 0.01), (neck[0] + tw * 1.05, neck[1] - h * 0.01), (neck[0], neck[1] + h * 0.07)], fill=BAND, outline=LINE)
     hc = (neck[0], neck[1] - R * 0.85 + _alive(x, y)[1] * h * 0.006)
@@ -198,8 +250,8 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
             wave = 0.04 * math.sin(phase * 3 + s)
             el = (sh[0] + s * h * 0.2, sh[1] - h * 0.08)
             hd = (sh[0] + s * h * (0.3 + wave), sh[1] - h * 0.36)
-            wline(d, [(sh[0] + s * tw * 0.7, sh[1]), el, hd], lw)
-            d.ellipse([hd[0] - h * 0.025, hd[1] - h * 0.025, hd[0] + h * 0.025, hd[1] + h * 0.025], fill=WHITE, outline=LINE, width=max(1, lw - 1))
+            limb(d, [(sh[0] + s * tw * 0.7, sh[1]), el, hd], AW, SUIT)
+            hand(d, hd, h, lw)
     return lamp_at, R
 
 
@@ -225,8 +277,10 @@ def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str,
     from .mocap import pose_at
 
     a = angles if angles is not None else pose_at(clip, t)
-    R, lw, L = h * 0.2, max(2, int(h * 0.022)), h * 0.19
-    A1, A2, torso, tw = h * 0.18, h * 0.17, h * 0.28, h * 0.085 * (1 - 0.45 * thin)
+    R, lw, L = h * 0.2, max(2, int(h * 0.03)), h * 0.19
+    A1, A2, torso, tw = h * 0.18, h * 0.17, h * 0.28, h * 0.11 * (1 - 0.4 * thin)
+    LW, AW = h * 0.07, h * 0.058
+    pants, far_pants, far_sleeve = _tone(suit, 0.8), _tone(suit, 0.6), _tone(suit, 0.72)
 
     def end(p, ang, ln):
         return _end(p, ang, ln, face)
@@ -240,32 +294,31 @@ def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str,
     neck = end(hip, a["spine"], torso)
     sh = end(neck, a["spine"] + math.pi, h * 0.04)
 
-    def leg(s, color):
+    def leg(s, color, dark):
         k, f = legs[s]
         knee, foot = (hip[0] + k[0], hip[1] + k[1]), (hip[0] + f[0], hip[1] + f[1])
-        wline(d, [hip, knee, foot], lw, fill=color)
-        if color == LINE:
-            d.ellipse([foot[0] - h * 0.025 + face * h * 0.02, foot[1] - h * 0.025, foot[0] + h * 0.04 + face * h * 0.02,
-                       foot[1] + h * 0.005], fill=LINE)
+        limb(d, [hip, knee, foot], LW, color)
+        boot(d, foot, h, face, dark)
 
     def arm(s, color):
         el = end(sh, a[f"upper_{s}"], A1)
         hd = end(el, a[f"fore_{s}"], A2)
-        wline(d, [sh, el, hd], lw, fill=color)
-        d.ellipse([hd[0] - h * 0.022, hd[1] - h * 0.022, hd[0] + h * 0.022, hd[1] + h * 0.022], fill=WHITE,
-                  outline=LINE, width=max(1, lw - 1))
+        limb(d, [sh, el, hd], AW, color)
+        hand(d, hd, h, lw)
 
     near, far = ("l", "r") if face == 1 else ("r", "l")  # walking right, we see the left side
-    leg(far, FAR)
-    arm(far, FAR)
+    leg(far, far_pants, True)
+    arm(far, far_sleeve)
     ux, uy = neck[0] - hip[0], neck[1] - hip[1]
     n = math.hypot(ux, uy) or 1
     px, py = -uy / n, ux / n
     body = [(neck[0] - px * tw, neck[1] - py * tw), (neck[0] + px * tw, neck[1] + py * tw),
             (hip[0] + px * tw * 0.95, hip[1] + py * tw * 0.95 + h * 0.03), (hip[0] - px * tw * 0.95, hip[1] - py * tw * 0.95 + h * 0.03)]
     d.polygon([jitter(p, 1, 9 + i) for i, p in enumerate(body)], fill=suit, outline=LINE, width=lw)
-    leg(near, LINE)
-    arm(near, LINE)
+    _shade(d, body, suit, lw, face)
+    stripe(d, body, h)
+    leg(near, pants, False)
+    arm(near, suit)
     d.polygon([(neck[0] - tw * 1.05, neck[1] - h * 0.01), (neck[0] + tw * 1.05, neck[1] - h * 0.01), (neck[0], neck[1] + h * 0.07)],
               fill=scarf, outline=LINE)
     hc = end(neck, a["neck"], R * 0.85)

@@ -10,10 +10,10 @@ shots:
   # 0. cold open
   - line: "On day seventeen, a drill bit came back up out of the rock in the Atacama Desert. Taped to it was a scrap of paper, written in red. Seven words in Spanish."
     location: desert
+    plate: mine/drill_day
     day: 17
     day_sub: "ATACAMA DESERT, CHILE"
     props:
-      - {type: rig, x: 640, y: 560, letter: ""}
     crowd: {count: 5, cols: 5, x0: 160, dx: 80, y0: 640, h: 120, clip: walk, exprs: [worried], face_split: 1, lamp: false}
   - line: "For seventeen days, almost everyone on the surface had assumed there was no one left to find. The note said they were wrong."
     location: dark
@@ -30,6 +30,7 @@ shots:
   # 1. the collapse, Day 0
   - line: "August fifth, twenty ten. The San José mine, near the city of Copiapó in northern Chile. A copper and gold mine where a single tunnel winds down into the mountain, deeper and deeper."
     location: tunnel
+    plate: mine/tunnel
     location_args: {pan: [[0, 0], [12, 700]]}
     day: 0
     day_sub: "AUG 5, 2010 · SAN JOSÉ MINE"
@@ -37,6 +38,7 @@ shots:
       - {x: [[0, 200], [9, 560]], h: 300, clip: walk, expr: neutral, beam: true}
   - line: "At around two in the afternoon, the mountain moves."
     location: tunnel
+    plate: mine/tunnel
     location_args: {pan: 700}
     day: 0
     day_sub: "~2:00 PM"
@@ -46,17 +48,19 @@ shots:
       - {x: 640, y: 1060, h: 900, pose: stand, expr: [[0, neutral], [1.0, shock]], lamp: true, shadow: false}
   - line: "A section of rock gives way and buries the tunnel. One truck driver near the top makes it out. Below the collapse, thirty-three men are still inside."
     location: tunnel
+    plate: [[0, mine/tunnel], [1.2, mine/tunnel_collapsed]]
     location_args: {pan: 700}
     day: 0
     camera: {shake: [[0, 12], [4, 12], [6, 0]]}
     props:
-      - {type: rockfall, start: 0.2, dur: 2.0}
-      - {type: dust, start: 0.2, gone: 6.0, front: true}
+      - {type: debris, start: 0.1, dur: 2.2, x0: 560, x1: 1280, n: 60, front: true}
+      - {type: dust, start: 0.2, peak: 170, gone: 6.0, front: true}
     actors:
       - {x: [[0, 560], [1.8, 560], [7, 300]], h: 300, clip: [[0, null], [1.8, walk]], pose: stand,
          face: [[0, 1], [1.8, -1]], expr: [[0, shock], [2.5, scared]], beam: true}
   - line: "They make their way to the one place built for this: an emergency shelter, about seven hundred meters down. A small, reinforced room with emergency food meant to last around two days."
     location: shelter
+    plate: mine/shelter
     day: 0
     day_sub: "EMERGENCY SHELTER · ~700 m"
     crowd: {count: 33, cols: 11, x0: 150, dx: 72, stagger: 26, y0: 330, dy: 115, h: 100, pose: sit,
@@ -68,6 +72,7 @@ shots:
   # 2. the ladder, Day 2
   - line: "The men don't just wait. There is a ventilation shaft, a narrow chimney through the rock with an emergency ladder that leads toward the surface. They start to climb."
     location: shaft
+    plate: mine/shaft
     location_args: {ladder_top: 300}
     day: 2
     actors:
@@ -75,6 +80,7 @@ shots:
       - {x: 640, y: [[0, 940], [10, 740]], h: 160, clip: climb, clip_offset: 1.3, lamp: true, expr: worried, shadow: false}
   - line: "They get about a third of the way. The ladders that should have gone all the way up aren't there."
     location: shaft
+    plate: mine/shaft
     location_args: {ladder_top: 300}
     day: 2
     actors:
@@ -84,16 +90,17 @@ shots:
       - {type: label, text: "NO LADDER", x: 800, y: 150, size: 40, color: [214, 64, 52], fade: 1.5, front: true}
   - line: "Then, on August seventh, the mountain moves again. A second collapse blocks the shaft. Whatever chance they had of climbing out is gone."
     location: shaft
+    plate: [[0, mine/shaft], [2.0, mine/shaft_collapsed]]
     location_args: {ladder_top: 300}
     day: 2
     day_sub: "AUG 7: SECOND COLLAPSE"
     camera: {shake: [[0, 0], [1, 14], [4, 14], [6, 0]]}
     sfx: [{type: rumble, at: 0.5, dur: 6}]
     props:
-      - {type: rockfall, x: 470, start: 0.8, dur: 2.5}
-      - {type: dust, start: 0.8, gone: 6.5, front: true}
+      - {type: debris, start: 0.6, dur: 2.4, x0: 500, x1: 780, n: 50, front: true}
+      - {type: dust, start: 0.8, peak: 170, gone: 6.5, front: true}
     actors:
-      - {x: 640, y: 420, h: 160, pose: stand, lamp: true, expr: scared, face: -1, shadow: false}
+      - {x: 640, y: [[0, 420], [1.6, 420], [3.2, 900]], h: 160, pose: stand, lamp: true, expr: scared, face: -1, shadow: false}
 
   # 3. two spoonfuls of tuna, Days 3-16
   - line: "Now the problem isn't rock. It's math. Thirty-three men. Food for about two days. And no idea how long it will take anyone to reach them, or whether anyone is even trying."
@@ -105,13 +112,15 @@ shots:
       - {type: title, text: "RESCUE: ?", y: 400, size: 90, color: [214, 64, 52], fade: 5.0}
   - line: "The shift supervisor, Luis Urzúa, gathers everyone in the shelter and takes charge of what they have."
     location: shelter
+    plate: mine/shelter
     day: 3
     day_sub: "SHIFT SUPERVISOR LUIS URZÚA"
     crowd: {count: 10, cols: 10, x0: 180, dx: 95, y0: 585, h: 120, pose: sit, exprs: [worried, tired], face_split: 0.5}
     actors:
       - {x: 900, y: 1080, h: 880, pose: stand, expr: neutral, lamp: false, shadow: false}
   - line: "The ration they settle on is almost nothing. Every other day, each man gets two spoonfuls of tuna, a sip of milk, a bite of cracker, and a morsel of peach."
-    location: surface_split
+    location: shelter
+    plate: mine/shelter
     day: [[0, 3], [10, 12]]
     actors:
       - {x: 420, y: 600, h: 340, pose: sit, lamp: false, thin: [[0, 0], [10, 0.8]], expr: [[0, worried], [5, tired]]}
@@ -124,6 +133,7 @@ shots:
       - {type: label, text: "every 48 hours", x: 800, y: 460, color: [246, 190, 46], fade: 6.0}
   - line: "The oldest miner, Mario Gómez, becomes the group's spiritual guide."
     location: shelter
+    plate: mine/shelter
     day: 13
     day_sub: "MARIO GÓMEZ · THE OLDEST MINER"
     crowd: {count: 10, cols: 10, x0: 180, dx: 95, y0: 585, h: 120, pose: sit, exprs: [tired, worried], face_split: 0.5}
@@ -131,6 +141,7 @@ shots:
       - {x: 640, y: 470, h: 230, pose: stand, expr: tired, lamp: false}
   - line: "Above them, rescuers are drilling probe holes: thin shafts punched down through hundreds of meters of rock, each one a guess at where thirty-three men might still be."
     location: cross_section
+    plate: mine/cross_section
     day: [[0, 5], [9, 12]]
     props:
       - {type: rig, x: 300, letter: ""}
@@ -139,6 +150,7 @@ shots:
       - {type: borehole, x0: 560, x1: 760, y1: 450, progress: [[1, 0], [9, 1]], drift: 60}
   - line: "Hole after hole misses."
     location: cross_section
+    plate: mine/cross_section
     day: [[0, 14], [2, 16]]
     props:
       - {type: borehole, x0: 300, x1: 520, y1: 640, drift: -120}
@@ -151,6 +163,7 @@ shots:
   # 4. the note, Day 17
   - line: "August twenty-second. Day seventeen. A drill breaks into a tunnel near the shelter, six hundred and eighty-eight meters down."
     location: cross_section
+    plate: mine/cross_section
     day: 17
     day_sub: "AUG 22 · 688 m"
     props:
@@ -158,6 +171,7 @@ shots:
       - {type: borehole, x0: 760, x1: 860, y1: 600, progress: [[0, 0.5], [4, 1]], hit: [[0, false], [4, true]]}
   - line: "The men hear it. They tie a note to the drill. When it comes back up, the paper says: \"Estamos bien en el refugio los 33.\""
     location: shelter
+    plate: mine/shelter
     day: 17
     props:
       - {type: drill, x: 640, start: 0.0, dur: 1.2, note_at: 3.0}
@@ -177,6 +191,7 @@ shots:
       - {type: label, text: "Written by José Ojeda", y: 520, size: 30, center: true, color: [246, 190, 46]}
   - line: "A camera goes down the hole. On the screen, the men are there. Alive."
     location: desert
+    plate: mine/drill_day
     day: 17
     props:
       - {type: monitor, x: 380, y: 150, w: 520, h: 330}
@@ -185,12 +200,14 @@ shots:
   # 5. fifty-two more days, Days 17-65
   - line: "Finding them was the miracle. Getting them out would take far longer. The hole that found them is much too narrow for a person. But it is wide enough for a lifeline."
     location: cross_section
+    plate: mine/cross_section
     day: 18
     props:
       - {type: borehole, x0: 760, x1: 860, y1: 600, hit: true}
       - {type: label, text: "TOO NARROW FOR A PERSON", x: 150, y: 300, size: 40, fade: 4.0, front: true}
   - line: "Rescuers start sending supplies down in metal tubes about a meter and a half long, nicknamed palomas, Spanish for doves. Each one takes about an hour to reach the bottom."
     location: cross_section
+    plate: mine/cross_section
     day: 18
     day_sub: "PALOMAS: ~1.6 m, ~1 HOUR DOWN"
     props:
@@ -198,6 +215,7 @@ shots:
       - {type: paloma, x0: 760, x1: 860, y1: 600, start: 0.5, dur: 9}
   - line: "The first deliveries aren't meals. After seventeen days on almost nothing, the men get glucose gel and rehydration tablets, so their bodies can learn to eat again."
     location: shelter
+    plate: mine/shelter
     day: 19
     crowd: {count: 10, cols: 10, x0: 180, dx: 95, y0: 585, h: 120, pose: sit, exprs: [tired, worried], face_split: 0.5}
     props:
@@ -205,6 +223,7 @@ shots:
       - {type: label, text: "REHYDRATION TABLETS", x: 160, y: 260, size: 44, fade: 4.5, front: true}
   - line: "Then come water, medicine, lights, letters from home, and eventually a phone line."
     location: shelter
+    plate: mine/shelter
     day: [[0, 20], [6, 30]]
     crowd: {count: 10, cols: 10, x0: 180, dx: 95, y0: 585, h: 120, pose: sit, exprs: [worried, happy], face_split: 0.5}
     props:
@@ -212,6 +231,7 @@ shots:
       - {type: label, text: "WATER · MEDICINE · LIGHTS · LETTERS · PHONE", x: 150, y: 175, size: 32, front: true}
   - line: "Even fed, the shelter is brutal. Around ninety degrees Fahrenheit, ninety percent humidity, and nothing to sleep on but hard, damp rock."
     location: shelter
+    plate: mine/shelter
     day: [[0, 30], [8, 38]]
     props:
       - {type: heat}
@@ -220,6 +240,7 @@ shots:
     crowd: {count: 8, cols: 8, x0: 220, dx: 110, y0: 585, h: 130, pose: sit, exprs: [tired], face_split: 0.5}
   - line: "NASA sends doctors and engineers to advise, because few people know more about keeping a small crew alive in a sealed space. Their advice: regular times to sleep and wake, more vitamin D, and exercise once the men are strong enough."
     location: shelter
+    plate: mine/shelter
     day: [[0, 38], [12, 50]]
     crowd: {count: 6, cols: 6, x0: 260, dx: 150, y0: 585, h: 170, clip: [[0, null], [9, crouch]], pose: stand,
             exprs: [neutral], face_split: 0.5, lamp: true}
@@ -230,14 +251,15 @@ shots:
       - {type: label, text: "3. Exercise when strong enough", x: 160, y: 325, size: 32, fade: 9.5, front: true}
   - line: "Up on the surface, the families wait in tents around the mine entrance, through cold desert nights, with bonfires to keep warm."
     location: desert
+    plate: mine/camp_night
     location_args: {night: true}
     day: 50
     day_sub: "THE FAMILIES' CAMP"
     props:
-      - {type: tents}
     crowd: {count: 4, cols: 4, x0: 640, dx: 90, y0: 640, h: 120, pose: stand, exprs: [worried, tired], face_split: 0, lamp: false}
   - line: "Meanwhile, teams start drilling three separate rescue shafts at the same time, Plan A, Plan B, and Plan C, because no one can be sure which one will work."
     location: cross_section
+    plate: mine/cross_section
     day: [[0, 50], [10, 58]]
     props:
       - {type: rig, x: 340, letter: "A"}
@@ -248,6 +270,7 @@ shots:
       - {type: borehole, x0: 1060, x1: 980, y1: 600, progress: [[0, 0], [10, 0.4]], width: 12}
   - line: "Plans A and C keep drifting off course. Plan B is a machine usually used to drill water wells."
     location: cross_section
+    plate: mine/cross_section
     day: [[0, 58], [6, 63]]
     props:
       - {type: rig, x: 340, letter: "A"}
@@ -259,6 +282,7 @@ shots:
       - {type: label, text: "WATER-WELL DRILL", x: 560, y: 420, size: 30, color: [246, 190, 46], fade: 3.0, front: true}
   - line: "On October ninth, day sixty-five, after thirty-three days of drilling, Plan B breaks through, six hundred and twenty-two meters down."
     location: cross_section
+    plate: mine/cross_section
     day: 65
     day_sub: "OCT 9 · 622 m"
     props:
@@ -269,12 +293,14 @@ shots:
   # 6. out, Day 69
   - line: "The way up is a narrow steel capsule called the Fénix. One man at a time, a ride of more than six hundred meters through solid rock."
     location: cross_section
+    plate: mine/cross_section
     day: 69
     props:
       - {type: capsule, x: 640, y_bottom: 600, pos: [[0, 0], [8, 1]]}
       - {type: label, text: "FÉNIX", x: 700, y: 300, size: 44, color: [246, 190, 46], front: true}
   - line: "Just after midnight on October thirteenth, the first man reaches the surface: Florencio Ávalos."
     location: desert
+    plate: mine/rescue_night
     location_args: {night: true}
     day: 69
     day_sub: "OCT 13 · JUST AFTER MIDNIGHT"
@@ -285,6 +311,7 @@ shots:
       - {type: label, text: "1 / 33", x: 1040, y: 80, size: 50, front: true}
   - line: "Then the next. And the next. Thirty-three times."
     location: cross_section
+    plate: mine/cross_section
     location_args: {night: true}
     day: 69
     props:
@@ -292,6 +319,7 @@ shots:
       - {type: label, text: [[0, "2 / 33"], [1.2, "9 / 33"], [2.4, "21 / 33"], [3.4, "32 / 33"]], x: 1040, y: 80, size: 50, front: true}
   - line: "The last man out is the one who split the tuna on day three: the shift supervisor, Luis Urzúa."
     location: desert
+    plate: mine/rescue_night
     location_args: {night: true}
     day: 69
     day_sub: "LUIS URZÚA · LAST OUT"
@@ -302,6 +330,7 @@ shots:
       - {type: label, text: "33 / 33", x: 1040, y: 80, size: 50, front: true}
   - line: "Sixty-nine days after the mountain moved, all thirty-three are above ground."
     location: desert
+    plate: mine/mine_day
     day: 69
     day_sub: "OCT 13, 2010"
     crowd: {count: 33, cols: 11, x0: 120, dx: 100, stagger: 30, y0: 520, dy: 80, h: 90, clip: jump, exprs: [happy], face_split: 0.5, lamp: true}
@@ -309,6 +338,7 @@ shots:
   # 7. close
   - line: "Food for two days lasted seventeen because thirty-three men agreed, every other day, to take less than they wanted."
     location: shelter
+    plate: mine/shelter
     day: 69
     props:
       - {type: tuna, x: 590, y: 480}

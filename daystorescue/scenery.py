@@ -137,13 +137,13 @@ PROPS = {"rockfall": rockfall, "crate": crate, "tuna": tuna, "drill": drill, "no
          "label": label, "title": title, "dust": dust}
 
 
-def beam(img: Image.Image, lamp, R: float, face: int, length: float = 420, alpha: int = 60):
+def beam(img: Image.Image, lamp, R: float, face: int, length: float = 420, alpha: int = 100):
     from .look import Boil
     alpha = int(alpha * (0.85 + 0.15 * math.sin(Boil.time * 11) * math.sin(Boil.time * 3.7)))
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
     o = ImageDraw.Draw(ov)
     lx, ly = lamp
-    o.polygon([(lx, ly), (lx + face * length, ly - 110), (lx + face * length, ly + 150)], fill=(255, 240, 180, alpha))
+    o.polygon([(lx, ly), (lx + face * length, ly - 110), (lx + face * length, ly + 150)], fill=(255, 232, 150, alpha))
     img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(18)))
 
 
@@ -251,12 +251,13 @@ def borehole(img, d, lt, x0: float = 400, x1: float = 900, y1: float = 600, prog
     k = max(0.0, min(1.0, progress))
     if k <= 0:
         return
-    pts = _path(x0, 120, x1, y1, drift, k)
+    pts = _path(x0, SURFACE["y"], x1, y1, drift, k)
     d.line(pts, fill=(40, 34, 30), width=width + 6)
     d.line(pts, fill=(255, 220, 120) if hit else (200, 200, 205), width=width)
 
 
-def rig(img, d, lt, x: float = 300, letter: str = "B", y: float = 102, **_):
+def rig(img, d, lt, x: float = 300, letter: str = "B", y: float | None = None, **_):
+    y = SURFACE["y"] - 18 if y is None else y
     d.polygon([(x - 40, y), (x + 40, y), (x + 8, y - 90), (x - 8, y - 90)], fill=(220, 90, 50), outline=LINE)
     for i in range(1, 4):
         yy = y - i * 22
@@ -269,12 +270,14 @@ def paloma(img, d, lt, x0: float = 400, x1: float = 900, y1: float = 600, start:
     f = ease((lt - start) / dur)
     if f <= 0:
         return
-    px, py = x0 + (x1 - x0) * f, 120 + (y1 - 120) * f
+    top = SURFACE["y"]
+    px, py = x0 + (x1 - x0) * f, top + (y1 - top) * f
     d.rounded_rectangle([px - 9, py - 34, px + 9, py + 10], 8, fill=(230, 230, 235), outline=LINE, width=3)
 
 
-def capsule(img, d, lt, x: float = 640, y_top: float = 120, y_bottom: float = 600, pos: float = 0.0, **_):
+def capsule(img, d, lt, x: float = 640, y_top: float | None = None, y_bottom: float = 600, pos: float = 0.0, **_):
     """The rescue capsule on its shaft. pos 0 = at the shelter, 1 = at the surface."""
+    y_top = SURFACE["y"] if y_top is None else y_top
     d.line([(x, y_top), (x, y_bottom + 40)], fill=(40, 34, 30), width=48)
     cy = y_bottom - (y_bottom - y_top) * max(0.0, min(1.0, pos))
     d.rounded_rectangle([x - 20, cy - 60, x + 20, cy + 20], 14, fill=(236, 236, 240), outline=LINE, width=4)
@@ -319,3 +322,60 @@ def monitor(img, d, lt, x: float = 380, y: float = 160, w: float = 520, h: float
 
 PROPS.update({"borehole": borehole, "rig": rig, "paloma": paloma, "capsule": capsule, "tents": tents, "heat": heat,
               "envelopes": envelopes, "monitor": monitor})
+
+
+
+# -- illustrated background plates --------------------------------------------------------------
+
+from functools import lru_cache as _lru  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+PLATES = _Path(__file__).resolve().parent.parent / "plates"
+SURFACE = {"y": 120}  # where the ground surface sits in cross-sections (props read this)
+PLATE_SURFACE = {"mine/cross_section": 228}
+
+
+@_lru(maxsize=32)
+def plate_image(name: str) -> Image.Image:
+    return Image.open(PLATES / f"{name}.jpg").convert("RGBA")
+
+
+def shaft_overlay(d: ImageDraw.ImageDraw, ladder_top: float = 300, **_):
+    for x in (560, 720):
+        wline(d, [(x, ladder_top), (x, H)], 7, fill=(150, 150, 158))
+    y = H - 20
+    while y > ladder_top:
+        wline(d, [(560, y), (720, y)], 6, fill=(150, 150, 158))
+        y -= 46
+
+
+def cross_overlay(d: ImageDraw.ImageDraw, **_):
+    d.rounded_rectangle([780, 540, 1120, 630], 16, fill=(120, 84, 52, 235), outline=LINE, width=5)
+    d.text((800, 500), "SHELTER · ~700 m", font=font("display", 22, 700), fill=INK, stroke_width=3, stroke_fill=LINE)
+
+
+OVERLAYS = {"shaft": shaft_overlay, "cross_section": cross_overlay}
+
+
+
+def debris(img, d, lt, start: float = 0.5, dur: float = 2.5, x0: float = 600, x1: float = 1280, n: int = 40, **_):
+    """Small rocks and grit falling from the ceiling during a collapse."""
+    if not start <= lt <= start + dur + 1.0:
+        return
+    for i in range(n):
+        r = random.Random(i * 104729)
+        t0 = start + r.uniform(0, dur)
+        f = lt - t0
+        if f < 0:
+            continue
+        x = r.uniform(x0, x1) + f * r.uniform(-20, 20)
+        y = -20 + 0.5 * 2400 * f * f
+        if y > H:
+            continue
+        s = r.uniform(4, 14)
+        pts = [(x + s * math.cos(a) * r.uniform(0.7, 1.2), y + s * math.sin(a) * r.uniform(0.7, 1.2))
+               for a in (0.3, 1.6, 2.8, 4.0, 5.3)]
+        d.polygon(pts, fill=(120 + r.randint(0, 40), 86 + r.randint(0, 30), 60), outline=LINE)
+
+
+PROPS["debris"] = debris

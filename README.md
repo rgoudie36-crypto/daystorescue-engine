@@ -34,6 +34,12 @@ x: [[0, 200], [8, 560]]
 | props | `rockfall`, `dust`, `crate`, `tuna`, `drill`, `note_paper`, `label`, `title`, `borehole`, `rig`, `paloma`, `capsule`, `tents`, `heat`, `envelopes`, `monitor` |
 | sound effects | `rumble` |
 
+## Background plates
+
+Illustrated backgrounds in `plates/` were generated with Google Gemini (gemini-2.5-flash-image) from
+prompts kept in the episode notes, cropped to 1280x720. A shot names one with `plate:`; the engine draws
+characters, props, the day counter and captions on top, and cross-fades when a shot's plate changes.
+
 ## Motion capture
 
 Movement clips in `daystorescue/clips/` come from the CMU Graphics Lab Motion Capture Database
