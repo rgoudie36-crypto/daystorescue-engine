@@ -224,6 +224,7 @@ __marimo__/
 
 # Days To Rescue: large or generated files
 models/
+models
 cache/
 out/
 *.mp4
