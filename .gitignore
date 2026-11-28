@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Days To Rescue: large or generated files
+models/
+cache/
+out/
+*.mp4
+*.wav

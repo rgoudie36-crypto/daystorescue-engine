@@ -1,0 +1,78 @@
+# 60-second proof: the 33 miners of the San José mine, Chile, 2010.
+# Facts: collapse 5 Aug 2010, ~700 m down; emergency rations meant for about two days; the drill
+# reached them on day 17 with the note "Estamos bien en el refugio los 33"; rescued day 69 (13 Oct).
+title: "30 Days Trapped in a Collapsed Mine (proof)"
+voice: {engine: kokoro, name: am_michael, speed: 0.95}
+lead: 0.6
+gap: 0.45
+
+shots:
+  - line: "August fifth, twenty ten. You are seven hundred meters under the Atacama Desert, inside the San José mine in Chile. Day one starts like any other shift."
+    location: tunnel
+    location_args: {pan: [[0, 0], [11, 660]]}
+    day: 1
+    day_sub: "AUG 5, 2010 · 700 m DOWN"
+    actors:
+      - {x: [[0, 200], [8, 560]], h: 300, pose: walk, expr: neutral, beam: true}
+
+  - line: "Then the mountain moves. A block of rock heavier than the Empire State Building drops, and seals the only way out."
+    location: tunnel
+    location_args: {pan: 660}
+    day: 1
+    day_sub: "THE ONLY EXIT: GONE"
+    camera: {shake: [[0, 0], [1.2, 14], [5, 14], [7, 0]]}
+    sfx: [{type: rumble, at: 0.2, dur: 6.5}]
+    props:
+      - {type: rockfall, start: 1.0, dur: 2.2}
+      - {type: dust, start: 1.0, front: true}
+    actors:
+      - x: [[0, 580], [2.4, 580], [7, 400]]
+        h: 300
+        pose: [[0, stand], [2.4, walk]]
+        face: [[0, 1], [2.4, -1]]
+        expr: [[0, neutral], [1.0, shock], [3.5, scared]]
+        beam: true
+
+  - line: "Thirty-three men make it to an emergency shelter. Inside, there is food meant to last two days."
+    location: shelter
+    day: 1
+    day_sub: "EMERGENCY SHELTER"
+    crowd: {count: 33, cols: 11, x0: 150, dx: 72, stagger: 26, y0: 330, dy: 115, h: 100, pose: sit,
+            exprs: [worried, tired, scared], reveal_per_second: 14, face_split: 0.55}
+    props:
+      - {type: crate, x: 1000, y: 470}
+      - {type: label, text: "33 / 33", x: 990, y: 80, size: 50, front: true}
+
+  - line: "So they ration. Two spoonfuls of tuna. A sip of milk. Every forty-eight hours. Up on the surface, nobody knows if anyone is still alive."
+    location: surface_split
+    day: [[0, 2], [9.5, 16]]
+    crowd: {count: 4, cols: 4, x0: 760, dx: 95, y0: 122, h: 80, pose: walk, exprs: [worried], face_split: 0, mark: "?"}
+    actors:
+      - {x: 420, y: 600, h: 340, pose: sit, lamp: false, thin: [[0, 0], [9.5, 1]], expr: [[0, worried], [4, tired]]}
+    props:
+      - {type: tuna, x: 600, y: 520}
+      - {type: label, text: "2 spoonfuls", x: 830, y: 360}
+      - {type: label, text: "every 48 hours", x: 830, y: 405, color: [246, 190, 46]}
+
+  - line: "Day seventeen. A drill punches through the ceiling. And the miners tie a note to it."
+    location: shelter
+    day: 17
+    props:
+      - {type: drill, x: 640, start: 0.3, dur: 1.6, note_at: 3.2}
+    crowd: {count: 9, cols: 9, x0: 230, dx: 110, y0: 585, h: 170, pose: [[0, sit], [1.9, cheer]],
+            exprs: [[0, tired], [1.9, shock], [2.4, happy]], face_split: 0.45}
+
+  - line: "We are fine in the shelter. The thirty-three. They would wait fifty-two more days to see the sun."
+    location: dark
+    day: [[0, 17], [3.2, 17], [5.6, 69]]
+    day_sub: [[0, ""], [3.3, "STILL UNDERGROUND"]]
+    props:
+      - {type: note_paper, y: 140}
+      - {type: label, text: "\"We are fine in the shelter, the 33.\"", y: 520, size: 24, center: true}
+
+  - hold: 3.5
+    location: dark
+    props:
+      - {type: title, text: "DAY 69", y: 200}
+      - {type: title, text: "The full story is coming.", y: 360, size: 34, color: [246, 190, 46]}
+      - {type: title, text: "@DaysToRescue", y: 440, size: 54}
