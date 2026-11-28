@@ -1,0 +1,255 @@
+# Episode 2: Alone on a 6-Foot Raft for 76 Days (Steven Callahan, 1982).
+# Narration and sources: episodes/ep02-adrift-script.md (sources 1-6 go in the description).
+# Day counting: the night the boat sank is Day 0; he was picked up on his 76th day afloat.
+# The sailor's beard (0..1) and thinness follow the day count.
+title: "Alone on a 6-Foot Raft for 76 Days"
+thumbnail_text: "9 SHIPS MISSED HIM"
+voice: {engine: kokoro, name: am_michael, speed: 0.9}
+music: {generate: ambient, gain: 0.1}
+lead: 0.6
+gap: 0.6
+
+shots:
+  # ---------------------------------------------------------------- 0. cold open
+  - line: "You have a raft about six feet across. You will live on it for seventy-six days."
+    chapter: "6 feet of raft, 76 days"
+    plate: sea/raft_calm
+    camera: {zoom: [[0, 1.0], [6, 1.7]], cx: [[0, 640], [6, 540]], cy: [[0, 360], [6, 440]]}
+    props:
+      - {type: label, text: "RAFT: ~6 FEET ACROSS", x: 70, y: 90, size: 36, fade: 0.6, front: true}
+      - {type: label, text: "ADRIFT: 76 DAYS", x: 70, y: 160, size: 36, color: [246, 190, 46], fade: 2.6, front: true}
+  - line: "In 1982, a sailor named Steven Callahan did exactly that, alone, in the middle of the Atlantic Ocean."
+    plate: sea/raft_inside
+    day_sub: "STEVEN CALLAHAN, 1982"
+    camera: {zoom: [[0, 1.0], [7, 1.1]]}
+    actors:
+      - {x: 640, y: 1150, h: 900, role: sailor, expr: tired, beard: 0.85, thin: 0.7, face: -1, shadow: false}
+  - line: "Nine ships would come into view. Not one of them would see him."
+    plate: sea/ship_night
+    camera: {zoom: [[0, 1.0], [6, 1.15]], cx: 600, cy: 330}
+    props:
+      - {type: flare, x0: 540, y0: 480, x1: 600, y1: 150, start: 1.6, dur: 1.8}
+      - {type: label, text: "9 SHIPS", x: 70, y: 60, size: 40, color: [246, 190, 46], fade: 0.5, front: true}
+      - {type: label, text: "0 SAW HIM", x: 70, y: 135, size: 40, color: [214, 64, 52], fade: 3.0, front: true}
+
+  # ---------------------------------------------------------------- 1. the sinking, Day 0
+  - line: "January, nineteen eighty-two. Callahan sets out from the Canary Islands, alone, on a twenty-one-foot sloop he calls Napoleon Solo. He is bound for Antigua, on the other side of the ocean."
+    chapter: "Day 0: the sinking"
+    plate: sea/sloop_storm
+    dim: 0.45
+    props:
+      - {type: title, text: "JANUARY 1982", y: 150, size: 80, fade: 0.6}
+      - {type: title, text: "NAPOLEON SOLO · 21-FOOT SLOOP", y: 280, size: 40, color: [246, 190, 46], fade: 3.5}
+      - {type: title, text: "CANARY ISLANDS  →  ANTIGUA", y: 360, size: 46, fade: 7.0}
+  - line: "Seven days out, in a growing gale, something hits the boat in the dark. Hard enough to tear a hole in the hull. He will later write that he suspects it was a whale."
+    plate: sea/sloop_storm
+    day: 0
+    day_sub: "7 DAYS OUT · NIGHT"
+    camera: {zoom: [[0, 1.0], [8, 1.3]], cx: 620, cy: 330, shake: [[0, 2], [2.6, 2], [2.8, 16], [4.5, 6], [8, 3]]}
+    sfx: [{type: wind, at: 0, dur: 11, gain: 0.3}, {type: rumble, at: 2.6, dur: 4, gain: 0.4}]
+    props:
+      - {type: rain, n: 120, slant: 0.5, alpha: 90, front: true}
+  - line: "The sea pours in. He gets out into a six-person inflatable life raft, about six feet across, with an emergency bag."
+    plate: sea/cabin_flood
+    day: 0
+    camera: {shake: [[0, 5], [6, 3]]}
+    sfx: [{type: wind, at: 0, dur: 9, gain: 0.25}]
+    actors:
+      - {x: [[0, 760], [2.5, 760], [7, 1150]], y: 650, h: 320, role: sailor, clip: [[0, null], [2.5, walk]], face: 1, expr: [[0, shock], [1.5, scared]], shadow: false}
+  - line: "Before dawn, a big breaking sea tears the raft loose from the sinking boat. And he drifts away."
+    plate: sea/raft_storm
+    day: 0
+    camera: {zoom: [[0, 1.05], [7, 1.2]], cx: 640, cy: 400, shake: [[0, 6], [7, 3]]}
+    sfx: [{type: wind, at: 0, dur: 8, gain: 0.25}]
+  - line: "He has an emergency radio beacon. He switches it on. No rescue comes."
+    plate: sea/raft_inside
+    day: 1
+    actors:
+      - {x: 560, y: 690, h: 330, role: sailor, pose: sit_floor, expr: [[0, worried], [3.5, tired]], face: 1, beard: 0.0}
+    props:
+      - {type: label, text: "EMERGENCY BEACON: ON", x: 760, y: 140, size: 32, fade: 1.2, front: true}
+      - {type: label, text: "NO RESCUE", x: 760, y: 210, size: 32, color: [214, 64, 52], fade: 3.6, front: true}
+  - line: "Now picture it. A circle of rubber, six feet wide. Under it, miles of water. Around it, nothing, in every direction, all the way to the horizon."
+    plate: sea/raft_calm
+    day: 1
+    camera: {zoom: [[0, 2.2], [11, 1.0]], cx: [[0, 520], [11, 640]], cy: [[0, 450], [11, 360]]}
+
+  # ---------------------------------------------------------------- 2. water, Days 1-10
+  - line: "The first problem is water. The emergency kit has three solar stills: inflatable devices that use the sun to turn seawater into drinking water."
+    chapter: "Days 1–10: water"
+    plate: sea/raft_inside
+    day: [[0, 1], [9, 3]]
+    actors:
+      - {x: 470, y: 690, h: 330, role: sailor, pose: sit_floor, expr: neutral, face: 1, beard: 0.05}
+    props:
+      - {type: solar_still, x: 960, y: 470, scale: 1.2}
+      - {type: label, text: "SOLAR STILL", x: 830, y: 230, size: 30, color: [246, 190, 46], fade: 3.0, front: true}
+  - line: "But they are an old wartime design, and there are no instructions. To learn how they work, he cuts one open."
+    plate: sea/raft_inside
+    day: 4
+    actors:
+      - {x: 900, y: 1130, h: 880, role: sailor, expr: determined, face: -1, beard: 0.15, thin: 0.1, shadow: false}
+    props:
+      - {type: label, text: "NO INSTRUCTIONS", x: 90, y: 150, size: 36, color: [214, 64, 52], fade: 1.5, front: true}
+  - line: "With the two that are left, and anything he can rig to catch rain, he gets just over a pint of water a day."
+    plate: sea/squall
+    day: [[0, 5], [8, 9]]
+    camera: {zoom: [[0, 1.0], [8, 1.35]], cx: 628, cy: 410}
+    props:
+      - {type: rain, n: 140, slant: 0.2, alpha: 100, front: true}
+      - {type: label, text: "JUST OVER 1 PINT A DAY", x: 760, y: 60, size: 36, color: [246, 190, 46], fade: 4.0, front: true}
+  - line: "A pint a day, under a tropical sun, with salt on everything. It is enough to stay alive. It is not enough to feel alive."
+    plate: sea/raft_inside
+    day: 10
+    actors:
+      - {x: 520, y: 690, h: 330, role: sailor, pose: sit_floor, expr: tired, face: 1, beard: 0.25, thin: 0.25}
+    props:
+      - {type: warm, strength: 0.6, front: true}
+
+  # ---------------------------------------------------------------- 3. food, Days 10-30
+  - line: "The second problem is food. There is a little food in the emergency kit, and it will not last."
+    chapter: "Days 10–30: food"
+    plate: sea/raft_inside
+    day: 11
+    actors:
+      - {x: 520, y: 690, h: 330, role: sailor, pose: sit_floor, expr: worried, face: 1, beard: 0.28, thin: 0.3}
+    props:
+      - {type: label, text: "FOOD: RUNNING OUT", x: 760, y: 150, size: 32, color: [214, 64, 52], fade: 2.0, front: true}
+  - line: "But in the kit there is also a short spear gun."
+    plate: sea/raft_inside
+    day: 12
+    actors:
+      - {x: 960, y: 1130, h: 880, role: sailor, expr: determined, face: -1, beard: 0.3, thin: 0.3, shadow: false}
+    props:
+      - {type: spear, x: 150, y: 560, angle: -0.18, scale: 1.4, front: true}
+  - line: "And underneath the raft, something starts to gather. Fish. Mahi-mahi, triggerfish, flying fish. A whole small world, living in the raft's shadow."
+    plate: sea/underwater
+    day: [[0, 13], [11, 20]]
+    camera: {zoom: [[0, 1.0], [11, 1.2]], cx: 640, cy: 300}
+  - line: "He spears mahi-mahi. He eats triggerfish, flying fish, barnacles that grow on the raft, and birds that land on it."
+    plate: sea/underwater
+    day: [[0, 20], [9, 26]]
+    camera: {zoom: 1.2, cx: 640, cy: 300}
+    props:
+      - {type: label, text: "MAHI-MAHI", x: 70, y: 150, size: 30, fade: 0.5, front: true}
+      - {type: label, text: "TRIGGERFISH", x: 70, y: 210, size: 30, fade: 2.0, front: true}
+      - {type: label, text: "FLYING FISH", x: 70, y: 270, size: 30, fade: 3.0, front: true}
+      - {type: label, text: "BARNACLES", x: 70, y: 330, size: 30, fade: 4.5, front: true}
+      - {type: label, text: "BIRDS", x: 70, y: 390, size: 30, fade: 6.5, front: true}
+  - line: "And that small world follows him. For eighteen hundred nautical miles, across the ocean."
+    plate: sea/raft_calm
+    day: [[0, 26], [7, 30]]
+    camera: {zoom: [[0, 1.6], [8, 1.1]], cx: 560, cy: 440}
+    props:
+      - {type: label, text: "1,800 NAUTICAL MILES", x: 820, y: 60, size: 36, color: [246, 190, 46], fade: 2.5, front: true}
+
+  # ---------------------------------------------------------------- 4. nine ships, Days 30-60
+  - line: "Out here, the ocean has roads. Shipping lanes. Callahan drifts across two of them, and that is where most of the ships appear."
+    chapter: "Days 30–60: nine ships"
+    plate: sea/ship_night
+    day: [[0, 31], [9, 38]]
+    camera: {zoom: [[0, 1.0], [9, 1.2]], cx: 620, cy: 300}
+  - line: "He sees nine ships. He fires flares. Not one of them sees him."
+    plate: sea/ship_night
+    day: [[0, 39], [6, 50]]
+    camera: {zoom: 1.15, cx: 600, cy: 330}
+    props:
+      - {type: flare, x0: 540, y0: 480, x1: 500, y1: 160, start: 1.4, dur: 1.6}
+      - {type: flare, x0: 545, y0: 480, x1: 640, y1: 140, start: 3.6, dur: 1.6}
+      - {type: label, text: [[0, "SHIPS SEEN: 1"], [1.2, "SHIPS SEEN: 4"], [2.6, "SHIPS SEEN: 7"], [3.8, "SHIPS SEEN: 9"]], x: 900, y: 60, size: 34, front: true}
+      - {type: label, text: "0 SAW HIM", x: 900, y: 130, size: 34, color: [214, 64, 52], fade: 4.6, front: true}
+  - line: "Meanwhile the raft is failing. Sharks. Punctures. Gear wearing out. His own body breaking down."
+    plate: sea/raft_inside
+    day: [[0, 50], [8, 55]]
+    actors:
+      - {x: 940, y: 1130, h: 880, role: sailor, expr: worried, face: -1, beard: 0.6, thin: 0.6, shadow: false}
+    props:
+      - {type: label, text: "SHARKS", x: 90, y: 120, size: 32, fade: 1.6, front: true}
+      - {type: label, text: "PUNCTURES", x: 90, y: 180, size: 32, fade: 2.4, front: true}
+      - {type: label, text: "GEAR WEARING OUT", x: 90, y: 240, size: 32, fade: 3.4, front: true}
+      - {type: label, text: "HIS BODY", x: 90, y: 300, size: 32, color: [214, 64, 52], fade: 4.8, front: true}
+  - line: "So he keeps a routine. He exercises. He navigates. He ranks his problems, and fixes them one at a time."
+    plate: sea/raft_inside
+    day: [[0, 55], [9, 60]]
+    actors:
+      - {x: 460, y: 690, h: 330, role: sailor, pose: sit_floor, expr: determined, face: 1, beard: 0.65, thin: 0.65}
+    props:
+      - {type: tally, count: [[0, 50], [9, 60]], x: 720, y: 440}
+  - line: "Somewhere in all of this, he turns thirty. On the raft."
+    plate: sea/raft_inside
+    day: 60
+    actors:
+      - {x: 640, y: 1150, h: 900, role: sailor, expr: [[0, tired], [2.4, neutral]], face: -1, beard: 0.7, thin: 0.7, shadow: false}
+    props:
+      - {type: label, text: "AGE: 30", x: 90, y: 150, size: 40, color: [246, 190, 46], fade: 1.5, front: true}
+
+  # ---------------------------------------------------------------- 5. birds, Days 60-76
+  - line: "By now, the life under the raft has grown so big that it attracts something else. Birds."
+    chapter: "Days 60–76: birds"
+    plate: sea/birds
+    day: [[0, 62], [7, 70]]
+    camera: {zoom: [[0, 1.0], [7, 1.25]], cx: 650, cy: 440}
+  - line: "On the eve of his seventy-fifth day, he sees lights. An island. Marie-Galante, near Guadeloupe, in the Caribbean."
+    plate: sea/island_night
+    day: 75
+    day_sub: "EVENING"
+    camera: {zoom: [[0, 1.0], [9, 1.3]], cx: 700, cy: 330}
+    props:
+      - {type: label, text: "MARIE-GALANTE", x: 900, y: 60, size: 34, color: [246, 190, 46], fade: 3.0, front: true}
+  - line: "The next day, local fishermen spot birds circling over one patch of sea. They go to look."
+    plate: sea/fishing_boat
+    day: 76
+    crowds:
+      - {count: 2, x0: 830, dx: 90, y0: 520, h: 110, role: fisherman, exprs: [neutral, worried], face_split: 0}
+  - line: "Under the birds is a raft. And in the raft is a man who has been adrift for seventy-six days."
+    plate: sea/birds
+    day: 76
+    camera: {zoom: [[0, 1.0], [7, 2.0]], cx: [[0, 640], [7, 648]], cy: [[0, 360], [7, 490]]}
+  - line: "He has lost a third of his body weight. He is covered in saltwater sores. He is alive."
+    plate: sea/raft_inside
+    day: 76
+    actors:
+      - {x: 640, y: 1150, h: 900, role: sailor, expr: [[0, tired], [4.5, happy]], face: -1, beard: 1.0, thin: 1.0, shadow: false}
+    props:
+      - {type: label, text: "−1/3 BODY WEIGHT", x: 90, y: 150, size: 34, fade: 1.0, front: true}
+
+  # ---------------------------------------------------------------- 6. close
+  - line: "The fish that fed him brought the birds. And the birds brought the boat."
+    chapter: "What it comes down to"
+    plate: sea/topdown
+    camera: {zoom: [[0, 1.5], [7, 1.0]], cx: 640, cy: 360}
+  - line: "Callahan later worked out that if his raft had been able to sail with the wind, instead of only drifting, his ordeal might have lasted twenty-five days instead of seventy-six."
+    plate: sea/raft_calm
+    dim: 0.35
+    props:
+      - {type: title, text: "WITH A SAIL: ~25 DAYS", y: 200, size: 72, color: [246, 190, 46], fade: 5.0}
+      - {type: title, text: "ADRIFT: 76 DAYS", y: 330, size: 72, fade: 8.0}
+  - line: "He wrote a book about it, Adrift, which spent more than thirty-six weeks on the New York Times best-seller list."
+    plate: sea/topdown
+    dim: 0.3
+    props:
+      - {type: title, text: "ADRIFT (1986)", y: 220, size: 84, fade: 1.0}
+      - {type: title, text: "36+ WEEKS · NYT BEST-SELLER LIST", y: 350, size: 40, color: [246, 190, 46], fade: 3.5}
+  - line: "Years later, the director Ang Lee asked him to help with the film Life of Pi. Lee told him he wanted to make the ocean a real character. Callahan made lures and tools that you can see in the movie."
+    plate: sea/underwater
+    dim: 0.35
+    props:
+      - {type: title, text: "LIFE OF PI", y: 230, size: 96, fade: 2.0}
+      - {type: title, text: "technical consultant", y: 360, size: 40, color: [246, 190, 46], fade: 4.0}
+  - line: "And in twenty twenty-four, his story became a documentary of its own: 76 Days Adrift."
+    plate: sea/raft_calm
+    dim: 0.32
+    props:
+      - {type: title, text: "76 DAYS ADRIFT (2024)", y: 270, size: 76, fade: 2.0}
+  - line: "That was day seventy-six. Next time, a different clock."
+    plate: sea/birds
+    dim: 0.3
+    props:
+      - {type: title, text: "DAY 76", y: 240, size: 120}
+  - hold: 4
+    plate: sea/topdown
+    dim: 0.22
+    props:
+      - {type: title, text: "DAY COUNT FILES", y: 230, size: 90}
+      - {type: title, text: "Real survival stories, told one day at a time.", y: 360, size: 34, color: [246, 190, 46]}
+      - {type: title, text: "@DayCountFiles", y: 440, size: 54}

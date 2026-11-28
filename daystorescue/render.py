@@ -26,7 +26,7 @@ from . import scenery
 from .episode import Episode, Shot, at, last_change
 from .look import DARK, FPS, OUT_H, OUT_W, H, K, W, Boil, draw, ease
 from .mocap import pose_at
-from .rig import STAND_ANGLES, blend, figure, figure_clip, role_style
+from .rig import SIT_FLOOR_ANGLES, STAND_ANGLES, blend, figure, figure_clip, role_style
 from .voice import SR
 
 BLEND = 0.35  # seconds to blend from one movement into the next
@@ -53,8 +53,12 @@ def _actor(d, a: dict, lt: float, beams: list) -> None:
     style = role_style(a.get("role"), int(a.get("look", 0)))
     if a.get("shadow", True):
         shadow(d, x, y, h)
+    beard = float(at(a.get("beard", 0.0), lt))
     if pose == "sit" and not clip:
         lamp, R = figure(d, x, y, h, pose="sit", face=face, expr=expr, thin=thin, lamp=a.get("lamp", True))
+    elif pose == "sit_floor" and not clip:
+        lamp, R = figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, thin=thin, lamp=a.get("lamp", True),
+                              angles=SIT_FLOOR_ANGLES, glasses=a.get("glasses", False), beard=beard, **style)
     else:
         # everything else uses the clip rig: motion capture, or the standing pose expressed as clip angles
         ct = lt * float(a.get("clip_speed", 1.0)) + float(a.get("clip_offset", 0.0))
@@ -65,7 +69,7 @@ def _actor(d, a: dict, lt: float, beams: list) -> None:
             before = pose_at(prev, ct) if prev else STAND_ANGLES
             cur = blend(before, cur, w)
         lamp, R = figure_clip(d, x, y, h, clip or "walk", ct, face=face, expr=expr, thin=thin, lamp=a.get("lamp", True),
-                              angles=cur, glasses=a.get("glasses", False), **style)
+                              angles=cur, glasses=a.get("glasses", False), beard=beard, **style)
     if a.get("beam"):
         beams.append((lamp, R, face))
 
@@ -105,11 +109,21 @@ def _crowd(d, c: dict, lt: float) -> None:
             figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, lamp=c.get("lamp", False), angles=STAND_ANGLES, **style)
 
 
-def _props(img: Image.Image, d, shot: Shot, lt: float, front: bool) -> None:
+HUD_TYPES = {"label", "title"}  # text: drawn after the camera, so zooms never crop or move it
+
+
+def _layer(p: dict) -> str:
+    if p.get("hud", p["type"] in HUD_TYPES):
+        return "hud"
+    return "front" if p.get("front", False) else "back"
+
+
+def _props(img: Image.Image, d, shot: Shot, lt: float, front) -> None:
+    want = front if isinstance(front, str) else ("front" if front else "back")
     for p in shot.spec.get("props") or []:
-        if bool(p.get("front", False)) != front or not _visible(p, lt):
+        if _layer(p) != want or not _visible(p, lt):
             continue
-        args = {k: at(v, lt) for k, v in p.items() if k not in ("type", "front", "show")}
+        args = {k: at(v, lt) for k, v in p.items() if k not in ("type", "front", "show", "hud")}
         if isinstance(args.get("color"), list):
             args["color"] = tuple(args["color"])
         scenery.PROPS[p["type"]](img, d, lt, **args)
@@ -223,6 +237,7 @@ def frame(ep: Episode, t: float) -> Image.Image:
     _props(img, draw(img), shot, lt, front=True)
 
     out = _camera(img, shot, lt, t).convert("RGBA")
+    _props(out, draw(out), shot, lt, front="hud")
     if "day" in shot.spec:
         scenery.day_box(out, f"DAY {int(at(shot.spec['day'], lt))}", shot.get("day_sub", lt))
     if ep.burn_captions and shot.line_start is not None and shot.line_start - 0.1 <= t <= shot.line_end + 0.2:

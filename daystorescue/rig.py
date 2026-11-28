@@ -268,6 +268,8 @@ ROLES = {  # outfit presets: who a figure is should be readable at a glance
     "rescuer": {"suit": (52, 96, 160), "helmet_color": (246, 246, 240), "scarf": (230, 230, 230)},
     "doctor": {"suit": (238, 240, 244), "helmet": False, "hair": (70, 52, 40), "scarf": (90, 140, 200)},
     "family": {"helmet": False},
+    "sailor": {"suit": (196, 84, 66), "helmet": False, "hair": (92, 62, 40), "scarf": (240, 236, 220)},
+    "fisherman": {"suit": (232, 196, 70), "helmet": False, "hair": (34, 28, 24), "scarf": (60, 120, 170)},
 }
 FAMILY_COATS = [(120, 60, 90), (60, 110, 120), (150, 110, 60), (90, 90, 130), (130, 70, 50)]
 FAMILY_HAIR = [(40, 30, 26), (70, 50, 36), (30, 26, 24), (110, 80, 50), (60, 60, 60)]
@@ -282,7 +284,7 @@ def role_style(role: str | None, i: int = 0) -> dict:
 
 
 def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, lamp: bool, helmet: bool = True,
-          helmet_color=HELMET, hair=None, mustache=None, glasses: bool = False):
+          helmet_color=HELMET, hair=None, mustache=None, glasses: bool = False, beard: float = 0.0):
     d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], fill=WHITE, outline=LINE, width=lw + 1)
     # soft cel shade on the side away from where the figure looks
     sx = hc[0] - face * R * 0.62
@@ -290,6 +292,24 @@ def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, l
             fill=(234, 228, 216))
     d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], outline=LINE, width=lw + 1)
     draw_face(d, hc[0], hc[1], R, expr, face)
+    if beard > 0.2:  # grows over the days: a jaw-line beard (U-shape) that leaves cheeks and mouth open
+        bc = hair or (80, 60, 46)
+        col = bc if beard > 0.45 else (150, 140, 132, int(90 + 140 * beard))  # early days: stubble shadow
+        depth = 0.18 + 0.22 * min(1.0, beard)  # how far up the jaw the beard reaches
+        pts = []
+        for i in range(25):  # outer edge: the jaw, from one cheek round the chin to the other
+            ang = math.radians(8 + 164 * i / 24)
+            pts.append((hc[0] + math.cos(ang) * R * 0.99, hc[1] + math.sin(ang) * R * 0.99))
+        for i in range(25):  # inner edge: up the cheek, under the mouth, back up the other cheek
+            u = i / 24
+            ix = hc[0] + R * (-0.92 + 1.84 * u) * 0.98 + face * R * 0.05
+            iy = hc[1] + R * (0.25 + (0.62 - depth * 0.6) * math.sin(math.pi * u) - depth * 0.3)
+            pts.append((ix, iy))
+        d.polygon(pts, fill=col)
+        if beard > 0.45:  # mustache joins in once it has grown
+            mx = hc[0] + face * R * 0.1
+            d.chord([mx - R * 0.3, hc[1] + R * 0.22, mx + R * 0.3, hc[1] + R * 0.46], 180, 360, fill=bc)
+        d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], outline=LINE, width=lw + 1)
     if glasses:
         for s_ in (-1, 1):
             gx = hc[0] + s_ * R * 0.32 + face * R * 0.12
@@ -320,7 +340,7 @@ def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, l
 def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str, t: float, face: int = 1,
                 expr: str = "neutral", thin: float = 0.0, lamp: bool = True, suit=SUIT, helmet: bool = True,
                 scarf=BAND, angles: dict | None = None, helmet_color=HELMET, hair=None, mustache=None,
-                glasses: bool = False, stripe_on: bool | None = None):
+                glasses: bool = False, stripe_on: bool | None = None, beard: float = 0.0):
     """Draw the miner moving with a motion-capture clip (see mocap.py). Same proportions as
     `figure`; only the bone directions come from the recording."""
     from .mocap import pose_at
@@ -373,7 +393,7 @@ def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str,
               fill=scarf, outline=LINE)
     hc = end(neck, a["neck"], R * 0.85)
     hc = (hc[0], hc[1] + _alive(x, y)[1] * h * 0.006)
-    return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet, helmet_color, hair, mustache, glasses), R
+    return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet, helmet_color, hair, mustache, glasses, beard), R
 
 
 # the drawn "stand" pose expressed as clip angles, so a clip can blend in from standing still
@@ -389,3 +409,8 @@ def blend(a: dict, b: dict, w: float) -> dict:
         dlt = (y - x + math.pi) % (2 * math.pi) - math.pi
         out[k] = x + dlt * w
     return out
+
+
+# sitting on the floor, knees up, forearms on the knees: in clip angles so every role can sit
+SIT_FLOOR_ANGLES = {"spine": math.pi - 0.12, "neck": math.pi - 0.1, "thigh_l": 2.15, "shin_l": 0.22, "thigh_r": 2.05,
+                    "shin_r": 0.12, "upper_l": 0.75, "fore_l": 1.75, "upper_r": 0.6, "fore_r": 1.55}

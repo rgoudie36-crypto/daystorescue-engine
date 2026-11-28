@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 from daystorescue import scenery  # noqa: E402
 from daystorescue.look import DARK, INK, LINE, RED, Boil, H, K, W, draw, font  # noqa: E402
-from daystorescue.rig import STAND_ANGLES, figure_clip  # noqa: E402
+from daystorescue.rig import STAND_ANGLES, figure_clip, role_style  # noqa: E402
 
 
 def ep01() -> Image.Image:
@@ -56,9 +56,42 @@ def ep01() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
-def main() -> None:
-    thumb = ep01()
-    out = ROOT / "episodes" / "ep01-thumbnail.jpg"
+def ep02() -> Image.Image:
+    """9 SHIPS MISSED HIM: a lit ship far away, the raft small in the dark, one gaunt bearded face."""
+    Boil.set_time(0.0)
+    size = (W * K, H * K)
+    bg = scenery.plate_image("sea/ship_night", size).convert("RGB")
+    z = 1.08
+    cw, ch = size[0] / z, size[1] / z
+    bg = bg.resize(size, Image.LANCZOS, box=(0, size[1] * 0.02, cw, size[1] * 0.02 + ch))
+    bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(1.15)).enhance(1.1)
+    img = bg.convert("RGBA")
+    scenery.flare(img, draw(img), 3.0, x0=570, y0=470, x1=560, y1=200, start=0.5, dur=1.6)
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = draw(shade)
+    sd.rectangle([800, 0, W, H], fill=(4, 6, 14, 80))
+    sd.ellipse([-260, -220, 640, 420], fill=(4, 6, 14, 110))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(60 * K)))
+    cast = Image.new("RGBA", size, (0, 0, 0, 0))
+    figure_clip(draw(cast), 1080, 1400, 1120, "walk", 0, face=-1, expr="worried", lamp=False, angles=STAND_ANGLES,
+                beard=1.0, thin=0.8, **role_style("sailor"))
+    r, g, b, a = cast.split()
+    cast = Image.merge("RGBA", (r.point(lambda v: int(v * 0.82)), g.point(lambda v: int(v * 0.86)), b.point(lambda v: int(v * 0.98)), a))
+    img.alpha_composite(cast)
+    d = draw(img)
+    f = font("display", 120, 700)
+    tw = d.textlength("9 SHIPS", font=f)
+    d.rounded_rectangle([40, 40, 40 + tw + 90, 200], 22, fill=INK, outline=LINE, width=8)
+    d.rectangle([46, 46, 74, 194], fill=RED)
+    d.text((100, 44), "9 SHIPS", font=f, fill=DARK)
+    f2 = font("display", 120, 700)
+    d.text((44, 214), "MISSED", font=f2, fill=(250, 196, 46), stroke_width=11, stroke_fill=LINE)
+    d.text((44, 340), "HIM", font=f2, fill=(250, 196, 46), stroke_width=11, stroke_fill=LINE)
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
+def save(thumb: Image.Image, name: str) -> None:
+    out = ROOT / "episodes" / f"{name}-thumbnail.jpg"
     thumb.save(out, quality=92)
     # how it looks in a phone feed (~246 px) and in search (~360 px)
     prev = Image.new("RGB", (1280 + 380 + 40, 740), (255, 255, 255))
@@ -66,8 +99,15 @@ def main() -> None:
     prev.paste(thumb.resize((360, 202), Image.LANCZOS), (1310, 10))
     prev.paste(thumb.resize((246, 138), Image.LANCZOS), (1310, 230))
     prev.paste(thumb.resize((168, 94), Image.LANCZOS), (1310, 390))
-    prev.save(ROOT / "out" / "ep01-thumbnail-preview.png")
+    (ROOT / "out").mkdir(exist_ok=True)
+    prev.save(ROOT / "out" / f"{name}-thumbnail-preview.png")
     print(out, round(out.stat().st_size / 1e6, 2), "MB")
+
+
+def main() -> None:
+    which = sys.argv[1:] or ["ep01", "ep02"]
+    for name in which:
+        save({"ep01": ep01, "ep02": ep02}[name](), name)
 
 
 if __name__ == "__main__":

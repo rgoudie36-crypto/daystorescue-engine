@@ -511,3 +511,83 @@ def screen_feed(img, d, lt, x0: float = 524, y0: float = 304, x1: float = 744, y
 
 
 PROPS.update({"warm": warm, "screen_feed": screen_feed})
+
+
+
+def solar_still(img, d, lt, x: float = 900, y: float = 520, scale: float = 1.0, **_):
+    """An inflatable solar still: a clear dome on an orange float ring; sun heats seawater on a dark
+    wick inside, fresh water condenses on the dome and runs down to a pouch underneath."""
+    s = scale
+    bob = math.sin(lt * 1.6) * 4 * s
+    yb = y + bob
+    d.ellipse([x - 80 * s, yb + 18 * s, x + 80 * s, yb + 52 * s], fill=(236, 120, 40), outline=LINE, width=4)
+    d.chord([x - 66 * s, yb - 96 * s, x + 66 * s, yb + 56 * s], 180, 360, fill=(214, 236, 246, 150), outline=LINE, width=4)
+    d.chord([x - 30 * s, yb - 10 * s, x + 30 * s, yb + 34 * s], 180, 360, fill=(40, 40, 46, 210))
+    d.arc([x - 50 * s, yb - 80 * s, x + 30 * s, yb + 30 * s], 200, 250, fill=(255, 255, 255), width=3)
+    for i in range(8):
+        side = -1 if i % 2 else 1
+        dy = (lt * 20 + i * 11) % (60 * s)
+        px = x + side * (24 + dy * 0.55) * s
+        py = yb - 62 * s + dy
+        d.ellipse([px - 3 * s, py - 4 * s, px + 3 * s, py + 4 * s], fill=(120, 190, 240), outline=LINE, width=1)
+    d.line([(x + 78 * s, yb + 36 * s), (x + 200 * s, yb + 66 * s)], fill=(230, 230, 220), width=3)  # tether
+
+
+def spear(img, d, lt, x: float = 560, y: float = 600, angle: float = -0.25, scale: float = 1.0, **_):
+    """The short spear gun from the emergency kit."""
+    s = scale
+    ca, sa = math.cos(angle), math.sin(angle)
+    def P(u, v):
+        return (x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s)
+    d.line([P(0, 0), P(240, 0)], fill=LINE, width=int(10 * s))
+    d.line([P(0, 0), P(240, 0)], fill=(150, 154, 162), width=int(6 * s))
+    d.polygon([P(240, -9), P(270, 0), P(240, 9)], fill=(190, 194, 200), outline=LINE)
+    d.polygon([P(-10, -12), P(70, -12), P(70, 14), P(30, 40), P(14, 40), P(-10, 14)], fill=(60, 54, 50), outline=LINE, width=3)
+    d.line([P(70, -12), P(150, -2)], fill=(210, 80, 60), width=int(4 * s))
+
+
+def flare(img, d, lt, x0: float = 700, y0: float = 600, x1: float = 860, y1: float = 140, start: float = 0.5, dur: float = 2.2,
+          **_):
+    """A distress flare: a red streak arcing up and a burning star that hangs, then fades."""
+    k = img.width / W
+    f = (lt - start) / dur
+    if f <= 0:
+        return
+    f2 = min(1.0, f)
+    pts = [(x0 + (x1 - x0) * u, y0 + (y1 - y0) * (1 - (1 - u) ** 2)) for u in [i / 30 * f2 for i in range(31)]]
+    d.line(pts, fill=(255, 140, 90, 200), width=4, joint="curve")
+    fx, fy = pts[-1]
+    life = max(0.0, 1.0 - max(0.0, f - 1.0) / 1.5)
+    if life <= 0:
+        return
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw(glow).ellipse([fx - 90, fy - 90, fx + 90, fy + 90], fill=(255, 60, 40, int(150 * life)))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30 * k)))
+    d.ellipse([fx - 9, fy - 9, fx + 9, fy + 9], fill=(255, 236, 210, int(255 * life)))
+
+
+def rain(img, d, lt, n: int = 160, slant: float = 0.25, alpha: int = 110, **_):
+    for i in range(n):
+        r = random.Random(i * 92821)
+        x = (r.uniform(-200, W + 200) + lt * 900 * slant) % (W + 400) - 200
+        y = (r.uniform(0, H) + lt * r.uniform(800, 1100)) % (H + 60) - 30
+        ln = r.uniform(20, 40)
+        d.line([(x, y), (x - ln * slant, y + ln)], fill=(220, 230, 240, alpha), width=2)
+
+
+def tally(img, d, lt, count=10, x: float = 820, y: float = 470, **_):
+    """Scratched tally marks counting days, five to a group."""
+    n = int(count)
+    for i in range(n):
+        g, j = divmod(i, 5)
+        gx = x + g * 64
+        if j < 4:
+            d.line([(gx + j * 12, y), (gx + j * 12 + 3, y + 46)], fill=LINE, width=5)
+        else:
+            d.line([(gx - 6, y + 36), (gx + 46, y + 8)], fill=(200, 50, 44), width=5)
+
+
+PROPS.update({"solar_still": solar_still, "spear": spear, "flare": flare, "rain": rain, "tally": tally})
+PLATE_TINT.update({"sea/sloop_storm": (0.72, 0.78, 0.92), "sea/cabin_flood": (0.9, 0.86, 0.78), "sea/raft_storm": (0.8, 0.84, 0.9),
+                   "sea/raft_inside": (1.0, 0.96, 0.9), "sea/ship_night": (0.68, 0.74, 0.95), "sea/island_night": (0.68, 0.74, 0.95),
+                   "sea/squall": (0.82, 0.86, 0.92), "sea/fishing_boat": (1.0, 0.98, 0.92), "sea/birds": (1.0, 0.97, 0.9)})
