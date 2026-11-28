@@ -34,6 +34,20 @@ x: [[0, 200], [8, 560]]
 | props | `rockfall`, `dust`, `crate`, `tuna`, `drill`, `note_paper`, `label`, `title`, `borehole`, `rig`, `paloma`, `capsule`, `tents`, `heat`, `envelopes`, `monitor` |
 | sound effects | `rumble` |
 
+## Picture pipeline
+
+Every frame is drawn at 2x (2560x1440) and scaled to 1920x1080, which smooths every edge. The cast
+are drawn on their own layer and tinted by the plate's ambient light (warm lamp light underground,
+blue at night), then the frame gets a light vignette and film grain. Captions are not burned in:
+each render writes an `.srt` next to the video for YouTube's subtitles. Frames render in parallel.
+
+Cast roles: `miner` (default), `supervisor` (white helmet), `elder` (grey mustache), `rescuer`
+(blue coveralls, white helmet), `doctor`, `family` (everyday clothes, no helmet). Shots can hold
+several `crowds`, and any actor, crowd or prop can `show` on a schedule.
+
+Sound: narration, generated ambient music that dips under the voice (`music: {generate: ambient}`),
+and generated effects (`rumble`, `drill`, `wind`).
+
 ## Background plates
 
 Illustrated backgrounds in `plates/` were generated with Google Gemini (gemini-2.5-flash-image) from

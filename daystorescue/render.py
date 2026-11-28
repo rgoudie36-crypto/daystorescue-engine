@@ -1,33 +1,62 @@
-"""Draws every frame of an episode and encodes it with ffmpeg."""
+"""Draws every frame of an episode and encodes it with ffmpeg.
+
+Pipeline per frame:
+1. background plate (or a drawn location) on a canvas K times the layout size;
+2. props behind the cast;
+3. the cast on their own layer, tinted by the plate's ambient light so they sit in the scene;
+4. lamp beams, dust motes, props in front;
+5. camera (push-in, zoom, shake) cropped from the big canvas and scaled to 1920x1080, which is
+   also what smooths every edge;
+6. the day badge on top, then a light film finish (vignette + grain).
+Captions are not burned in: `render` writes an .srt next to the video for YouTube's subtitles.
+"""
 
 from __future__ import annotations
 
 import math
 import random
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from . import scenery
 from .episode import Episode, Shot, at, last_change
-from .look import DARK, FPS, H, W, Boil
-from .look import ease
+from .look import DARK, FPS, OUT_H, OUT_W, H, K, W, Boil, draw, ease
 from .mocap import pose_at
-from .rig import STAND_ANGLES, blend, figure, figure_clip
+from .rig import STAND_ANGLES, blend, figure, figure_clip, role_style
 from .voice import SR
 
+BLEND = 0.35  # seconds to blend from one movement into the next
+PLATE_FADE = 0.8  # seconds to cross-fade when a shot's background changes (hidden under dust)
+UNDERGROUND = {"tunnel", "shelter", "shaft"}
 
-def _actor(img: Image.Image, d: ImageDraw.ImageDraw, a: dict, lt: float) -> None:
+
+def _visible(spec: dict, lt: float) -> bool:
+    return bool(at(spec.get("show", True), lt))
+
+
+def shadow(d, x: float, y: float, h: float) -> None:
+    d.ellipse([x - h * 0.2, y - h * 0.025, x + h * 0.2, y + h * 0.03], fill=(0, 0, 0, 40))
+
+
+def _actor(d, a: dict, lt: float, beams: list) -> None:
+    if not _visible(a, lt):
+        return
     pose = at(a.get("pose", "stand"), lt)
     face = int(at(a.get("face", 1), lt))
     clip = at(a.get("clip"), lt)
     x, y, h = at(a.get("x", W / 2), lt), at(a.get("y", 585), lt), at(a.get("h", 300), lt)
+    expr, thin = at(a.get("expr", "neutral"), lt), at(a.get("thin", 0.0), lt)
+    style = role_style(a.get("role"), int(a.get("look", 0)))
     if a.get("shadow", True):
         shadow(d, x, y, h)
-    if clip or (pose == "stand" and last_change(a.get("clip"), lt)[0]):
-        # motion capture (see mocap.py); blend for BLEND seconds whenever the clip changes
+    if pose == "sit" and not clip:
+        lamp, R = figure(d, x, y, h, pose="sit", face=face, expr=expr, thin=thin, lamp=a.get("lamp", True))
+    else:
+        # everything else uses the clip rig: motion capture, or the standing pose expressed as clip angles
         ct = lt * float(a.get("clip_speed", 1.0)) + float(a.get("clip_offset", 0.0))
         cur = pose_at(clip, ct) if clip else STAND_ANGLES
         prev, tc = last_change(a.get("clip"), lt)
@@ -35,39 +64,15 @@ def _actor(img: Image.Image, d: ImageDraw.ImageDraw, a: dict, lt: float) -> None
         if w < 1 and (prev or clip):
             before = pose_at(prev, ct) if prev else STAND_ANGLES
             cur = blend(before, cur, w)
-        lamp, R = figure_clip(d, x, y, h, clip or "walk", ct, face=face, expr=at(a.get("expr", "neutral"), lt),
-                              thin=at(a.get("thin", 0.0), lt), lamp=a.get("lamp", True), angles=cur)
-        if a.get("beam"):
-            scenery.beam(img, lamp, R, face)
-        return
-    lamp, R = figure(d, at(a.get("x", W / 2), lt), at(a.get("y", 585), lt), at(a.get("h", 300), lt), pose=pose,
-                     phase=lt * float(a.get("phase_speed", 6)) + float(a.get("phase", 0)), face=face,
-                     expr=at(a.get("expr", "neutral"), lt), thin=at(a.get("thin", 0.0), lt), lamp=a.get("lamp", True))
+        lamp, R = figure_clip(d, x, y, h, clip or "walk", ct, face=face, expr=expr, thin=thin, lamp=a.get("lamp", True),
+                              angles=cur, glasses=a.get("glasses", False), **style)
     if a.get("beam"):
-        scenery.beam(img, lamp, R, face)
+        beams.append((lamp, R, face))
 
 
-BLEND = 0.35  # seconds to blend from one movement into the next
-PLATE_FADE = 0.8  # seconds to cross-fade when a shot's background changes (hidden under dust)
-
-
-def shadow(d: ImageDraw.ImageDraw, x: float, y: float, h: float) -> None:
-    d.ellipse([x - h * 0.2, y - h * 0.025, x + h * 0.2, y + h * 0.03], fill=(0, 0, 0, 32))
-
-
-def motes(img: Image.Image, t: float, n: int = 22) -> None:
-    """Dust drifting through lamp light underground."""
-    d = ImageDraw.Draw(img, "RGBA")
-    for i in range(n):
-        r = random.Random(i * 7919)
-        x = (r.uniform(0, W) + t * r.uniform(-12, 12)) % W
-        y = (r.uniform(0, H) - t * r.uniform(4, 14)) % H
-        s = r.uniform(1.2, 3.2)
-        a = int(55 + 45 * math.sin(t * r.uniform(0.5, 1.5) + i))
-        d.ellipse([x - s, y - s, x + s, y + s], fill=(255, 236, 190, max(0, a)))
-
-
-def _crowd(d: ImageDraw.ImageDraw, c: dict, lt: float) -> None:
+def _crowd(d, c: dict, lt: float) -> None:
+    if not _visible(c, lt):
+        return
     n = int(c.get("count", 10))
     if c.get("reveal_per_second"):
         n = min(n, int(lt * float(c["reveal_per_second"])) + 1)
@@ -75,54 +80,99 @@ def _crowd(d: ImageDraw.ImageDraw, c: dict, lt: float) -> None:
     exprs = at(c.get("exprs", ["neutral"]), lt)
     exprs = [exprs] if isinstance(exprs, str) else exprs
     pose = at(c.get("pose", "stand"), lt)
+    clip = at(c.get("clip"), lt)
+    jit = float(c.get("jitter", 0))
+    h0 = c.get("h", 100)
     for i in range(n):
         r, col = divmod(i, cols)
-        x = c.get("x0", 150) + col * c.get("dx", 80) + (r % 2) * c.get("stagger", 0)
-        y = c.get("y0", 585) + r * c.get("dy", 110)
-        shadow(d, x, y, c.get("h", 100))
-        face = 1 if col < cols * float(c.get("face_split", 1.0)) else -1
-        clip = at(c.get("clip"), lt)
-        if clip:
-            figure_clip(d, x, y, c.get("h", 100), clip, lt + i * 0.37, face=face, expr=exprs[(i * 7) % len(exprs)],
-                        lamp=c.get("lamp", False))
+        rr = random.Random(i * 31 + 7)
+        x = c.get("x0", 150) + col * c.get("dx", 80) + (r % 2) * c.get("stagger", 0) + rr.uniform(-jit, jit)
+        y = c.get("y0", 585) + r * c.get("dy", 110) + rr.uniform(-jit, jit) * 0.3
+        h = h0 * (1 + (rr.uniform(-0.06, 0.06) if jit else 0))
+        if c.get("face_mode") == "random":
+            face = 1 if rr.random() < 0.5 else -1
         else:
-            figure(d, x, y, c.get("h", 100), pose=pose, phase=lt * 5 + i, face=face, expr=exprs[(i * 7) % len(exprs)],
-                   lamp=c.get("lamp", False))
-        if c.get("mark"):
-            d.text((x + c.get("h", 100) * 0.15, y - c.get("h", 100) * 1.25), c["mark"],
-                   font=scenery.font("display", 22, 700), fill=(30, 30, 30))
+            face = 1 if col < cols * float(c.get("face_split", 1.0)) else -1
+        expr = exprs[(i * 7) % len(exprs)]
+        style = role_style(c.get("role"), i)
+        shadow(d, x, y, h)
+        if clip:
+            figure_clip(d, x, y, h, clip, lt * float(c.get("clip_speed", 1.0)) + i * 0.37, face=face, expr=expr,
+                        lamp=c.get("lamp", False), **style)
+        elif pose == "sit":
+            figure(d, x, y, h, pose="sit", phase=lt * 5 + i, face=face, expr=expr, lamp=c.get("lamp", False))
+        else:
+            figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, lamp=c.get("lamp", False), angles=STAND_ANGLES, **style)
 
 
-def _props(img: Image.Image, d: ImageDraw.ImageDraw, shot: Shot, lt: float, front: bool) -> None:
+def _props(img: Image.Image, d, shot: Shot, lt: float, front: bool) -> None:
     for p in shot.spec.get("props") or []:
-        if bool(p.get("front", False)) != front:
+        if bool(p.get("front", False)) != front or not _visible(p, lt):
             continue
-        args = {k: at(v, lt) for k, v in p.items() if k not in ("type", "front")}
+        args = {k: at(v, lt) for k, v in p.items() if k not in ("type", "front", "show")}
         if isinstance(args.get("color"), list):
             args["color"] = tuple(args["color"])
         scenery.PROPS[p["type"]](img, d, lt, **args)
 
 
+def motes(img: Image.Image, t: float, n: int = 22) -> None:
+    """Dust drifting through lamp light underground."""
+    d = draw(img)
+    for i in range(n):
+        r = random.Random(i * 7919)
+        x = (r.uniform(0, W) + t * r.uniform(-12, 12)) % W
+        y = (r.uniform(0, H) - t * r.uniform(4, 14)) % H
+        s = r.uniform(1.0, 2.6)
+        a = int(50 + 40 * math.sin(t * r.uniform(0.5, 1.5) + i))
+        d.ellipse([x - s, y - s, x + s, y + s], fill=(255, 236, 190, max(0, a)))
+
+
+def _tint(layer: Image.Image, rgb) -> Image.Image:
+    if tuple(rgb) == (1.0, 1.0, 1.0):
+        return layer
+    r, g, b, a = layer.split()
+    r = r.point(lambda v: int(v * rgb[0]))
+    g = g.point(lambda v: int(v * rgb[1]))
+    b = b.point(lambda v: int(v * rgb[2]))
+    return Image.merge("RGBA", (r, g, b, a))
+
+
 def _camera(img: Image.Image, shot: Shot, lt: float, t: float) -> Image.Image:
     cam = shot.spec.get("camera", {})
     dur = max(0.5, shot.end - shot.start)
-    default_zoom = 1.0 + float(cam.get("push", 0.06)) * ease(lt / dur)  # every shot drifts in a little
-    zoom = float(at(cam.get("zoom", default_zoom), lt))
+    default_zoom = 1.0 + float(cam.get("push", 0.05)) * ease(lt / dur)  # every shot drifts in a little
+    zoom = max(1.0, float(at(cam.get("zoom", default_zoom), lt)))
     shake = float(at(cam.get("shake", 0.0), lt))
-    if zoom == 1.0 and shake == 0.0:
-        return img
     r = random.Random(int(t * FPS))
     ox, oy = r.uniform(-shake, shake), r.uniform(-shake, shake)
     cx, cy = float(at(cam.get("cx", W / 2), lt)), float(at(cam.get("cy", H / 2), lt))
+    zoom = max(zoom, 1.0 + 2.2 * shake / W)  # leave room to shake without showing the edge
     w, h = W / zoom, H / zoom
     x0 = min(max(cx - w / 2 + ox, 0), W - w)
     y0 = min(max(cy - h / 2 + oy, 0), H - h)
-    if zoom == 1.0:
-        return img.transform(img.size, Image.AFFINE, (1, 0, ox, 0, 1, oy), fillcolor=DARK + (255,))
-    return img.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.BICUBIC)
+    k = img.width / W
+    return img.resize((OUT_W, OUT_H), Image.LANCZOS, box=(x0 * k, y0 * k, (x0 + w) * k, (y0 + h) * k))
 
 
-UNDERGROUND = {"tunnel", "shelter", "shaft"}
+@lru_cache(maxsize=1)
+def _vignette() -> np.ndarray:
+    yy, xx = np.mgrid[0:OUT_H, 0:OUT_W].astype(np.float32)
+    dx, dy = (xx - OUT_W / 2) / (OUT_W / 2), (yy - OUT_H / 2) / (OUT_H / 2)
+    v = 1.0 - 0.22 * np.clip(dx * dx * 0.8 + dy * dy, 0, 1.6) ** 1.4
+    return v[..., None]
+
+
+@lru_cache(maxsize=4)
+def _grain(i: int) -> np.ndarray:
+    rng = np.random.default_rng(i)
+    g = rng.normal(0, 4.5, (OUT_H // 2, OUT_W // 2, 1)).astype(np.float32)
+    return np.repeat(np.repeat(g, 2, axis=0), 2, axis=1)
+
+
+def _finish(img: Image.Image, t: float) -> Image.Image:
+    a = np.asarray(img.convert("RGB"), dtype=np.float32)
+    a = a * _vignette() + _grain(int(t * 12) % 4)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def shot_at(ep: Episode, t: float) -> Shot:
@@ -136,51 +186,112 @@ def frame(ep: Episode, t: float) -> Image.Image:
     Boil.set_time(t)
     shot = shot_at(ep, t)
     lt = t - shot.start
-    img = Image.new("RGBA", (W, H), DARK + (255,))
-    d = ImageDraw.Draw(img, "RGBA")
+    size = (W * K, H * K)
+    img = Image.new("RGBA", size, DARK + (255,))
+    d = draw(img)
     loc = shot.spec.get("location", "dark")
     largs = {k: at(v, lt) for k, v in shot.spec.get("location_args", {}).items()}
     plate = at(shot.spec.get("plate"), lt)
     scenery.SURFACE["y"] = scenery.PLATE_SURFACE.get(plate, 120)
     if plate:  # illustrated background (plates/), then only the functional bits drawn on top
-        img.alpha_composite(scenery.plate_image(plate))
-        prev, tc = last_change(shot.spec.get("plate"), lt)
-        if prev and lt - tc < PLATE_FADE:  # cross-fade from the previous background
-            img.alpha_composite(Image.blend(scenery.plate_image(prev), scenery.plate_image(plate), (lt - tc) / PLATE_FADE))
+        if shot.spec.get("dim"):
+            img.alpha_composite(scenery.plate_dim(plate, size, float(shot.spec["dim"])))
+        else:
+            img.alpha_composite(scenery.plate_image(plate, size))
+            prev, tc = last_change(shot.spec.get("plate"), lt)
+            if prev and lt - tc < PLATE_FADE:  # cross-fade from the previous background
+                img.alpha_composite(Image.blend(scenery.plate_image(prev, size), scenery.plate_image(plate, size),
+                                                (lt - tc) / PLATE_FADE))
         if loc in scenery.OVERLAYS:
             scenery.OVERLAYS[loc](d, **largs)
     else:
         scenery.LOCATIONS[loc](d, **largs)
     _props(img, d, shot, lt, front=False)
-    if "crowd" in shot.spec:
-        _crowd(d, shot.spec["crowd"], lt)
-    for a in shot.spec.get("actors", []):
-        _actor(img, d, a, lt)
-    if loc in UNDERGROUND:
+
+    cast = Image.new("RGBA", size, (0, 0, 0, 0))
+    cd = draw(cast)
+    for c in shot.spec.get("crowds") or ([shot.spec["crowd"]] if "crowd" in shot.spec else []):
+        _crowd(cd, c, lt)
+    beams: list = []
+    for a in shot.spec.get("actors") or []:
+        _actor(cd, a, lt, beams)
+    img.alpha_composite(_tint(cast, scenery.PLATE_TINT.get(plate, (1.0, 1.0, 1.0))))
+    for lamp, R, face in beams:
+        scenery.beam(img, lamp, R, face)
+    if loc in UNDERGROUND or (plate or "").split("/")[-1].startswith(("tunnel", "shelter", "shaft")):
         motes(img, t)
-    _props(img, ImageDraw.Draw(img, "RGBA"), shot, lt, front=True)
-    img = _camera(img, shot, lt, t)
+    _props(img, draw(img), shot, lt, front=True)
+
+    out = _camera(img, shot, lt, t).convert("RGBA")
     if "day" in shot.spec:
-        scenery.day_box(img, f"DAY {int(at(shot.spec['day'], lt))}", shot.get("day_sub", lt))
-    if shot.line_start is not None and shot.line_start - 0.1 <= t <= shot.line_end + 0.2:
-        scenery.caption(img, shot.spec["line"], (t - shot.line_start) / max(0.01, shot.line_end - shot.line_start))
-    return img.convert("RGB")
+        scenery.day_box(out, f"DAY {int(at(shot.spec['day'], lt))}", shot.get("day_sub", lt))
+    if ep.burn_captions and shot.line_start is not None and shot.line_start - 0.1 <= t <= shot.line_end + 0.2:
+        scenery.caption(out, shot.spec["line"], (t - shot.line_start) / max(0.01, shot.line_end - shot.line_start))
+    return _finish(out, t)
+
+
+def write_srt(ep: Episode, path: Path) -> Path:
+    """Subtitles for YouTube: one cue per caption chunk, timed across its narration line."""
+    def ts(x: float) -> str:
+        ms = int(round(x * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+    cues, n = [], 0
+    for s in ep.shots:
+        if s.line_start is None:
+            continue
+        chunks = scenery.caption_chunks(s.spec["line"])
+        total = sum(len(c) for c in chunks)
+        t0 = s.line_start
+        for c in chunks:
+            t1 = t0 + (s.line_end - s.line_start) * len(c) / total
+            n += 1
+            cues.append(f"{n}\n{ts(t0)} --> {ts(t1)}\n{c}\n")
+            t0 = t1
+    path.write_text("\n".join(cues))
+    return path
+
+
+def _brown(n: int, seed: int) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    noise = np.cumsum(rng.standard_normal(n)).astype(np.float32)
+    noise -= np.convolve(noise, np.ones(4000) / 4000, mode="same")
+    return noise / (np.abs(noise).max() + 1e-9)
 
 
 def mix_audio(ep: Episode) -> np.ndarray:
     aud = ep.audio.copy()
     n = len(aud)
+    tt = np.arange(n) / SR
     for fx in ep.sfx:
+        at_, dur, gain = fx["at"], float(fx.get("dur", 6.5)), float(fx.get("gain", 0.35))
+        env = np.clip((tt - at_) / 1.0, 0, 1) * np.clip((at_ + dur - tt) / 2.5, 0, 1)
         if fx.get("type") == "rumble":
-            rng = np.random.default_rng(1)
-            noise = np.cumsum(rng.standard_normal(n)).astype(np.float32)  # brown noise
-            noise -= np.convolve(noise, np.ones(4000) / 4000, mode="same")
-            noise /= np.abs(noise).max() + 1e-9
-            tt = np.arange(n) / SR
-            dur = float(fx.get("dur", 6.5))
-            env = np.clip((tt - fx["at"]) / 1.0, 0, 1) * np.clip((fx["at"] + dur - tt) / 2.5, 0, 1)
-            aud += noise * env * float(fx.get("gain", 0.35))
+            aud += _brown(n, 1) * env * gain
+        elif fx.get("type") == "drill":  # grinding whine with a gritty edge
+            whine = np.sin(2 * np.pi * (180 + 40 * np.sin(2 * np.pi * 3 * tt)) * tt) * 0.5
+            aud += (whine + _brown(n, 2) * 0.6) * env * gain * 0.6
+        elif fx.get("type") == "wind":
+            aud += _brown(n, 3) * env * gain * 0.5
+    if ep.music is not None:
+        m = np.resize(ep.music, n)
+        voice_env = np.convolve(np.abs(ep.audio), np.ones(SR // 4) / (SR // 4), mode="same")
+        duck = 1.0 - 0.55 * np.clip(voice_env / 0.05, 0, 1)  # music dips under the voice
+        fade = np.clip(tt / 2.0, 0, 1) * np.clip((tt[-1] - tt) / 3.0, 0, 1)
+        aud += m * duck * fade * ep.music_gain
     return np.clip(aud, -1, 1)
+
+
+_EP: Episode | None = None
+
+
+def _init_worker(ep: Episode) -> None:
+    global _EP
+    _EP = ep
+
+
+def _render_one(i: int) -> bytes:
+    return frame(_EP, i / FPS).tobytes()
 
 
 def render(ep: Episode, out: Path, stills: Path | None = None, stills_every: float = 0.0, limit: float | None = None) -> Path:
@@ -190,19 +301,23 @@ def render(ep: Episode, out: Path, stills: Path | None = None, stills_every: flo
     out.parent.mkdir(parents=True, exist_ok=True)
     wav = out.with_suffix(".wav")
     sf.write(wav, mix_audio(ep), SR)
+    write_srt(ep, out.with_suffix(".srt"))
     total = ep.duration if limit is None else min(limit, ep.duration)
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
-           "-shortest", str(out)]
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OUT_W}x{OUT_H}", "-r", str(FPS),
+           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p", "-crf", "18",
+           "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     if stills:
         stills.mkdir(parents=True, exist_ok=True)
     marks = {int((s.start + (s.end - s.start) * 0.6) * FPS) for s in ep.shots} if stills else set()
-    for i in range(int(total * FPS)):
-        im = frame(ep, i / FPS)
-        p.stdin.write(im.tobytes())
-        if i in marks:
-            im.save(stills / f"shot_{i:05d}.png")
+    import multiprocessing as mp
+    workers = max(1, (mp.cpu_count() or 1) - 1)
+    ctx = mp.get_context("fork")
+    with ctx.Pool(workers, initializer=_init_worker, initargs=(ep,)) as pool:  # frames drawn in parallel, written in order
+        for i, raw in enumerate(pool.imap(_render_one, range(int(total * FPS)), chunksize=8)):
+            p.stdin.write(raw)
+            if i in marks:
+                Image.frombytes("RGB", (OUT_W, OUT_H), raw).save(stills / f"shot_{i:05d}.png")
     p.stdin.close()
     if p.wait() != 0:
         raise RuntimeError("ffmpeg failed")

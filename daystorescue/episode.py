@@ -63,6 +63,9 @@ class Episode:
     audio: np.ndarray
     duration: float
     sfx: list[dict] = field(default_factory=list)
+    music: np.ndarray | None = None
+    music_gain: float = 0.12
+    burn_captions: bool = False
 
 
 def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode:
@@ -99,7 +102,22 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
     for s in shots:
         for fx in s.spec.get("sfx", []):
             sfx.append({**fx, "at": s.start + float(fx.get("at", 0.0))})
-    return Episode(data.get("title", Path(path).stem), shots, audio, duration, sfx)
+    music = None
+    if (data.get("music") or {}).get("generate") == "ambient":
+        from .music import ambient
+        music = ambient(duration, SR)
+    elif data.get("music"):
+        import soundfile as sf
+        mpath = Path(path).resolve().parent.parent / data["music"]["file"]
+        if mpath.exists():
+            m, msr = sf.read(mpath, dtype="float32", always_2d=True)
+            m = m.mean(axis=1)
+            if msr != SR:  # simple resample to the voice rate
+                idx = np.arange(0, len(m), msr / SR)
+                m = np.interp(idx, np.arange(len(m)), m).astype(np.float32)
+            music = m / (np.abs(m).max() + 1e-9)
+    return Episode(data.get("title", Path(path).stem), shots, audio, duration, sfx, music,
+                   float((data.get("music") or {}).get("gain", 0.12)), bool(data.get("burn_captions", False)))
 
 
 def last_change(v, lt: float):

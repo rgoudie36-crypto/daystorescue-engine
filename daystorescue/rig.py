@@ -130,6 +130,10 @@ def draw_face(d: ImageDraw.ImageDraw, cx: float, cy: float, R: float, expr: str,
             d.arc([x - R * 0.15, ey + R * 0.06, x + R * 0.15, ey + R * 0.26], 20, 160, fill=(150, 130, 120), width=lw)
         elif expr == "happy":
             d.arc([x - R * 0.15, ey - R * 0.14, x + R * 0.15, ey + R * 0.14], 200, 340, fill=LINE, width=lw + 1)
+            wline(d, [(x - R * 0.13, ey - R * 0.3), (x + R * 0.13, ey - R * 0.33)], lw)
+        elif expr == "determined":
+            eye(x, False)
+            wline(d, [(x - s * R * 0.18, ey - R * 0.32), (x + s * R * 0.16, ey - R * 0.2)], lw + 1)
         elif expr == "worried":
             eye(x, False)
             wline(d, [(x - R * 0.17, ey - R * 0.22 - s * R * 0.08), (x + R * 0.17, ey - R * 0.30)], lw)
@@ -154,6 +158,8 @@ def draw_face(d: ImageDraw.ImageDraw, cx: float, cy: float, R: float, expr: str,
         d.chord([cx - R * 0.15, my + R * 0.02, cx + R * 0.15, my + R * 0.2], 0, 180, fill=(220, 90, 90))
     elif expr in ("worried", "tired"):
         d.arc([cx - R * 0.18, my - R * 0.02, cx + R * 0.18, my + R * 0.2], 200, 340, fill=LINE, width=lw)
+    elif expr == "determined":
+        wline(d, [(cx - R * 0.16, my + R * 0.04), (cx + R * 0.16, my + R * 0.02)], lw)
     else:
         d.arc([cx - R * 0.16, my - R * 0.16, cx + R * 0.16, my + R * 0.04], 20, 160, fill=LINE, width=lw)
 
@@ -255,13 +261,55 @@ def figure(d: ImageDraw.ImageDraw, x: float, y: float, h: float, pose: str = "st
     return lamp_at, R
 
 
-def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, lamp: bool, helmet: bool = True):
+ROLES = {  # outfit presets: who a figure is should be readable at a glance
+    "miner": {},
+    "supervisor": {"helmet_color": (246, 246, 240)},
+    "elder": {"mustache": (190, 190, 190)},
+    "rescuer": {"suit": (52, 96, 160), "helmet_color": (246, 246, 240), "scarf": (230, 230, 230)},
+    "doctor": {"suit": (238, 240, 244), "helmet": False, "hair": (70, 52, 40), "scarf": (90, 140, 200)},
+    "family": {"helmet": False},
+}
+FAMILY_COATS = [(120, 60, 90), (60, 110, 120), (150, 110, 60), (90, 90, 130), (130, 70, 50)]
+FAMILY_HAIR = [(40, 30, 26), (70, 50, 36), (30, 26, 24), (110, 80, 50), (60, 60, 60)]
+
+
+def role_style(role: str | None, i: int = 0) -> dict:
+    st = dict(ROLES.get(role or "miner", {}))
+    if role == "family":
+        st.update(suit=FAMILY_COATS[i % len(FAMILY_COATS)], hair=FAMILY_HAIR[(i * 3) % len(FAMILY_HAIR)],
+                  scarf=FAMILY_COATS[(i + 2) % len(FAMILY_COATS)])
+    return st
+
+
+def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, lamp: bool, helmet: bool = True,
+          helmet_color=HELMET, hair=None, mustache=None, glasses: bool = False):
     d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], fill=WHITE, outline=LINE, width=lw + 1)
+    # soft cel shade on the side away from where the figure looks
+    sx = hc[0] - face * R * 0.62
+    d.chord([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], 100 if face == 1 else -80, 260 if face == 1 else 80,
+            fill=(234, 228, 216))
+    d.ellipse([hc[0] - R, hc[1] - R, hc[0] + R, hc[1] + R], outline=LINE, width=lw + 1)
     draw_face(d, hc[0], hc[1], R, expr, face)
+    if glasses:
+        for s_ in (-1, 1):
+            gx = hc[0] + s_ * R * 0.32 + face * R * 0.12
+            d.rounded_rectangle([gx - R * 0.22, hc[1] - R * 0.24, gx + R * 0.22, hc[1] + R * 0.06], R * 0.08, fill=(30, 30, 34),
+                                outline=LINE, width=lw)
+        d.line([(hc[0] - R * 0.1 + face * R * 0.12, hc[1] - R * 0.14), (hc[0] + R * 0.1 + face * R * 0.12, hc[1] - R * 0.14)],
+               fill=LINE, width=lw)
+    if mustache:
+        mx, my_ = hc[0] + face * R * 0.12, hc[1] + R * 0.3
+        d.chord([mx - R * 0.32, my_ - R * 0.14, mx + R * 0.32, my_ + R * 0.16], 180, 360, fill=mustache, outline=LINE, width=max(1, lw - 1))
     if not helmet:
+        if hair:
+            d.chord([hc[0] - R * 1.03, hc[1] - R * 1.06, hc[0] + R * 1.03, hc[1] + R * 0.5], 180, 360, fill=hair, outline=LINE, width=lw)
         return (hc[0] + face * R * 0.45, hc[1] - R * 0.78)
-    d.chord([hc[0] - R * 1.05, hc[1] - R * 1.18, hc[0] + R * 1.05, hc[1] + R * 0.35], 180, 360, fill=HELMET, outline=LINE, width=lw)
-    d.rectangle([hc[0] - R * 1.2, hc[1] - R * 0.43, hc[0] + R * 1.2, hc[1] - R * 0.3], fill=HELMET, outline=LINE, width=max(1, lw - 1))
+    hcol = helmet_color
+    # curved brim first, then the dome over it
+    d.chord([hc[0] - R * 1.28, hc[1] - R * 0.58, hc[0] + R * 1.28, hc[1] - R * 0.18], 180, 360, fill=tuple(int(c * 0.85) for c in hcol),
+            outline=LINE, width=max(1, lw - 1))
+    d.chord([hc[0] - R * 1.05, hc[1] - R * 1.2, hc[0] + R * 1.05, hc[1] + R * 0.3], 180, 360, fill=hcol, outline=LINE, width=lw)
+    d.arc([hc[0] - R * 0.7, hc[1] - R * 1.05, hc[0] + R * 0.5, hc[1] - R * 0.2], 200, 260, fill=(255, 255, 240), width=max(1, lw - 1))
     lamp_at = (hc[0] + face * R * 0.45, hc[1] - R * 0.78)
     if lamp:
         d.ellipse([lamp_at[0] - R * 0.2, lamp_at[1] - R * 0.2, lamp_at[0] + R * 0.2, lamp_at[1] + R * 0.2],
@@ -271,7 +319,8 @@ def _head(d: ImageDraw.ImageDraw, hc, R: float, lw: int, expr: str, face: int, l
 
 def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str, t: float, face: int = 1,
                 expr: str = "neutral", thin: float = 0.0, lamp: bool = True, suit=SUIT, helmet: bool = True,
-                scarf=BAND, angles: dict | None = None):
+                scarf=BAND, angles: dict | None = None, helmet_color=HELMET, hair=None, mustache=None,
+                glasses: bool = False, stripe_on: bool | None = None):
     """Draw the miner moving with a motion-capture clip (see mocap.py). Same proportions as
     `figure`; only the bone directions come from the recording."""
     from .mocap import pose_at
@@ -316,19 +365,20 @@ def figure_clip(d: ImageDraw.ImageDraw, x: float, y: float, h: float, clip: str,
             (hip[0] + px * tw * 0.95, hip[1] + py * tw * 0.95 + h * 0.03), (hip[0] - px * tw * 0.95, hip[1] - py * tw * 0.95 + h * 0.03)]
     d.polygon([jitter(p, 1, 9 + i) for i, p in enumerate(body)], fill=suit, outline=LINE, width=lw)
     _shade(d, body, suit, lw, face)
-    stripe(d, body, h)
+    if stripe_on if stripe_on is not None else helmet:
+        stripe(d, body, h)
     leg(near, pants, False)
     arm(near, suit)
     d.polygon([(neck[0] - tw * 1.05, neck[1] - h * 0.01), (neck[0] + tw * 1.05, neck[1] - h * 0.01), (neck[0], neck[1] + h * 0.07)],
               fill=scarf, outline=LINE)
     hc = end(neck, a["neck"], R * 0.85)
     hc = (hc[0], hc[1] + _alive(x, y)[1] * h * 0.006)
-    return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet), R
+    return _head(d, hc, R, lw, expr, face, lamp and helmet, helmet, helmet_color, hair, mustache, glasses), R
 
 
 # the drawn "stand" pose expressed as clip angles, so a clip can blend in from standing still
-STAND_ANGLES = {"spine": math.pi, "neck": math.pi, "thigh_l": 0.08, "shin_l": 0.06, "thigh_r": -0.06, "shin_r": -0.08,
-                "upper_l": 0.06, "fore_l": 0.25, "upper_r": -0.04, "fore_r": 0.18}
+STAND_ANGLES = {"spine": math.pi - 0.03, "neck": math.pi - 0.05, "thigh_l": 0.16, "shin_l": 0.12, "thigh_r": -0.14,
+                "shin_r": -0.16, "upper_l": 0.22, "fore_l": 0.62, "upper_r": -0.28, "fore_r": 0.02}
 
 
 def blend(a: dict, b: dict, w: float) -> dict:

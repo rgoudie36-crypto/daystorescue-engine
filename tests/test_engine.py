@@ -93,5 +93,5 @@ def test_blend_and_clip_changes():
     assert last_change([[0, "walk"], [3, "jump"]], 3.1) == ("walk", 3)
     walk0 = {**STAND_ANGLES, "thigh_l": 0.5}
     mid = blend(STAND_ANGLES, walk0, 0.5)
-    assert mid["thigh_l"] == pytest.approx((0.08 + 0.5) / 2)
-    assert blend(STAND_ANGLES, walk0, 1.0)["spine"] == pytest.approx(math.pi)
+    assert mid["thigh_l"] == pytest.approx((STAND_ANGLES["thigh_l"] + 0.5) / 2)
+    assert blend(STAND_ANGLES, walk0, 1.0)["spine"] == pytest.approx(STAND_ANGLES["spine"])

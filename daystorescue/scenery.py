@@ -11,7 +11,7 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from .look import (DARK, GROUND, H, HELMET, INK, LINE, NIGHT, RED, ROCK, ROCK2, SKY, TIMBER, W,
+from .look import (DARK, GROUND, H, HELMET, INK, LINE, NIGHT, RED, ROCK, ROCK2, SKY, TIMBER, W, draw,
                    ease, font, wline)
 
 _rng = random.Random(7)
@@ -76,13 +76,23 @@ def crate(img, d, lt, x: float = 980, y: float = 470, label: str = "FOOD", value
     d.text((x + 15, y + 65), value, font=font("display", 22, 700), fill=HELMET)
 
 
-def tuna(img, d, lt, x: float = 600, y: float = 520, **_):
-    d.ellipse([x, y, x + 100, y + 25], fill=(170, 170, 175), outline=LINE, width=3)
-    d.rectangle([x, y + 12, x + 100, y + 70], fill=(150, 150, 158), outline=LINE, width=3)
-    d.text((x + 12, y + 28), "TUNA", font=font("display", 22, 700), fill=RED)
-    sp = math.sin(lt * 3) * 30
-    d.line([(x - 40, y - 50 + sp), (x + 40, y + 5)], fill=(200, 200, 205), width=6)
-    d.ellipse([x - 52, y - 60 + sp, x - 28, y - 42 + sp], fill=(200, 200, 205), outline=LINE, width=2)
+def tuna(img, d, lt, x: float = 600, y: float = 520, scale: float = 1.0, **_):
+    """An open tuna can: inked cylinder, red label band, peeled-back lid, a spoon resting inside."""
+    w, h = 110 * scale, 54 * scale
+    d.ellipse([x, y + h - 14 * scale, x + w, y + h + 14 * scale], fill=(120, 122, 130), outline=LINE, width=3)
+    d.rectangle([x, y, x + w, y + h], fill=(176, 178, 186))
+    d.rectangle([x, y + h * 0.28, x + w, y + h * 0.72], fill=(200, 52, 48))
+    d.line([(x, y), (x, y + h)], fill=LINE, width=3)
+    d.line([(x + w, y), (x + w, y + h)], fill=LINE, width=3)
+    d.ellipse([x + w * 0.38, y + h * 0.36, x + w * 0.62, y + h * 0.64], fill=(240, 240, 236), outline=LINE, width=2)
+    d.ellipse([x, y - 14 * scale, x + w, y + 14 * scale], fill=(214, 168, 120), outline=LINE, width=3)  # tuna inside
+    d.ellipse([x + w * 0.1, y - 9 * scale, x + w * 0.9, y + 9 * scale], fill=(196, 150, 104))
+    lid = [(x + w * 0.62, y - 6 * scale), (x + w * 1.05, y - 52 * scale), (x + w * 1.28, y - 40 * scale), (x + w * 0.95, y + 4 * scale)]
+    d.polygon(lid, fill=(200, 202, 210), outline=LINE, width=3)
+    sp = math.sin(lt * 2.2) * 6 * scale
+    d.line([(x + w * 0.35, y - 4 * scale), (x - w * 0.35, y - 70 * scale + sp)], fill=(210, 212, 218), width=int(8 * scale))
+    d.line([(x + w * 0.35, y - 4 * scale), (x - w * 0.35, y - 70 * scale + sp)], fill=LINE, width=2)
+    d.ellipse([x + w * 0.22, y - 14 * scale, x + w * 0.5, y + 4 * scale], fill=(210, 212, 218), outline=LINE, width=2)
 
 
 def drill(img, d, lt, x: float = 640, start: float = 0.3, dur: float = 1.6, depth: float = 170, note_at: float = 3.2, **_):
@@ -98,33 +108,60 @@ def drill(img, d, lt, x: float = 640, start: float = 0.3, dur: float = 1.6, dept
 
 
 def note_paper(img: Image.Image, d, lt, lines=("Estamos bien en el", "refugio los 33"), y: float = 140, **_):
-    paper = Image.new("RGBA", (760, 300), (245, 240, 225, 255))
-    p = ImageDraw.Draw(paper)
+    """The miners' note: red marker handwriting on a creased, taped scrap of lined paper."""
+    k = img.width / W
+    pw, ph = 760, 320
+    paper = Image.new("RGBA", (int(pw * k), int(ph * k)), (0, 0, 0, 0))
+    p = draw(paper)
+    p.k = k  # paper is in layout units too
+    r = random.Random(5)
+    edge = [(0, 6), (pw * 0.3, 0), (pw * 0.62, 8), (pw, 2), (pw - 4, ph * 0.5), (pw, ph - 6), (pw * 0.55, ph),
+            (pw * 0.2, ph - 8), (2, ph), (6, ph * 0.45)]
+    p.polygon(edge, fill=(246, 241, 226, 255), outline=LINE, width=4)
+    p.line([(pw * 0.52, 4), (pw * 0.5, ph - 4)], fill=(222, 214, 196), width=3)  # fold crease
     for i in range(6):
-        p.line([(30, 60 + i * 42), (730, 60 + i * 42)], fill=(200, 210, 230), width=2)
+        yy = 62 + i * 42
+        p.line([(26, yy), (pw - 26, yy)], fill=(196, 208, 230), width=2)
+    p.line([(64, 14), (64, ph - 14)], fill=(232, 170, 170), width=2)
+    f = font("marker", 74, 700)
     for i, line in enumerate(lines):
-        p.text((50, 70 + i * 80), line, font=font("hand", 50, 700), fill=RED)
-    paper = paper.rotate(-4 + ease(lt / 2) * 2, expand=True, resample=Image.BICUBIC)
-    sc = 0.85 + 0.12 * ease(lt / 3)
-    paper = paper.resize((int(paper.width * sc), int(paper.height * sc)))
-    img.alpha_composite(paper, ((W - paper.width) // 2, int(y)))
+        p.text((90, 46 + i * 96), line, font=f, fill=(196, 30, 36))
+    p.rectangle([pw * 0.42, -8, pw * 0.6, 26], fill=(214, 214, 200, 210), outline=(150, 150, 140))  # tape
+    tilt = -4 + ease(lt / 2) * 2
+    paper = paper.rotate(tilt, expand=True, resample=Image.BICUBIC)
+    sc = 0.86 + 0.1 * ease(lt / 3)
+    paper = paper.resize((int(paper.width * sc), int(paper.height * sc)), Image.LANCZOS)
+    shadow = Image.new("RGBA", paper.size, (0, 0, 0, 0))
+    shadow.putalpha(paper.getchannel("A").point(lambda a: int(a * 0.45)))
+    pos = (int((img.width - paper.width) / 2), int(y * k))
+    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(10 * k)), (pos[0] + int(10 * k), pos[1] + int(14 * k)))
+    img.alpha_composite(paper, pos)
 
 
 def label(img, d, lt, text: str = "", x: float = 0, y: float = 0, size: int = 34, color=INK, center: bool = False,
-          fade: float = 0.0, **_):
+          fade: float = 0.0, panel: bool = True, **_):
     f = font("body", size, 700)
     a = ease(lt / fade) if fade else 1.0
-    col = tuple(int(c * a) for c in (color if isinstance(color, tuple) else tuple(color)))
+    if a <= 0:
+        return
+    col = tuple(color if isinstance(color, tuple) else tuple(color))
+    tw = d.textlength(text, font=f)
     if center:
-        x = (W - d.textlength(text, font=f)) / 2
-    d.text((x, y), text, font=f, fill=col)
+        x = (W - tw) / 2
+    if panel:
+        pad = size * 0.38
+        d.rounded_rectangle([x - pad, y - pad * 0.55, x + tw + pad, y + size * 1.12 + pad * 0.4], size * 0.35,
+                            fill=(24, 20, 18, int(200 * a)), outline=(0, 0, 0, int(255 * a)), width=3)
+    d.text((x, y), text, font=f, fill=col + (int(255 * a),), stroke_width=0 if panel else 3,
+           stroke_fill=(0, 0, 0, int(255 * a)))
 
 
 def title(img, d, lt, text: str = "", y: float = 200, size: int = 120, color=INK, fade: float = 0.8, **_):
     f = font("display", size, 700)
     a = ease(lt / fade) if fade else 1.0
-    col = tuple(int(c * a) for c in (color if isinstance(color, tuple) else tuple(color)))
-    d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=col)
+    col = tuple(color if isinstance(color, tuple) else tuple(color)) + (int(255 * a),)
+    d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=col, stroke_width=max(2, size // 22),
+           stroke_fill=(0, 0, 0, int(255 * a)))
 
 
 def dust(img: Image.Image, d, lt, start: float = 1.0, peak: float = 110, gone: float = 7.0, **_):
@@ -137,20 +174,26 @@ PROPS = {"rockfall": rockfall, "crate": crate, "tuna": tuna, "drill": drill, "no
          "label": label, "title": title, "dust": dust}
 
 
-def beam(img: Image.Image, lamp, R: float, face: int, length: float = 420, alpha: int = 100):
+def beam(img: Image.Image, lamp, R: float, face: int, length: float = 420, alpha: int = 110):
+    """Head-lamp light: a warm soft cone screened onto the picture so it brightens, never greys."""
+    from PIL import ImageChops
     from .look import Boil
+    k = img.width / W
     alpha = int(alpha * (0.85 + 0.15 * math.sin(Boil.time * 11) * math.sin(Boil.time * 3.7)))
-    ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    o = ImageDraw.Draw(ov)
+    ov = Image.new("RGB", img.size, (0, 0, 0))
+    o = draw(ov, "RGB")
     lx, ly = lamp
-    o.polygon([(lx, ly), (lx + face * length, ly - 110), (lx + face * length, ly + 150)], fill=(255, 232, 150, alpha))
-    img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(18)))
+    c = tuple(int(v * alpha / 255) for v in (255, 214, 130))
+    o.polygon([(lx, ly), (lx + face * length, ly - 120), (lx + face * length, ly + 160)], fill=c)
+    o.ellipse([lx - R * 0.5, ly - R * 0.5, lx + R * 0.5, ly + R * 0.5], fill=tuple(min(255, v * 2) for v in c))
+    lit = ImageChops.screen(img.convert("RGB"), ov.filter(ImageFilter.GaussianBlur(22 * k)))
+    img.paste(lit.convert("RGBA"))
 
 
 # -- overlays --------------------------------------------------------------------------------
 
 def day_box(img: Image.Image, label_text: str, sub: str | None = None):
-    d = ImageDraw.Draw(img)
+    d = draw(img)
     f = font("display", 54, 700)
     tw = d.textlength(label_text, font=f)
     d.rounded_rectangle([28, 24, 28 + tw + 44, 106], 10, fill=INK, outline=LINE, width=3)
@@ -183,7 +226,7 @@ def caption(img: Image.Image, line: str, frac: float):
         if frac <= acc / total:
             pick = c
             break
-    d = ImageDraw.Draw(img)
+    d = draw(img)
     f = font("body", 34, 700)
     d.text(((W - d.textlength(pick, font=f)) / 2, H - 78), pick, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
 
@@ -251,9 +294,14 @@ def borehole(img, d, lt, x0: float = 400, x1: float = 900, y1: float = 600, prog
     k = max(0.0, min(1.0, progress))
     if k <= 0:
         return
+    if k < 0.02:
+        return
     pts = _path(x0, SURFACE["y"], x1, y1, drift, k)
-    d.line(pts, fill=(40, 34, 30), width=width + 6)
-    d.line(pts, fill=(255, 220, 120) if hit else (200, 200, 205), width=width)
+    d.line(pts, fill=LINE, width=width + 10, joint="curve")
+    d.line(pts, fill=(52, 40, 32), width=width + 4, joint="curve")
+    d.line(pts, fill=(255, 214, 110) if hit else (176, 180, 186), width=max(2, width // 2), joint="curve")
+    ex, ey = pts[-1]
+    d.polygon([(ex - width, ey - 6), (ex + width, ey - 6), (ex, ey + width + 6)], fill=(150, 154, 160), outline=LINE)
 
 
 def rig(img, d, lt, x: float = 300, letter: str = "B", y: float | None = None, **_):
@@ -266,22 +314,56 @@ def rig(img, d, lt, x: float = 300, letter: str = "B", y: float | None = None, *
         d.text((x + 46, y - 70), letter, font=font("display", 40, 700), fill=INK, stroke_width=4, stroke_fill=LINE)
 
 
+def _along(x0, y0, x1, y1, f):
+    return x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+
+
+def _rotated(cx, cy, w, h, ang, rel):
+    """Polygon of a w x h box (points given relative 0..1) rotated by ang around (cx, cy)."""
+    ca, sa = math.cos(ang), math.sin(ang)
+    out = []
+    for u, v in rel:
+        px, py = (u - 0.5) * w, (v - 0.5) * h
+        out.append((cx + px * ca - py * sa, cy + px * sa + py * ca))
+    return out
+
+
 def paloma(img, d, lt, x0: float = 400, x1: float = 900, y1: float = 600, start: float = 0.0, dur: float = 4.0, **_):
+    """The supply tube: an orange capsule about 1.5 m long sliding down the borehole."""
     f = ease((lt - start) / dur)
     if f <= 0:
         return
     top = SURFACE["y"]
-    px, py = x0 + (x1 - x0) * f, top + (y1 - top) * f
-    d.rounded_rectangle([px - 9, py - 34, px + 9, py + 10], 8, fill=(230, 230, 235), outline=LINE, width=3)
+    cx, cy = _along(x0, top, x1, y1, f)
+    ang = math.atan2(y1 - top, x1 - x0) - math.pi / 2
+    box = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    d.polygon(_rotated(cx, cy, 16, 64, ang, box), fill=(236, 128, 40), outline=LINE, width=3)
+    d.polygon(_rotated(cx, cy, 16, 64, ang, [(0, 0.42), (1, 0.42), (1, 0.52), (0, 0.52)]), fill=(255, 236, 200))
 
 
-def capsule(img, d, lt, x: float = 640, y_top: float | None = None, y_bottom: float = 600, pos: float = 0.0, **_):
-    """The rescue capsule on its shaft. pos 0 = at the shelter, 1 = at the surface."""
+def capsule(img, d, lt, x: float = 640, y_top: float | None = None, y_bottom: float = 600, pos: float = 0.0,
+            x_top: float | None = None, scale: float = 1.0, shaft: bool = True, **_):
+    """The Fénix capsule: a riveted white steel cylinder banded in the Chilean flag's blue and red,
+    riding its cable up the rescue shaft. pos 0 = at the shelter, 1 = at the surface."""
     y_top = SURFACE["y"] if y_top is None else y_top
-    d.line([(x, y_top), (x, y_bottom + 40)], fill=(40, 34, 30), width=48)
-    cy = y_bottom - (y_bottom - y_top) * max(0.0, min(1.0, pos))
-    d.rounded_rectangle([x - 20, cy - 60, x + 20, cy + 20], 14, fill=(236, 236, 240), outline=LINE, width=4)
-    d.rectangle([x - 20, cy - 30, x + 20, cy - 18], fill=RED)
+    x_top = x if x_top is None else x_top
+    p = max(0.0, min(1.0, pos))
+    cx, cy = _along(x, y_bottom, x_top, y_top, p)
+    ang = math.atan2(y_top - y_bottom, x_top - x) + math.pi / 2
+    if shaft:
+        d.line([(x_top, y_top), (x, y_bottom + 30)], fill=LINE, width=int(58 * scale))
+        d.line([(x_top, y_top), (x, y_bottom + 30)], fill=(46, 36, 30), width=int(48 * scale))
+    d.line([(x_top, y_top - 10), (cx, cy)], fill=(40, 40, 44), width=max(2, int(3 * scale)))  # cable
+    w, h = 34 * scale, 104 * scale
+    box = [(0, 0.06), (1, 0.06), (1, 1), (0, 1)]
+    d.polygon(_rotated(cx, cy, w, h, ang, box), fill=(240, 240, 244), outline=LINE, width=max(2, int(3 * scale)))
+    d.polygon(_rotated(cx, cy, w, h, ang, [(0, 0.16), (1, 0.16), (1, 0.27), (0, 0.27)]), fill=(214, 50, 52), outline=LINE)
+    d.polygon(_rotated(cx, cy, w, h, ang, [(0, 0.78), (1, 0.78), (1, 0.9), (0, 0.9)]), fill=(44, 82, 170), outline=LINE)
+    d.polygon(_rotated(cx, cy, w, h, ang, [(0.25, 0.38), (0.75, 0.38), (0.75, 0.66), (0.25, 0.66)]), fill=(60, 70, 84), outline=LINE)
+    for v in (0.12, 0.33, 0.72, 0.95):
+        for u in (0.15, 0.85):
+            rx, ry = _rotated(cx, cy, w, h, ang, [(u, v)])[0]
+            d.ellipse([rx - 1.6 * scale, ry - 1.6 * scale, rx + 1.6 * scale, ry + 1.6 * scale], fill=(150, 150, 156))
 
 
 def tents(img, d, lt, xs=(120, 330, 1260 - 170), y: float = 560, **_):
@@ -294,8 +376,8 @@ def tents(img, d, lt, xs=(120, 330, 1260 - 170), y: float = 560, **_):
     d.polygon([(fx - 26, y), (fx + 26, y), (fx, y - 70 * fl)], fill=(250, 150, 40))
     d.polygon([(fx - 12, y), (fx + 12, y), (fx, y - 38 * fl)], fill=(255, 230, 120))
     glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([fx - 160, y - 160, fx + 160, y + 60], fill=(255, 170, 60, 70))
-    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+    draw(glow).ellipse([fx - 160, y - 160, fx + 160, y + 60], fill=(255, 170, 60, 70))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40 * img.width / W)))
 
 
 def heat(img, d, lt, **_):
@@ -332,12 +414,26 @@ from pathlib import Path as _Path  # noqa: E402
 
 PLATES = _Path(__file__).resolve().parent.parent / "plates"
 SURFACE = {"y": 120}  # where the ground surface sits in cross-sections (props read this)
-PLATE_SURFACE = {"mine/cross_section": 228}
+PLATE_SURFACE = {"mine/cross_section": 228, "mine/cross_rigs": 298}
+# ambient light per plate, applied to the characters so they sit in the scene's light
+PLATE_TINT = {"mine/camp_night": (0.78, 0.76, 0.92), "mine/rescue_night": (0.74, 0.78, 0.96), "mine/winch_night": (0.76, 0.8, 0.98),
+              "mine/tunnel": (1.0, 0.9, 0.78), "mine/tunnel_collapsed": (0.98, 0.88, 0.76), "mine/shelter": (1.0, 0.92, 0.8),
+              "mine/shelter_breakthrough": (1.0, 0.93, 0.82), "mine/shaft": (0.86, 0.8, 0.72), "mine/shaft_ladder": (0.86, 0.8, 0.72),
+              "mine/shaft_ladder_collapsed": (0.84, 0.78, 0.7), "mine/command_tent": (0.9, 0.92, 0.86),
+              "mine/drill_day": (1.0, 0.97, 0.92), "mine/mine_day": (1.0, 0.98, 0.94)}
 
 
-@_lru(maxsize=32)
-def plate_image(name: str) -> Image.Image:
-    return Image.open(PLATES / f"{name}.jpg").convert("RGBA")
+@_lru(maxsize=48)
+def plate_image(name: str, size: tuple[int, int] = (W, H)) -> Image.Image:
+    im = Image.open(PLATES / f"{name}.jpg").convert("RGBA")
+    return im if im.size == size else im.resize(size, Image.LANCZOS)
+
+
+@_lru(maxsize=16)
+def plate_dim(name: str, size: tuple[int, int], dim: float) -> Image.Image:
+    """A plate darkened and softened, to sit behind title cards."""
+    im = plate_image(name, size).filter(ImageFilter.GaussianBlur(6 * size[0] / W))
+    return Image.blend(Image.new("RGBA", size, (12, 10, 9, 255)), im, dim)
 
 
 def shaft_overlay(d: ImageDraw.ImageDraw, ladder_top: float = 300, **_):
@@ -379,3 +475,39 @@ def debris(img, d, lt, start: float = 0.5, dur: float = 2.5, x0: float = 600, x1
 
 
 PROPS["debris"] = debris
+
+
+
+def warm(img, d, lt, strength: float = 0.5, **_):
+    """Heat: an amber vignette closing in from the edges, breathing slowly."""
+    k = img.width / W
+    a = strength * (0.85 + 0.15 * math.sin(lt * 1.3))
+    ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw(ov).ellipse([-200, -160, W + 200, H + 160], fill=(0, 0, 0, 0), outline=(255, 130, 40, int(150 * a)), width=260)
+    img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(70 * k)))
+
+
+def screen_feed(img, d, lt, x0: float = 524, y0: float = 304, x1: float = 744, y1: float = 476, **_):
+    """The first camera feed from the shelter: grainy grey-green video of miners crowding the lens."""
+    from .rig import figure_clip
+    k = img.width / W
+    layer = Image.new("RGBA", img.size, (70, 96, 80, 255))
+    ld = draw(layer)
+    for i, (fx, fh, ex) in enumerate(((x0 + 60, 340, "happy"), (x0 + 150, 300, "shock"), (x0 + 105, 420, "happy"))):
+        figure_clip(ld, fx, y1 + fh * 0.62, fh, "jump", lt * 0.6 + i, face=1 if i % 2 else -1, expr=ex)
+    g = layer.convert("L").convert("RGB")
+    tint = Image.merge("RGB", (g.getchannel(0).point(lambda v: int(v * 0.62)), g.getchannel(0).point(lambda v: int(v * 0.95)),
+                               g.getchannel(0).point(lambda v: int(v * 0.7))))
+    box = tuple(int(v * k) for v in (x0, y0, x1, y1))
+    crop = tint.crop(box).convert("RGBA")
+    sl = draw(crop)
+    sl.k = k
+    for yy in range(0, int(y1 - y0), 4):
+        sl.line([(0, yy), (x1 - x0, yy)], fill=(0, 0, 0, 60), width=1)
+    img.alpha_composite(crop, box[:2])
+    d.rectangle([x0, y0, x1, y1], outline=LINE, width=4)
+    if int(lt * 2) % 2:
+        d.ellipse([x1 - 24, y0 + 10, x1 - 12, y0 + 22], fill=(230, 40, 40))
+
+
+PROPS.update({"warm": warm, "screen_feed": screen_feed})
