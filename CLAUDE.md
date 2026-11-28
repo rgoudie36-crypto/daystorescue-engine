@@ -1,7 +1,7 @@
 # daystorescue-engine — agent conventions
 
-Lane 5 (Days To Rescue, a faceless YouTube channel). Business notes live in the
-company library under Business Lanes / Days To Rescue; this repo is the master copy for the code.
+Lane 5 (Day Count Files, @DayCountFiles, a faceless YouTube channel). Business notes live in the
+company library under Business Lanes / Day Count Files; this repo is the master copy for the code.
 
 ## Rules
 1. This repository is PUBLIC. Never commit keys, tokens, account details, or anything about the owner.
