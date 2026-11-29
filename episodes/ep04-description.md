@@ -15,7 +15,24 @@ Every fact in this video is sourced. The sources are listed below. Where reports
 
 In memory of Saman Kunan and Beirut Pakbara.
 
-CHAPTERS
+0:00 Thirteen in the dark
+0:27 Day 1: the Wild Boars
+1:39 Day 1: the water
+2:13 Days 1–2: the alarm
+3:03 Days 3–8: the world arrives
+4:55 Days 1–10: inside
+5:54 Days 8–10: the divers
+6:55 Day 10: "How many are you?"
+7:57 Days 11–13: now what?
+9:27 Day 14: Saman
+10:44 Days 14–15: running out
+11:49 Day 15: the plan
+13:07 Day 16: D-Day
+14:38 Day 17: four more
+15:01 Day 18: the last day
+16:04 Day 18: the pump
+16:28 After
+18:08 What it comes down to
 
 Key sources (numbers match the full list in the pinned comment):
 [1] Wikipedia: https://en.wikipedia.org/wiki/Tham_Luang_cave_rescue
@@ -106,5 +123,5 @@ thai cave rescue, tham luang cave rescue, wild boars football team, 12 boys trap
 ## Upload checklist
 Same as before: upload `out/ep04-upload.mp4` as Unlisted, thumbnail `episodes/ep04-thumbnail.jpg`,
 subtitles `out/ep04-thai-cave.srt` (With timing), not made for kids, Altered content: No. Watch it on your
-phone, then schedule it about a week after episode 3. It is about 20 minutes long, so YouTube may
+phone, then schedule it about a week after episode 3. It is 18:42 long, so YouTube may
 take longer to process the HD version: wait until HD is ready before publishing.
