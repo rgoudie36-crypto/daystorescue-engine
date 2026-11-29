@@ -1,0 +1,1091 @@
+# Episode 4: 12 Boys Trapped in a Flooding Cave (Tham Luang, Thailand, 23 June - 10 July 2018).
+# Narration and sources: episodes/ep04-thai-cave-script.md (sources go in the description).
+# Day counting: 23 June is DAY 1; found on DAY 10 (2 July); out on DAYS 16-18 (8-10 July).
+# Only Adul is named among the boys; adults are named. No doses on screen; deaths told plainly.
+title: "12 Boys Trapped in a Flooding Cave"
+thumbnail_text: "NO WAY OUT"
+voice: {engine: kokoro, name: am_michael, speed: 0.9}
+music: {generate: ambient, gain: 0.1}
+lead: 0.6
+gap: 0.6
+
+shots:
+  # ---------------------------------------------------------------- 0. cold open
+  - line: "Thirteen people are sitting on a mud bank in the dark. Twelve of them are boys. The youngest is eleven."
+    chapter: "Thirteen in the dark"
+    plate: cave/ledge
+    camera: {zoom: [[0, 1.0], [9, 1.14]], cy: 420}
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [tired, worried, scared], face_mode: random, jitter: 8, thin: 0.4}
+    actors:
+      - {x: 795, y: 402, h: 150, role: coach, pose: sit_floor, expr: worried, face: -1, thin: 0.4}
+    props:
+      - {type: label, text: "12 BOYS · 1 COACH", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 3.5}
+  - line: "They are somewhere inside a mountain. Between them and the way out, the cave is full of water."
+    plate: cave/mountain
+    dim: 0.35
+    props:
+      - {type: cave_map, water: 360, fade: 0.8}
+  - line: "Most of them cannot swim."
+    plate: cave/flooding
+    camera: {zoom: [[0, 1.0], [4, 1.18]]}
+    props:
+      - {type: title, text: "MOST CANNOT SWIM", y: 120, size: 70, color: [246, 190, 46], fade: 0.6}
+  - line: "Outside, more than a thousand people are trying to reach them. And the rain is coming back."
+    plate: [[0, cave/camp_night], [4.2, cave/storm]]
+    camera: {zoom: [[0, 1.0], [9, 1.12]]}
+    sfx: [{type: wind, at: 4.0, dur: 5, gain: 0.3}]
+    crowds:
+      - {count: 9, x0: 150, dx: 115, y0: 660, h: 170, role: rescuer, exprs: [determined, worried], face_mode: random, jitter: 14, show: [[0, true], [4.2, false]]}
+    props:
+      - {type: rain, n: 180, slant: 0.15, alpha: 110, front: true}
+  - line: "This is how they got out. All of them."
+    plate: cave/exit_night
+    dim: 0.35
+    props:
+      - {type: title, text: "18 DAYS", y: 230, size: 150, color: [246, 190, 46], fade: 0.5}
+
+  # ---------------------------------------------------------------- 1. the Wild Boars, Day 1
+  - line: "Saturday, the twenty-third of June, twenty eighteen. Mae Sai, in the far north of Thailand, right on the border with Myanmar."
+    chapter: "Day 1: the Wild Boars"
+    plate: cave/mountain
+    day: 1
+    day_sub: "JUNE 23, 2018"
+    camera: {zoom: [[0, 1.0], [10, 1.15]], cy: 420}
+    props:
+      - {type: label, text: "MAE SAI · NORTHERN THAILAND", x: 70, y: 150, size: 30, fade: 2.0}
+  - line: "The Wild Boars, a local youth football team, finish practice. Twelve boys, aged eleven to sixteen, and their assistant coach, Ekkapol Chanthawong. Everyone calls him Coach Ek. He is twenty-five."
+    plate: cave/field
+    day: 1
+    crowds:
+      - {count: 12, x0: 160, dx: 72, y0: 650, h: 175, role: team, exprs: [happy, neutral], face_mode: random, jitter: 16}
+    actors:
+      - {x: 1100, y: 655, h: 250, role: coach, expr: happy, face: -1}
+    props:
+      - {type: label, text: "THE WILD BOARS · AGED 11–16", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 1.0}
+      - {type: label, text: "COACH EK, 25", x: 900, y: 330, size: 30, fade: 7.5}
+  - line: "Coach Ek spent years as a novice Buddhist monk, and left the monastery to look after his grandmother. He likes meditation, trekking, the outdoors."
+    plate: cave/temple
+    day: 1
+    camera: {zoom: [[0, 1.0], [9, 1.12]], cx: 560}
+    actors:
+      - {x: 520, y: 690, h: 300, role: coach, expr: neutral, face: 1}
+    props:
+      - {type: label, text: "FORMER NOVICE MONK", x: 760, y: 120, size: 30, fade: 1.5}
+  - line: "After practice, the team rides their bikes to a cave in the mountains above town."
+    plate: cave/entrance
+    day: 1
+    actors:
+      - {x: [[0, -80], [6, 380]], y: 660, h: 200, role: boar, clip: walk, face: 1, expr: happy}
+      - {x: [[0, -220], [6, 260]], y: 665, h: 180, role: team, look: 1, clip: walk, clip_offset: 0.4, face: 1, expr: happy}
+      - {x: [[0, -360], [6, 140]], y: 668, h: 230, role: coach, clip: walk, clip_offset: 0.8, face: 1, expr: neutral}
+  - line: "Tham Luang. The name means the Great Cave of the Sleeping Lady. It runs for about ten kilometres under a mountain range called Doi Nang Non."
+    plate: cave/mountain
+    day: 1
+    camera: {zoom: [[0, 1.15], [10, 1.0]]}
+    props:
+      - {type: label, text: "THAM LUANG · \"GREAT CAVE OF THE SLEEPING LADY\"", x: 70, y: 110, size: 30, color: [246, 190, 46], fade: 1.0}
+      - {type: label, text: "~10 KM UNDER DOI NANG NON", x: 70, y: 175, size: 30, fade: 5.0}
+  - line: "Tourists visit it in the dry season. But the rainy season usually starts in July, and floods it."
+    plate: cave/storm
+    day: 1
+    sfx: [{type: wind, at: 2.0, dur: 5, gain: 0.25}]
+    props:
+      - {type: rain, n: 140, slant: 0.12, alpha: 100, front: true, show: [[0, false], [2.5, true]]}
+      - {type: label, text: "RAINY SEASON: JULY ONWARD", x: 70, y: 110, size: 30, fade: 2.5}
+  - line: "That year, the rain is early."
+    plate: cave/storm
+    day: 1
+    dim: 0.4
+    props:
+      - {type: title, text: "THE RAIN IS EARLY", y: 260, size: 80, color: [246, 190, 46], fade: 0.4}
+  - line: "At around four in the afternoon, the team leaves their bikes at the entrance and walks in. They plan to look around for about an hour."
+    plate: cave/entrance
+    day: 1
+    camera: {zoom: [[0, 1.0], [9, 1.35]], cx: 700, cy: 380}
+    actors:
+      - {x: [[0, 520], [8, 760]], y: [[0, 650], [8, 560]], h: [[0, 200], [8, 110]], role: boar, clip: walk, face: 1, expr: happy, show: [[0, true], [7.8, false]]}
+      - {x: [[0, 420], [8, 690]], y: [[0, 655], [8, 565]], h: [[0, 180], [8, 100]], role: team, look: 2, clip: walk, clip_offset: 0.5, face: 1, expr: neutral, show: [[0, true], [8.2, false]]}
+    props:
+      - {type: label, text: "~4 PM · \"ABOUT AN HOUR\"", x: 70, y: 110, size: 30, fade: 3.0}
+
+  # ---------------------------------------------------------------- 2. the water, Day 1 evening
+  - line: "They go deep. After about an hour, they decide to turn back."
+    chapter: "Day 1: the water"
+    plate: cave/passage
+    day: 1
+    actors:
+      - {x: [[0, 200], [3, 520], [4, 520]], y: 660, h: 220, role: boar, clip: [[0, walk], [3, null]], face: [[0, 1], [4, -1]], expr: [[0, neutral], [4, worried]]}
+      - {x: [[0, 80], [3, 400], [4, 400]], y: 665, h: 200, role: team, look: 1, clip: [[0, walk], [3, null]], clip_offset: 0.4, face: [[0, 1], [4.3, -1]], expr: neutral}
+      - {x: [[0, -40], [3, 280], [4, 280]], y: 668, h: 260, role: coach, clip: [[0, walk], [3, null]], clip_offset: 0.8, face: [[0, 1], [4.6, -1]], expr: neutral}
+  - line: "Then they hear water."
+    plate: cave/flooding
+    day: 1
+    camera: {shake: [[0, 4], [3, 0]]}
+    sfx: [{type: rumble, at: 0, dur: 3.5, gain: 0.35}]
+  - line: "It has been raining outside, and the rain is draining into the mountain. The passages they walked through are filling up."
+    plate: cave/mountain
+    dim: 0.35
+    day: 1
+    props:
+      - {type: cave_map, water: [[0, 480], [9, 360]], fade: 0.6}
+      - {type: rain, n: 120, slant: 0.1, alpha: 90, front: true}
+  - line: "The way out is gone. So they do the only thing they can. They move further in, and up, away from the water."
+    plate: cave/passage
+    day: 1
+    props:
+      - {type: water_rise, level: [[0, 720], [9, 600]]}
+    actors:
+      - {x: [[0, 700], [9, 1160]], y: [[0, 660], [9, 600]], h: 220, role: boar, clip: walk, face: 1, expr: scared}
+      - {x: [[0, 580], [9, 1040]], y: [[0, 665], [9, 610]], h: 200, role: team, look: 1, clip: walk, clip_offset: 0.4, face: 1, expr: worried}
+      - {x: [[0, 460], [9, 920]], y: [[0, 668], [9, 615]], h: 260, role: coach, clip: walk, clip_offset: 0.8, face: 1, expr: determined}
+  - line: "They had eaten before they came in. They brought no food."
+    plate: cave/ledge
+    day: 1
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [worried, scared], face_mode: random, jitter: 8}
+    actors:
+      - {x: 795, y: 402, h: 150, role: coach, pose: sit_floor, expr: worried, face: -1}
+    props:
+      - {type: label, text: "NO FOOD", x: 70, y: 110, size: 36, color: [214, 64, 52], fade: 3.0}
+  - line: "That first night, in the dark, Coach Ek tells them to say a prayer. And they do."
+    plate: cave/ledge
+    day: 1
+    camera: {zoom: [[0, 1.2], [7, 1.45]], cx: 760, cy: 430}
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [tired, neutral], face_mode: random, jitter: 8}
+    actors:
+      - {x: 795, y: 402, h: 150, role: coach, pose: sit_floor, expr: neutral, face: -1}
+
+  # ---------------------------------------------------------------- 3. the alarm, Days 1-2
+  - line: "At home, the boys don't come back. Parents call the police. At nine at night, a local rescue unit is called out."
+    chapter: "Days 1–2: the alarm"
+    plate: cave/camp_night
+    day: 1
+    crowds:
+      - {count: 4, x0: 260, dx: 120, y0: 660, h: 210, role: family, exprs: [worried, scared], face_mode: random, jitter: 10}
+      - {count: 3, x0: 820, dx: 120, y0: 665, h: 230, role: rescuer, exprs: [determined], face_split: 0, jitter: 8}
+    props:
+      - {type: label, text: "9 PM · RESCUE UNIT CALLED", x: 70, y: 110, size: 30, fade: 3.5}
+  - line: "The team's head coach goes to the cave. At the entrance he finds the bicycles, the bags, and water seeping out of the muddy path."
+    plate: cave/entrance
+    day: 1
+    camera: {zoom: [[0, 1.0], [10, 1.6]], cx: 800, cy: 560}
+    actors:
+      - {x: [[0, 200], [5, 560]], y: 670, h: 260, role: coach, look: 1, clip: [[0, walk], [5, null]], face: 1, expr: [[0, neutral], [5, shock]]}
+  - line: "At ten, the first search party goes in."
+    plate: cave/passage
+    day: 1
+    actors:
+      - {x: [[0, 100], [5, 600]], y: 665, h: 240, role: rescuer, clip: walk, face: 1, expr: determined, beam: true}
+      - {x: [[0, -40], [5, 460]], y: 670, h: 230, role: rescuer, clip: walk, clip_offset: 0.5, face: 1, expr: determined, beam: true}
+  - line: "Before dawn, they call a British caver who lives in the area and knows this cave, Vern Unsworth."
+    plate: cave/entrance
+    day: 2
+    actors:
+      - {x: 640, y: 670, h: 280, role: rescuer, look: 1, expr: determined, face: 1}
+    props:
+      - {type: label, text: "VERN UNSWORTH · BRITISH CAVER", x: 70, y: 110, size: 30, color: [246, 190, 46], fade: 3.5}
+  - line: "Searchers find football boots and backpacks. Handprints and footprints on the walls."
+    plate: cave/passage
+    day: 2
+    camera: {zoom: [[0, 1.0], [7, 1.3]], cx: 520, cy: 560}
+    props:
+      - {type: label, text: "BOOTS · BACKPACKS · HANDPRINTS", x: 70, y: 110, size: 30, fade: 1.0}
+  - line: "And then, water. Parts of the cave are under at least five metres of it."
+    plate: cave/underwater
+    day: 2
+    props:
+      - {type: bubbles, x: 640, y: 680}
+      - {type: label, text: "5 M+ UNDERWATER", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 2.5}
+  - line: "By Monday, twenty divers from the Thai Navy SEALs are on site."
+    plate: cave/camp_night
+    day: 3
+    crowds:
+      - {count: 8, x0: 220, dx: 110, y0: 660, h: 210, role: seal, exprs: [determined], face_split: 1, jitter: 8}
+    props:
+      - {type: label, text: "THAI NAVY SEALS", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 1.5}
+  - line: "Outside, the parents start praying at the cave mouth. Buddhist monks join them."
+    plate: cave/vigil
+    day: 3
+    crowds:
+      - {count: 5, x0: 360, dx: 120, y0: 650, h: 200, role: family, pose: sit_floor, exprs: [worried, tired], face_split: 0}
+
+  # ---------------------------------------------------------------- 4. the world arrives, Days 3-8
+  - line: "The SEALs push into the flooded passages, but the water is brown with mud. Even with lights, divers can't see where they are going."
+    chapter: "Days 3–8: the world arrives"
+    plate: cave/underwater
+    day: 3
+    camera: {zoom: [[0, 1.0], [10, 1.2]]}
+    props:
+      - {type: bubbles, x: 420, y: 700}
+      - {type: label, text: "ZERO VISIBILITY", x: 70, y: 110, size: 34, fade: 4.0}
+  - line: "Then more rain. Early on Wednesday morning, a downpour raises the water fifteen centimetres in an hour. Rescuers are forced back."
+    plate: cave/flooding
+    day: 5
+    camera: {shake: [[0, 6], [4, 2], [8, 0]]}
+    sfx: [{type: rumble, at: 0, dur: 6, gain: 0.35}]
+    props:
+      - {type: water_rise, level: [[0, 700], [8, 560]], alpha: 110}
+      - {type: label, text: "+15 CM IN 1 HOUR", x: 70, y: 110, size: 34, color: [214, 64, 52], fade: 3.5}
+  - line: "Thailand asks for help, and the world sends it."
+    plate: cave/camp_night
+    day: 5
+    crowds:
+      - {count: 10, x0: 120, dx: 110, y0: 660, h: 190, role: rescuer, exprs: [determined, neutral], face_mode: random, jitter: 14, reveal_per_second: 3}
+  - line: "From Britain, three cave rescue specialists: Robert Harper, Rick Stanton and John Volanthen. They arrive on Wednesday evening."
+    plate: cave/chamber3
+    day: 5
+    crowds:
+      - {count: 3, x0: 440, dx: 180, y0: 670, h: 270, role: diver, exprs: [determined], face_split: 1}
+    props:
+      - {type: label, text: "HARPER · STANTON · VOLANTHEN", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 3.0}
+  - line: "A United States Air Force rescue team flies in from Japan. Then police divers from Australia. Then teams from China, and more. By the first of July, seven countries are helping."
+    plate: cave/press
+    day: [[0, 6], [12, 9]]
+    camera: {zoom: [[0, 1.0], [12, 1.12]]}
+    props:
+      - {type: label, text: "USA", x: 70, y: 110, size: 32, fade: 0.8}
+      - {type: label, text: "AUSTRALIA", x: 70, y: 175, size: 32, fade: 0.8, show: [[0, false], [3.4, true]]}
+      - {type: label, text: "CHINA", x: 70, y: 240, size: 32, fade: 0.8, show: [[0, false], [6.0, true]]}
+      - {type: label, text: "7 COUNTRIES", x: 70, y: 305, size: 36, color: [246, 190, 46], fade: 0.8, show: [[0, false], [9.0, true]]}
+  - line: "On top of the mountain, hundreds of people search the jungle for any hole that might lead down into the cave. Drones with thermal cameras fly over the forest."
+    plate: cave/sinkhole
+    day: 6
+    crowds:
+      - {count: 5, x0: 160, dx: 140, y0: 665, h: 200, role: searcher, exprs: [determined], face_split: 1, jitter: 12}
+    props:
+      - {type: label, text: "SEARCHING FOR A WAY DOWN", x: 70, y: 110, size: 30, fade: 2.0}
+  - line: "Teams try drilling. Others divert the streams that pour into the mountain."
+    plate: cave/drill
+    day: 6
+    camera: {shake: [[0, 3], [6, 3]]}
+    sfx: [{type: drill, at: 0.3, dur: 4, gain: 0.3}]
+    crowds:
+      - {count: 3, x0: 350, dx: 120, y0: 650, h: 200, role: soldier, exprs: [determined], face_split: 1}
+  - line: "And at the entrance, pumps. Dozens of them, pulling water out of the cave day and night."
+    plate: cave/pumps
+    day: 7
+    camera: {zoom: [[0, 1.0], [8, 1.18]], cx: 420}
+  - line: "The man in charge is the provincial governor, Narongsak Osottanakorn. He tells his teams to think of the twelve boys as their own children."
+    plate: cave/camp_night
+    day: 7
+    actors:
+      - {x: 640, y: 690, h: 320, role: official, expr: determined, face: 1}
+    props:
+      - {type: label, text: "GOV. NARONGSAK OSOTTANAKORN", x: 70, y: 110, size: 30, color: [246, 190, 46], fade: 1.5}
+      - {type: label, text: "\"Think of these 12 boys as your own children.\"", x: 70, y: 175, size: 28, fade: 6.0}
+  - line: "On Friday, Thailand's prime minister visits the site, and asks for faith."
+    plate: cave/vigil
+    day: 7
+    props:
+      - {type: label, text: "\"There has to be faith.\"", x: 70, y: 110, size: 34, fade: 2.0}
+  - line: "Every day the camp gets bigger. More than a thousand rescuers. Divers, soldiers, police and border guards. And a crowd of reporters from around the world."
+    plate: [[0, cave/camp_night], [6.5, cave/press]]
+    day: [[0, 7], [10, 8]]
+    crowds:
+      - {count: 24, cols: 12, x0: 90, dx: 95, y0: 610, dy: 70, h: 150, role: rescuer, exprs: [determined, neutral], face_mode: random, jitter: 14, show: [[0, true], [6.5, false]]}
+      - {count: 6, x0: 150, dx: 120, y0: 650, h: 160, role: soldier, exprs: [neutral], face_mode: random, jitter: 14, show: [[0, true], [6.5, false]]}
+    props:
+      - {type: label, text: "1,000+ RESCUERS", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 2.5}
+  - line: "One mother, waiting by the cave, says: I have to be strong. But I wish my son comes out today."
+    plate: cave/vigil
+    day: 9
+    camera: {zoom: [[0, 1.1], [9, 1.3]], cx: 520, cy: 470}
+    actors:
+      - {x: 520, y: 690, h: 290, role: family, look: 2, pose: sit_floor, expr: worried, face: 1}
+    props:
+      - {type: label, text: "\"I wish my son comes out today.\"", x: 70, y: 110, size: 30, fade: 4.0}
+  - line: "But nobody inside the cave can hear any of it."
+    plate: cave/ledge
+    day: 9
+    dim: 0.5
+
+  # ---------------------------------------------------------------- 5. inside, Days 1-10
+  - line: "Here's what we know about those days inside, from what the boys and their coach said afterwards."
+    chapter: "Days 1–10: inside"
+    plate: cave/ledge
+    day: 9
+    camera: {zoom: [[0, 1.0], [8, 1.15]], cy: 420}
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [tired, neutral], face_mode: random, jitter: 8, thin: 0.5}
+    actors:
+      - {x: 795, y: 402, h: 150, role: coach, pose: sit_floor, expr: tired, face: -1, thin: 0.5}
+  - line: "They sit on a muddy slope above the water, in the dark."
+    plate: cave/ledge
+    day: 9
+    camera: {zoom: [[0, 1.4], [6, 1.6]], cx: 560, cy: 440}
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [tired, worried], face_mode: random, jitter: 8, thin: 0.5}
+  - line: "They have no food. To drink, they collect water dripping from the cave roof, because it is cleaner than the floodwater below."
+    plate: cave/ledge
+    day: 9
+    camera: {zoom: [[0, 1.5], [10, 1.5]], cx: 700, cy: 400}
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [tired], face_mode: random, jitter: 8, thin: 0.5}
+    props:
+      - {type: label, text: "DRINKING WATER FROM THE CAVE ROOF", x: 70, y: 110, size: 30, fade: 3.0}
+  - line: "The youngest boy said later: I tried not to think about food, so I didn't get more hungry."
+    plate: cave/ledge
+    day: 9
+    actors:
+      - {x: 420, y: 1060, h: 760, role: boar, expr: tired, face: 1, thin: 0.6, shadow: false}
+    props:
+      - {type: label, text: "\"I tried not to think about food.\"", x: 620, y: 140, size: 30, color: [246, 190, 46], fade: 2.5}
+  - line: "They don't just wait. They take turns digging into the cave wall with rocks, hoping to find a way out. They dig three or four metres."
+    plate: cave/slope
+    day: 9
+    camera: {shake: [[0, 2], [10, 2]]}
+    actors:
+      - {x: 520, y: 650, h: 220, role: boar, clip: crouch, expr: determined, face: 1}
+      - {x: 700, y: 655, h: 210, role: team, look: 1, clip: crouch, clip_offset: 0.6, expr: tired, face: -1}
+    props:
+      - {type: dust, start: 0.5, peak: 60, gone: 8, front: true}
+      - {type: label, text: "DUG 3–4 METRES", x: 70, y: 110, size: 32, fade: 6.0}
+  - line: "According to an army doctor who later stayed with them, Coach Ek let the boys eat first, whatever little there was."
+    plate: cave/ledge
+    day: 9
+    camera: {zoom: [[0, 1.3], [9, 1.5]], cx: 680, cy: 430}
+    crowds:
+      - {count: 5, x0: 560, dx: 46, y0: 447, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [tired], face_split: 1, thin: 0.5}
+    actors:
+      - {x: 795, y: 402, h: 150, role: coach, pose: sit_floor, expr: tired, face: -1, thin: 0.7}
+  - line: "And he teaches them to meditate. Sitting still, breathing slowly, keeping calm in the dark."
+    plate: cave/ledge
+    day: 9
+    dim: [[0, 1.0], [8, 0.7]]
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [neutral], face_split: 0.5, thin: 0.5}
+    actors:
+      - {x: 795, y: 402, h: 150, role: coach, pose: sit_floor, expr: neutral, face: -1, thin: 0.6}
+  - line: "I told everyone to fight, he said later, and not be defeated."
+    plate: cave/ledge
+    day: 9
+    actors:
+      - {x: 640, y: 1100, h: 820, role: coach, expr: determined, face: 1, thin: 0.5, shadow: false}
+    props:
+      - {type: label, text: "\"Fight, and do not be defeated.\"", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 2.0}
+  - line: "Day after day, nobody comes."
+    plate: cave/ledge
+    day: [[0, 2], [4, 9]]
+    dim: 0.45
+    props:
+      - {type: title, text: "NOBODY COMES", y: 280, size: 80, fade: 1.0}
+
+  # ---------------------------------------------------------------- 6. the divers, Days 8-10
+  - line: "Back in the cave, the water finally starts to drop."
+    chapter: "Days 8–10: the divers"
+    plate: cave/mountain
+    dim: 0.35
+    day: 8
+    props:
+      - {type: cave_map, water: [[0, 340], [5, 390]], fade: 0.5}
+  - line: "The divers move forward to a chamber called Chamber Three, and turn it into a base. Air tanks, ropes, lights."
+    plate: cave/chamber3
+    day: 8
+    crowds:
+      - {count: 4, x0: 300, dx: 160, y0: 660, h: 240, role: seal, exprs: [determined], face_mode: random}
+    props:
+      - {type: label, text: "CHAMBER 3 · FORWARD BASE", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 2.0}
+  - line: "But beyond it, the SEAL commander says, everything is flooded and dark."
+    plate: cave/sump
+    day: 8
+    props:
+      - {type: label, text: "\"All flooded and dark.\"", x: 70, y: 110, size: 32, fade: 2.0}
+  - line: "The British divers, Stanton and Volanthen, start laying a guideline: a rope tied through the flooded tunnels, so that every diver after them can feel the way out."
+    plate: cave/underwater
+    day: 9
+    camera: {zoom: [[0, 1.0], [11, 1.25]], cx: 640, cy: 520}
+    props:
+      - {type: bubbles, x: 520, y: 640, n: 22}
+      - {type: label, text: "THE GUIDELINE", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 3.0}
+  - line: "On Monday, the second of July, they push past a junction and on, toward a chamber called Pattaya Beach. It's a high, sandy spot where rescuers have hoped the boys might be sheltering."
+    plate: cave/mountain
+    dim: 0.35
+    day: 10
+    day_sub: "JULY 2, 2018"
+    props:
+      - {type: cave_map, water: 380, progress: [[0, 0.21], [12, 0.8]], fade: 0.4}
+  - line: "They find it underwater."
+    plate: cave/pattaya
+    day: 10
+    camera: {zoom: [[0, 1.0], [3, 1.12]]}
+  - line: "So they keep going. Volanthen keeps laying line until it runs out."
+    plate: cave/underwater
+    day: 10
+    camera: {zoom: [[0, 1.2], [6, 1.5]], cx: 760, cy: 560}
+    props:
+      - {type: bubbles, x: 760, y: 640}
+  - line: "Then he surfaces in a pocket of air. And he smells something."
+    plate: cave/ledge
+    day: 10
+    dim: 0.55
+    actors:
+      - {x: 220, y: [[0, 760], [2.5, 600]], h: 240, role: diver, expr: neutral, face: 1, shadow: false}
+  - line: "Volanthen said later: we thought it was decomposing bodies."
+    plate: cave/ledge
+    day: 10
+    dim: 0.4
+    props:
+      - {type: title, text: "\"We thought it was decomposing bodies.\"", y: 300, size: 40, fade: 1.0}
+
+  # ---------------------------------------------------------------- 7. "How many are you?", Day 10
+  - line: "On a narrow, muddy ledge, about four hundred metres beyond Pattaya Beach, there are thirteen people. All of them alive."
+    chapter: "Day 10: \"How many are you?\""
+    plate: cave/ledge_lit
+    day: 10
+    camera: {zoom: [[0, 1.0], [10, 1.15]], cx: 840, cy: 380}
+    crowds:
+      - {count: 12, x0: 630, dx: 44, y0: 395, h: 122, role: team, pose: sit_floor, exprs: [shock, happy, tired], face_split: 0, jitter: 6, thin: 0.6}
+    actors:
+      - {x: 1200, y: 395, h: 140, role: coach, pose: sit_floor, expr: shock, face: -1, thin: 0.7}
+    props:
+      - {type: label, text: "13 ALIVE", x: 70, y: 110, size: 40, color: [246, 190, 46], fade: 7.0}
+  - line: "The moment is filmed. Two divers, their torches on a group of thin boys on a slope above the water."
+    plate: cave/ledge_lit
+    day: 10
+    crowds:
+      - {count: 8, x0: 720, dx: 54, y0: 395, h: 124, role: team, pose: sit_floor, exprs: [happy, shock], face_split: 0, jitter: 6, thin: 0.6}
+    actors:
+      - {x: 330, y: 640, h: 250, role: diver, expr: happy, face: 1, beam: true, shadow: false}
+      - {x: 470, y: 600, h: 230, role: diver, look: 1, expr: neutral, face: 1, beam: true, shadow: false}
+  - line: "Only one of the boys speaks English. His name is Adul."
+    plate: cave/ledge_lit
+    day: 10
+    actors:
+      - {x: 640, y: 1080, h: 760, role: boar, expr: happy, face: -1, thin: 0.6, shadow: false}
+    props:
+      - {type: label, text: "ADUL", x: 70, y: 110, size: 40, color: [246, 190, 46], fade: 2.0}
+  - line: "How many are you? asks Volanthen."
+    plate: cave/ledge_lit
+    day: 10
+    props:
+      - {type: title, text: "\"How many are you?\"", y: 280, size: 60, fade: 0.4}
+  - line: "Thirteen."
+    plate: cave/ledge_lit
+    day: 10
+    props:
+      - {type: title, text: "\"Thirteen.\"", y: 280, size: 70, color: [246, 190, 46], fade: 0.3}
+  - line: "Thirteen? Brilliant."
+    plate: cave/ledge_lit
+    day: 10
+    props:
+      - {type: title, text: "\"Thirteen? Brilliant.\"", y: 280, size: 70, fade: 0.3}
+  - line: "One of the boys asks to eat. Eat, eat, eat. Tell them we are hungry."
+    plate: cave/ledge_lit
+    day: 10
+    camera: {zoom: [[0, 1.3], [6, 1.45]], cx: 920, cy: 360}
+    crowds:
+      - {count: 8, x0: 720, dx: 54, y0: 395, h: 124, role: team, pose: sit_floor, exprs: [happy, tired], face_split: 0, jitter: 6, thin: 0.6}
+    props:
+      - {type: label, text: "\"Tell them we are hungry.\"", x: 70, y: 110, size: 32, fade: 2.5}
+  - line: "The divers don't have food with them. They're not here to take anyone out. Not today, one of them says. There are two of us. We have to dive. We are coming. Many people are coming."
+    plate: cave/ledge_lit
+    day: 10
+    actors:
+      - {x: 330, y: 640, h: 250, role: diver, expr: neutral, face: 1, beam: true, shadow: false}
+      - {x: 470, y: 600, h: 230, role: diver, look: 1, expr: happy, face: 1, beam: true, shadow: false}
+    crowds:
+      - {count: 8, x0: 720, dx: 54, y0: 395, h: 124, role: team, pose: sit_floor, exprs: [neutral, worried], face_split: 0, jitter: 6, thin: 0.6}
+    props:
+      - {type: label, text: "\"Many people are coming.\"", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 9.0}
+  - line: "You have been here ten days, he tells them. You are very strong."
+    plate: cave/ledge_lit
+    day: 10
+    dim: 0.45
+    props:
+      - {type: title, text: "\"You are very strong.\"", y: 280, size: 64, color: [246, 190, 46], fade: 3.0}
+  - line: "Outside, the governor tells a press conference: they are all safe. But the mission is not completed."
+    plate: cave/press
+    day: 10
+    actors:
+      - {x: 640, y: 690, h: 320, role: official, expr: happy, face: 1}
+    props:
+      - {type: label, text: "\"All safe. The mission is not completed.\"", x: 70, y: 110, size: 30, fade: 2.0}
+  - line: "But the hard part is just starting."
+    plate: cave/mountain
+    dim: 0.35
+    day: 10
+    props:
+      - {type: cave_map, water: 380, progress: 1.0, trail: false, fade: 0.4}
+
+  # ---------------------------------------------------------------- 8. now what?, Days 11-13
+  - line: "The next day, seven Thai Navy SEALs dive in, including a doctor and a nurse. They bring high-energy gels, medicine, and foil blankets."
+    chapter: "Days 11–13: now what?"
+    plate: cave/ledge_lit
+    day: 11
+    crowds:
+      - {count: 8, x0: 720, dx: 54, y0: 395, h: 124, role: team, pose: sit_floor, exprs: [happy, neutral], face_split: 0, jitter: 6, thin: 0.6}
+      - {count: 3, x0: 260, dx: 120, y0: 620, h: 230, role: seal, exprs: [happy, determined], face_split: 1}
+    props:
+      - {type: label, text: "GELS · MEDICINE · FOIL BLANKETS", x: 70, y: 110, size: 30, fade: 5.0}
+  - line: "Four of them stay, living on the ledge with the boys until the end. One of them is the army doctor, Pak Loharachun."
+    plate: cave/ledge_lit
+    day: 11
+    actors:
+      - {x: 520, y: 640, h: 250, role: seal, expr: determined, face: 1, shadow: false}
+    props:
+      - {type: label, text: "4 STAY WITH THEM", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 1.0}
+      - {type: label, text: "DR. PAK LOHARACHUN", x: 70, y: 175, size: 30, fade: 5.0}
+  - line: "The boys record a video message. Each one, wrapped in a foil blanket, says hello with his palms pressed together."
+    plate: cave/ledge_lit
+    day: 11
+    camera: {zoom: [[0, 1.0], [10, 1.2]], cx: 900, cy: 360}
+    crowds:
+      - {count: 12, x0: 630, dx: 44, y0: 395, h: 122, role: team, pose: sit_floor, exprs: [happy], face_split: 0, jitter: 6, thin: 0.6}
+  - line: "Now the rescuers have a problem."
+    plate: cave/mountain
+    dim: 0.35
+    day: 11
+    props:
+      - {type: cave_map, water: 380, fade: 0.3}
+  - line: "Getting to the boys takes expert cave divers hours, through flooded passages in near-zero visibility."
+    plate: cave/mountain
+    dim: 0.35
+    day: 11
+    props:
+      - {type: cave_map, water: 380, progress: [[0, 0], [7, 1.0]], fade: 0}
+      - {type: label, text: "HOURS, FOR EXPERTS", x: 70, y: 620, size: 30, color: [246, 190, 46], fade: 2.0}
+  - line: "Most of these boys cannot swim."
+    plate: cave/flooding
+    day: 11
+    props:
+      - {type: title, text: "MOST CANNOT SWIM", y: 120, size: 70, color: [246, 190, 46], fade: 0.4}
+  - line: "So there are three choices."
+    plate: cave/camp_night
+    dim: 0.35
+    day: 11
+    props:
+      - {type: title, text: "3 CHOICES", y: 260, size: 100, fade: 0.4}
+  - line: "One: teach them to dive, then bring them out underwater."
+    plate: cave/gear
+    day: 11
+    props:
+      - {type: label, text: "1 · DIVE OUT", x: 70, y: 110, size: 40, color: [246, 190, 46], fade: 0.5}
+  - line: "Two: find another way in, by drilling down through the mountain. But they have no idea where to drill. They dig more than a hundred holes."
+    plate: cave/drill
+    day: 12
+    sfx: [{type: drill, at: 0.5, dur: 5, gain: 0.3}]
+    props:
+      - {type: label, text: "2 · DRILL DOWN", x: 70, y: 110, size: 40, color: [246, 190, 46], fade: 0.5}
+      - {type: label, text: "100+ HOLES", x: 70, y: 190, size: 32, fade: 7.0}
+  - line: "Three: wait. Keep them supplied with food on the ledge until the rainy season ends and the water drains away."
+    plate: cave/ledge_lit
+    day: 12
+    crowds:
+      - {count: 8, x0: 720, dx: 54, y0: 395, h: 124, role: team, pose: sit_floor, exprs: [neutral], face_split: 0, jitter: 6, thin: 0.5}
+    props:
+      - {type: label, text: "3 · WAIT", x: 70, y: 110, size: 40, color: [246, 190, 46], fade: 0.5}
+  - line: "That might take four months."
+    plate: cave/ledge_lit
+    day: 12
+    dim: 0.4
+    props:
+      - {type: title, text: "UP TO 4 MONTHS", y: 260, size: 90, color: [246, 190, 46], fade: 0.4}
+  - line: "At first, waiting looks possible. The governor says: we will not rush."
+    plate: cave/press
+    day: 12
+    actors:
+      - {x: 640, y: 690, h: 320, role: official, expr: neutral, face: 1}
+    props:
+      - {type: label, text: "\"We will not rush.\"", x: 70, y: 110, size: 32, fade: 2.5}
+  - line: "Meanwhile, the pumps keep pulling water out of the cave, millions of litres every hour. And by Thursday, rescuers can walk through the first stretch of the cave."
+    plate: cave/pumps
+    day: [[0, 12], [10, 13]]
+    camera: {zoom: [[0, 1.0], [10, 1.15]], cx: 400}
+    props:
+      - {type: label, text: "~1.6 MILLION LITRES AN HOUR", x: 70, y: 110, size: 30, color: [246, 190, 46], fade: 2.5}
+  - line: "But the forecast for Sunday is heavy rain."
+    plate: cave/storm
+    day: 13
+    sfx: [{type: wind, at: 0, dur: 4, gain: 0.3}]
+    props:
+      - {type: rain, n: 200, slant: 0.15, alpha: 120, front: true}
+      - {type: label, text: "SUNDAY: HEAVY RAIN", x: 70, y: 110, size: 34, color: [214, 64, 52], fade: 1.5}
+
+  # ---------------------------------------------------------------- 9. Saman, Day 14
+  - line: "Every bit of air, food and light on that ledge has to be carried in, through the water."
+    chapter: "Day 14: Saman"
+    plate: cave/chamber3
+    day: 13
+    camera: {zoom: [[0, 1.0], [8, 1.2]], cx: 640, cy: 520}
+  - line: "So divers ferry air tanks along the route, leaving them in place for the dives to come."
+    plate: cave/mountain
+    dim: 0.35
+    day: 13
+    props:
+      - {type: cave_map, water: 380, progress: [[0, 0.21], [7, 0.75]], fade: 0.3}
+  - line: "One of them is Saman Kunan. He served in the Navy SEALs years before and had left the force, but he came back to help as a volunteer."
+    plate: cave/chamber3
+    day: 13
+    actors:
+      - {x: 640, y: 690, h: 320, role: seal, look: 1, expr: determined, face: 1}
+    props:
+      - {type: label, text: "SAMAN KUNAN · FORMER NAVY SEAL", x: 70, y: 110, size: 30, color: [246, 190, 46], fade: 1.5}
+      - {type: label, text: "VOLUNTEER", x: 70, y: 175, size: 30, fade: 7.5}
+  - line: "On Thursday night, the fifth of July, Saman dives into the cave carrying air tanks. He delivers them."
+    plate: cave/sump
+    day: 13
+    day_sub: "JULY 5, 2018"
+    actors:
+      - {x: [[0, 300], [6, 620]], y: [[0, 660], [6, 720]], h: 260, role: seal, look: 1, clip: walk, expr: determined, face: 1, show: [[0, true], [6, false]]}
+  - line: "On the way back, he loses consciousness. His dive partner tries to revive him, and can't."
+    plate: cave/underwater
+    day: 13
+    dim: [[0, 1.0], [7, 0.4]]
+  - line: "Saman Kunan is pronounced dead at about one in the morning. He was thirty-seven."
+    plate: cave/memorial
+    day: 14
+    dim: 0.5
+    props:
+      - {type: title, text: "SAMAN KUNAN", y: 240, size: 90, fade: 0.8}
+      - {type: title, text: "1980 – 2018", y: 360, size: 40, color: [246, 190, 46], fade: 2.0}
+  - line: "A deputy governor says simply: his job was to deliver oxygen. He did not have enough on his way back."
+    plate: cave/memorial
+    day: 14
+    props:
+      - {type: label, text: "\"He did not have enough on his way back.\"", x: 70, y: 110, size: 30, fade: 3.0}
+  - line: "If a fit, experienced Navy diver could die on that route, what would happen to a boy who had never dived before? The mother of one of the trapped boys asks that question, through a family friend."
+    plate: cave/vigil
+    day: 14
+    actors:
+      - {x: 560, y: 690, h: 290, role: family, look: 3, pose: sit_floor, expr: scared, face: 1}
+    props:
+      - {type: label, text: "\"How about a boy who has never dived before?\"", x: 70, y: 110, size: 28, fade: 8.0}
+  - line: "The SEAL commander answers for his team. We will not panic. We will not stop our mission. We will not let the sacrifice of our friend go to waste."
+    plate: cave/camp_night
+    day: 14
+    crowds:
+      - {count: 7, x0: 280, dx: 115, y0: 660, h: 220, role: seal, exprs: [determined], face_split: 1}
+    props:
+      - {type: label, text: "\"We will not stop our mission.\"", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 4.0}
+
+  # ---------------------------------------------------------------- 10. running out, Days 14-15
+  - line: "That same Friday, there's more bad news."
+    chapter: "Days 14–15: running out"
+    plate: cave/ledge
+    day: 14
+    dim: 0.6
+  - line: "In the chamber where the boys are, the oxygen in the air has fallen to fifteen percent. Normal air is twenty-one."
+    plate: cave/ledge
+    day: 14
+    dim: 0.45
+    props:
+      - {type: title, text: "OXYGEN: 15%", y: 220, size: 100, color: [214, 64, 52], fade: 0.6}
+      - {type: title, text: "normal air: 21%", y: 360, size: 44, fade: 5.0}
+  - line: "With so many rescuers working inside the mountain, the air is being used up."
+    plate: cave/chamber3
+    day: 14
+    crowds:
+      - {count: 8, x0: 200, dx: 120, y0: 660, h: 220, role: seal, exprs: [tired, determined], face_mode: random, jitter: 10}
+  - line: "The SEAL commander says: at first, we thought the children could stay for a long time. But now things have changed. We have a limited time."
+    plate: cave/camp_night
+    day: 14
+    props:
+      - {type: label, text: "\"We have a limited time.\"", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 7.0}
+  - line: "Waiting four months is off the table. And the rain is coming."
+    plate: cave/storm
+    day: 14
+    props:
+      - {type: rain, n: 160, slant: 0.15, alpha: 110, front: true}
+  - line: "Then the boys send something out. Letters, written in a diver's notebook and carried back through the water."
+    plate: cave/ledge_lit
+    day: 15
+    dim: 0.4
+    props:
+      - {type: note_paper, lines: ["Don't worry,", "we are all strong"], y: 160}
+  - line: "Don't worry, we are all strong, one boy writes. Teacher, don't give us lots of homework!"
+    plate: cave/ledge_lit
+    day: 15
+    dim: 0.4
+    props:
+      - {type: note_paper, lines: ["Teacher, don't give us", "lots of homework!"], y: 160}
+  - line: "Another asks his parents to take him out for Thai barbecue when he gets home."
+    plate: cave/vigil
+    day: 15
+    crowds:
+      - {count: 3, x0: 460, dx: 140, y0: 650, h: 230, role: family, exprs: [happy, worried], face_split: 0}
+  - line: "And Coach Ek writes to the parents. He promises to look after the boys as best he can. And he apologises."
+    plate: cave/ledge_lit
+    day: 15
+    dim: 0.4
+    props:
+      - {type: note_paper, lines: ["I promise I will take care", "of the kids. I apologise."], y: 160}
+  - line: "The parents write back: we are not angry at you."
+    plate: cave/vigil
+    day: 15
+    props:
+      - {type: title, text: "\"We are not angry at you.\"", y: 120, size: 54, color: [246, 190, 46], fade: 0.6}
+
+  # ---------------------------------------------------------------- 11. the plan, Day 15
+  - line: "The divers have looked at every option, and only one is left."
+    chapter: "Day 15: the plan"
+    plate: cave/chamber3
+    day: 15
+    crowds:
+      - {count: 4, x0: 360, dx: 160, y0: 665, h: 250, role: diver, exprs: [worried, determined], face_mode: random}
+  - line: "The boys cannot learn to cave dive in a few days. If one panics in the dark, underwater, in a tunnel too narrow to turn around in, he could drown, and take a rescuer with him."
+    plate: cave/underwater
+    day: 15
+    camera: {zoom: [[0, 1.0], [12, 1.3]], cy: 520}
+    dim: [[0, 1.0], [12, 0.6]]
+    props:
+      - {type: bubbles, x: 640, y: 640, n: 26}
+  - line: "So they won't be awake for the dive."
+    plate: cave/gear
+    day: 15
+    dim: 0.45
+    props:
+      - {type: title, text: "ASLEEP FOR THE DIVE", y: 260, size: 80, color: [246, 190, 46], fade: 0.5}
+  - line: "Two Australians are flown in: Richard Harris, an anaesthetist, and his diving partner, Craig Challen, a vet. Both are expert cave divers."
+    plate: cave/helicopter
+    day: 15
+    crowds:
+      - {count: 2, x0: 540, dx: 180, y0: 665, h: 270, role: diver, exprs: [determined], face_split: 1}
+    props:
+      - {type: label, text: "DR. RICHARD HARRIS · ANAESTHETIST", x: 70, y: 110, size: 30, color: [246, 190, 46], fade: 2.0}
+      - {type: label, text: "DR. CRAIG CHALLEN · VET", x: 70, y: 175, size: 30, fade: 6.0}
+  - line: "The plan is this: each boy will be given general anaesthesia, inside the cave."
+    plate: cave/gear
+    day: 15
+    camera: {zoom: [[0, 1.0], [6, 1.2]]}
+    props:
+      - {type: label, text: "GENERAL ANAESTHESIA", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 3.0}
+  - line: "He'll wear a full-face mask fed from an oxygen tank. His arms and legs are bound so he can't struggle. And a diver carries him through the water, face down, just beneath him, one boy at a time."
+    plate: cave/gear
+    day: 15
+    camera: {zoom: [[0, 1.2], [14, 1.45]], cx: 560, cy: 380}
+    props:
+      - {type: label, text: "FULL-FACE MASK", x: 70, y: 110, size: 30, fade: 0.5}
+      - {type: label, text: "ARMS AND LEGS BOUND", x: 70, y: 175, size: 30, fade: 0.5, show: [[0, false], [4.0, true]]}
+      - {type: label, text: "ONE DIVER, ONE BOY", x: 70, y: 240, size: 30, color: [246, 190, 46], fade: 0.5, show: [[0, false], [8.0, true]]}
+  - line: "Along the route, the divers will top up his anaesthetic."
+    plate: cave/mountain
+    dim: 0.35
+    day: 15
+    props:
+      - {type: cave_map, water: 380, progress: [[0, 1.0], [5, 0.6]], dot_color: [120, 220, 120], fade: 0.3}
+  - line: "If the mask slips and water gets in, a diver said later, that was the one thing that would kill them."
+    plate: cave/underwater
+    day: 15
+    dim: 0.5
+    props:
+      - {type: title, text: "\"the one thing that would kill them\"", y: 290, size: 46, fade: 3.0}
+  - line: "Harris himself had doubts. He said later that he expected the first two kids to drown."
+    plate: cave/chamber3
+    day: 15
+    actors:
+      - {x: 640, y: 1100, h: 820, role: diver, expr: worried, face: -1, shadow: false}
+    props:
+      - {type: label, text: "\"I expected the first two kids to drown.\"", x: 70, y: 110, size: 30, color: [246, 190, 46], fade: 2.5}
+  - line: "But there's no time left for anything better. The families agree to the plan."
+    plate: cave/vigil
+    day: 15
+    crowds:
+      - {count: 5, x0: 360, dx: 120, y0: 650, h: 210, role: family, exprs: [worried, determined], face_split: 0}
+
+  # ---------------------------------------------------------------- 12. D-Day, Day 16
+  - line: "Sunday, the eighth of July. The water is the lowest it has been in ten days, and the rain is holding off."
+    chapter: "Day 16: D-Day"
+    plate: cave/exit_night
+    day: 16
+    day_sub: "JULY 8, 2018"
+    camera: {zoom: [[0, 1.0], [9, 1.1]]}
+  - line: "Today is D-Day, says the governor. There is no other day that we are more ready than today."
+    plate: cave/press
+    day: 16
+    actors:
+      - {x: 640, y: 690, h: 320, role: official, expr: determined, face: 1}
+    props:
+      - {type: label, text: "\"Today is D-Day.\"", x: 70, y: 110, size: 40, color: [246, 190, 46], fade: 0.8}
+  - line: "At ten in the morning, eighteen divers go in. Thirteen from abroad, five Thai Navy SEALs."
+    plate: cave/entrance
+    day: 16
+    crowds:
+      - {count: 13, x0: 80, dx: 52, y0: 665, h: 170, role: diver, exprs: [determined], face_split: 1}
+      - {count: 5, x0: 780, dx: 55, y0: 668, h: 170, role: seal, exprs: [determined], face_split: 1}
+    props:
+      - {type: label, text: "18 DIVERS · 13 + 5", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 3.0}
+  - line: "Each boy will be brought out by a lead diver. Stanton, Volanthen, Jason Mallinson, Chris Jewell, Harris and Challen."
+    plate: cave/chamber3
+    day: 16
+    crowds:
+      - {count: 6, x0: 230, dx: 165, y0: 665, h: 240, role: diver, exprs: [determined], face_mode: random}
+    props:
+      - {type: label, text: "STANTON · VOLANTHEN · MALLINSON", x: 70, y: 110, size: 30, fade: 2.0}
+      - {type: label, text: "JEWELL · HARRIS · CHALLEN", x: 70, y: 175, size: 30, fade: 5.0}
+  - line: "And along the route, a chain of more than a hundred rescuers, standing for hours on wet rock, ready to carry the boys over the dry stretches."
+    plate: cave/slope
+    day: 16
+    camera: {zoom: [[0, 1.2], [12, 1.0]]}
+    crowds:
+      - {count: 14, x0: 120, dx: 82, y0: 650, h: 170, role: rescuer, exprs: [determined, tired], face_mode: random, jitter: 16, lamp: true}
+    props:
+      - {type: label, text: "100+ ALONG THE ROUTE", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 3.0}
+  - line: "The order is set by the boys themselves. According to Coach Ek, the ones who live furthest away go first, so they can get home and tell everyone the team is okay."
+    plate: cave/ledge_lit
+    day: 16
+    crowds:
+      - {count: 12, x0: 630, dx: 44, y0: 395, h: 122, role: team, pose: sit_floor, exprs: [determined, worried], face_split: 0, jitter: 6, thin: 0.6}
+    actors:
+      - {x: 1200, y: 395, h: 140, role: coach, pose: sit_floor, expr: determined, face: -1, thin: 0.7}
+    props:
+      - {type: label, text: "FURTHEST FROM HOME GO FIRST", x: 70, y: 110, size: 30, fade: 4.0}
+  - line: "In the chamber, Harris gives the first boy his anaesthesia."
+    plate: cave/ledge_lit
+    day: 16
+    dim: [[0, 1.0], [5, 0.5]]
+  - line: "Then the first diver takes him into the water."
+    plate: cave/sump
+    day: 16
+    actors:
+      - {x: [[0, 320], [5, 640]], y: [[0, 660], [5, 740]], h: 260, role: diver, clip: walk, expr: determined, face: 1, beam: true}
+  - line: "The dive runs through flooded tunnels, sometimes only a few metres deep, with zero visibility."
+    plate: cave/mountain
+    dim: 0.35
+    day: 16
+    props:
+      - {type: cave_map, water: 380, progress: [[0, 1.0], [7, 0.45]], fade: 0.3}
+  - line: "Between the dives, the boy is carried on a red stretcher, over the rocks, by the waiting teams."
+    plate: cave/stretcher
+    day: 16
+    crowds:
+      - {count: 4, x0: 330, dx: 190, y0: 680, h: 230, role: rescuer, exprs: [determined], face_split: 0.5, lamp: true}
+  - line: "At about twenty to six in the evening, the first boy comes out of the cave. Alive."
+    plate: cave/exit_night
+    day: 16
+    camera: {zoom: [[0, 1.0], [8, 1.2]]}
+    crowds:
+      - {count: 6, x0: 250, dx: 150, y0: 670, h: 220, role: rescuer, exprs: [happy], face_split: 0.5}
+    props:
+      - {type: label, text: "~5:40 PM · BOY 1 OUT", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 3.0}
+  - line: "By the end of the day, there are four."
+    plate: cave/ambulances
+    day: 16
+    props:
+      - {type: title, text: "4 OUT", y: 120, size: 110, color: [246, 190, 46], fade: 0.4}
+  - line: "The divers have to stop. Their air tanks need refilling."
+    plate: cave/chamber3
+    day: 16
+    crowds:
+      - {count: 5, x0: 300, dx: 150, y0: 665, h: 230, role: diver, pose: sit_floor, exprs: [tired], face_mode: random}
+
+  # ---------------------------------------------------------------- 13. the second day, Day 17
+  - line: "Monday. The same plan, the same divers."
+    chapter: "Day 17: four more"
+    plate: cave/entrance
+    day: 17
+    crowds:
+      - {count: 6, x0: 300, dx: 90, y0: 665, h: 200, role: diver, exprs: [determined], face_split: 1}
+  - line: "Four more boys come out."
+    plate: cave/ambulances
+    day: 17
+    props:
+      - {type: title, text: "8 OUT", y: 120, size: 110, color: [246, 190, 46], fade: 0.4}
+  - line: "The second day takes about nine hours, two fewer than the first."
+    plate: cave/exit_night
+    day: 17
+    props:
+      - {type: label, text: "DAY 1: ~11 HOURS", x: 70, y: 110, size: 32, fade: 0.5}
+      - {type: label, text: "DAY 2: ~9 HOURS", x: 70, y: 175, size: 32, color: [246, 190, 46], fade: 0.5, show: [[0, false], [2.5, true]]}
+  - line: "In hospital, one of the boys has a very slow heartbeat, but he responds to treatment."
+    plate: cave/hospital
+    day: 17
+  - line: "Eight are out. Five people are still on the ledge: four boys, and their coach."
+    plate: cave/ledge_lit
+    day: 17
+    crowds:
+      - {count: 4, x0: 820, dx: 64, y0: 395, h: 110, role: team, pose: sit_floor, exprs: [worried, determined], face_split: 0, thin: 0.6}
+    actors:
+      - {x: 1160, y: 395, h: 140, role: coach, pose: sit_floor, expr: determined, face: -1, thin: 0.7}
+      - {x: 640, y: 400, h: 140, role: seal, pose: sit_floor, expr: neutral, face: 1}
+    props:
+      - {type: label, text: "4 BOYS + COACH LEFT", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 3.0}
+
+  # ---------------------------------------------------------------- 14. the last day, Day 18
+  - line: "Tuesday, the tenth of July. Ten in the morning. The divers go in for the last time."
+    chapter: "Day 18: the last day"
+    plate: cave/entrance
+    day: 18
+    day_sub: "JULY 10, 2018"
+    crowds:
+      - {count: 6, x0: 300, dx: 90, y0: 665, h: 200, role: diver, exprs: [determined], face_split: 1}
+  - line: "On the last run, one boy's mask doesn't fit properly. Mallinson has to make a decision in the dark: he brings him out in a different mask, one that seals less securely. It works."
+    plate: cave/gear
+    day: 18
+    camera: {zoom: [[0, 1.0], [13, 1.35]], cx: 500, cy: 380}
+    props:
+      - {type: label, text: "THE MASK DOESN'T FIT", x: 70, y: 110, size: 32, color: [214, 64, 52], fade: 1.0}
+      - {type: label, text: "IT WORKS", x: 70, y: 175, size: 32, color: [246, 190, 46], fade: 0.5, show: [[0, false], [11.0, true]]}
+  - line: "Chris Jewell loses his grip on the guideline and spends four minutes adrift underwater, with a boy in his arms, before he finds it again."
+    plate: cave/underwater
+    day: 18
+    camera: {shake: [[0, 3], [9, 0]], zoom: [[0, 1.0], [11, 1.25]]}
+    props:
+      - {type: bubbles, x: 640, y: 640, n: 26}
+      - {type: label, text: "4 MINUTES ADRIFT", x: 70, y: 110, size: 34, color: [214, 64, 52], fade: 3.0}
+  - line: "They come out one by one. Nine. Ten. Eleven. Twelve."
+    plate: cave/exit_night
+    day: 18
+    props:
+      - {type: title, text: "9", y: 160, size: 150, color: [246, 190, 46], fade: 0.2, show: [[0, false], [2.4, true], [3.3, false]]}
+      - {type: title, text: "10", y: 160, size: 150, color: [246, 190, 46], fade: 0.2, show: [[0, false], [3.3, true], [4.2, false]]}
+      - {type: title, text: "11", y: 160, size: 150, color: [246, 190, 46], fade: 0.2, show: [[0, false], [4.2, true], [5.1, false]]}
+      - {type: title, text: "12", y: 160, size: 150, color: [246, 190, 46], fade: 0.2, show: [[0, false], [5.1, true]]}
+  - line: "The last of the thirteen to come out is Coach Ek."
+    plate: cave/exit_night
+    day: 18
+    actors:
+      - {x: 640, y: 680, h: 300, role: coach, expr: tired, face: 1, thin: 0.7}
+    props:
+      - {type: label, text: "13 OF 13", x: 70, y: 110, size: 40, color: [246, 190, 46], fade: 2.0}
+  - line: "On their Facebook page, the Thai Navy SEALs post: all thirteen Wild Boars are now out of the cave. We are not sure if this is a miracle, a science, or what."
+    plate: cave/exit_night
+    day: 18
+    dim: 0.4
+    props:
+      - {type: title, text: "\"A miracle, a science, or what.\"", y: 280, size: 54, color: [246, 190, 46], fade: 6.0}
+  - line: "But four people are still inside: the army doctor and three SEALs, the ones who stayed on the ledge for a week."
+    plate: cave/ledge_lit
+    day: 18
+    crowds:
+      - {count: 4, x0: 760, dx: 100, y0: 400, h: 140, role: seal, exprs: [tired, determined], face_split: 0}
+  - line: "That night, they come out too. Hooyah."
+    plate: cave/exit_night
+    day: 18
+    crowds:
+      - {count: 4, x0: 400, dx: 150, y0: 680, h: 260, role: seal, clip: jump, exprs: [happy], face_mode: random}
+    props:
+      - {type: title, text: "HOOYAH", y: 110, size: 110, color: [246, 190, 46], fade: 0.5}
+
+  # ---------------------------------------------------------------- 15. the pump
+  - line: "Not long after, the main pump in the cave stops working."
+    chapter: "Day 18: the pump"
+    plate: cave/pumps
+    day: 18
+    dim: [[0, 1.0], [4, 0.6]]
+  - line: "The water rises fast."
+    plate: cave/surge
+    day: 18
+    camera: {shake: [[0, 10], [3, 6]]}
+    sfx: [{type: rumble, at: 0, dur: 3, gain: 0.5}]
+  - line: "Rescuers still more than a kilometre inside the cave hear shouting, and see a rush of head torches running toward them."
+    plate: cave/surge
+    day: 18
+    camera: {zoom: [[0, 1.4], [8, 1.0]], cy: 330, shake: [[0, 4], [8, 4]]}
+  - line: "There were a hundred guys running down the hill, one diver said, and the water was coming."
+    plate: cave/slope
+    day: 18
+    actors:
+      - {x: [[0, 1150], [7, -60]], y: 645, h: 190, role: rescuer, look: 1, clip: walk, clip_speed: 1.8, clip_offset: 0.6, expr: shock, face: -1}
+      - {x: [[0, 1300], [7, 80]], y: 650, h: 200, role: rescuer, clip: walk, clip_speed: 1.8, expr: scared, face: -1}
+      - {x: [[0, 1450], [7, 230]], y: 655, h: 200, role: diver, clip: walk, clip_speed: 1.8, clip_offset: 0.3, expr: scared, face: -1}
+    props:
+      - {type: water_rise, level: [[0, 720], [7, 620]], front: true}
+  - line: "Everyone gets out."
+    plate: cave/exit_night
+    day: 18
+    props:
+      - {type: title, text: "EVERYONE GETS OUT", y: 120, size: 70, color: [246, 190, 46], fade: 0.4}
+
+  # ---------------------------------------------------------------- 16. after
+  - line: "All thirteen are taken to hospital in the city of Chiang Rai."
+    chapter: "After"
+    plate: cave/helicopter
+    props:
+      - {type: label, text: "TO CHIANG RAI", x: 70, y: 110, size: 34, color: [246, 190, 46], fade: 2.0}
+  - line: "On average, each one has lost two kilograms. A few have mild lung infections."
+    plate: cave/hospital
+    props:
+      - {type: label, text: "−2 KG EACH, ON AVERAGE", x: 70, y: 110, size: 32, fade: 2.0}
+  - line: "At first their parents can only see them through a glass window, and talk to them on a phone."
+    plate: cave/hospital
+    crowds:
+      - {count: 4, x0: 300, dx: 200, y0: 700, h: 260, role: family, exprs: [happy, worried], face_split: 1}
+  - line: "Their first treat, the thing they asked for: bread with chocolate spread."
+    plate: cave/hospital
+    dim: 0.45
+    props:
+      - {type: title, text: "BREAD WITH CHOCOLATE SPREAD", y: 260, size: 56, color: [246, 190, 46], fade: 3.0}
+  - line: "None of them remember the journey out."
+    plate: cave/hospital
+    dim: 0.5
+  - line: "For Richard Harris, there is terrible news. His father has died, soon after the rescue ends."
+    plate: cave/memorial
+    dim: 0.55
+    actors:
+      - {x: 640, y: 690, h: 300, role: doctor, expr: worried, face: 1}
+  - line: "Eight days later, the boys leave hospital and meet the press. Adul tells the story of the moment the divers found them. I was surprised they were not Thai, he says. I didn't know what to say, so I said hello."
+    plate: cave/press
+    crowds:
+      - {count: 12, x0: 170, dx: 80, y0: 690, h: 190, role: team, exprs: [happy, neutral], face_split: 0.5}
+    actors:
+      - {x: 1140, y: 690, h: 250, role: coach, expr: happy, face: -1}
+    props:
+      - {type: label, text: "\"I didn't know what to say, so I said hello.\"", x: 70, y: 110, size: 28, color: [246, 190, 46], fade: 7.0}
+  - line: "And they learn that Saman Kunan died helping them. They felt like they were the reason he had to die, Coach Ek says."
+    plate: cave/memorial
+    props:
+      - {type: label, text: "\"They felt like they were the reason he had to die.\"", x: 70, y: 110, size: 26, fade: 4.0}
+  - line: "Soon after, eleven of the boys spend a few days as Buddhist novices, and Coach Ek as a monk, in honour of Saman."
+    plate: cave/temple
+    camera: {zoom: [[0, 1.0], [9, 1.12]]}
+    props:
+      - {type: label, text: "IN HONOUR OF SAMAN", x: 70, y: 110, size: 32, color: [246, 190, 46], fade: 6.0}
+  - line: "Something else happens that most people never heard about. Coach Ek and three of the boys had no citizenship. They were stateless. In August, they're granted Thai citizenship."
+    plate: cave/field
+    crowds:
+      - {count: 3, x0: 500, dx: 110, y0: 660, h: 190, role: team, exprs: [happy], face_split: 0}
+    actors:
+      - {x: 380, y: 665, h: 260, role: coach, expr: happy, face: 1}
+    props:
+      - {type: label, text: "STATELESS", x: 70, y: 110, size: 36, fade: 4.0}
+      - {type: label, text: "THAI CITIZENS · AUG 2018", x: 70, y: 180, size: 32, color: [246, 190, 46], fade: 0.5, show: [[0, false], [9.0, true]]}
+  - line: "Britain and Australia give the divers some of their highest awards for bravery."
+    plate: cave/exit_night
+    crowds:
+      - {count: 6, x0: 250, dx: 160, y0: 680, h: 240, role: diver, exprs: [happy, neutral], face_mode: random, lamp: false}
+  - line: "And the rescue claims one more life. Beirut Pakbara, a Navy SEAL who worked on the rescue, gets a blood infection during the operation. He fights it for seventeen months, and dies in December twenty nineteen."
+    plate: cave/memorial
+    dim: 0.55
+    props:
+      - {type: title, text: "BEIRUT PAKBARA", y: 240, size: 80, fade: 3.0}
+      - {type: title, text: "DIED DECEMBER 2019", y: 350, size: 38, color: [246, 190, 46], fade: 9.0}
+
+  # ---------------------------------------------------------------- 17. close
+  - line: "The governor said around ten thousand people helped, in one way or another."
+    chapter: "What it comes down to"
+    plate: cave/camp_night
+    dim: 0.4
+    props:
+      - {type: title, text: "~10,000 PEOPLE", y: 260, size: 100, color: [246, 190, 46], fade: 0.6}
+  - line: "Cave divers and soldiers from around the world. Engineers, police, volunteers. And a coach who kept twelve boys calm in the dark for ten days."
+    plate: cave/ledge
+    camera: {zoom: [[0, 1.0], [10, 1.15]], cy: 420}
+    crowds:
+      - {count: 12, x0: 285, dx: 42, y0: 506, slope: -0.21, h: 112, role: team, pose: sit_floor, exprs: [neutral], face_split: 0.5}
+    actors:
+      - {x: 795, y: 402, h: 150, role: coach, pose: sit_floor, expr: determined, face: -1}
+  - line: "Two men did not come home."
+    plate: cave/memorial
+    dim: 0.45
+    props:
+      - {type: title, text: "SAMAN KUNAN · BEIRUT PAKBARA", y: 280, size: 50, fade: 1.0}
+  - line: "On day eighteen, all thirteen of the Wild Boars walked back into the sun."
+    plate: cave/field
+    crowds:
+      - {count: 12, x0: 160, dx: 72, y0: 650, h: 175, role: team, exprs: [happy], face_mode: random, jitter: 16}
+    actors:
+      - {x: 1100, y: 655, h: 250, role: coach, expr: happy, face: -1}
+  - line: "That was day eighteen. Next time, a different clock."
+    plate: cave/exit_night
+    dim: 0.3
+    props:
+      - {type: title, text: "DAY 18", y: 240, size: 120}
+  - hold: 4
+    plate: cave/mountain
+    dim: 0.22
+    props:
+      - {type: title, text: "DAY COUNT FILES", y: 230, size: 90}
+      - {type: title, text: "Real survival stories, told one day at a time.", y: 360, size: 34, color: [246, 190, 46]}
+      - {type: title, text: "@DayCountFiles", y: 440, size: 54}

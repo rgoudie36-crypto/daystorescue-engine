@@ -113,6 +113,35 @@ def ep03() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
+def ep04() -> Image.Image:
+    """NO WAY OUT: the flooded passage, one boy in the Wild Boars' red kit, lit by a diver's torch."""
+    Boil.set_time(0.0)
+    size = (W * K, H * K)
+    bg = scenery.plate_image("cave/flooding", size).convert("RGB")
+    bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(1.05)).enhance(1.15)
+    img = bg.convert("RGBA")
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = draw(shade)
+    sd.rectangle([0, 0, 660, H], fill=(4, 8, 16, 130))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(70 * K)))
+    cast = Image.new("RGBA", size, (0, 0, 0, 0))
+    figure_clip(draw(cast), 1010, 1400, 1120, "walk", 0, face=-1, expr="worried", lamp=False, angles=STAND_ANGLES,
+                thin=0.5, **role_style("boar"))
+    img.alpha_composite(cast)
+    # floodwater rising over the bottom of the frame, in front of the boy
+    scenery.water_rise(img, draw(img), 0.7, level=660, alpha=200)
+    d = draw(img)
+    f = font("display", 110, 700)
+    tw = d.textlength("18 DAYS", font=f)
+    d.rounded_rectangle([40, 40, 40 + tw + 90, 190], 22, fill=INK, outline=LINE, width=8)
+    d.rectangle([46, 46, 74, 184], fill=RED)
+    d.text((100, 46), "18 DAYS", font=f, fill=DARK)
+    f2 = font("display", 150, 700)
+    d.text((40, 210), "NO WAY", font=f2, fill=(250, 196, 46), stroke_width=12, stroke_fill=LINE)
+    d.text((40, 370), "OUT", font=f2, fill=(250, 196, 46), stroke_width=12, stroke_fill=LINE)
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
 def save(thumb: Image.Image, name: str) -> None:
     out = ROOT / "episodes" / f"{name}-thumbnail.jpg"
     thumb.save(out, quality=92)
@@ -128,9 +157,9 @@ def save(thumb: Image.Image, name: str) -> None:
 
 
 def main() -> None:
-    which = sys.argv[1:] or ["ep01", "ep02", "ep03"]
+    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04"]
     for name in which:
-        save({"ep01": ep01, "ep02": ep02, "ep03": ep03}[name](), name)
+        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04}[name](), name)
 
 
 if __name__ == "__main__":

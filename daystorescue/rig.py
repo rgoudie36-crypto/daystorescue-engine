@@ -276,6 +276,12 @@ ROLES = {  # outfit presets: who a figure is should be readable at a glance
     "girl2": {"suit": (110, 170, 200), "helmet": False, "hair": (30, 24, 22), "scarf": (240, 240, 230), "long_hair": True},
     "boy": {"suit": (240, 190, 70), "helmet": False, "hair": (30, 24, 22), "scarf": (90, 160, 90)},
     "baby": {"suit": (250, 236, 210), "helmet": False, "hair": (40, 32, 28), "scarf": (250, 236, 210)},
+    # ep4, the Thai cave: a youth football team, their coach, cave divers and Navy SEALs
+    "boar": {"suit": (204, 58, 50), "helmet": False, "hair": (26, 22, 20), "scarf": (250, 250, 246), "stripe_on": False},
+    "coach": {"suit": (62, 84, 118), "helmet": False, "hair": (24, 20, 18), "scarf": (204, 58, 50), "stripe_on": False},
+    "diver": {"suit": (38, 42, 50), "helmet_color": (246, 200, 40), "scarf": (38, 42, 50), "stripe_on": False},
+    "seal": {"suit": (34, 44, 66), "helmet_color": (40, 44, 50), "scarf": (34, 44, 66), "stripe_on": False},
+    "official": {"suit": (178, 152, 102), "helmet": False, "hair": (30, 26, 24), "scarf": (120, 96, 60), "stripe_on": False},
 }
 FAMILY_COATS = [(120, 60, 90), (60, 110, 120), (150, 110, 60), (90, 90, 130), (130, 70, 50)]
 FAMILY_HAIR = [(40, 30, 26), (70, 50, 36), (30, 26, 24), (110, 80, 50), (60, 60, 60)]
@@ -284,6 +290,10 @@ FAMILY_HAIR = [(40, 30, 26), (70, 50, 36), (30, 26, 24), (110, 80, 50), (60, 60,
 def role_style(role: str | None, i: int = 0) -> dict:
     if role == "kids":  # a group of siblings: alternate the younger children's looks
         role = ("girl2", "boy")[i % 2]
+    if role == "team":  # the Wild Boars: same red kit, a little variety in the shorts/trim
+        st = dict(ROLES["boar"])
+        st["scarf"] = ((250, 250, 246), (30, 30, 34), (246, 200, 60))[i % 3]
+        return st
     st = dict(ROLES.get(role or "miner", {}))
     if role == "family":
         st.update(suit=FAMILY_COATS[i % len(FAMILY_COATS)], hair=FAMILY_HAIR[(i * 3) % len(FAMILY_HAIR)],

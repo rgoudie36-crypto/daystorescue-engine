@@ -92,6 +92,7 @@ def _crowd(d, c: dict, lt: float) -> None:
         rr = random.Random(i * 31 + 7)
         x = c.get("x0", 150) + col * c.get("dx", 80) + (r % 2) * c.get("stagger", 0) + rr.uniform(-jit, jit)
         y = c.get("y0", 585) + r * c.get("dy", 110) + rr.uniform(-jit, jit) * 0.3
+        y += (x - c.get("x0", 150)) * float(c.get("slope", 0.0))  # follow a sloping floor
         h = h0 * (1 + (rr.uniform(-0.06, 0.06) if jit else 0))
         if c.get("face_mode") == "random":
             face = 1 if rr.random() < 0.5 else -1
@@ -105,6 +106,9 @@ def _crowd(d, c: dict, lt: float) -> None:
                         lamp=c.get("lamp", False), **style)
         elif pose == "sit":
             figure(d, x, y, h, pose="sit", phase=lt * 5 + i, face=face, expr=expr, lamp=c.get("lamp", False))
+        elif pose == "sit_floor":
+            figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, lamp=c.get("lamp", False), angles=SIT_FLOOR_ANGLES,
+                        thin=float(c.get("thin", 0.0)), **style)
         else:
             figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, lamp=c.get("lamp", False), angles=STAND_ANGLES, **style)
 
@@ -208,8 +212,9 @@ def frame(ep: Episode, t: float) -> Image.Image:
     plate = at(shot.spec.get("plate"), lt)
     scenery.SURFACE["y"] = scenery.PLATE_SURFACE.get(plate, 120)
     if plate:  # illustrated background (plates/), then only the functional bits drawn on top
-        if shot.spec.get("dim"):
-            img.alpha_composite(scenery.plate_dim(plate, size, float(shot.spec["dim"])))
+        dim = at(shot.spec.get("dim"), lt)
+        if dim is not None and float(dim) < 0.999:  # keyed dims are rounded so the dimmed-plate cache stays small
+            img.alpha_composite(scenery.plate_dim(plate, size, round(float(dim) * 20) / 20))
         else:
             img.alpha_composite(scenery.plate_image(plate, size))
             prev, tc = last_change(shot.spec.get("plate"), lt)

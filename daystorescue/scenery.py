@@ -594,3 +594,125 @@ PLATE_TINT.update({"sea/sloop_storm": (0.72, 0.78, 0.92), "sea/cabin_flood": (0.
 
 PLATE_TINT.update({"jungle/floor": (0.9, 0.98, 0.86), "jungle/wreck": (0.9, 0.98, 0.86), "jungle/rain": (0.74, 0.84, 0.86),
                    "jungle/shelter": (0.88, 0.96, 0.84), "jungle/camp": (0.86, 0.92, 0.86), "jungle/clearing": (1.0, 0.98, 0.86)})
+
+
+# -- episode 4: Tham Luang cave ---------------------------------------------------------------------
+
+# the route from the entrance (left) to the ledge (right), in layout pixels; the dips hold the sumps
+CAVE_ROUTE = [(120, 250), (190, 286), (270, 312), (370, 300), (450, 352), (540, 430), (630, 438), (700, 372),
+              (770, 330), (850, 392), (930, 452), (1010, 420), (1070, 350), (1110, 332), (1150, 318)]
+CAVE_MARKS = {"ENTRANCE": 0.0, "CHAMBER 3": 0.21, "PATTAYA BEACH": 0.83, "THE LEDGE": 1.0}
+
+
+def _route_lengths():
+    seg = [math.dist(a, b) for a, b in zip(CAVE_ROUTE, CAVE_ROUTE[1:])]
+    return seg, sum(seg)
+
+
+def route_point(f: float):
+    """The point a fraction f (0..1) of the way along the cave route."""
+    seg, total = _route_lengths()
+    s = max(0.0, min(1.0, f)) * total
+    for (a, b), L in zip(zip(CAVE_ROUTE, CAVE_ROUTE[1:]), seg):
+        if s <= L:
+            u = s / L if L else 0
+            return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+        s -= L
+    return CAVE_ROUTE[-1]
+
+
+def cave_map(img, d, lt, water: float = 360, progress: float = 0.0, trail: bool = True, marks=None,
+             dot_color=(246, 200, 40), fade: float = 0.6, **_):
+    """Side-on cutaway of the cave under the mountain: the passage in dark rock, flooded wherever it
+    dips below the water line, and an optional dot travelling from the entrance toward the ledge."""
+    dot_color = tuple(dot_color)
+    a = ease(lt / fade) if fade else 1.0
+    k = img.width / W
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ld = draw(layer)
+    # mountain and rock body
+    ridge = [(0, 210), (90, 150), (220, 120), (360, 70), (520, 110), (640, 60), (780, 96), (930, 52), (1080, 104),
+             (1200, 84), (1280, 130), (1280, 720), (0, 720)]
+    ld.polygon(ridge, fill=(112, 84, 58, 235), outline=LINE, width=4)
+    ld.line(ridge[:-2], fill=(70, 120, 58), width=16)  # jungle on the ridge
+    for i in range(1, 5):  # rock strata
+        y = 220 + i * 90
+        ld.line([(0, y), (420, y - 14), (860, y + 10), (1280, y - 8)], fill=(96, 72, 50, 200), width=3)
+    # the passage
+    tun = Image.new("L", img.size, 0)
+    tdr = draw(tun, "L")
+    tdr.line(CAVE_ROUTE, fill=255, width=40, joint="curve")
+    for p in CAVE_ROUTE:
+        tdr.ellipse([p[0] - 20, p[1] - 20, p[0] + 20, p[1] + 20], fill=255)
+    dark = Image.new("RGBA", img.size, (30, 24, 22, 255))
+    layer.paste(dark, (0, 0), tun)
+    # floodwater: the passage below the water line
+    wmask = Image.new("L", img.size, 0)
+    draw(wmask, "L").rectangle([0, water, W, H], fill=255)
+    from PIL import ImageChops
+    wm = ImageChops.multiply(wmask, tun)
+    layer.paste(Image.new("RGBA", img.size, (54, 120, 186, 255)), (0, 0), wm)
+    ld.line(CAVE_ROUTE, fill=(0, 0, 0, 0), width=1)
+    # outline the passage
+    edge = tun.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 40 else 0)
+    layer.paste(Image.new("RGBA", img.size, LINE + (255,)), (0, 0), edge)
+    # entrance mouth and the ledge
+    ld.ellipse([90, 222, 150, 278], fill=(14, 12, 10), outline=LINE, width=4)
+    lx, ly = CAVE_ROUTE[-1]
+    ld.polygon([(lx - 40, ly + 16), (lx + 30, ly + 4), (lx + 40, ly + 20), (lx - 36, ly + 26)], fill=(150, 112, 70),
+               outline=LINE, width=3)
+    # labels
+    f = font("body", 22, 700)
+    for name, at_f in (marks or CAVE_MARKS).items():
+        x, y = route_point(at_f)
+        tw = ld.textlength(name, font=f)
+        ty = y - 58 if name != "THE LEDGE" else y - 62
+        ld.text((min(W - tw - 70, max(70, x - tw / 2)), ty), name, font=f, fill=INK, stroke_width=4, stroke_fill=LINE)
+    # the travelling dot
+    if progress > 0:
+        if trail:
+            pts = [route_point(progress * i / 40) for i in range(41)]
+            ld.line(pts, fill=dot_color + (200,), width=6)
+        x, y = route_point(progress)
+        r = 11 + 2 * math.sin(lt * 6)
+        ld.ellipse([x - r, y - r, x + r, y + r], fill=dot_color, outline=LINE, width=4)
+    if a < 1:
+        layer.putalpha(layer.getchannel("A").point(lambda v: int(v * a)))
+    img.alpha_composite(layer)
+
+
+def water_rise(img, d, lt, level: float = 720, color=(92, 78, 58), alpha: int = 170, **_):
+    """Muddy floodwater filling the frame from the bottom up to `level`, with a moving surface line."""
+    k = img.width / W
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ld = draw(layer)
+    pts = [(x, level + 5 * math.sin(x / 60 + lt * 2.4)) for x in range(0, W + 41, 40)]
+    col = tuple(color)
+    ld.polygon(pts + [(W, H), (0, H)], fill=col + (alpha,))
+    ld.line(pts, fill=(230, 220, 196, 200), width=4)
+    for i in range(14):  # foam flecks riding the surface
+        r = random.Random(i * 31)
+        x = (r.uniform(0, W) + lt * r.uniform(20, 50)) % W
+        y = level + 4 * math.sin(x / 60 + lt * 2.4) + r.uniform(4, 30)
+        ld.ellipse([x - 6, y - 2, x + 6, y + 2], fill=(236, 228, 210, 150))
+    img.alpha_composite(layer)
+
+
+def bubbles(img, d, lt, x: float = 640, y: float = 600, n: int = 18, spread: float = 120, **_):
+    """Exhaled air rising through dark water."""
+    for i in range(n):
+        r = random.Random(i * 97)
+        ph = (lt * r.uniform(0.25, 0.5) + r.random()) % 1.0
+        bx = x + r.uniform(-spread, spread) + 10 * math.sin(lt * 2 + i)
+        by = y - ph * 520
+        s = r.uniform(3, 9) * (0.6 + ph * 0.6)
+        d.ellipse([bx - s, by - s, bx + s, by + s], outline=(220, 236, 246, int(200 * (1 - ph))), width=2)
+
+
+PROPS.update({"cave_map": cave_map, "water_rise": water_rise, "bubbles": bubbles})
+PLATE_TINT.update({"cave/passage": (1.0, 0.9, 0.76), "cave/ledge": (0.62, 0.68, 0.86), "cave/ledge_lit": (0.86, 0.88, 0.94),
+                   "cave/flooding": (0.74, 0.8, 0.9), "cave/camp_night": (0.78, 0.8, 0.94), "cave/exit_night": (0.78, 0.82, 0.96),
+                   "cave/chamber3": (0.94, 0.86, 0.74), "cave/sump": (0.82, 0.8, 0.82), "cave/pattaya": (0.76, 0.8, 0.94),
+                   "cave/stretcher": (0.98, 0.88, 0.74), "cave/slope": (0.94, 0.84, 0.74), "cave/storm": (0.78, 0.84, 0.9),
+                   "cave/vigil": (0.86, 0.9, 0.9), "cave/ambulances": (0.74, 0.76, 0.96), "cave/memorial": (1.0, 0.9, 0.82),
+                   "cave/surge": (0.8, 0.82, 0.9), "cave/underwater": (0.86, 0.74, 0.6)})
