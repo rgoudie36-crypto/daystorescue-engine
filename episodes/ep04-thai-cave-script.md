@@ -1,13 +1,13 @@
 # Episode 4 — "12 Boys Trapped in a Flooding Cave"
 
-Status: DRAFT for owner review (2026-11-28). Long-form (~20 min target).
+Status: APPROVED editorial lines (owner, 2026-11-29); in production. Long-form (~20 min target).
 Story: twelve boys from the Wild Boars football team (aged 11 to 16) and their 25-year-old assistant
 coach, trapped by floodwater in Tham Luang cave, northern Thailand, from 23 June to 10 July 2018.
 Day counting: 23 June is DAY 1, so the divers find them on DAY 10 (the diver on the video says
 "you have been here 10 days"), Saman Kunan dies on DAY 14 (6 July), and the extraction runs DAY 16-18
 (8-10 July). Every outlet calls it "18 days".
 
-Editorial lines (owner to confirm):
+Editorial lines (approved by the owner):
 - The boys were children. Only Adul is named (his English matters to the story and he spoke at the
   public press conference); the others are "one boy", "the youngest". Adults are named.
 - The anaesthesia is told as the medical paper describes it: general anaesthesia with ketamine,
