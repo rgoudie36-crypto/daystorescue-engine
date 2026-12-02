@@ -15,7 +15,21 @@ Every fact in this video is sourced; the survivors' own day-by-day record is the
 
 In memory of the 29 who did not come home.
 
-CHAPTERS
+0:00 Seventy-two days
+0:28 Day 1: the flight
+1:36 Day 1: the crash
+3:10 Days 2–10: the first days
+4:54 Days 9–11: the decision
+6:43 Day 17: the avalanche
+8:02 Days 18–36: the society
+9:25 Days 24–48: the tail
+11:03 Days 49–60: the last preparations
+11:43 Days 61–63: the last expedition
+12:56 Days 64–69: down the valley
+13:43 Days 69–70: the man across the river
+15:12 Days 71–72: the helicopters
+16:06 After
+18:35 What it comes down to
 
 Key sources (numbers match the full list in the pinned comment):
 [1] VIVEN: https://www.viven.com.uy/dia-a-dia/
