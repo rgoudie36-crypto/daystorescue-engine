@@ -716,3 +716,23 @@ PLATE_TINT.update({"cave/passage": (1.0, 0.9, 0.76), "cave/ledge": (0.62, 0.68, 
                    "cave/stretcher": (0.98, 0.88, 0.74), "cave/slope": (0.94, 0.84, 0.74), "cave/storm": (0.78, 0.84, 0.9),
                    "cave/vigil": (0.86, 0.9, 0.9), "cave/ambulances": (0.74, 0.76, 0.96), "cave/memorial": (1.0, 0.9, 0.82),
                    "cave/surge": (0.8, 0.82, 0.9), "cave/underwater": (0.86, 0.74, 0.6)})
+
+
+# -- episode 5: the Andes ---------------------------------------------------------------------------
+
+def snowfall(img, d, lt, n: int = 140, wind: float = 30, alpha: int = 200, size: float = 1.0, **_):
+    """Snowflakes drifting down; `wind` pushes them sideways (px per second), a blizzard is high n and wind."""
+    for i in range(n):
+        r = random.Random(i * 7349)
+        sp = r.uniform(30, 90)
+        x = (r.uniform(-200, W + 200) + lt * wind * r.uniform(0.6, 1.4) + 12 * math.sin(lt * r.uniform(0.6, 1.6) + i)) % (W + 200) - 100
+        y = (r.uniform(0, H) + lt * sp) % (H + 20) - 10
+        s = r.uniform(1.2, 3.4) * size
+        d.ellipse([x - s, y - s, x + s, y + s], fill=(250, 252, 255, int(alpha * r.uniform(0.5, 1.0))))
+
+
+PROPS.update({"snowfall": snowfall})
+PLATE_TINT.update({"andes/interior": (0.86, 0.9, 1.0), "andes/interior_night": (0.62, 0.68, 0.86), "andes/buried": (0.8, 0.86, 1.0),
+                   "andes/wreck": (0.95, 0.97, 1.0), "andes/blizzard": (0.82, 0.86, 0.94), "andes/avalanche": (0.66, 0.72, 0.9),
+                   "andes/rock_night": (0.62, 0.66, 0.86), "andes/tail_inside": (0.86, 0.86, 0.9), "andes/river": (0.86, 0.8, 0.86),
+                   "andes/climb": (0.92, 0.95, 1.0), "andes/summit": (0.95, 0.97, 1.0), "andes/memorial": (1.0, 0.94, 0.82)})

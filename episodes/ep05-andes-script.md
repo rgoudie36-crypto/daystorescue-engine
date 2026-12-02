@@ -1,13 +1,13 @@
 # Episode 5 — "16 Survivors, 72 Days in the Andes" (working title)
 
-Status: DRAFT for owner review (2026-12-02). Long-form (~20 min target).
+Status: APPROVED editorial lines (owner, 2026-12-02); on-screen quotes verified against their pages; in production.
 Story: Uruguayan Air Force Flight 571, a charter carrying the Old Christians rugby club with family and
 friends, crashed in the Andes on 13 October 1972. Of 45 people aboard, 16 were rescued on 22-23 December.
 Day counting: 13 October is DAY 1 (as on the survivors' own site and in most accounts), so the avalanche is
 DAY 17, the last expedition leaves on DAY 61, Parrado reaches the summit on DAY 63, meets Sergio Catalán on
 DAYS 69-70, and the last survivors are flown out on DAY 72.
 
-Editorial lines (owner to confirm):
+Editorial lines (approved by the owner):
 - Eating the dead is told as the survivors tell it: a decision argued over, a pact, an act they compare
   to Communion. Nothing graphic is said or shown; on screen it is faces, snow and words, never bodies.
 - Survivors are named (all have spoken publicly). The dead are named only where the story needs it
@@ -140,7 +140,7 @@ Editorial lines (owner to confirm):
 >
 > Many of them break down. [4]
 >
-> After I finished listening to that journalist, Parrado said, I knew we were dead. [35]
+> After I finish listening to that journalist, Parrado said, I knew we were dead. [35]
 >
 > For Marcelo Pérez, the captain who had held them together, it was a crushing blow. [14]
 >

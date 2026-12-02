@@ -100,17 +100,21 @@ def _crowd(d, c: dict, lt: float) -> None:
             face = 1 if col < cols * float(c.get("face_split", 1.0)) else -1
         expr = exprs[(i * 7) % len(exprs)]
         style = role_style(c.get("role"), i)
+        look = dict(thin=float(at(c.get("thin", 0.0), lt)), beard=float(at(c.get("beard", 0.0), lt)) * (0.6 + 0.4 * rr.random()))
+        if c.get("role") in ("girl", "girl2", "kids", "baby") or style.get("long_hair"):
+            look["beard"] = 0.0
         shadow(d, x, y, h)
         if clip:
             figure_clip(d, x, y, h, clip, lt * float(c.get("clip_speed", 1.0)) + i * 0.37, face=face, expr=expr,
-                        lamp=c.get("lamp", False), **style)
+                        lamp=c.get("lamp", False), **look, **style)
         elif pose == "sit":
             figure(d, x, y, h, pose="sit", phase=lt * 5 + i, face=face, expr=expr, lamp=c.get("lamp", False))
         elif pose == "sit_floor":
             figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, lamp=c.get("lamp", False), angles=SIT_FLOOR_ANGLES,
-                        thin=float(c.get("thin", 0.0)), **style)
+                        **look, **style)
         else:
-            figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, lamp=c.get("lamp", False), angles=STAND_ANGLES, **style)
+            figure_clip(d, x, y, h, "walk", 0, face=face, expr=expr, lamp=c.get("lamp", False), angles=STAND_ANGLES,
+                        **look, **style)
 
 
 HUD_TYPES = {"label", "title"}  # text: drawn after the camera, so zooms never crop or move it

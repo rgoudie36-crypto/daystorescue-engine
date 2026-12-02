@@ -142,6 +142,34 @@ def ep04() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
+def ep05() -> Image.Image:
+    """DAY 11 / SEARCH CALLED OFF: the wreck in the Valley of Tears, one gaunt, bearded survivor."""
+    Boil.set_time(0.0)
+    size = (W * K, H * K)
+    bg = scenery.plate_image("andes/wreck", size).convert("RGB")
+    bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(0.95)).enhance(1.15)
+    img = bg.convert("RGBA")
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = draw(shade)
+    sd.rectangle([0, 0, 680, H], fill=(10, 18, 34, 140))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(70 * K)))
+    scenery.snowfall(img, draw(img), 1.0, n=120, wind=0, alpha=200)
+    cast = Image.new("RGBA", size, (0, 0, 0, 0))
+    figure_clip(draw(cast), 1010, 1420, 1120, "walk", 0, face=-1, expr="worried", lamp=False, angles=STAND_ANGLES,
+                thin=0.6, beard=0.6, **role_style("passengers", 1))
+    img.alpha_composite(cast)
+    d = draw(img)
+    f = font("display", 110, 700)
+    tw = d.textlength("DAY 11", font=f)
+    d.rounded_rectangle([40, 40, 40 + tw + 90, 190], 22, fill=INK, outline=LINE, width=8)
+    d.rectangle([46, 46, 74, 184], fill=RED)
+    d.text((100, 46), "DAY 11", font=f, fill=DARK)
+    f2 = font("display", 120, 700)
+    for k, word in enumerate(("SEARCH", "CALLED", "OFF")):
+        d.text((40, 205 + k * 125), word, font=f2, fill=(250, 196, 46), stroke_width=11, stroke_fill=LINE)
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
 def save(thumb: Image.Image, name: str) -> None:
     out = ROOT / "episodes" / f"{name}-thumbnail.jpg"
     thumb.save(out, quality=92)
@@ -157,9 +185,9 @@ def save(thumb: Image.Image, name: str) -> None:
 
 
 def main() -> None:
-    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04"]
+    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05"]
     for name in which:
-        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04}[name](), name)
+        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05}[name](), name)
 
 
 if __name__ == "__main__":

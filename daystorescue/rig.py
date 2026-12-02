@@ -282,7 +282,14 @@ ROLES = {  # outfit presets: who a figure is should be readable at a glance
     "diver": {"suit": (38, 42, 50), "helmet_color": (246, 200, 40), "scarf": (38, 42, 50), "stripe_on": False},
     "seal": {"suit": (34, 44, 66), "helmet_color": (40, 44, 50), "scarf": (34, 44, 66), "stripe_on": False},
     "official": {"suit": (178, 152, 102), "helmet": False, "hair": (30, 26, 24), "scarf": (120, 96, 60), "stripe_on": False},
+    # ep5, the Andes: passengers in their travelling clothes, a Chilean arriero, air-force crews
+    "passenger": {"suit": (70, 96, 140), "helmet": False, "hair": (52, 38, 28), "scarf": (200, 190, 170), "stripe_on": False},
+    "arriero": {"suit": (150, 98, 56), "helmet": False, "hair": (30, 26, 24), "scarf": (196, 60, 48), "stripe_on": False,
+                "mustache": (34, 28, 24)},
+    "airforce": {"suit": (86, 100, 76), "helmet_color": (70, 84, 62), "scarf": (64, 76, 56), "stripe_on": False},
 }
+PASSENGER_COATS = [(70, 96, 140), (130, 60, 52), (90, 110, 80), (150, 120, 70), (60, 60, 70), (110, 80, 120), (40, 90, 110)]
+PASSENGER_HAIR = [(52, 38, 28), (30, 26, 24), (120, 90, 56), (40, 32, 28), (80, 60, 40)]
 FAMILY_COATS = [(120, 60, 90), (60, 110, 120), (150, 110, 60), (90, 90, 130), (130, 70, 50)]
 FAMILY_HAIR = [(40, 30, 26), (70, 50, 36), (30, 26, 24), (110, 80, 50), (60, 60, 60)]
 
@@ -290,6 +297,11 @@ FAMILY_HAIR = [(40, 30, 26), (70, 50, 36), (30, 26, 24), (110, 80, 50), (60, 60,
 def role_style(role: str | None, i: int = 0) -> dict:
     if role == "kids":  # a group of siblings: alternate the younger children's looks
         role = ("girl2", "boy")[i % 2]
+    if role == "passengers":  # the Old Christians and their families: everyone in different travelling clothes
+        st = dict(ROLES["passenger"])
+        st.update(suit=PASSENGER_COATS[i % len(PASSENGER_COATS)], hair=PASSENGER_HAIR[(i * 2) % len(PASSENGER_HAIR)],
+                  scarf=PASSENGER_COATS[(i + 3) % len(PASSENGER_COATS)])
+        return st
     if role == "team":  # the Wild Boars: same red kit, a little variety in the shorts/trim
         st = dict(ROLES["boar"])
         st["scarf"] = ((250, 250, 246), (30, 30, 34), (246, 200, 60))[i % 3]
