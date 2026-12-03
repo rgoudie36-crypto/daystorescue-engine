@@ -88,6 +88,8 @@ FRAME_MIN, FRAME_MAX, FRAME_TARGET = 3.0, 6.0, 4.5
 CITE = re.compile(r"\s*\[[A-Za-z0-9][A-Za-z0-9 .\-]*\]")
 HEADING = re.compile(r"^##\s+(\d+)\.\s+(.*)$")
 DAY = re.compile(r"\bDAYS?\s+(\d+)")
+DAY_WORD = re.compile(r"\bday\s+(one|two|three|four|five|six|seven|eight|nine|ten)\b", re.I)
+WORDS = {w: i for i, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}
 
 
 def parse_script(text: str) -> tuple[list[str], dict[int, dict]]:
@@ -99,9 +101,10 @@ def parse_script(text: str) -> tuple[list[str], dict[int, dict]]:
         m = HEADING.match(raw.strip())
         if m:
             head = re.sub(r"\s*\([^)]*\)\s*$", "", m.group(2)).strip()  # drop the "(0:40–2:30)" timing
-            dm = DAY.search(head)
+            dm, dw = DAY.search(head), DAY_WORD.search(head)
+            day = int(dm.group(1)) if dm else (WORDS[dw.group(1).lower()] if dw else None)  # "## 7. Day five"
             name = re.split(r"\s+[—–-]\s+DAYS?\b", head)[0].strip()
-            chapters[len(lines)] = {"name": name, "day": int(dm.group(1)) if dm else None}
+            chapters[len(lines)] = {"name": name, "day": day}
         elif raw.startswith("> "):
             line = CITE.sub("", raw[2:]).strip()
             if line:
@@ -188,17 +191,18 @@ def frame_spec(fr: dict, start: float) -> dict:
     tr = fr.get("transition", "dissolve")
     spec["fade"] = TRANSITIONS[tr] if isinstance(tr, str) else float(tr)
     props = particles_for(fr)
+    t0 = spec["fade"]  # text waits for the dissolve, so it never sits over the outgoing picture
     if fr.get("label"):
-        props.append(_label(fr["label"], 612) | ({"color": list(GOLD)} if fr.get("label_gold", True) else {}))
+        props.append(_label(fr["label"], 612) | {"start": max(0.3, t0)} | ({"color": list(GOLD)} if fr.get("label_gold", True) else {}))
     if fr.get("label2"):
-        props.append(_label(fr["label2"], 556) | {"start": 0.9})
+        props.append(_label(fr["label2"], 556) | {"start": max(0.9, t0 + 0.6)})
     if fr.get("title"):
         spec["dim"] = fr.get("dim", 0.45)
         props.append({"type": "title", "text": fr["title"], "y": fr.get("title_y", 270), "size": fr.get("title_size", 96),
-                      "fade": 0.6, "start": 0.2})
+                      "fade": 0.6, "start": t0 + 0.2})
         if fr.get("subtitle"):
             props.append({"type": "title", "text": fr["subtitle"], "y": fr.get("title_y", 270) + 130, "size": 36,
-                          "color": list(GOLD), "fade": 0.8, "start": 0.8})
+                          "color": list(GOLD), "fade": 0.8, "start": t0 + 0.8})
     elif fr.get("dim") is not None:
         spec["dim"] = fr["dim"]
     if props:

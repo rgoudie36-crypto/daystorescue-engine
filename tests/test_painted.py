@@ -47,6 +47,10 @@ Intro text that is not narration.
 
 > Monday. Day three. [OUT]
 
+## 3. Day five (2:00–3:00)
+
+> Wednesday. [OUT]
+
 ## Sources
 
 > not narration
@@ -66,7 +70,8 @@ def test_parse_script_lines_chapters_and_days():
     lines, chapters = painted.parse_script(SCRIPT)
     assert lines[0] == "A man is standing in a canyon."
     assert lines[1] == "He will stand there for six days."
-    assert len(lines) == 5  # the blank ">" lines and the Sources section are skipped
+    assert chapters[5] == {"name": "Day five", "day": 5}
+    assert len(lines) == 6  # the blank ">" lines and the Sources section are skipped
     assert chapters[0] == {"name": "Cold open", "day": None}
     assert chapters[2] == {"name": "The plan", "day": 1}
     assert chapters[4] == {"name": "The wait", "day": 3}
@@ -127,7 +132,8 @@ def test_build_chapters_days_note_and_transitions():
     assert not any("props" in s for s in shots[1:])  # the note is on the first shot only
     b, c = shots[1]["frames"]
     assert b["fade"] == 0.0 and c["fade"] > 0.5  # cut on the hard beat, slow dissolve for the time jump
-    assert c["dim"] < 1 and any(p["type"] == "title" and p["text"] == "127 HOURS" for p in c["props"])
+    t = next(p for p in c["props"] if p["type"] == "title")
+    assert c["dim"] < 1 and t["text"] == "127 HOURS" and t["start"] >= c["fade"]  # titles wait for the dissolve
     assert shots[2]["frames"][0]["camera"] == {"move": "pan_left"}
     assert shots[1]["frames"][0]["camera"] == {"move": "tilt_up"}  # the beat's default move
 
