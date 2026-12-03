@@ -253,6 +253,9 @@ for i, line in enumerate(lines):
         s["day"] = d
         if d < max_day:  # a scene that steps back in time: say so, never let the counter just run backwards
             s["day_sub"] = "LOOKING BACK"
+            for pr in s.get("props", []):  # the tag sits under the day badge: move labels clear of it
+                if pr.get("type") == "label" and pr.get("y", 0) < 260:
+                    pr["y"] = pr["y"] + 60
         elif sub:
             s["day_sub"] = sub
         max_day = max(max_day, d)

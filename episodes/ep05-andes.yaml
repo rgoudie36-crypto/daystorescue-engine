@@ -1277,7 +1277,7 @@ shots:
   - type: label
     text: NUMA TURCATTI'S BIRTHDAY
     x: 70
-    y: 110
+    y: 170
     size: 32
     fade: 4.0
     color: *id001
@@ -1444,7 +1444,7 @@ shots:
   - type: label
     text: THE TAIL · THE BATTERIES
     x: 70
-    y: 110
+    y: 170
     size: 32
     fade: 2.0
     color: *id001
@@ -1654,7 +1654,7 @@ shots:
   - type: label
     text: 'RADIO: THE SEARCH WILL RESUME'
     x: 70
-    y: 110
+    y: 170
     size: 32
     fade: 4.0
     color: *id001
