@@ -66,6 +66,9 @@ jobs:
         run: python scripts/voice_pack.py unpack
       - name: Publish
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        env:
+          # backstop only: committed narration in voice/ is used first and bills nothing
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python scripts/publish.py
       - name: Save publish/state.json
         if: always() && steps.creds.outputs.ok == 'true' && !inputs.dry_run
