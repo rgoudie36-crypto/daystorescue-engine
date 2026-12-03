@@ -43,7 +43,7 @@ Key sources (numbers match the full list in the pinned comment):
 
 All 16 sources are in the pinned comment.
 
-Animated with stick figures; backgrounds are AI-generated illustrations. Narration is AI-generated.
+The pictures are AI-generated illustrations, dramatized. Narration is AI-generated.
 #127Hours #AronRalston #TrueStory
 ---
 
@@ -79,7 +79,7 @@ Sources for this episode, numbered in the order of our script:
 
 ## Upload checklist
 Upload the 1080p upload file as Unlisted, thumbnail `episodes/ep06-thumbnail.jpg`, subtitles
-`out/ep06-ralston.srt` (With timing), not made for kids, Altered content: No. Post the source list as a
+`out/ep06-ralston.srt` (With timing), not made for kids, Altered content: Yes (set by the publisher). Post the source list as a
 comment and pin it. Watch it on your phone, wait until YouTube shows HD, then schedule it for 10 December.
 Advertising: the story includes how he freed himself on day six, told factually and without graphic
 detail. YouTube may still limit ads on it; if it shows a yellow icon, request a human review.

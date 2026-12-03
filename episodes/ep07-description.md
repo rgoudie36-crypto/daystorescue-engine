@@ -38,7 +38,7 @@ Key sources (numbers match the full list in the pinned comment):
 
 All 13 sources are in the pinned comment.
 
-Animated with stick figures; backgrounds are AI-generated illustrations. Narration is AI-generated.
+The pictures are AI-generated illustrations, dramatized. Narration is AI-generated.
 #Adrift #TamiOldhamAshcraft #TrueStory
 ---
 
@@ -71,7 +71,7 @@ adrift true story, tami oldham ashcraft, tami oldham, adrift real story, hurrica
 
 ## Upload checklist
 Upload the 1080p upload file as Unlisted, thumbnail `episodes/ep07-thumbnail.jpg`, subtitles
-`out/ep07-oldham.srt` (With timing), not made for kids, Altered content: No. Post the source list as a
+`out/ep07-oldham.srt` (With timing), not made for kids, Altered content: Yes (set by the publisher). Post the source list as a
 comment and pin it. Watch it on your phone, wait until YouTube shows HD, then schedule it for 13 December.
 Advertising: the story includes the loss of her fiancé in the hurricane, told factually and without graphic
 detail. YouTube may still limit ads on it; if it shows a yellow icon, request a human review.

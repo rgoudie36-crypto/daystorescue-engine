@@ -73,6 +73,7 @@ items:
     thumbnail: episodes/ep06-thumbnail.jpg
     publish_at: 2026-12-10T17:00:00Z
     playlist: "Survival, Day by Day"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: ep07
     kind: episode
     yaml: episodes/ep07-oldham.yaml
@@ -82,6 +83,7 @@ items:
     thumbnail: episodes/ep07-thumbnail.jpg
     publish_at: 2026-12-13T17:00:00Z
     playlist: "Survival, Day by Day"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: ep08
     kind: episode
     yaml: episodes/ep08-okene.yaml
@@ -91,6 +93,7 @@ items:
     thumbnail: episodes/ep08-thumbnail.jpg
     publish_at: 2026-12-19T17:00:00Z
     playlist: "Survival, Day by Day"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
 
   # -- Shorts: one a day at 17:00 UTC, in the order of docs/shorts-plan.md -------------------------
   - id: short-ep01-note
@@ -212,6 +215,7 @@ items:
     title: "6 Days Pinned in a Canyon, Nobody Knew"
     publish_at: 2026-12-17T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: short-ep07-coldopen
     kind: short
     parent: ep07
@@ -221,6 +225,7 @@ items:
     title: "Alone 1,500 Miles From Land"
     publish_at: 2026-12-18T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: short-ep06-son
     kind: short
     parent: ep06
@@ -230,6 +235,7 @@ items:
     title: "The Vision That Kept Him Alive on Day 5"
     publish_at: 2026-12-19T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: short-ep07-pole
     kind: short
     parent: ep07
@@ -239,6 +245,7 @@ items:
     title: "The 9-Foot Pole That Saved Her Life"
     publish_at: 2026-12-20T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: short-ep06-tapes
     kind: short
     parent: ep06
@@ -248,6 +255,7 @@ items:
     title: "The Real Goodbye Tapes of 127 Hours"
     publish_at: 2026-12-21T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: short-ep07-ships
     kind: short
     parent: ep07
@@ -257,6 +265,7 @@ items:
     title: "2 Ships Sailed Right Past Her"
     publish_at: 2026-12-22T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: short-ep06-utah
     kind: short
     parent: ep06
@@ -266,6 +275,7 @@ items:
     title: "The Only Clue Was 1 Word: Utah"
     publish_at: 2026-12-23T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
   - id: short-ep07-sextant
     kind: short
     parent: ep07
@@ -275,6 +285,7 @@ items:
     title: "Finding Hawaii With a Watch in 1983"
     publish_at: 2026-12-24T17:00:00Z
     playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
 
   # -- playlists ---------------------------------------------------------------------------------
   - id: playlist-survival
