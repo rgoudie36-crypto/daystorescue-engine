@@ -16,7 +16,13 @@
 # Round 2 (two variants each of the 45): 29 more imported (26 picked as generated; 067 and 165 signatures and 099
 # page writing painted out). The 16 still failing were whole-boat views that kept coming back fully rigged, plus two
 # rowing-boat silhouettes: their concepts now avoid painting the whole boat (stump close-ups, deck and cockpit views,
-# bow-pulpit views, top-down aerials, a tow line from the bow) and they wait for a third batch.
+# bow-pulpit views, top-down aerials, a tow line from the bow).
+# Round 3: 13 of the 16 recast frames imported. Last resort for the three whose rig still came back standing (no more
+# regeneration): 008 (line 5) reuses 083_course_set with a pull-out instead of a pan; 061 (line 38) reuses
+# 009_title_night as a plain night sea with a push-left (line 38 is 8.1 s, too long for one frame); 161 is dropped
+# and line 96 holds on its other three frames (17.3 s, about 5.8 s each).
+# Every plate is now present. plate_qa.py still lists 13 near-duplicate pairs at its default 10/64 bits (closest 8):
+# all are frames far apart with different content (e.g. 010 harbour ~ 147 rain window), checked by eye and accepted.
 script: episodes/ep07-oldham-script.md
 title: Alone on a Broken Boat for 41 Days
 voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75,
@@ -82,15 +88,14 @@ frames:
     Top-down painted relief map of the central Pacific Ocean: the Hawaiian island chain as small green-brown islands at
     the top left, endless blue ocean, faint swell texture, muted parchment border tones
 - line: 5
-  plate: ep07/008_wreck_wide
+  plate: ep07/083_course_set   # reuse (QA round 3: 008 kept coming back with a standing mast)
   beat: establishing
-  camera: slow_push
+  camera: pull_out
   label: 41 DAYS
   prompt: >-
-    Very high aerial view looking straight down on the open Pacific: a small white fibreglass yacht hull seen from
-    directly above, the deck bare except for two short jagged broken aluminium mast stumps no taller than a person seen
-    from above as two short dots, a tiny triangular storm jib on a short pole at the bow, long blue swells in every
-    direction, late afternoon light
+    Aerial view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
+    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
+    a thin wake behind it on a sparkling blue ocean
 - line: 6
   plate: ep07/009_title_night
   beat: title
@@ -100,8 +105,8 @@ frames:
   dim: 0.55
   transition: time
   prompt: >-
-    Night on the open Pacific: a dark sea under a sky thick with stars, a faint line of the Milky Way, the small dark shape
-    of a dismasted sailboat far away, no lights
+    Night on the open Pacific: a dark sea under a sky thick with stars, a faint line of the Milky Way, no boat (the
+    generated boat was painted out), no lights
 - line: 7
   plate: ep07/010_sd_harbor
   beat: establishing
@@ -506,14 +511,14 @@ frames:
   prompt: >-
     Dark silhouette of a person curled up inside a small yellow inflatable life raft lying on a yacht's deck, dusk sky
 - line: 38
-  plate: ep07/061_night_list
+  plate: ep07/009_title_night   # reuse (QA round 3: 061 kept coming back with a standing mast)
   beat: environment
   setting: night
-  camera: push_right
+  camera: push_left
   transition: time
   prompt: >-
-    Night on the deck of a crippled yacht: a bent guard rail and one jagged broken mast stump dark against a sky with a
-    few stars through cloud, the calm sea faintly lit, deck tilted slightly, no lights
+    Night on the open Pacific: a dark sea under a sky thick with stars, a faint line of the Milky Way, no boat (the
+    generated boat was painted out), no lights
 - line: 39
   plate: ep07/062_morning_afloat
   beat: environment
@@ -1268,14 +1273,6 @@ frames:
   transition: cut
   prompt: >-
     The same kind of dismasted sailboat deck at sunset with one dark silhouette of a woman sitting alone where two had been
-- line: 96
-  plate: ep07/161_true_alone
-  beat: establishing
-  camera: pan_left
-  prompt: >-
-    Very high aerial view looking straight down at an evening sea: one small white yacht hull alone, two short jagged
-    broken aluminium mast stumps no taller than a person seen from above, a tiny storm jib at the bow, a thin wake, long
-    golden light across the swell
 - line: 97
   plate: ep07/162_radio_play
   beat: environment
