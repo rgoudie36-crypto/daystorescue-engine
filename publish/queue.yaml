@@ -1,0 +1,193 @@
+# The publishing queue for @DayCountFiles. scripts/publish.py works through it once a day
+# (.github/workflows/publish.yml); publish/state.json records what is done. See docs/publisher.md.
+#
+# Kinds:
+#   update    video_id plus the fields to change (title, description, tags, made_for_kids) on a
+#             video already on the channel. `yaml` names its episode file, so Shorts can be cut from it.
+#   episode   yaml, title, description, tags, category, thumbnail, publish_at (UTC), playlist.
+#   short     parent (the queue id of its episode), segments, hook, crop_x, title, publish_at, playlist.
+#             The description is the standard Short text plus the parent's title and link.
+#   playlist  title, description, privacy, videos (queue ids or video ids, in order).
+# description and tags take inline text or {path: episodes/epNN-description.md, section: Description}.
+# Times are UTC. A Short must publish after its parent episode. Titles must be unique (the
+# duplicate check after a crash matches on titles).
+
+settings:
+  budget_units: 5000     # per run, of the 10,000-unit daily pool
+  max_uploads: 12        # per run, of the 100-a-day videos.insert bucket
+  lookahead_days: 21     # upload an item at most this long before its publish time
+  slot_hour_utc: 17      # a late Short moves to the next free day at this hour
+
+defaults:                # for episode and short items
+  category: 27           # Education
+  default_language: en
+  made_for_kids: false
+  contains_synthetic_media: false  # stylised stick-figure animation; a stock synthetic voice, not a real person's
+
+items:
+  # -- one-time fixes to the three public episodes -----------------------------------------------
+  - id: ep01
+    kind: update
+    video_id: YWZfgJrn9vg
+    yaml: episodes/ep01-chile-mine.yaml
+    title: "Chilean Miners: 69 Days Trapped Underground"
+    made_for_kids: false
+  - id: ep02
+    kind: update
+    video_id: kDuZKUb80OU
+    yaml: episodes/ep02-adrift.yaml
+    title: "Steven Callahan: Alone on a Raft for 76 Days"
+    made_for_kids: false
+  - id: ep03
+    kind: update
+    video_id: yO89cZZ5oHc
+    yaml: episodes/ep03-amazon.yaml
+    title: "Colombia Plane Crash: 4 Kids Survived 40 Days"
+    made_for_kids: false
+
+  # -- new episodes ------------------------------------------------------------------------------
+  - id: ep04
+    kind: episode
+    yaml: episodes/ep04-thai-cave.yaml
+    title: "12 Boys Trapped in a Flooding Cave"
+    description: {path: episodes/ep04-description.md, section: Description}
+    tags: {path: episodes/ep04-description.md, section: Tags}
+    thumbnail: episodes/ep04-thumbnail.jpg
+    publish_at: 2026-12-05T17:00:00Z
+    playlist: "Survival, Day by Day"
+  - id: ep05
+    kind: episode
+    yaml: episodes/ep05-andes.yaml
+    title: "Andes Plane Crash: 16 Survived 72 Days"
+    description: {path: episodes/ep05-description.md, section: Description}
+    tags: {path: episodes/ep05-description.md, section: Tags}
+    thumbnail: episodes/ep05-thumbnail.jpg
+    publish_at: 2026-12-16T17:00:00Z
+    playlist: "Survival, Day by Day"
+
+  # -- Shorts: one a day at 17:00 UTC, in the order of docs/shorts-plan.md -------------------------
+  - id: short-ep01-note
+    kind: short
+    parent: ep01
+    segments: "159.84-192.61"
+    hook: "THE NOTE CAME UP ON DAY 17"
+    crop_x: 0.5
+    title: "The Note That Came Up on Day 17"
+    publish_at: 2026-12-05T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep04-found
+    kind: short
+    parent: ep04
+    segments: "415.35-431.75,436.73-443.6"
+    hook: "FOUND ALIVE AFTER 10 DAYS IN A CAVE"
+    crop_x: 0.7
+    title: "Found Alive After 10 Days in a Cave"
+    publish_at: 2026-12-06T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep04-coldopen
+    kind: short
+    parent: ep04
+    segments: "0.6-27.1"
+    hook: "12 BOYS. ONE FLOODED CAVE."
+    crop_x: 0.55
+    # the plan's title is the episode's own title now; titles must differ
+    title: "12 Boys, One Flooded Cave, 18 Days"
+    publish_at: 2026-12-07T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep02-coldopen
+    kind: short
+    parent: ep02
+    segments: "0.6-20.49"
+    hook: "ALONE ON A RAFT FOR 76 DAYS"
+    crop_x: 0.5
+    title: "76 Days Alone on a 6-Foot Raft"
+    publish_at: 2026-12-08T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep04-plan
+    kind: short
+    parent: ep04
+    segments: "775.25-781.55,741.55-762.95,767.72-774.85"
+    hook: "THE DOCTOR EXPECTED THEM TO DROWN"
+    crop_x: 0.5
+    title: "He Expected the First Two to Drown"
+    publish_at: 2026-12-09T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep03-lostfound
+    kind: short
+    parent: ep03
+    segments: "0.6-16.71,200.46-215.40"
+    hook: "LOST IN THE AMAZON AT 13"
+    crop_x: 0.5
+    title: "Lost in the Amazon at 13"
+    publish_at: 2026-12-10T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep04-lastday
+    kind: short
+    parent: ep04
+    segments: "908.70-921.95,922.32-932.0,932.33-940.9,961.58-964.5"
+    hook: "THE LAST DAY IN THE CAVE"
+    crop_x: 0.5
+    title: "The Last Day of the Thai Cave Rescue"
+    publish_at: 2026-12-11T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep01-ration
+    kind: short
+    parent: ep01
+    segments: "105.95-139.30"
+    hook: "FOOD FOR 2 DAYS. 33 MEN."
+    crop_x: 0.5
+    title: "33 Men, Food for Two Days"
+    publish_at: 2026-12-12T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep02-birds
+    kind: short
+    parent: ep02
+    segments: "197.74-232.42"
+    hook: "THE BIRDS THAT SAVED HIM"
+    crop_x: 0.5
+    title: "Saved by Birds After 76 Days"
+    publish_at: 2026-12-13T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep03-search
+    kind: short
+    parent: ep03
+    segments: "102.22-116.97,132.12-150.67"
+    hook: "4 KIDS. 16 DAYS. JUST FOOTPRINTS."
+    crop_x: 0.5
+    title: "Footprints, but No Children"
+    publish_at: 2026-12-14T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep01-capsule
+    kind: short
+    parent: ep01
+    segments: "305.52-340.71"
+    hook: "33 MEN. ONE CAPSULE."
+    crop_x: 0.5
+    title: "33 Men Pulled Up One by One"
+    publish_at: 2026-12-15T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep02-fish
+    kind: short
+    parent: ep02
+    segments: "119.01-155.95"
+    hook: "HE LIVED ON WHAT SWAM BELOW HIM"
+    crop_x: 0.5
+    title: "How He Ate for 76 Days on a Raft"
+    publish_at: 2026-12-16T17:00:00Z
+    playlist: "Survival Shorts"
+
+  # -- playlists ---------------------------------------------------------------------------------
+  - id: playlist-survival
+    kind: playlist
+    title: "Survival, Day by Day"
+    description: "Real survival stories, told day by day with stick figures. Every fact is sourced; the sources are in each episode's description."
+    privacy: public
+    videos: [ep01, ep02, ep03, ep04, ep05]
+  - id: playlist-shorts
+    kind: playlist
+    title: "Survival Shorts"
+    description: "Moments from our day-by-day survival episodes. The full stories are in the playlist Survival, Day by Day."
+    privacy: public
+    videos: [short-ep01-note, short-ep04-found, short-ep04-coldopen, short-ep02-coldopen, short-ep04-plan,
+             short-ep03-lostfound, short-ep04-lastday, short-ep01-ration, short-ep02-birds,
+             short-ep03-search, short-ep01-capsule, short-ep02-fish]
