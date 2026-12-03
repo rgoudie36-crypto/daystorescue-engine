@@ -1,0 +1,134 @@
+# Episode 6 shot list (painted style, docs/style-painted.md). One entry per painted frame.
+# Build: python scripts/painted.py build episodes/ep06-shots.yaml --voiced  ->  episodes/ep06.yaml
+# References: Blue John (Bluejohn) Canyon, Utah: a narrow slot in red-orange Navajo/Wingate-type sandstone,
+# layered near-vertical walls, chockstones wedged overhead, sandy floor with fallen rock. Ralston (27) was alone
+# with a mountain bike, a pack, a camcorder, rope and harness. He is a living person: never his face.
+# Plates 01-12 generated 2026-12-03 with gemini-2.5-flash-image (14 images, 2 retried); 03 is mirrored so the
+# trapped hand is a right hand.
+script: episodes/ep06-ralston-script.md
+lines: [0, 6]  # proof segment: the cold open and the first two lines of chapter 1
+title: Trapped by a Boulder for 6 Days
+voice: {engine: kokoro, name: am_michael, speed: 0.9}
+music: {generate: ambient, gain: 0.1}
+lead: 0.6
+gap: 0.6
+chapters: {0: The canyon, 5: The plan}
+frames:
+# -- cold open --------------------------------------------------------------------------------------
+- line: 0
+  plate: ep06/01_aerial
+  beat: establishing
+  setting: desert
+  camera: push_down
+  prompt: >-
+    High aerial establishing view of the Utah desert canyon country at midday: flat red-orange sandstone plateau cut
+    by a single dark, very narrow winding crack of a slot canyon, distant buttes and mesas, harsh sun, heat haze,
+    empty and vast, no people, no vehicles
+- line: 0
+  plate: ep06/02_slot_walker
+  beat: behind
+  setting: canyon
+  label: BLUE JOHN CANYON · UTAH
+  prompt: >-
+    Inside a deep, very narrow slot canyon in Utah canyon country: tall rough red-orange and tan sandstone walls with
+    horizontal layers and cracks, nearly vertical, barely shoulder-width apart, a sandy floor scattered with fallen
+    rocks, several boulders wedged between the walls overhead as chockstones, a thin strip of pale sky far above.
+    Far away down the slot, one lone hiker with a backpack walking away, small dark figure
+- line: 1
+  plate: ep06/03_hand_pinned
+  beat: hands
+  setting: canyon
+  transition: cut
+  camera: push_in
+  prompt: >-
+    Close-up inside a narrow desert slot canyon: a heavy rough rounded boulder wedged tight between two rough red
+    sandstone walls. One human right hand in a long-sleeved shirt cuff is caught and pressed flat against the canyon
+    wall by the boulder. Exactly one hand, no other people, no blood, no injury. Fine dust drifting in a shaft of
+    reflected orange light
+- line: 2
+  plate: ep06/04_supplies
+  beat: hands
+  setting: canyon
+  label: ABOUT 1 LITRE OF WATER · 2 BURRITOS
+  prompt: >-
+    Still life on a red sandstone ledge in a dim slot canyon: one clear plastic water bottle about one third full, and
+    two burritos wrapped in foil, beside a coil of climbing rope, warm reflected light from above, dust in the air,
+    no people, no hands, shallow depth of field
+- line: 2
+  plate: ep06/05_empty_desert
+  beat: environment
+  setting: desert
+  camera: pan_right
+  prompt: >-
+    Vast empty high desert of southeast Utah seen from a canyon rim in late afternoon: endless red rock, mesas and dry
+    washes to the horizon, long shadows, a lone empty dirt track, no vehicles, a feeling of total isolation
+- line: 3
+  plate: ep06/06_light_beam
+  beat: environment
+  transition: time
+  particles: [motes, flicker]
+  label: 6 DAYS
+  prompt: >-
+    Looking along the inside of a narrow sandstone slot canyon: a single bright beam of sunlight slants down from the
+    thin crack of sky and lands as a glowing patch on the curved red-orange rock wall, the rest in deep cool shadow,
+    floating dust in the light beam, wedged chockstones above
+- line: 3
+  plate: ep06/07_silhouette
+  beat: silhouette
+  setting: canyon
+  transition: cut
+  prompt: >-
+    Low angle from the floor of a deep slot canyon looking up: one lone standing man against the bright narrow crack
+    of sky above, his right arm raised against a huge wedged boulder, sandstone walls glowing orange at the top and
+    dark below
+- line: 4
+  plate: ep06/08_night_slot
+  beat: title
+  setting: night
+  transition: time
+  title: 127 HOURS
+  subtitle: THE TRUE STORY
+  dim: 0.55
+  prompt: >-
+    Night inside a deep narrow desert slot canyon: looking up between two dark sandstone walls to a thin strip of
+    starry night sky, faint cold moonlight on the rock edges, a wedged boulder silhouetted against the stars, very
+    dark and quiet, no people, deep blues and dark reds
+# -- 1. The plan, DAY 1 -----------------------------------------------------------------------------
+- line: 5
+  plate: ep06/09_sunrise
+  beat: establishing
+  setting: desert
+  transition: time
+  camera: pan_left
+  day_sub: SATURDAY 26 APRIL 2003
+  label: CANYONLANDS, UTAH
+  prompt: >-
+    Sunrise over the Canyonlands desert of Utah in spring: golden first light raking across red sandstone mesas,
+    buttes and deep canyons, long blue shadows, a pale clear sky, sagebrush in the foreground, no people, no vehicles
+- line: 6
+  plate: ep06/11_ridge_back
+  beat: behind
+  particles: [snow]
+  weight: 1.3
+  label: ARON RALSTON · 27
+  prompt: >-
+    A lone young climber standing on a high rocky ridge, backpack and coiled rope over his shoulder, short hair under
+    a cap, looking out across rows of snow-covered Colorado Rocky Mountain peaks at golden hour, wind blowing loose snow
+- line: 6
+  plate: ep06/10_gear_shop
+  beat: environment
+  camera: push_right
+  label: ASPEN, COLORADO
+  prompt: >-
+    Interior of a small mountaineering gear shop in a Colorado mountain town, early 2000s: wall of coiled climbing
+    ropes in bright colours, racks of carabiners and harnesses, ice axes, a big window showing snowy peaks, warm
+    afternoon light, nobody in the shop, no signs
+- line: 6
+  plate: ep06/12_tailgate
+  beat: hands
+  setting: desert
+  weight: 0.8
+  prompt: >-
+    Top-down close-up of gear laid out on the tailgate of a dusty pickup truck in the desert at dawn: a coiled
+    climbing rope, a climbing harness, a small 2000s handheld video camcorder, a cheap folding multi-tool, three water
+    bottles, four candy bars, a daypack, a bike helmet. Two hands packing the daypack, exactly two hands
