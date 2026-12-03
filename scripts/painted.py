@@ -24,6 +24,7 @@ The shot list is YAML: episode settings plus one entry per painted frame:
       label: "BLUE JOHN CANYON"   # optional fact label (bottom left); `label2` stacks a second one above
       title: "127 HOURS"          # optional title card (the frame is dimmed behind it)
       day_sub: "SATURDAY 26 APRIL 2003"   # optional line under the day badge for this line's shot
+      day: 4                      # optional: this line's day badge, when a chapter spans several days
       transition: dissolve        # dissolve (default) | cut (hard beats) | time (a time jump: slow fade)
       weight: 1                   # share of the line's time (default equal)
 
@@ -236,8 +237,9 @@ def build(shotlist: dict, script_text: str, durations: list[float] | None = None
         if i in chapters:
             shot["chapter"] = names.get(i, chapters[i]["name"])
         ch = chapter_of(i, chapters)
-        if ch and ch.get("day"):
-            shot["day"] = ch["day"]
+        days = [int(f["day"]) for f in frs if f.get("day")]  # a line can override its chapter's day
+        if days or (ch and ch.get("day")):
+            shot["day"] = days[0] if days else ch["day"]
             subs = [f["day_sub"] for f in frs if f.get("day_sub")]
             if subs:
                 shot["day_sub"] = subs[0]

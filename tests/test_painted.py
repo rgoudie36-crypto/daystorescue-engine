@@ -138,6 +138,13 @@ def test_build_chapters_days_note_and_transitions():
     assert shots[1]["frames"][0]["camera"] == {"move": "tilt_up"}  # the beat's default move
 
 
+def test_build_line_can_override_the_chapter_day():
+    sl = _shotlist()
+    sl["frames"][4]["day"] = 2
+    shots = painted.build(sl, SCRIPT)[0]["shots"]
+    assert shots[2]["day"] == 1 and shots[3]["day"] == 2
+
+
 def test_build_particles_labels_and_settings():
     shots = painted.build(_shotlist(), SCRIPT)[0]["shots"]
     p0 = shots[0]["frames"][0]["props"]
