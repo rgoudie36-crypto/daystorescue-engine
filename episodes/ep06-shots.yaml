@@ -7,7 +7,6 @@
 # Plates 01-12 generated 2026-12-03 with gemini-2.5-flash-image (14 images, 2 retried); 03 is mirrored so the
 # trapped hand is a right hand.
 script: episodes/ep06-ralston-script.md
-lines: [0, 106]  # chapters still being painted
 title: Trapped by a Boulder for 6 Days
 voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75, style: 0.0, speed: 1.0}
 music: {generate: ambient, gain: 0.1}
@@ -1493,3 +1492,166 @@ frames:
   prompt: >-
     An empty bend in a sandy canyon wash in late afternoon, long shadows reaching across, a dry cottonwood,
     wind-rippled sand, no people
+- line: 107
+  plate: ep06/164_workers
+  beat: establishing
+  setting: canyon
+  label: 13 RESCUE WORKERS · HALF A DAY
+  transition: time
+  prompt: >-
+    Inside a narrow slot canyon, wide view: a small team of rescue workers in helmets, seen from behind, rigging
+    ropes and a hoist around a big wedged boulder. Full-bleed textured matte painting with visible brushwork and
+    grain, not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured
+    slabs; no swirling shapes
+- line: 107
+  plate: ep06/165_jack
+  beat: hands
+  setting: canyon
+  camera: pull_out
+  label: A HOIST AND HYDRAULIC JACKS
+  prompt: >-
+    Close-up of two gloved hands pumping the handle of a hydraulic jack braced against a rough boulder in a slot
+    canyon, ropes and a hoist chain nearby, exactly two hands. Background: blurred blocky ledges of horizontal
+    red sandstone, no swirling walls
+- line: 108
+  plate: ep06/166_press_room
+  beat: environment
+  setting: interior
+  label: "ST. MARY'S HOSPITAL · 8 MAY 2003"
+  prompt: >-
+    An early-2000s hospital conference room set for a press conference: a table with several microphones and a
+    glass of water, an empty chair, TV cameras on tripods, bright lights, no people, no logos, no text
+- line: 109
+  plate: ep06/167_press_behind
+  beat: behind
+  setting: interior
+  camera: push_left
+  prompt: >-
+    Seen from behind and far: a man seated at a table facing a row of TV cameras and bright lights in a hospital
+    conference room, reporters in shadow, faces not visible, no logos, no text
+- line: 109
+  plate: ep06/168_peaks_dawn
+  beat: establishing
+  setting: snow
+  label: "\"THE THOUGHTS AND THE PRAYERS OF MANY PEOPLE\""
+  prompt: >-
+    Dawn over the snowy peaks of the Colorado Rockies, soft pink-gold light on the summits, mist in the valleys,
+    peaceful, no people
+- line: 110
+  plate: ep06/169_map_fold
+  beat: hands
+  setting: interior
+  camera: pull_out
+  prompt: >-
+    Close-up of two hands unfolding a weathered blank paper map with no writing on a wooden table, a pencil
+    beside it, soft daylight, exactly two hands, no text
+- line: 111
+  plate: ep06/170_hilltop
+  beat: silhouette
+  setting: desert
+  label: "\"AM I CLIMBING THE HILL THAT I CAME TO CLIMB?\""
+  prompt: >-
+    A lone figure in black silhouette standing on top of a rocky hill at sunset, looking out over desert mesas,
+    golden sky. One person only
+- line: 112
+  plate: ep06/171_return
+  beat: establishing
+  setting: canyon
+  label: 6 MONTHS LATER
+  transition: time
+  prompt: >-
+    The mouth of a narrow red sandstone slot canyon in soft autumn light, a few yellow cottonwood leaves on the
+    sand, one tiny figure far away walking in, seen from behind. Full-bleed textured matte painting with visible
+    brushwork and grain, not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and
+    fractured slabs; no swirling shapes
+- line: 113
+  plate: ep06/172_pick
+  beat: hands
+  setting: snow
+  camera: pull_out
+  prompt: >-
+    Close-up on a frozen waterfall: a prosthetic arm ending in an ice-climbing pick hooked into blue ice, beside
+    a gloved left hand gripping an ice axe, ice chips flying, no face
+- line: 113
+  plate: ep06/173_ice_climb
+  beat: behind
+  setting: snow
+  prompt: >-
+    A lone climber seen from behind and below climbing a frozen blue waterfall in a Colorado canyon, ropes, snow
+    on the rocks, small in the frame. One person only
+- line: 113
+  plate: ep06/174_summit
+  beat: establishing
+  setting: snow
+  label: ALL 59 PEAKS · ALONE · IN WINTER
+  prompt: >-
+    A tiny lone climber standing on a high snowy summit in winter at sunrise, a sea of snow-covered Colorado
+    peaks glowing pink below, vast and cold
+- line: 114
+  plate: ep06/175_book
+  beat: hands
+  setting: interior
+  camera: pull_out
+  label: BETWEEN A ROCK AND A HARD PLACE
+  prompt: >-
+    Close-up of two hands holding a closed hardcover book with a plain blank dark cover, on a wooden desk, soft
+    lamp light, exactly two hands, no text, no title
+- line: 114
+  plate: ep06/176_cinema
+  beat: environment
+  setting: interior
+  label: 127 HOURS (2010) · 6 OSCAR NOMINATIONS
+  prompt: >-
+    An empty old cinema with rows of red seats, the screen glowing with warm orange canyon light, dust in the
+    projector beam, no people, no text
+- line: 115
+  plate: ep06/177_red_shirt
+  beat: environment
+  setting: interior
+  camera: push_left
+  label: "END OF 2009: A BOY"
+  prompt: >-
+    A small child's red T-shirt folded on a sunlit wooden table by a window, warm morning light, a quiet home,
+    no people, no text
+- line: 116
+  plate: ep06/178_warm_slot
+  beat: environment
+  setting: canyon
+  label: "\"HE HELPED SAVE MY LIFE IN THAT CANYON\""
+  prompt: >-
+    A peaceful slot canyon of stepped, broken red sandstone ledges, warm golden reflected light, sand floor, not
+    Antelope Canyon, no people. Full-bleed textured matte painting with visible brushwork and grain, not flat
+    vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no swirling
+    shapes
+- line: 117
+  plate: ep06/179_mouth_back
+  beat: behind
+  setting: desert
+  camera: push_left
+  prompt: >-
+    Seen from behind and far away: a lone hiker with a daypack walking alone into the dark mouth of a narrow
+    slot canyon in a red sandstone cliff, bright desert light outside. One person only
+- line: 118
+  plate: ep06/180_boulder_quiet
+  beat: environment
+  setting: canyon
+  prompt: >-
+    A big chockstone boulder wedged between the walls of a quiet slot canyon, soft late light, an empty sandy
+    floor below, no people. Full-bleed textured matte painting with visible brushwork and grain, not flat vector
+    art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no swirling shapes
+- line: 118
+  plate: ep06/181_rim_sunset
+  beat: establishing
+  setting: desert
+  label: "\"I TOOK RESPONSIBILITY FOR ALL OF MY DECISIONS\""
+  prompt: >-
+    A red sandstone canyon rim in Utah at sunset, the thin crack of a slot canyon running into the distance,
+    mesas glowing, no people
+- line: 119
+  plate: ep06/182_night_plateau
+  beat: environment
+  setting: night
+  transition: time
+  prompt: >-
+    Night over the Utah desert plateau: stars above, a faint glow on the horizon, the dark crack of a slot
+    canyon in the foreground, no people
