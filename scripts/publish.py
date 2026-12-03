@@ -740,9 +740,33 @@ class Media:
         (OUT / "publish" / f"{item.id}.mp4").unlink(missing_ok=True)
 
 
+def check_login(q, send=None) -> int:
+    """Read-only: confirm the secrets log in and reach the channel that owns the queued videos."""
+    creds = [os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")]
+    if not all(creds):
+        print("::notice::login check skipped: secrets not set")
+        return 0
+    kw = {"send": send} if send else {}
+    try:
+        token = yt_api.access_token(*creds, **kw)
+        yt = yt_api.YouTube(token, yt_api.Budget(units=50, inserts=0), **kw)
+        ch = yt.my_channel()
+        print(f"Login OK: channel {ch['title']!r} ({ch['id']})")
+        known = [i for i in q.items if getattr(i, "video", None)]
+        for item in known[:1]:
+            v = yt.video(item.video)
+            print(f"Owns {item.id}: {v['snippet']['title']!r} ({v['status']['privacyStatus']})")
+    except yt_api.YouTubeError as err:
+        print(f"::error::login check failed: {err}")
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true", help="print the plan; no API calls, no renders")
+    ap.add_argument("--check", action="store_true",
+                    help="with --dry-run: log in and report which channel the token reaches (read-only)")
     ap.add_argument("--queue", type=Path, default=QUEUE)
     ap.add_argument("--state", type=Path, default=STATE)
     ap.add_argument("--now", help="pretend it is this UTC time (ISO), for planning")
@@ -752,7 +776,7 @@ def main(argv: list[str] | None = None) -> int:
     state = load_state(a.state)
     if a.dry_run:
         print_plan(q, state, plan(q, state, now), now)
-        return 0
+        return check_login(q) if a.check else 0
     creds = [os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")]
     if not all(creds):
         print("::notice::YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN are not all set; "

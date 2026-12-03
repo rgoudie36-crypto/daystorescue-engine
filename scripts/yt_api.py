@@ -167,6 +167,14 @@ class YouTube:
 
     # -- reads ------------------------------------------------------------------------------
 
+    def my_channel(self) -> dict[str, str]:
+        """{id, title} of the channel the refresh token belongs to (1 unit, read-only)."""
+        ch = self._get("channels.list", "channels", part="snippet", mine="true")
+        items = ch.get("items") or []
+        if not items:
+            raise YouTubeError("this account has no YouTube channel")
+        return {"id": items[0]["id"], "title": items[0]["snippet"]["title"]}
+
     def recent_uploads(self, limit: int = 50) -> list[dict[str, str]]:
         """[{video_id, title}] of the channel's most recent uploads, private and scheduled ones
         included (the owner sees them in the uploads playlist)."""

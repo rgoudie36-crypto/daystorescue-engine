@@ -43,7 +43,7 @@ jobs:
         if: steps.creds.outputs.ok != 'true' || inputs.dry_run
         run: |
           pip install pyyaml
-          python scripts/publish.py --dry-run
+          python scripts/publish.py --dry-run --check
       - name: Install ffmpeg
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libsndfile1

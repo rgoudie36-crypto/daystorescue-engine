@@ -350,3 +350,27 @@ def test_no_secrets_means_a_clean_skip(capsys, monkeypatch, tmp_path):
     state.write_text('{"items": {}}')
     assert publish.main(["--state", str(state)]) == 0
     assert "not all set" in capsys.readouterr().out
+
+
+def test_login_check_reports_the_channel_read_only(capsys, monkeypatch):
+    import json
+    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        monkeypatch.setenv(k, "x")
+    calls = []
+
+    def send(method, url, headers, body):
+        calls.append((method, url))
+        if "oauth2" in url or "token" in url:
+            data = {"access_token": "t", "expires_in": 3600}
+        elif "/channels" in url:
+            data = {"items": [{"id": "UC1", "snippet": {"title": "Day Count Files"}}]}
+        else:
+            data = {"items": [{"snippet": {"title": "Old"}, "status": {"privacyStatus": "public"}}]}
+        return yt_api.Response(200, {}, json.dumps(data).encode())
+
+    q = publish.load_queue(publish.QUEUE)
+    assert publish.check_login(q, send=send) == 0
+    out = capsys.readouterr().out
+    assert "Login OK: channel 'Day Count Files'" in out
+    assert all(m in ("GET", "POST") for m, _ in calls)
+    assert not any(m == "POST" and "googleapis.com/youtube" in u for m, u in calls)
