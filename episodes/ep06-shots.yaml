@@ -8,7 +8,7 @@
 script: episodes/ep06-ralston-script.md
 lines: [0, 6]  # proof segment: the cold open and the first two lines of chapter 1
 title: Trapped by a Boulder for 6 Days
-voice: {engine: kokoro, name: am_michael, speed: 0.9}
+voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75, style: 0.0, speed: 1.0}
 music: {generate: ambient, gain: 0.1}
 lead: 0.6
 gap: 0.6

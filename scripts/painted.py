@@ -46,6 +46,10 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+# Channel narrator from episode 6 on (docs/voice.md). Kokoro stays the engine default for old episodes.
+NARRATOR = {"engine": "elevenlabs", "voice_id": "VMCgCMbBs53ElBxVD4VB", "model": "eleven_multilingual_v2",
+            "stability": 0.5, "similarity": 0.75, "style": 0.0, "speed": 1.0}
+
 STYLE_SUFFIX = ("Cinematic digital painting, graphic-novel documentary style, painterly brushwork, dramatic lighting, "
                 "naturalistic colour like a realistic matte painting, muted earthy palette, "
                 "not cartoon, no purple tints, "
@@ -250,7 +254,7 @@ def build(shotlist: dict, script_text: str, durations: list[float] | None = None
                                     f"{frames_for(d)} frames fit this line)")
         shots.append(shot)
     doc = {"title": shotlist.get("title", "Untitled"), "style": "painted",
-           "voice": shotlist.get("voice", {"engine": "kokoro", "name": "am_michael", "speed": 0.9}),
+           "voice": shotlist.get("voice", NARRATOR),
            "music": shotlist.get("music", {"generate": "ambient", "gain": 0.1}),
            "lead": shotlist.get("lead", 0.6), "gap": shotlist.get("gap", 0.6), "shots": shots}
     if shotlist.get("end_card"):
@@ -301,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
         lines, chapters = parse_script(a.script.read_text())
         lo, hi = _range(a.lines, len(lines))
         sel = lines[lo:hi + 1]
-        durs = shot_durations(sel, {"engine": "kokoro", "name": "am_michael", "speed": 0.9}, 0.6, 0.6, a.voiced)
+        durs = shot_durations(sel, NARRATOR, 0.6, 0.6, a.voiced)
         total, nframes = 0.0, 0
         for i, (ln, d) in enumerate(zip(sel, durs), lo):
             n = frames_for(d)
