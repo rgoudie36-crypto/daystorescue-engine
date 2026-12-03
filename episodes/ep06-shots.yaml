@@ -7,7 +7,7 @@
 # Plates 01-12 generated 2026-12-03 with gemini-2.5-flash-image (14 images, 2 retried); 03 is mirrored so the
 # trapped hand is a right hand.
 script: episodes/ep06-ralston-script.md
-lines: [0, 65]  # chapters still being painted
+lines: [0, 106]  # chapters still being painted
 title: Trapped by a Boulder for 6 Days
 voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75, style: 0.0, speed: 1.0}
 music: {generate: ambient, gain: 0.1}
@@ -992,3 +992,504 @@ frames:
   prompt: >-
     A small white single-engine helicopter with no markings lifting off from the red desert in a swirl of dust,
     rotor blur, canyon rims beyond, early afternoon light, no text
+- line: 66
+  plate: ep06/106_wed_slot
+  beat: environment
+  setting: canyon
+  day_sub: WEDNESDAY 30 APRIL 2003
+  transition: time
+  prompt: >-
+    Morning inside a deep slot canyon: hard white light on the upper walls, the floor in shadow, a wedged
+    boulder, a sling and rope still hanging on it, no people. Full-bleed textured matte painting with visible
+    brushwork and grain, not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and
+    fractured slabs; no swirling shapes
+- line: 67
+  plate: ep06/107_shadow_line
+  beat: environment
+  setting: canyon
+  camera: push_left
+  label: 90 HOURS TRAPPED
+  prompt: >-
+    A sharp line between sunlight and shadow sliding down a slot canyon wall like the hand of a sundial, a
+    wedged boulder below, no people. Full-bleed textured matte painting with visible brushwork and grain, not
+    flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no
+    swirling shapes
+- line: 67
+  plate: ep06/108_slump
+  beat: silhouette
+  setting: canyon
+  label: 25 HOURS WITHOUT FRESH WATER
+  prompt: >-
+    Inside a slot canyon: a lone man in black silhouette standing below a boulder wedged at chest height, his
+    right arm reaching forward into the crack beside it, his body sagging and his head hanging, a bright wall
+    behind. Full-bleed textured matte painting with visible brushwork and grain, not flat vector art. Rough,
+    broken walls of horizontal red sandstone beds in ledges and fractured slabs; no swirling shapes. One person
+    only
+- line: 68
+  plate: ep06/109_sky_far
+  beat: environment
+  setting: canyon
+  transition: cut
+  prompt: >-
+    Looking straight up from the bottom of a very deep narrow slot canyon: a tiny distant sliver of sky, the
+    walls closing overhead, dizzying height, no people. Angular, blocky walls of flat horizontal red sandstone
+    beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 69
+  plate: ep06/110_rock_swing
+  beat: hands
+  setting: canyon
+  prompt: >-
+    One left hand raising a fist-sized rock to smash it against a big rough wedged boulder, chips of stone
+    flying, dust, exactly one hand. Background: blurred blocky ledges of horizontal red sandstone, no swirling
+    walls
+- line: 70
+  plate: ep06/111_cam_afternoon
+  beat: environment
+  setting: canyon
+  prompt: >-
+    A small early-2000s camcorder propped on a rock ledge in a slot canyon, red recording light glowing, warm
+    afternoon light, a coil of rope beside it, no people, no logos. Angular, blocky walls of flat horizontal red
+    sandstone beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 70
+  plate: ep06/112_wind_rim
+  beat: establishing
+  setting: desert
+  prompt: >-
+    Wind blowing fine red sand across the bare rim of a slot canyon in late afternoon, wisps of sand drifting
+    out over the desert, low gold sun, no people
+- line: 71
+  plate: ep06/113_lean_back
+  beat: behind
+  setting: canyon
+  label: "\"I'M HOLDING ON, BUT IT'S REALLY SLOWING DOWN\""
+  prompt: >-
+    Inside a narrow slot canyon, seen from behind: a man in a faded green long-sleeved shirt and khaki shorts
+    leaning his left shoulder against the wall, exhausted, his right arm stretched forward into the narrow crack
+    between a boulder wedged at chest height and the right-hand canyon wall, the hand hidden in the crack, late
+    afternoon light. Angular, blocky walls of flat horizontal red sandstone beds broken into ledges and
+    fractured slabs; no curves, no smooth flowing or swirling shapes. One person only, no blood, no injury
+- line: 72
+  plate: ep06/114_icebox
+  beat: environment
+  setting: night
+  camera: push_left
+  label: "\"THE CANYON IS AN ICEBOX.\""
+  transition: time
+  prompt: >-
+    Night inside a deep slot canyon: cold blue moonlight on the rock, deep black shadows, a wedged boulder, a
+    feeling of bitter cold, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into
+    ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 73
+  plate: ep06/115_carve
+  beat: hands
+  setting: night
+  prompt: >-
+    Close-up at night of one left hand gripping a small blade, its tip pressed into soft red sandstone, fine
+    sand falling, moonlight, the marks hidden by the hand, exactly one hand, no letters. Background: blurred
+    blocky ledges of horizontal red sandstone, no swirling walls
+- line: 73
+  plate: ep06/116_sand_trickle
+  beat: environment
+  setting: night
+  label: OCT 75 · ARON · APR 03
+  prompt: >-
+    Close view of fine sand trickling down a moonlit sandstone wall at night, horizontal rock layers, cold blue
+    light, no people, no letters or writing
+- line: 74
+  plate: ep06/117_dark_figure
+  beat: silhouette
+  setting: night
+  label: R.I.P.
+  prompt: >-
+    Night in a slot canyon: a lone man in black silhouette beside a wedged boulder, head resting against the
+    wall, a faint moonlit glow behind. Full-bleed textured matte painting with visible brushwork and grain, not
+    flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no
+    swirling shapes. One person only
+- line: 75
+  plate: ep06/118_glow
+  beat: environment
+  setting: night
+  prompt: >-
+    Deep darkness inside a slot canyon at night with a faint warm golden glow appearing on the wall, as if from
+    nowhere, dreamlike, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into
+    ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 76
+  plate: ep06/119_wood_floor
+  beat: environment
+  setting: interior
+  camera: push_left
+  transition: time
+  particles: [motes]
+  prompt: >-
+    A sunlit wooden floor in a bright family home, warm golden light pouring through a window, dust in the
+    light, soft and dreamlike, no people
+- line: 76
+  plate: ep06/120_boy_running
+  beat: behind
+  setting: interior
+  particles: [motes]
+  prompt: >-
+    A little blond boy about three years old in a red shirt running away across a sunlit wooden floor in a
+    bright home, seen from behind, soft dreamlike glow, small in the frame
+- line: 76
+  plate: ep06/121_two_hands
+  beat: hands
+  setting: interior
+  particles: [motes]
+  prompt: >-
+    A man's left hand reaching toward a small child's hand in warm golden light, soft dreamlike focus, exactly
+    two hands, five fingers each, no faces
+- line: 77
+  plate: ep06/122_dawn_slot
+  beat: environment
+  setting: canyon
+  transition: time
+  prompt: >-
+    First warm dawn light pouring down into a deep slot canyon, glowing gold on the walls, the wedged boulder
+    lit at last, hopeful, no people. Full-bleed textured matte painting with visible brushwork and grain, not
+    flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no
+    swirling shapes
+- line: 78
+  plate: ep06/123_thursday_sunrise
+  beat: establishing
+  setting: desert
+  day_sub: THURSDAY 1 MAY 2003
+  transition: time
+  prompt: >-
+    Sunrise over a flat sandstone plateau in Utah, the sun just breaking the horizon, a thin dark slot canyon
+    crack running away from the viewer, long shadows, no people
+- line: 79
+  plate: ep06/124_head_down
+  beat: silhouette
+  setting: canyon
+  prompt: >-
+    Inside a slot canyon: a lone man in dark silhouette standing below a boulder wedged at chest height, his
+    right arm reaching forward into the crack beside it, his head hanging low on his chest, a dim orange wall
+    behind. Full-bleed textured matte painting with visible brushwork and grain, not flat vector art. Rough,
+    broken walls of horizontal red sandstone beds in ledges and fractured slabs; no swirling shapes. One person
+    only
+- line: 80
+  plate: ep06/125_arm_side
+  beat: hands
+  setting: canyon
+  prompt: >-
+    Side view at chest height: a human right forearm in a green long-sleeved shirt pressed into the gap between
+    a rough boulder and a sandstone wall, the hand hidden behind the rock, exactly one arm, no people visible,
+    no blood, no injury. Angular, blocky walls of flat horizontal red sandstone beds broken into ledges and
+    fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 80
+  plate: ep06/126_beam
+  beat: environment
+  setting: canyon
+  particles: [motes, flicker]
+  prompt: >-
+    A sudden bright beam of sunlight striking the rough wedged boulder in a dark slot canyon, sparks of dust in
+    the light, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into ledges and
+    fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 81
+  plate: ep06/127_tool_closed
+  beat: hands
+  setting: canyon
+  prompt: >-
+    A cheap small folding multi-tool, closed, held loosely in one left hand resting on a knee in dim light,
+    exactly one hand. Background: blurred blocky ledges of horizontal red sandstone, no swirling walls
+- line: 82
+  plate: ep06/128_lean
+  beat: silhouette
+  setting: canyon
+  transition: cut
+  prompt: >-
+    Inside a slot canyon: a lone man in black silhouette standing below a boulder wedged at chest height, his
+    right arm reaching forward into the crack beside it, leaning his whole body weight down and away to the
+    side, braced, a bright wall behind. Full-bleed textured matte painting with visible brushwork and grain, not
+    flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no
+    swirling shapes. One person only, nothing graphic
+- line: 83
+  plate: ep06/129_empty_canyon
+  beat: environment
+  setting: canyon
+  transition: cut
+  prompt: >-
+    An empty stretch of slot canyon in harsh midday light, stark shadows, still air, scattered rocks on the
+    sand, no people. Full-bleed textured matte painting with visible brushwork and grain, not flat vector art.
+    Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no swirling shapes
+- line: 84
+  plate: ep06/130_grip
+  beat: hands
+  setting: canyon
+  prompt: >-
+    One left hand tightly gripping the handle of a closed folding multi-tool, knuckles tense, against a blurred
+    sandstone wall, exactly one hand, no blade, no skin cuts, no blood. Background: blurred blocky ledges of
+    horizontal red sandstone, no swirling walls
+- line: 85
+  plate: ep06/131_time_light
+  beat: environment
+  setting: canyon
+  label: ABOUT AN HOUR
+  particles: [motes]
+  prompt: >-
+    A shaft of sunlight lying across a slot canyon wall, its edge having moved across the rock, time passing,
+    dust floating, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into ledges and
+    fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 86
+  plate: ep06/132_step_back
+  beat: silhouette
+  setting: canyon
+  prompt: >-
+    Inside a slot canyon: a lone man in black silhouette stepping back away from a wedged boulder into a shaft
+    of light, his right arm held close against his chest. Angular, blocky walls of flat horizontal red sandstone
+    beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes. One person
+    only, nothing graphic
+- line: 87
+  plate: ep06/133_boulder_alone
+  beat: environment
+  setting: canyon
+  label: "\"ABOUT AN HOUR LATER, I WAS FREE.\""
+  prompt: >-
+    A wedged boulder alone in an empty slot canyon, a short nylon sling looped around it, quiet light, no
+    people, nothing on the ground. Full-bleed textured matte painting with visible brushwork and grain, not flat
+    vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no swirling
+    shapes
+- line: 88
+  plate: ep06/134_tiny_down
+  beat: establishing
+  setting: canyon
+  prompt: >-
+    View down from high on a slot canyon wall: a tiny lone figure far below on the sandy floor, dwarfed by the
+    towering walls, a thin strip of light. Full-bleed textured matte painting with visible brushwork and grain,
+    not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no
+    swirling shapes. One person only, no blood, no injury
+- line: 89
+  plate: ep06/135_squeeze
+  beat: behind
+  setting: canyon
+  label: ANOTHER 150 FT OF SLOT
+  prompt: >-
+    Back view inside an extremely narrow slot canyon: a man in a faded green long-sleeved shirt and khaki shorts
+    crawling away from the viewer on his knees through a low tight gap, dragging a daypack, small in the frame,
+    his right side turned to the wall and out of view. Full-bleed textured matte painting with visible brushwork
+    and grain, not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured
+    slabs; no swirling shapes. One person only, no blood, no injury
+- line: 89
+  plate: ep06/136_pack_drag
+  beat: hands
+  setting: canyon
+  prompt: >-
+    One left hand dragging a dusty daypack along the sandy floor of a very tight slot canyon, rough walls on
+    both sides, exactly one hand. Background: blurred blocky ledges of horizontal red sandstone, no swirling
+    walls
+- line: 90
+  plate: ep06/137_drop
+  beat: environment
+  setting: canyon
+  label: ABOUT 65 FT DROP
+  prompt: >-
+    Looking over the edge of a sheer drop at the end of a slot canyon: a sixty-five-foot cliff of red sandstone
+    falling to a small muddy pool and sandy floor far below, no people
+- line: 90
+  plate: ep06/138_rappel
+  beat: silhouette
+  setting: canyon
+  prompt: >-
+    A lone man in black silhouette rappelling down a sheer sandstone cliff on a single rope, his left hand on
+    the rope, his right arm held against his chest, a bright sunlit wall behind him. One person only
+- line: 91
+  plate: ep06/139_pool
+  beat: environment
+  setting: canyon
+  prompt: >-
+    A small pool of muddy brown water at the foot of a tall red sandstone cliff, still surface reflecting a
+    strip of sky, rope hanging down the cliff into the frame, no people
+- line: 91
+  plate: ep06/140_fill
+  beat: hands
+  setting: canyon
+  label: FIRST WATER IN MORE THAN 2 DAYS
+  prompt: >-
+    Close-up of one left hand dipping a plastic water bottle into a muddy brown pool, ripples, sandstone around,
+    exactly one hand. Background: blurred blocky ledges of horizontal red sandstone, no swirling walls
+- line: 92
+  plate: ep06/141_wide_walk
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: ABOUT 8 MILES TO HIS TRUCK
+  prompt: >-
+    A wide sunny canyon floor in Utah at midday between high red cliffs: one tiny lone figure walking away along
+    the sandy wash, harsh overhead sun, heat haze
+- line: 92
+  plate: ep06/142_heat_back
+  beat: behind
+  setting: desert
+  prompt: >-
+    Back view: a man in a faded green long-sleeved shirt and khaki shorts, with a daypack, walking away from the
+    viewer along a sandy canyon wash in the midday sun, his back to the camera, his right arm held against his
+    chest, heat shimmer, high red cliffs. One person only, no blood, no injury
+- line: 93
+  plate: ep06/143_meeting
+  beat: establishing
+  setting: desert
+  label: AFTER ABOUT 6 MILES
+  prompt: >-
+    Far away in a wide sandy canyon with high red walls: a lone hiker meeting a family of three hikers, a couple
+    and their son, all tiny and seen from far away, afternoon light
+- line: 93
+  plate: ep06/144_family_back
+  beat: behind
+  setting: desert
+  label: A FAMILY FROM THE NETHERLANDS
+  prompt: >-
+    Three hikers seen from behind walking along a sandy canyon wash, a man, a woman and their teenage son with
+    daypacks, high red cliffs, afternoon light, faces not visible
+- line: 94
+  plate: ep06/145_carry
+  beat: behind
+  setting: desert
+  camera: push_left
+  prompt: >-
+    Back view, from behind: two men walking away from the viewer along a sandy wash, their backs to the camera,
+    one carrying two daypacks, the other an exhausted man in a green shirt, red cliffs, faces not visible
+- line: 94
+  plate: ep06/146_cookies
+  beat: hands
+  setting: desert
+  label: WATER · 2 OREO COOKIES
+  prompt: >-
+    Close-up of one open hand holding two round chocolate sandwich cookies, offering them, a water bottle in the
+    background, warm afternoon light, exactly one hand, no logos, no brand names
+- line: 95
+  plate: ep06/147_heli_air
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  prompt: >-
+    A small white single-engine helicopter with no markings flying low over a deep red canyon in Utah, rotor
+    blur, long shadows, wide sky, no text
+- line: 95
+  plate: ep06/148_waving
+  beat: establishing
+  setting: desert
+  label: TWO PEOPLE WAVING
+  prompt: >-
+    View from a helicopter looking down into a wide sandy canyon: two tiny people waving their arms on the
+    canyon floor far below, red cliffs, afternoon light
+- line: 96
+  plate: ep06/149_landing
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: ABOUT 3 PM
+  transition: cut
+  prompt: >-
+    A small white helicopter with no markings landing on a sandy canyon floor in a storm of dust, red cliffs,
+    tiny figures standing back, afternoon light, no text
+- line: 97
+  plate: ep06/150_radio
+  beat: hands
+  setting: desert
+  prompt: >-
+    Close-up of one hand holding a black early-2000s handheld police radio, a blurred helicopter in the
+    background, dust in the air, exactly one hand, no logos
+- line: 97
+  plate: ep06/151_to_heli
+  beat: behind
+  setting: desert
+  label: "\"HE LOOKS PRETTY STRONG.\""
+  prompt: >-
+    Seen from behind: a man in a green shirt walking toward a landed white helicopter in a sandy canyon, a
+    deputy in uniform walking beside him, dust, afternoon light, faces not visible
+- line: 98
+  plate: ep06/152_water_hand
+  beat: hands
+  setting: desert
+  prompt: >-
+    Close-up of one open hand holding out a plastic water bottle, offering it, blurred red canyon wash and dust
+    behind, bright afternoon light, exactly one hand, five fingers
+- line: 99
+  plate: ep06/153_to_moab
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: 12 MINUTES TO MOAB
+  prompt: >-
+    A small white helicopter tiny in the sky flying over vast red desert toward a distant green valley town
+    below red cliffs, afternoon light, no text
+- line: 100
+  plate: ep06/154_hospital_pad
+  beat: establishing
+  setting: desert
+  label: ALLEN MEMORIAL HOSPITAL, MOAB
+  prompt: >-
+    A small-town hospital in a desert valley with a landed white helicopter on its pad, a tiny figure walking
+    away from it on his own, red cliffs behind, afternoon, no signs, no text
+- line: 101
+  plate: ep06/155_ranger
+  beat: behind
+  setting: desert
+  label: PARK RANGER STEVE SWANKE
+  prompt: >-
+    Seen from behind: two men walking side by side toward hospital doors, one a park ranger in a grey-green
+    uniform and flat hat, the other in a green shirt, afternoon light, faces not visible
+- line: 101
+  plate: ep06/156_corridor
+  beat: environment
+  setting: interior
+  camera: push_left
+  prompt: >-
+    An empty early-2000s small-town hospital corridor, pale green walls, a wheelchair by a door, afternoon light
+    from a window, no people, no signs, no text
+- line: 102
+  plate: ep06/157_ranger_hat
+  beat: hands
+  setting: interior
+  prompt: >-
+    Close-up of two hands holding a park ranger's flat-brimmed hat against a grey-green uniform, soft indoor
+    light, exactly two hands, no face, no badges with text
+- line: 103
+  plate: ep06/158_grand_junction
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: "ST. MARY'S HOSPITAL, GRAND JUNCTION"
+  prompt: >-
+    A small white helicopter tiny against the evening sky flying over the Grand Valley of western Colorado,
+    towering red rock cliffs and the flat Grand Mesa beyond, city lights starting to glow below
+- line: 103
+  plate: ep06/159_surgery_lights
+  beat: environment
+  setting: interior
+  transition: time
+  prompt: >-
+    Round surgical lights glowing in a dim hospital operating theatre at night, seen from below, soft blue-green
+    shadows, no people, nothing graphic
+- line: 104
+  plate: ep06/160_from_air
+  beat: establishing
+  setting: desert
+  prompt: >-
+    View from a helicopter straight down onto a maze of red sandstone canyons, the slot canyons only thin black
+    lines, the bottoms invisible, no people visible
+- line: 105
+  plate: ep06/161_heli_sun
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  prompt: >-
+    A small helicopter in dark silhouette against the low afternoon sun over the desert, rotor blur, golden
+    haze, canyon rims below
+- line: 106
+  plate: ep06/162_tracks
+  beat: environment
+  setting: desert
+  prompt: >-
+    Footprints in the sand of a wide canyon wash, one trail of a lone walker meeting the footprints of a small
+    group, afternoon light, red cliffs, no people
+- line: 106
+  plate: ep06/163_shadows
+  beat: environment
+  setting: desert
+  camera: push_left
+  label: A FEW MINUTES EITHER WAY
+  prompt: >-
+    An empty bend in a sandy canyon wash in late afternoon, long shadows reaching across, a dry cottonwood,
+    wind-rippled sand, no people
