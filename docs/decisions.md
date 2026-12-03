@@ -10,3 +10,8 @@
 | 2026-12-03 | Shorts rendered clean (no episode text) and cropped to fill 9:16 | Letterboxed clips read as reposts; cropping finished frames cut words |
 | 2026-12-03 | Andes published 16 Dec | Indexed before the 22-23 Dec anniversary |
 | 2026-12-03 | Episode 6: Aron Ralston, 127 Hours | Demand 8.5M top video; film search intent; new setting; fits 8-12 min |
+| 2026-12-03 | Style changes to painted documentary (AI painted frames, camera moves, particles, fact labels) from episode 6; eps 4-5 ship in the old style as the control | Style test, same 27 s opening: Art director and Viewer both chose painted; stick figures read as a kids' explainer and only have a track record in fiction channels |
+| 2026-12-03 | Long episodes 15-20 min, two a week (overrides the 8-12 min cap) | Scout: the closest growing model (Atlas One) runs 19-24 min every ~2 days; watch hours are the monetisation route |
+| 2026-12-03 | Targets: 1,000 subs + 4,000 h before 1 Feb 2027 (stretch), then 8,000 h | YouTube doubles the watch-hour bar for new applicants from 1 Feb 2027 (YouTube blog, Aug 2026) |
+| 2026-12-03 | Painted-style rules: image every 3-6 s; faces wide, from behind or in shadow, never several faces close; reject frames with duplicate faces or extra hands; vehicles and places match references; "Dramatized illustrations" note; altered content = Yes | Council (Art director, Viewer) |
+| 2026-12-03 | Topics: survival core plus adjacent disaster-survivor stories; next Ralston, then Tami Oldham Ashcraft, Harrison Okene, Mauro Prosperi, Ricky Megee, Poon Lim | Scout: proven demand, weak competition; no other niche showed a faster path |
