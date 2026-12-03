@@ -61,6 +61,12 @@ Movement clips in `daystorescue/clips/` come from the CMU Graphics Lab Motion Ca
 CMU and the NSF (EIA-0196217) for making it public. `daystorescue/mocap.py` converts a CMU `.asf`
 skeleton and `.amc` motion into a clip; the rig re-applies the bone angles to its cartoon proportions.
 
+## Publishing
+
+`publish/queue.yaml` lists what goes to YouTube and when; a daily GitHub Actions run renders and uploads
+it (`scripts/publish.py`, `.github/workflows/publish.yml`). `python scripts/publish.py --dry-run` shows the
+plan. Setup and limits: `docs/publisher.md`.
+
 ## Rules
 
 - No keys, tokens or secrets in this repository, ever. It is public.
