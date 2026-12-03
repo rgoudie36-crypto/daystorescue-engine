@@ -82,6 +82,15 @@ items:
     thumbnail: episodes/ep07-thumbnail.jpg
     publish_at: 2026-12-13T17:00:00Z
     playlist: "Survival, Day by Day"
+  - id: ep08
+    kind: episode
+    yaml: episodes/ep08-okene.yaml
+    title: "60 Hours Inside a Sunken Tugboat"
+    description: {path: episodes/ep08-description.md, section: Description}
+    tags: {path: episodes/ep08-description.md, section: Tags}
+    thumbnail: episodes/ep08-thumbnail.jpg
+    publish_at: 2026-12-19T17:00:00Z
+    playlist: "Survival, Day by Day"
 
   # -- Shorts: one a day at 17:00 UTC, in the order of docs/shorts-plan.md -------------------------
   - id: short-ep01-note
@@ -273,7 +282,7 @@ items:
     title: "Survival, Day by Day"
     description: "Real survival stories, told day by day with stick figures. Every fact is sourced; the sources are in each episode's description."
     privacy: public
-    videos: [ep01, ep02, ep03, ep04, ep05, ep06, ep07]
+    videos: [ep01, ep02, ep03, ep04, ep05, ep06, ep07, ep08]
   - id: playlist-shorts
     kind: playlist
     title: "Survival Shorts"
