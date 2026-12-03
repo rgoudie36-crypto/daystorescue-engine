@@ -47,6 +47,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 STYLE_SUFFIX = ("Cinematic digital painting, graphic-novel documentary style, painterly brushwork, dramatic lighting, "
+                "naturalistic colour and believable materials like a realistic matte painting, muted earthy palette, "
+                "not cartoon, not flat vector, not poster art, no purple or neon tints, "
                 "full-bleed widescreen frame, no text, no letters, no logos, no borders, no watermark.")
 BEAT_SUFFIX = {  # policy reminders added to the prompt by beat type
     "behind": "Seen from behind, face not visible.",
