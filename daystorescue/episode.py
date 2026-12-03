@@ -71,8 +71,13 @@ class Episode:
 def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode:
     data = yaml.safe_load(Path(path).read_text())
     v = data.get("voice", {})
-    voice = Voice(engine="silent" if silent else v.get("engine", "kokoro"), name=v.get("name", "am_michael"),
-                  speed=float(v.get("speed", 0.95)))
+    engine = "silent" if silent else v.get("engine", "kokoro")
+    if v.get("engine") == "elevenlabs":
+        opts = tuple(sorted((k, v[k]) for k in v if k not in ("engine", "voice_id", "name", "speed")))
+        voice = Voice(engine=engine, name=v.get("voice_id") or v.get("name", ""), speed=float(v.get("speed", 1.0)),
+                      opts=opts)
+    else:
+        voice = Voice(engine=engine, name=v.get("name", "am_michael"), speed=float(v.get("speed", 0.95)))
     lead, gap = float(data.get("lead", 0.6)), float(data.get("gap", 0.45))
     shots = [Shot(s) for s in data["shots"]]
 
@@ -87,6 +92,10 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
             t = s.line_end + gap
         else:
             t += float(s.spec.get("hold", 3.0))
+    if voice.engine == "elevenlabs":
+        from .tts_elevenlabs import chars_used
+        c = chars_used()
+        print(f"[elevenlabs] characters this run: {c['billed']} billed, {c['cached']} from cache")
     duration = t + float(data.get("tail", 0.0))
     shots[0].start = 0.0
     for a_, b_ in zip(shots, shots[1:]):
