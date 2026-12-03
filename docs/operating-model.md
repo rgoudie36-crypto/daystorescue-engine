@@ -1,0 +1,37 @@
+# How Day Count Files is run
+
+Owner's mandate (2026-12-03): reach YouTube Partner Program status as fast as possible. The agent runs
+the channel end to end with full creative freedom (style, characters, format, length) and makes the
+final calls. The owner is told about larger expenses before they happen and gets status updates.
+
+## Goal and the numbers that matter
+- Partner Program: 1,000 subscribers plus 4,000 public watch hours in 12 months, or 10M Shorts views in
+  90 days.
+- Weekly scorecard: views by source (Shorts feed, browse, suggested, search), subscribers gained,
+  watch hours, average view percentage, Shorts viewed-vs-swiped, click-through rate (owner's Reach-tab
+  screenshot). Checkpoints are in docs/shorts-plan.md.
+
+## The council (subagents, convened every few days and after each release)
+| Seat | Job | Model |
+|---|---|---|
+| Scout | What is working now on other channels; benchmarks our videos against them | fast model |
+| Critic | Attacks each episode and Short before release: facts, sensitivity, policy | strongest model |
+| Viewer | Watches as a stranger, second by second: hook, pacing, clarity, drop-off | strongest model |
+| Art director | Owns the look; runs style tests against competitors | strongest model |
+| Growth lead | Titles, thumbnails, Shorts, analytics, schedule | strongest model |
+
+Seats are hired and dropped as the work needs. Reviewers get the material, not the agent's opinion, so
+their reads are not anchored.
+
+## The loop
+1. Measure (weekly analytics plus the Reach screenshot).
+2. Decide 2-3 experiments, each with one change, a success metric and a decision date.
+3. Ship them (episodes, Shorts, packaging).
+4. Keep what wins, drop what doesn't; record both in docs/experiments.md and docs/decisions.md.
+
+## Standing rules
+- Real events only, sourced; on-screen quotes verified word for word; nothing graphic.
+- No paid promotion, bought views or link-dropping.
+- Small costs (a few dollars of images) are decided by the agent and logged; larger or recurring
+  costs are put to the owner first.
+- Public repo: no secrets, nothing about the owner.
