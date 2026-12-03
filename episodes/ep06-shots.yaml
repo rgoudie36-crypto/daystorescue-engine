@@ -41,11 +41,10 @@ frames:
   transition: cut
   camera: push_in
   prompt: >-
-    Close-up inside a narrow desert slot canyon at chest height: a heavy rough boulder wedged tight between two
-    rough red sandstone walls. A human right forearm in a long-sleeved shirt reaches into the narrow gap between the
-    boulder and the wall, and the hand disappears into the gap, trapped, fingers hidden from view; only the wrist and
-    forearm are visible. Exactly one arm, no other people, no blood, no injury. Fine dust drifting in a shaft of
-    reflected orange light. Rough, broken, layered red-orange Wingate-type sandstone walls with horizontal strata, sharp ledges and cracks; NOT the smooth swirling wave-shaped walls of Antelope Canyon.
+    Close-up in a narrow desert slot canyon at chest height: a heavy rough boulder wedged between two red sandstone
+    walls. A human right forearm in a long-sleeved shirt reaches into the gap between boulder and wall; the hand is
+    trapped inside, hidden from view. Exactly one arm, no other people, no blood, no injury. Fine dust drifting in a shaft of
+    reflected orange light. Rough, broken, layered sandstone walls with horizontal strata; not smooth swirling walls.
 - line: 2
   plate: ep06/04_supplies
   beat: hands
@@ -72,18 +71,18 @@ frames:
   prompt: >-
     Looking along the inside of a narrow sandstone slot canyon: a single bright beam of sunlight slants down from the
     thin crack of sky and lands as a glowing patch on the red-orange rock wall, the rest in deep warm-brown shadow,
-    floating dust in the light beam, wedged chockstones above. Rough, broken, layered red-orange Wingate-type sandstone walls with horizontal strata, sharp ledges and cracks; NOT the smooth swirling wave-shaped walls of Antelope Canyon.
+    floating dust in the light beam, wedged chockstones above. Rough, broken, layered sandstone walls with horizontal strata; not smooth swirling walls.
 - line: 3
   plate: ep06/07_silhouette
   beat: silhouette
   setting: canyon
   transition: cut
   prompt: >-
-    Side view in a deep, narrow slot canyon, low angle: one lone man standing in dark silhouette beside a huge
-    boulder wedged between the walls at his chest height; his right arm is stretched down and forward into the
-    crack between the boulder and the canyon wall, his hand hidden and stuck, his left arm hanging at his side,
-    his body leaning back tired. Bright narrow crack of sky far above, sandstone walls glowing orange at the top and
-    dark below. Rough, broken, layered red-orange Wingate-type sandstone walls with horizontal strata, sharp ledges and cracks; NOT the smooth swirling wave-shaped walls of Antelope Canyon.
+    Wide side view inside a deep, narrow slot canyon: a lone man in pure black silhouette stands on the sandy
+    floor, his right side pressed against a huge boulder wedged at waist height; his right arm is hidden behind the
+    boulder; his left arm hangs loose; head bowed, exhausted. Narrow strip of clear blue sky far above, no clouds.
+    Rough, broken, layered sandstone walls with horizontal strata, orange near the top and dark brown below; not
+    smooth swirling walls. One person only
 - line: 4
   plate: ep06/08_night_slot
   beat: title
@@ -95,7 +94,7 @@ frames:
   prompt: >-
     Night inside a deep narrow desert slot canyon: looking up between two dark sandstone walls to a thin strip of
     starry night sky, faint moonlight on the rock edges, a wedged boulder silhouetted against the stars, very dark
-    and quiet, no people, dark rust-red rock and a deep navy sky. Rough, broken, layered red-orange Wingate-type sandstone walls with horizontal strata, sharp ledges and cracks; NOT the smooth swirling wave-shaped walls of Antelope Canyon.
+    and quiet, no people, dark rust-red rock and a deep navy sky. Rough, broken, layered sandstone walls with horizontal strata; not smooth swirling walls.
 # -- 1. The plan, DAY 1 -----------------------------------------------------------------------------
 - line: 5
   plate: ep06/09_sunrise
