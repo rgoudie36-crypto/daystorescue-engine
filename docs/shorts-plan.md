@@ -1,0 +1,70 @@
+# Shorts and the 30-day plan (decided 2026-12-03, after two council reviews)
+
+Why: analytics for 20-30 Nov show 8 views, none from the home feed, suggested videos or the Shorts feed.
+YouTube has not shown the channel to anyone yet. Shorts are where it tests new channels on strangers.
+
+## How to post a Short
+1. Upload the vertical file. Title from the table (40 characters or fewer; no #shorts needed).
+2. Audience: "No, it's not made for kids". Altered content: No.
+3. **Related video**: set it to the full episode. This is the only link a Short can carry, and it is how
+   Short viewers become episode viewers. So post a Short only once its episode is public.
+4. Description (paste): "From our full day-by-day episode on @DayCountFiles. Every fact is sourced;
+   the sources are in the full episode's description."
+5. One Short a day.
+
+## The Shorts (files in out/shorts/, built by scripts/shorts.py; scripts/shorts_batch.sh lists the cuts)
+| File | Title | Related video |
+|---|---|---|
+| ep01-note.mp4 | The Note That Came Up on Day 17 | Chilean Miners episode |
+| ep01-ration.mp4 | 33 Men, Food for Two Days | Chilean Miners episode |
+| ep01-capsule.mp4 | 33 Men Pulled Up One by One | Chilean Miners episode |
+| ep02-coldopen.mp4 | 76 Days Alone on a 6-Foot Raft | Steven Callahan episode |
+| ep02-fish.mp4 | How He Ate for 76 Days on a Raft | Steven Callahan episode |
+| ep02-birds.mp4 | Saved by Birds After 76 Days | Steven Callahan episode |
+| ep03-lostfound.mp4 | Lost in the Amazon at 13 | Colombia episode |
+| ep03-search.mp4 | Footprints, but No Children | Colombia episode |
+| ep04-found.mp4 | Found Alive After 10 Days in a Cave | Thai cave episode |
+| ep04-coldopen.mp4 | 12 Boys Trapped in a Flooding Cave | Thai cave episode |
+| ep04-plan.mp4 | He Expected the First Two to Drown | Thai cave episode |
+| ep04-lastday.mp4 | The Last Day of the Thai Cave Rescue | Thai cave episode |
+
+## Calendar
+| Date | Long video and one-time jobs | Short of the day |
+|---|---|---|
+| 3 Dec | Retitle eps 1-3; set "not made for kids" on all; create playlist "Survival, Day by Day" | ep01-note |
+| 4 Dec | Thai cave goes public | ep04-found |
+| 5 Dec | | ep04-coldopen |
+| 6 Dec | | ep02-coldopen |
+| 7 Dec | | ep04-plan |
+| 8 Dec | | ep03-lostfound |
+| 9 Dec | | ep04-lastday |
+| 10 Dec | | ep01-ration |
+| 11 Dec | | ep02-birds |
+| 12 Dec | | ep03-search |
+| 13 Dec | | ep01-capsule |
+| 14 Dec | | ep02-fish |
+| 16 Dec | Andes goes public (indexed before the 22-23 Dec anniversary) | Andes Shorts from here, the strongest on 22 Dec |
+| about 2 Jan | Episode 6, 8-12 minutes | its cold open |
+
+On every long video: an end screen pointing to one specific next episode, and a pinned comment that asks
+a question (for example, "Which day would have broken you?").
+
+## Weekly (2 minutes, owner)
+Screenshot YouTube Studio → Analytics → Reach: impressions and click-through rate are not in the API.
+Views, watch time and traffic sources can be pulled through the YouTube connection.
+
+## Checkpoints
+| Date | Continue if | Change course if |
+|---|---|---|
+| 2 Jan | Shorts typically get 300+ views, or any Short reaches 1,000 | Shorts typically under 100 and still no home-feed or suggested traffic: Shorts only, no new long episodes |
+| 1 Feb | 50+ subscribers and 3,000+ total views | |
+| 3 Mar | 200+ subscribers, or a Short at 10,000 views | under 50 subscribers: park the channel (videos stay up, no agent time) |
+
+Early tests: if no Short passes 500 views by about 15 Dec, the hooks are the problem; rewrite the first
+second before cutting more. If under half of viewers keep watching a Short, change its opening.
+
+## Standing rules from the council
+- New long episodes are 8-12 minutes until a retention curve exists.
+- Visible human work (for the monetisation review): a structure that fits each story, sources on screen,
+  no repeated shots. Fix repeated shots now, not later.
+- No paid promotion, no bought views, no link-dropping.

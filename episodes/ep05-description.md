@@ -111,7 +111,7 @@ andes plane crash, 1972 andes plane crash, flight 571, andes survivors, uruguaya
 ## Upload checklist
 Upload the 1080p upload file as Unlisted, thumbnail `episodes/ep05-thumbnail.jpg`, subtitles
 `out/ep05-andes.srt` (With timing), not made for kids, Altered content: No. Post the source list as a
-comment and pin it. Watch it on your phone, wait until YouTube shows HD, then schedule it for 18-20 December, so it is live before the
+comment and pin it. Watch it on your phone, wait until YouTube shows HD, then schedule it for 16 December, so it is indexed before the
 22-23 December rescue anniversary (searches for the story rise then).
 Advertising: the story includes the survivors eating the dead, told factually and without graphic
 detail. YouTube may still limit ads on it; if it shows a yellow icon, request a human review.

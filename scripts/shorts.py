@@ -1,10 +1,14 @@
 """Cut a vertical YouTube Short (1080x1920) from a finished episode.
 
-    python scripts/shorts.py ep04-thai-cave 06:55 07:48 "THEY'D BEEN IN THE DARK FOR 10 DAYS" out/shorts/ep04-found.mp4
+    python scripts/shorts.py ep04-thai-cave "415.35-431.75,436.73-443.6" "FOUND ALIVE AFTER 10 DAYS" out/shorts/x.mp4 [crop_x]
 
-Layout: the full 16:9 frame in the middle (nothing cropped, so labels survive), a blurred and darkened
-copy of it filling the background, a hook line on top, the narration as large captions below, and a
-small channel tag at the bottom. The captions come from the episode's own .srt, shifted to the clip.
+Segments are start-end times in seconds (or mm:ss) from the episode's .srt, joined in the order given, so a
+Short can open on its strongest line. Cut each segment on whole sentences: start at a cue's start, end
+just after a cue's end, never across a scene change.
+
+Layout: the picture fills most of the screen (scaled up and cropped to a 9:16 window at crop_x, 0..1,
+default the centre), a hook line in the band above it, big 1-3 word captions over its lower third, a
+small channel tag under it (clear of the Shorts buttons), and a blurred copy of the frame behind.
 """
 
 from __future__ import annotations
@@ -20,88 +24,116 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "daystorescue" / "fonts"
 SW, SH = 1080, 1920
-VIDEO_Y = 600  # top of the 16:9 frame inside the Short
+PIC_H, PIC_Y = 1150, 330  # the picture band
 GOLD = (250, 196, 46)
 
 
 def ts(s: str) -> float:
+    if ":" not in s:
+        return float(s)
     p = [float(x) for x in s.replace(",", ".").split(":")]
     return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
 
 
 def srt_ts(t: float) -> str:
     t = max(0.0, t)
-    h, rem = divmod(t, 3600)
-    m, s = divmod(rem, 60)
-    return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s - int(s)) * 1000)):03d}"
+    ms = int(round(t * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def cut_srt(src: Path, start: float, end: float, dst: Path) -> None:
-    out, n = [], 0
+def cues(src: Path):
     for block in src.read_text().strip().split("\n\n"):
         lines = block.split("\n")
-        if len(lines) < 3 or "-->" not in lines[1]:
-            continue
-        a, b = (ts(x.strip()) for x in lines[1].split("-->"))
-        if b <= start or a >= end:
-            continue
-        n += 1
-        out.append(f"{n}\n{srt_ts(max(a, start) - start)} --> {srt_ts(min(b, end) - start)}\n" + "\n".join(lines[2:]) + "\n")
-    dst.write_text("\n".join(out))
+        if len(lines) >= 3 and "-->" in lines[1]:
+            a, b = (ts(x.strip()) for x in lines[1].split("-->"))
+            yield a, b, " ".join(lines[2:])
+
+
+def captions(src: Path, segments, dst: Path, words: int = 3) -> None:
+    """Captions for the stitched clip: each cue split into chunks of up to `words` words, timed by length."""
+    out, offset = [], 0.0
+    for s0, s1 in segments:
+        for a, b, text in cues(src):
+            if b <= s0 or a >= s1:
+                continue
+            a, b = max(a, s0), min(b, s1)
+            ws = text.split()
+            chunks = [" ".join(ws[i:i + words]) for i in range(0, len(ws), words)]
+            total = sum(len(c) for c in chunks) or 1
+            t = a
+            for c in chunks:
+                d = (b - a) * len(c) / total
+                out.append((offset + t - s0, offset + t + d - s0, c))
+                t += d
+        offset += s1 - s0
+    dst.write_text("\n".join(f"{i}\n{srt_ts(a)} --> {srt_ts(b)}\n{c}\n" for i, (a, b, c) in enumerate(out, 1)))
 
 
 def overlay(hook: str, dst: Path) -> None:
     img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(str(FONTS / "SpaceGrotesk-Variable.ttf"), 78)
+    f = ImageFont.truetype(str(FONTS / "SpaceGrotesk-Variable.ttf"), 76)
     try:
         f.set_variation_by_axes([700])
     except Exception:
         pass
-    lines = textwrap.wrap(hook, 18)
-    y = VIDEO_Y - 60 - len(lines) * 92
+    lines = textwrap.wrap(hook, 20)
+    y = PIC_Y - 40 - len(lines) * 88
     for line in lines:
         w = d.textlength(line, font=f)
         d.text(((SW - w) / 2, y), line, font=f, fill=GOLD, stroke_width=6, stroke_fill=(20, 16, 14))
-        y += 92
-    tag = ImageFont.truetype(str(FONTS / "InterTight-Variable.ttf"), 40)
+        y += 88
+    tag = ImageFont.truetype(str(FONTS / "InterTight-Variable.ttf"), 38)
     try:
         tag.set_variation_by_axes([700])
     except Exception:
         pass
     t = "Full story: @DayCountFiles"
     w = d.textlength(t, font=tag)
-    d.rounded_rectangle([(SW - w) / 2 - 28, SH - 230, (SW + w) / 2 + 28, SH - 160], 18, fill=(20, 16, 14, 210))
-    d.text(((SW - w) / 2, SH - 222), t, font=tag, fill=(244, 238, 226))
+    ty = PIC_Y + PIC_H + 40
+    d.rounded_rectangle([(SW - w) / 2 - 26, ty - 10, (SW + w) / 2 + 26, ty + 56], 18, fill=(20, 16, 14, 215))
+    d.text(((SW - w) / 2, ty), t, font=tag, fill=(244, 238, 226))
     img.save(dst)
 
 
 def main() -> None:
-    stem, a, b, hook, out = sys.argv[1:6]
-    start, end = ts(a), ts(b)
+    stem, segs, hook, out = sys.argv[1:5]
+    crop_x = float(sys.argv[5]) if len(sys.argv) > 5 else 0.5
+    segments = [tuple(ts(x) for x in s.split("-")) for s in segs.split(",")]
     src = ROOT / "out" / f"{stem}.mp4"
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        cut_srt(ROOT / "out" / f"{stem}.srt", start, end, tmp / "cap.srt")
+        captions(ROOT / "out" / f"{stem}.srt", segments, tmp / "cap.srt")
         overlay(hook, tmp / "top.png")
-        # libass sizes and margins for .srt are on a 288-px-tall canvas, scaled to the video: MarginV=62 puts the
-        # captions about 410 px above the bottom, in the empty band under the picture
-        style = ("FontName=Inter Tight,FontSize=15,Bold=1,PrimaryColour=&H00F4EEE6,OutlineColour=&H00141010,"
-                 "BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=62,MarginL=24,MarginR=24")
-        vf = (f"[0:v]split[a][b];"
-              f"[a]scale=-2:{SH},crop={SW}:{SH},boxblur=28:2,eq=brightness=-0.28:saturation=0.8[bg];"
-              f"[b]scale={SW}:-2[fg];"
-              f"[bg][fg]overlay=0:{VIDEO_Y}[v1];[v1][1:v]overlay=0:0[v2];"
+        parts, labels = [], []
+        for i, (a, b) in enumerate(segments):
+            parts.append(f"[0:v]trim=start={a}:end={b},setpts=PTS-STARTPTS[v{i}];"
+                         f"[0:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,"
+                         f"afade=t=out:st={max(0.0, b - a - 0.12)}:d=0.12[a{i}];")
+            labels.append(f"[v{i}][a{i}]")
+        pic_w = round(PIC_H * 16 / 9)
+        x = round((pic_w - SW) * crop_x)
+        # libass measures .srt sizes and margins on a 288-px-tall canvas: FontSize 14 ~ 95 px,
+        # MarginV 92 puts the captions about 615 px above the bottom, over the picture's lower third
+        style = ("FontName=Inter Tight,FontSize=14,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00100C0A,"
+                 "BorderStyle=1,Outline=3.2,Shadow=0,Alignment=2,MarginV=92,MarginL=20,MarginR=20")
+        vf = ("".join(parts) + "".join(labels) + f"concat=n={len(segments)}:v=1:a=1[cv][ca];"
+              f"[cv]split[p][q];"
+              f"[p]scale=-2:{SH},crop={SW}:{SH},boxblur=30:2,eq=brightness=-0.32:saturation=0.75[bg];"
+              f"[q]scale={pic_w}:{PIC_H},crop={SW}:{PIC_H}:{x}:0[fg];"
+              f"[bg][fg]overlay=0:{PIC_Y}[v1];[v1][1:v]overlay=0:0[v2];"
               f"[v2]subtitles={tmp / 'cap.srt'}:fontsdir={FONTS}:original_size={SW}x{SH}:force_style='{style}'[v]")
-        dur = end - start
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start}", "-t", f"{dur}", "-i", str(src), "-i", str(tmp / "top.png"),
-               "-filter_complex", vf, "-map", "[v]", "-map", "0:a",
-               "-af", f"afade=t=in:d=0.3,afade=t=out:st={dur - 0.6}:d=0.6",
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-i", str(tmp / "top.png"),
+               "-filter_complex", vf, "-map", "[v]", "-map", "[ca]",
                "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)]
         subprocess.run(cmd, check=True)
+    dur = sum(b - a for a, b in segments)
     print(out, round(out.stat().st_size / 1e6, 1), "MB", round(dur, 1), "s")
 
 
