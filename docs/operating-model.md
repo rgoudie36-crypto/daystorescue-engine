@@ -19,6 +19,7 @@ final calls. The owner is told about larger expenses before they happen and gets
 | Viewer | Watches as a stranger, second by second: hook, pacing, clarity, drop-off | strongest model |
 | Art director | Owns the look; runs style tests against competitors | strongest model |
 | Growth lead | Titles, thumbnails, Shorts, analytics, schedule | strongest model |
+| Advisor | Second opinion on big decisions only: niche or format changes, spend over $25, publishing policy risk, anything hard to reverse. Gets the evidence, not the agent's conclusion | Fable 5.2 |
 
 Seats are hired and dropped as the work needs. Reviewers get the material, not the agent's opinion, so
 their reads are not anchored.
