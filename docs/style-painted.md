@@ -21,6 +21,9 @@ as the control.
 6. Build: `python scripts/painted.py build <shot list> --voiced --out episodes/<ep>.yaml`; it reports
    frames outside 3-6 s, policy problems and missing plates.
 7. Render: `python -m daystorescue render episodes/<ep>.yaml [--limit 45] [--stills]`.
+8. ElevenLabs episodes: once the narration is final, run `python scripts/voice_pack.py pack
+   episodes/<ep>.yaml` and commit `voice/<ep>/`. The publish workflow unpacks it into the cache, so CI
+   renders the same narration with no key and no characters billed. Re-pack after any line changes.
 
 ## Generation
 

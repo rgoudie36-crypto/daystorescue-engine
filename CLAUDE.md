@@ -11,7 +11,9 @@ company library under Business Lanes / Day Count Files; this repo is the master 
 3. Real events only, with sourced facts. No zombies or monsters. Sources go in the episode header.
 4. The rig's walk rules are tested: arms swing opposite to the same-side leg, elbows bend forward,
    knees bend back. Keep `make test` green.
-5. Large files (models, voice cache, videos) never go in git.
+5. Large files (models, voice cache, videos) never go in git. One exception, approved by the owner on
+   3 Dec 2026: the final ElevenLabs narration of a published episode goes in `voice/<episode>/` as
+   Opus via `scripts/voice_pack.py pack`, so CI can render it without the API key.
 
 ## Packaging
 - Titles and thumbnails: run `.claude/skills/yt-package/title.py` on every candidate; keep titles

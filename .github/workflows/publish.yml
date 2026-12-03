@@ -60,6 +60,10 @@ jobs:
       - name: Download the voice model
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
         run: bash scripts/get_models.sh
+      - name: Unpack committed narration
+        if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        # ElevenLabs episodes carry their narration in voice/; CI has no ElevenLabs key
+        run: python scripts/voice_pack.py unpack
       - name: Publish
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
         run: python scripts/publish.py
