@@ -193,6 +193,79 @@ items:
     title: "How He Ate for 76 Days on a Raft"
     publish_at: 2026-12-16T17:00:00Z
     playlist: "Survival Shorts"
+  # Episodes 6 and 7, alternating, each after its episode is public (ep06 10 Dec, ep07 13 Dec)
+  - id: short-ep06-coldopen
+    kind: short
+    parent: ep06
+    segments: "0.6-27.35"
+    hook: "ONE BOULDER. ONE LITRE OF WATER."
+    crop_x: 0.5
+    title: "6 Days Pinned in a Canyon, Nobody Knew"
+    publish_at: 2026-12-17T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep07-coldopen
+    kind: short
+    parent: ep07
+    segments: "0.6-27.53"
+    hook: "MASTS GONE. RADIO DEAD."
+    crop_x: 0.5
+    title: "Alone 1,500 Miles From Land"
+    publish_at: 2026-12-18T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep06-son
+    kind: short
+    parent: ep06
+    segments: "480.93-504.25,716.65-725.53"
+    hook: "HE SAW A SON HE DIDN'T HAVE YET"
+    crop_x: 0.5
+    title: "The Vision That Kept Him Alive on Day 5"
+    publish_at: 2026-12-19T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep07-pole
+    kind: short
+    parent: ep07
+    segments: "230.36-260.27,265.63-270.29"
+    hook: "NO ENGINE. NO RADIO. NO MAST."
+    crop_x: 0.5
+    title: "The 9-Foot Pole That Saved Her Life"
+    publish_at: 2026-12-20T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep06-tapes
+    kind: short
+    parent: ep06
+    segments: "266.69-291.55,350.70-356.71,450.81-461.6"
+    hook: "TRAPPED, HE TURNED ON A CAMERA"
+    crop_x: 0.5
+    title: "The Real Goodbye Tapes of 127 Hours"
+    publish_at: 2026-12-21T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep07-ships
+    kind: short
+    parent: ep07
+    segments: "321.28-331.97,376.82-404.74"
+    hook: "SHE FIRED EVERY FLARE. NOTHING."
+    crop_x: 0.5
+    title: "2 Ships Sailed Right Past Her"
+    publish_at: 2026-12-22T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep06-utah
+    kind: short
+    parent: ep06
+    segments: "87.07-96.42,381.84-412.4"
+    hook: "NOBODY KNEW WHERE TO LOOK"
+    crop_x: 0.5
+    title: "The Only Clue Was 1 Word: Utah"
+    publish_at: 2026-12-23T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep07-sextant
+    kind: short
+    parent: ep07
+    segments: "270.64-311.88"
+    hook: "SHE STEERED BY THE SUN"
+    crop_x: 0.5
+    title: "Finding Hawaii With a Watch in 1983"
+    publish_at: 2026-12-24T17:00:00Z
+    playlist: "Survival Shorts"
 
   # -- playlists ---------------------------------------------------------------------------------
   - id: playlist-survival
@@ -208,4 +281,6 @@ items:
     privacy: public
     videos: [short-ep01-note, short-ep04-found, short-ep04-coldopen, short-ep02-coldopen, short-ep04-plan,
              short-ep03-lostfound, short-ep04-lastday, short-ep01-ration, short-ep02-birds,
-             short-ep03-search, short-ep01-capsule, short-ep02-fish]
+             short-ep03-search, short-ep01-capsule, short-ep02-fish, short-ep06-coldopen,
+             short-ep07-coldopen, short-ep06-son, short-ep07-pole, short-ep06-tapes, short-ep07-ships,
+             short-ep06-utah, short-ep07-sextant]

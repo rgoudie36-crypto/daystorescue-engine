@@ -27,6 +27,14 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 | ep04-coldopen.mp4 | 12 Boys Trapped in a Flooding Cave | Thai cave episode |
 | ep04-plan.mp4 | He Expected the First Two to Drown | Thai cave episode |
 | ep04-lastday.mp4 | The Last Day of the Thai Cave Rescue | Thai cave episode |
+| ep06-coldopen.mp4 | 6 Days Pinned in a Canyon, Nobody Knew | Aron Ralston episode |
+| ep07-coldopen.mp4 | Alone 1,500 Miles From Land | Tami Oldham episode |
+| ep06-son.mp4 | The Vision That Kept Him Alive on Day 5 | Aron Ralston episode |
+| ep07-pole.mp4 | The 9-Foot Pole That Saved Her Life | Tami Oldham episode |
+| ep06-tapes.mp4 | The Real Goodbye Tapes of 127 Hours | Aron Ralston episode |
+| ep07-ships.mp4 | 2 Ships Sailed Right Past Her | Tami Oldham episode |
+| ep06-utah.mp4 | The Only Clue Was 1 Word: Utah | Aron Ralston episode |
+| ep07-sextant.mp4 | Finding Hawaii With a Watch in 1983 | Tami Oldham episode |
 
 ## Calendar
 | Date | Long video and one-time jobs | Short of the day |
@@ -44,6 +52,7 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 | 13 Dec | | ep01-capsule |
 | 14 Dec | | ep02-fish |
 | 16 Dec | Andes goes public (indexed before the 22-23 Dec anniversary) | Andes Shorts from here, the strongest on 22 Dec |
+| 17-24 Dec | | Episode 6 and 7 Shorts, one a day, alternating (queued in publish/queue.yaml); ep06 Short titles never mention the arm or the cutting |
 | about 2 Jan | Episode 6, 8-12 minutes | its cold open |
 
 On every long video: an end screen pointing to one specific next episode, and a pinned comment that asks
