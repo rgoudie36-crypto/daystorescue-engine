@@ -792,7 +792,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     budget = yt_api.Budget(units=int(q.settings["budget_units"]), inserts=int(q.settings["max_uploads"]))
     print_plan(q, state, plan(q, state, now), now)
-    return Publisher(q, state, yt_api.YouTube(token, budget), now, a.state).run()
+    yt = yt_api.YouTube(token, budget, refresh=lambda: yt_api.access_token(*creds))
+    return Publisher(q, state, yt, now, a.state).run()
 
 
 if __name__ == "__main__":

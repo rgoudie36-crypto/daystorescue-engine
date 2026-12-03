@@ -374,3 +374,34 @@ def test_login_check_reports_the_channel_read_only(capsys, monkeypatch):
     assert "Login OK: channel 'Day Count Files'" in out
     assert all(m in ("GET", "POST") for m, _ in calls)
     assert not any(m == "POST" and "googleapis.com/youtube" in u for m, u in calls)
+
+
+def test_expired_access_token_is_renewed_once_and_the_call_retried():
+    seen = []
+
+    def send(method, url, headers, data):
+        seen.append(headers["Authorization"])
+        if headers["Authorization"] == "Bearer old":
+            return yt_api.Response(401, {}, b'{"error": {"message": "expired"}}')
+        return yt_api.Response(200, {}, json.dumps({"items": [{"id": "C", "snippet": {"title": "T"}}]}).encode())
+
+    yt = yt_api.YouTube("old", yt_api.Budget(units=50, inserts=0), send=send, refresh=lambda: "new")
+    assert yt.my_channel() == {"id": "C", "title": "T"}
+    assert seen == ["Bearer old", "Bearer new"]
+
+
+def test_access_token_renewed_before_it_ages_out():
+    now = [0.0]
+    seen = []
+
+    def send(method, url, headers, data):
+        seen.append(headers["Authorization"])
+        return yt_api.Response(200, {}, json.dumps({"items": [{"id": "C", "snippet": {"title": "T"}}]}).encode())
+
+    tokens = iter(["t2"])
+    yt = yt_api.YouTube("t1", yt_api.Budget(units=50, inserts=0), send=send,
+                        refresh=lambda: next(tokens), clock=lambda: now[0])
+    yt.my_channel()
+    now[0] = 50 * 60  # a long render later
+    yt.my_channel()
+    assert seen == ["Bearer t1", "Bearer t2"]

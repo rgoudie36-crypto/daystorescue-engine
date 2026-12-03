@@ -130,15 +130,31 @@ class Budget:
 
 
 class YouTube:
-    def __init__(self, token: str, budget: Budget, send: Send = urllib_send, sleep=time.sleep) -> None:
+    # Access tokens live an hour; a run that renders before it uploads outlives one.
+    TOKEN_MAX_AGE = 45 * 60
+
+    def __init__(self, token: str, budget: Budget, send: Send = urllib_send, sleep=time.sleep,
+                 refresh=None, clock=time.monotonic) -> None:
         self._token = token
         self.budget = budget
         self._send = send
         self._sleep = sleep
+        self._refresh = refresh  # () -> new access token, or None
+        self._clock = clock
+        self._issued = clock()
+
+    def _renew(self) -> bool:
+        if self._refresh is None:
+            return False
+        self._token = self._refresh()
+        self._issued = self._clock()
+        return True
 
     # -- plumbing ---------------------------------------------------------------------------
 
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
+        if self._clock() - self._issued > self.TOKEN_MAX_AGE:
+            self._renew()
         h = {"Authorization": f"Bearer {self._token}"}
         h.update(extra or {})
         return h
@@ -146,7 +162,9 @@ class YouTube:
     def _call(self, op: str, method: str, url: str, body: Any = None, *, raw: bytes | None = None,
               ctype: str = "application/json; charset=UTF-8") -> Any:
         data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
-        headers = self._headers({"Content-Type": ctype} if data is not None else None)
+        extra = {"Content-Type": ctype} if data is not None else None
+        headers = self._headers(extra)
+        renewed = False
         for attempt in range(RETRIES):
             try:
                 r = self._send(method, url, headers, data)
@@ -155,6 +173,10 @@ class YouTube:
             if r.status in (200, 201, 204):
                 self.budget.spend(op)
                 return r.json() if r.body else {}
+            if r.status == 401 and not renewed and self._renew():
+                renewed = True  # expired token: renew once and send again
+                headers = self._headers(extra)
+                continue
             if r.status in (400, 401, 403, 404):
                 self.budget.spend(op)
                 raise _error(r, op)
