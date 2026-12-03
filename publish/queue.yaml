@@ -73,6 +73,15 @@ items:
     thumbnail: episodes/ep06-thumbnail.jpg
     publish_at: 2026-12-10T17:00:00Z
     playlist: "Survival, Day by Day"
+  - id: ep07
+    kind: episode
+    yaml: episodes/ep07-oldham.yaml
+    title: "Alone on a Broken Boat for 41 Days"
+    description: {path: episodes/ep07-description.md, section: Description}
+    tags: {path: episodes/ep07-description.md, section: Tags}
+    thumbnail: episodes/ep07-thumbnail.jpg
+    publish_at: 2026-12-13T17:00:00Z
+    playlist: "Survival, Day by Day"
 
   # -- Shorts: one a day at 17:00 UTC, in the order of docs/shorts-plan.md -------------------------
   - id: short-ep01-note
@@ -191,7 +200,7 @@ items:
     title: "Survival, Day by Day"
     description: "Real survival stories, told day by day with stick figures. Every fact is sourced; the sources are in each episode's description."
     privacy: public
-    videos: [ep01, ep02, ep03, ep04, ep05, ep06]
+    videos: [ep01, ep02, ep03, ep04, ep05, ep06, ep07]
   - id: playlist-shorts
     kind: playlist
     title: "Survival Shorts"

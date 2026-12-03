@@ -197,6 +197,29 @@ def ep06() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
+def ep07() -> Image.Image:
+    """NO MAST. NO RADIO.: the dismasted Hazana tiny on a deep-blue Pacific. No figure: she is a living person."""
+    Boil.set_time(0.0)
+    size = (W * K, H * K)
+    bg = scenery.plate_image("ep07/120_vast", size).convert("RGB")
+    # zoom toward the boat and slide it right of centre, keeping a strip of horizon; the open sea on the left takes the words
+    z = 1.5
+    cw, ch = size[0] / z, size[1] / z
+    x0, y0 = size[0] * 0.035, size[1] * 0.12
+    bg = bg.resize(size, Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
+    bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(1.05)).enhance(1.15)
+    img = bg.convert("RGBA")
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = draw(shade)
+    sd.rectangle([0, 0, 560, H], fill=(4, 10, 28, 150))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(70 * K)))
+    d = draw(img)
+    f2 = font("display", 150, 700)
+    for k, word in enumerate(("NO MAST.", "NO RADIO.")):
+        d.text((40, 190 + k * 175), word, font=f2, fill=(250, 196, 46), stroke_width=13, stroke_fill=LINE)
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
 def save(thumb: Image.Image, name: str) -> None:
     out = ROOT / "episodes" / f"{name}-thumbnail.jpg"
     thumb.save(out, quality=92)
@@ -212,9 +235,9 @@ def save(thumb: Image.Image, name: str) -> None:
 
 
 def main() -> None:
-    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05", "ep06"]
+    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05", "ep06", "ep07"]
     for name in which:
-        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05, "ep06": ep06}[name](), name)
+        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05, "ep06": ep06, "ep07": ep07}[name](), name)
 
 
 if __name__ == "__main__":
