@@ -1,7 +1,7 @@
 # Episode 5 — YouTube upload text
 
 ## Title
-16 Survivors, 72 Days in the Andes
+Andes Plane Crash: 16 Survived 72 Days
 
 ## Thumbnail text
 DAY 11 / SEARCH CALLED OFF
@@ -9,7 +9,9 @@ DAY 11 / SEARCH CALLED OFF
 ## Description (paste everything between the lines)
 
 ---
-On 13 October 1972, a Uruguayan Air Force plane carrying a rugby team, their families and friends crashed into the Andes. Of 45 people on board, 16 were rescued 72 days later. This is their story, day by day: the crash in the Valley of Tears, the radio news that the search was called off, the pact they made to survive, the avalanche, the tail of the plane, and the ten-day walk out of the mountains that ended at a river and a Chilean herdsman named Sergio Catalán.
+The true story behind Netflix's Society of the Snow: the 1972 Andes plane crash (Uruguayan Air Force Flight 571), told day by day.
+
+On 13 October 1972, a Uruguayan Air Force plane carrying a rugby team, their families and friends crashed into the Andes. Of 45 people on board, 16 were rescued 72 days later. This is their story, day by day: the crash in the Valley of Tears, the radio news that the search was called off, the decision to eat the bodies of the dead (a pact some of them compared to Communion), the avalanche, the tail of the plane, and the ten-day walk out of the mountains that ended at a river and a Chilean herdsman named Sergio Catalán.
 
 Every fact in this video is sourced; the survivors' own day-by-day record is the backbone. Where accounts disagree, the video says so or leaves the detail out. Nothing graphic is shown.
 
@@ -34,7 +36,7 @@ In memory of the 29 who did not come home.
 Key sources (numbers match the full list in the pinned comment):
 [1] VIVEN: https://www.viven.com.uy/dia-a-dia/
 [2] VIVEN: https://www.viven.com.uy/sobrevivientes/
-[3] The Guardian: https://www.irishexaminer.com/sport/othersport/arid-41307166.html
+[3] Irish Examiner (Chris Godfrey, 2024): https://www.irishexaminer.com/sport/othersport/arid-41307166.html
 [4] History.com: https://www.history.com/articles/miracle-andes-disaster-survival
 [7] National Geographic: https://www.nationalgeographic.com/culture/article/160403-andes-uruguay-rugby-cannibal-plane-crash-canessa-ngbooktalk
 [10] Time: https://content.time.com/time/subscriber/article/0,33009,910506-2,00.html
@@ -51,7 +53,7 @@ Key sources (numbers match the full list in the pinned comment):
 All 38 sources are in the pinned comment.
 
 Animated with stick figures; backgrounds are AI-generated illustrations. Narration is AI-generated.
-#Andes #TrueStory #Survival
+#AndesPlaneCrash #SocietyOfTheSnow #TrueStory
 ---
 
 ## Pinned comment (post it, then pin it)
@@ -60,7 +62,7 @@ Animated with stick figures; backgrounds are AI-generated illustrations. Narrati
 Sources for this episode, numbered as in our script:
 1. VIVEN, the survivors' official site, "Día a día": https://www.viven.com.uy/dia-a-dia/
 2. VIVEN, "Sobrevivientes": https://www.viven.com.uy/sobrevivientes/
-3. The Guardian, interview with Nando Parrado (Chris Godfrey, Jan 2024), via the Irish Examiner: https://www.irishexaminer.com/sport/othersport/arid-41307166.html
+3. Irish Examiner, interview with Nando Parrado (Chris Godfrey, Jan 2024): https://www.irishexaminer.com/sport/othersport/arid-41307166.html
 4. History.com, "The Miracle of the Andes": https://www.history.com/articles/miracle-andes-disaster-survival
 5. History.com, "Uruguayan Air Force Flight 571 crashes in the Andes" (This Day in History): https://www.history.com/this-day-in-history/october-13/uruguayan-air-force-flight-571-crashes-in-the-andes
 6. Mental Floss, facts about Flight 571: https://www.mentalfloss.com/history/uruguayan-air-force-flight-571-plane-crash-facts
@@ -99,7 +101,7 @@ Sources for this episode, numbered as in our script:
 ---
 
 ## Tags
-andes plane crash, uruguayan flight 571, 1972 andes crash, miracle in the andes, society of the snow true story, nando parrado, roberto canessa, sergio catalan, true survival story, animated documentary
+andes plane crash, 1972 andes plane crash, flight 571, andes survivors, uruguayan flight 571, 1972 andes crash, miracle in the andes, society of the snow true story, nando parrado, roberto canessa, sergio catalan, true survival story, animated documentary
 
 ## The three searches this should win
 1. andes plane crash explained
@@ -107,9 +109,9 @@ andes plane crash, uruguayan flight 571, 1972 andes crash, miracle in the andes,
 3. how the andes survivors were rescued
 
 ## Upload checklist
-Upload the 1080p file sent in chat as Unlisted, thumbnail `episodes/ep05-thumbnail.jpg`, subtitles
+Upload the 1080p upload file as Unlisted, thumbnail `episodes/ep05-thumbnail.jpg`, subtitles
 `out/ep05-andes.srt` (With timing), not made for kids, Altered content: No. Post the source list as a
-comment and pin it. Watch it on your phone, wait until YouTube shows HD, then schedule it about a week
-after episode 4.
+comment and pin it. Watch it on your phone, wait until YouTube shows HD, then schedule it for 18-20 December, so it is live before the
+22-23 December rescue anniversary (searches for the story rise then).
 Advertising: the story includes the survivors eating the dead, told factually and without graphic
 detail. YouTube may still limit ads on it; if it shows a yellow icon, request a human review.

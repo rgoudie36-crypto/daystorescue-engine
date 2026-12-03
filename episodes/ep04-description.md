@@ -121,7 +121,7 @@ thai cave rescue, tham luang cave rescue, wild boars football team, 12 boys trap
 3. how the thai cave boys were rescued
 
 ## Upload checklist
-Same as before: upload `ep04-upload-small.mp4` (the 190 MB file sent in chat) as Unlisted, thumbnail `episodes/ep04-thumbnail.jpg`,
+Same as before: upload `ep04-upload-small.mp4` (the 190 MB upload copy) as Unlisted, thumbnail `episodes/ep04-thumbnail.jpg`,
 subtitles `out/ep04-thai-cave.srt` (With timing), not made for kids, Altered content: No. Watch it on your
 phone, then schedule it about a week after episode 3. It is 18:42 long, so YouTube may
 take longer to process the HD version: wait until HD is ready before publishing.

@@ -147,16 +147,21 @@ def ep05() -> Image.Image:
     Boil.set_time(0.0)
     size = (W * K, H * K)
     bg = scenery.plate_image("andes/wreck", size).convert("RGB")
+    # zoom toward the wreck so the fuselage, the one thing that says "plane crash", survives at feed size
+    z = 1.45
+    cw, ch = size[0] / z, size[1] / z
+    x0, y0 = size[0] * 0.36 - cw / 2, size[1] * 0.6 - ch / 2
+    bg = bg.resize(size, Image.LANCZOS, box=(max(0, x0), max(0, y0), max(0, x0) + cw, max(0, y0) + ch))
     bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(0.95)).enhance(1.15)
     img = bg.convert("RGBA")
     shade = Image.new("RGBA", size, (0, 0, 0, 0))
     sd = draw(shade)
-    sd.rectangle([0, 0, 680, H], fill=(10, 18, 34, 140))
+    sd.rectangle([0, 0, 560, H], fill=(10, 18, 34, 150))
     img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(70 * K)))
     scenery.snowfall(img, draw(img), 1.0, n=120, wind=0, alpha=200)
     cast = Image.new("RGBA", size, (0, 0, 0, 0))
-    figure_clip(draw(cast), 1010, 1420, 1120, "walk", 0, face=-1, expr="worried", lamp=False, angles=STAND_ANGLES,
-                thin=0.6, beard=0.6, **role_style("passengers", 1))
+    figure_clip(draw(cast), 1050, 1270, 960, "walk", 0, face=-1, expr="worried", lamp=False, angles=STAND_ANGLES,
+                thin=0.35, beard=0.25, **role_style("passengers", 1))  # day 11: stubble, not a beard
     img.alpha_composite(cast)
     d = draw(img)
     f = font("display", 110, 700)

@@ -48,7 +48,7 @@ Editorial lines (approved by the owner):
 >
 > Now the weather has cleared enough to try. [9]
 >
-> Within an hour of the crash that's coming, Chilean search planes will already be in the air. But they will be looking in the wrong place. [5][4]
+> Within an hour of the crash that's coming, Chilean search planes will already be in the air. [5]
 >
 > The plan is to cross the Andes through a low pass, then turn north for Santiago. [9][4]
 >
@@ -70,7 +70,7 @@ Editorial lines (approved by the owner):
 >
 > Twelve people are dead. Thirty-three are alive, many of them badly hurt. [9][8]
 >
-> Among the dead is Nando Parrado's mother, Eugenia. His sister Susy is alive, but can't move or speak. Parrado himself is unconscious, and stays that way for three days. [4][3]
+> Among the dead is Nando Parrado's mother, Eugenia. His sister Susy is alive, but can't move or speak. Parrado himself is unconscious, and stays that way for days. [4][3]
 >
 > Two of the passengers are medical students: Roberto Canessa and Gustavo Zerbino. They go to work on the injured. [7]
 >
@@ -126,7 +126,7 @@ Editorial lines (approved by the owner):
 >
 > They make a pact. If I die, each of them says, you can use my body to keep the others alive. [7][16]
 >
-> We had to do it, Canessa said, and that was it. Once each of them had made the decision, he wrote, it was irreversible. [7][13]
+> We had to eat these dead bodies, Canessa said, and that was it. Once each of them had made the decision, he wrote, it was irreversible. [7][13]
 >
 > Not everyone could. Numa Turcatti, one of the strongest of them, could barely bring himself to eat. [6]
 >
@@ -176,7 +176,7 @@ Editorial lines (approved by the owner):
 >
 > They move the dead out of the fuselage, into the snow. As the snow melts and freezes and melts again, they have to bury them over and over. [1][10]
 >
-> On their birthdays, they mark the day as best they can. Two days after the avalanche, they celebrate Numa Turcatti's birthday inside the buried plane. [1]
+> On their birthdays, they mark the day as best they can. The day after the avalanche, they celebrate Numa Turcatti's birthday inside the buried plane. [1]
 >
 > With Pérez gone, three cousins take on the job of running the group: Daniel Fernández, and Eduardo and Fito Strauch. [21]
 >
@@ -190,7 +190,7 @@ Editorial lines (approved by the owner):
 >
 > Some of the strongest are chosen for a special role: they'll be the ones who try to walk out for help. [1][3]
 >
-> In mid-November, the injuries start to take more lives. On day thirty-four, Arturo Nogueira dies of his infected leg wounds. [1]
+> In mid-November, the injuries start to take more lives. On day thirty-four, one of the injured dies of his infected leg wounds. [1]
 
 ## 7. The tail — DAYS 24–48 (10:30–12:30)
 
@@ -206,7 +206,7 @@ Editorial lines (approved by the owner):
 >
 > But the batteries are too heavy to carry back up to the fuselage. [1]
 >
-> Back at the plane, Rafael Echavarren dies of his wounds. [1]
+> Back at the plane, another of the injured dies of his wounds. [1]
 >
 > So they decide to bring the radio down to the batteries instead. On day forty-two, Canessa and Parrado pry the radio out of the cockpit. [1]
 >
@@ -292,7 +292,7 @@ Editorial lines (approved by the owner):
 >
 > He throws it back across. [1][25]
 >
-> Catalán throws them four loaves of bread. Then he rides for help, many hours, to the nearest police post. [3][26]
+> Catalán throws them bread. Then he rides for help, many hours, to the nearest police post. [3][26]
 >
 > The police don't believe him, until he shows them the note. [26]
 >
@@ -318,7 +318,7 @@ Editorial lines (approved by the owner):
 >
 > The next morning, day seventy-two, the helicopters go back for the last eight. [1]
 >
-> Sixteen people come home. [1][2]
+> Sixteen people are rescued. [1][2]
 
 ## 13. After (19:20–21:00)
 
@@ -370,7 +370,7 @@ Editorial lines (approved by the owner):
 
 1. VIVEN, the survivors' official site, "Día a día": https://www.viven.com.uy/dia-a-dia/
 2. VIVEN, "Sobrevivientes": https://www.viven.com.uy/sobrevivientes/
-3. The Guardian, interview with Nando Parrado (Chris Godfrey, Jan 2024), via the Irish Examiner: https://www.irishexaminer.com/sport/othersport/arid-41307166.html
+3. Irish Examiner, interview with Nando Parrado (Chris Godfrey, Jan 2024): https://www.irishexaminer.com/sport/othersport/arid-41307166.html
 4. History.com, "The Miracle of the Andes": https://www.history.com/articles/miracle-andes-disaster-survival
 5. History.com, "Uruguayan Air Force Flight 571 crashes in the Andes" (This Day in History): https://www.history.com/this-day-in-history/october-13/uruguayan-air-force-flight-571-crashes-in-the-andes
 6. Mental Floss, facts about Flight 571: https://www.mentalfloss.com/history/uruguayan-air-force-flight-571-plane-crash-facts
@@ -410,10 +410,10 @@ Editorial lines (approved by the owner):
 ## Notes for the owner
 
 - Research: three parallel source reads on 2026-12-01/02 (179 facts). The Guardian, BBC and Britannica
-  refused the research tools; the Guardian's 2024 Parrado interview is used via its Irish Examiner
-  syndication. Parrado's and Read's books could not be read directly; Canessa's book is used via a
+  were not used; the 2024 Parrado interview by Chris Godfrey is cited from the Irish Examiner. Parrado's and Read's books could not be read directly; Canessa's book is used via a
   publisher excerpt and a Washington Post excerpt.
-- ON-SCREEN QUOTES TO VERIFY against the page before render: "We thought we were five kilometres away;
+- On-screen quotes, checked word for word against their pages (2026-12-02/03); translated quotes are
+  marked "(translated)" on screen and paraphrases carry no quote marks. Originally listed: "We thought we were five kilometres away;
   we were 80." [3]; "This is the only way out." [3]; "I couldn't move. I was under rubble but I could
   breathe." [3]; "I'm alive. I'm alive. I'm alive." [4]; the note text [1]; Canessa's "Each of us came to
   our own decision in our own time" [13]; Harley's radio line [18]; "They cared about life." [7].
