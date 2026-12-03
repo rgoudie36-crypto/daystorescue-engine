@@ -7,7 +7,7 @@
 # Plates 01-12 generated 2026-12-03 with gemini-2.5-flash-image (14 images, 2 retried); 03 is mirrored so the
 # trapped hand is a right hand.
 script: episodes/ep06-ralston-script.md
-lines: [0, 33]  # chapters still being painted
+lines: [0, 65]  # chapters still being painted
 title: Trapped by a Boulder for 6 Days
 voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75, style: 0.0, speed: 1.0}
 music: {generate: ambient, gain: 0.1}
@@ -536,3 +536,459 @@ frames:
     hidden in the crack, shoulders slumped, sunlight touching the walls high above. Angular, blocky walls of
     flat horizontal red sandstone beds broken into ledges and fractured slabs; no curves, no smooth flowing or
     swirling shapes. One person only, no blood, no injury
+- line: 34
+  plate: ep06/58_sunday_rim
+  beat: environment
+  setting: desert
+  camera: push_left
+  day_sub: SUNDAY 27 APRIL 2003
+  transition: time
+  prompt: >-
+    Morning sun rising over the flat red sandstone plateau of Utah canyon country, the thin dark line of a slot
+    canyon cutting across the foreground, long shadows, clear pale sky, completely empty land, nobody anywhere
+- line: 35
+  plate: ep06/59_carabiner
+  beat: hands
+  setting: canyon
+  prompt: >-
+    Close-up of one left hand clipping a climbing rope into a metal carabiner and a small pulley, in a slot
+    canyon, warm light on sandstone behind, exactly one hand, five fingers
+- line: 36
+  plate: ep06/60_anchor
+  beat: hands
+  setting: canyon
+  camera: pull_out
+  label: 2 HOURS TO SET THE ANCHOR
+  prompt: >-
+    Looking up at one hand wrapping a nylon climbing sling around a chockstone wedged high between slot canyon
+    walls, building an anchor, carabiners hanging, exactly one hand
+- line: 36
+  plate: ep06/61_pulley
+  beat: environment
+  setting: canyon
+  prompt: >-
+    A climbing rope rigged as a pulley system in a narrow slot canyon: the rope runs from an anchor on a
+    chockstone overhead through carabiners down to a sling wrapped around a big wedged boulder, no people.
+    Angular, blocky walls of flat horizontal red sandstone beds broken into ledges and fractured slabs; no
+    curves, no smooth flowing or swirling shapes
+- line: 36
+  plate: ep06/62_rescue_nm
+  beat: establishing
+  setting: desert
+  label: 3 YEARS · MOUNTAIN RESCUE, NEW MEXICO
+  prompt: >-
+    Wide view of a rocky mountainside in New Mexico: a small volunteer mountain rescue team, tiny and far away,
+    hauling a rescue stretcher up a cliff with ropes, seen from behind, pinyon pines, afternoon light
+- line: 37
+  plate: ep06/63_haul
+  beat: silhouette
+  setting: canyon
+  prompt: >-
+    Inside a slot canyon, side view: a lone man in black silhouette hauling down hard on a climbing rope with
+    his left arm, the rope running up to an anchor, a wedged boulder beside him, glowing wall behind. Full-bleed
+    textured matte painting with visible brushwork and grain, not flat vector art. Rough, broken walls of
+    horizontal red sandstone beds in ledges and fractured slabs; no swirling shapes. One person only
+- line: 38
+  plate: ep06/64_shout
+  beat: behind
+  setting: canyon
+  label: ABOUT 1 PM
+  prompt: >-
+    Inside a narrow slot canyon, seen from behind: a man in a faded green long-sleeved shirt and khaki shorts
+    facing away from the viewer toward a wedged boulder, the back of his head tipped up toward the thin strip of
+    sky, calling out, his right arm stretched forward into the narrow crack between a boulder wedged at chest
+    height and the right-hand canyon wall, the hand hidden in the crack. Angular, blocky walls of flat
+    horizontal red sandstone beds broken into ledges and fractured slabs; no curves, no smooth flowing or
+    swirling shapes. One person only, no blood, no injury
+- line: 38
+  plate: ep06/65_kangaroo_rat
+  beat: environment
+  setting: canyon
+  camera: push_left
+  prompt: >-
+    Close view of a small desert kangaroo rat in its nest of twigs and dry grass in a crevice of plain, unmarked
+    red sandstone, big dark eyes, long tufted tail, warm dim light, no people, no markings or carvings on the
+    rock
+- line: 39
+  plate: ep06/66_camcorder
+  beat: environment
+  setting: canyon
+  label: THE 24-HOUR MARK
+  prompt: >-
+    Inside a narrow slot canyon in afternoon light: on the sunlit sandstone wall, the sharp shadow of a man
+    standing beside a wedged boulder, one arm raised holding a small camcorder turned toward himself; only the
+    shadow is seen, no person in frame. Full-bleed textured matte painting with visible brushwork and grain, not
+    flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no
+    swirling shapes. One person only, no blood, no injury, no lettering
+- line: 40
+  plate: ep06/67_camcorder_ledge
+  beat: environment
+  setting: canyon
+  camera: push_left
+  prompt: >-
+    A small early-2000s camcorder resting on a sandstone ledge in a slot canyon, its red recording light
+    glowing, lens pointing away, afternoon light, no people, no logos. Angular, blocky walls of flat horizontal
+    red sandstone beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 41
+  plate: ep06/68_cam_silhouette
+  beat: silhouette
+  setting: canyon
+  prompt: >-
+    Inside a slot canyon against a bright orange wall: a lone man in pure black silhouette holding a small
+    camcorder out at arm's length, a wedged boulder beside him. Angular, blocky walls of flat horizontal red
+    sandstone beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes. One
+    person only
+- line: 41
+  plate: ep06/05_empty_desert
+  beat: environment
+  setting: desert
+  camera: pan_right
+  label: HE TOLD NO ONE WHERE HE WAS GOING
+  prompt: >-
+    Vast empty high desert of southeast Utah seen from a canyon rim in late afternoon: endless red rock, mesas
+    and dry washes to the horizon, long shadows, a lone empty dirt track, no vehicles, a feeling of total
+    isolation
+- line: 42
+  plate: ep06/70_sunday_dusk
+  beat: environment
+  setting: canyon
+  transition: time
+  prompt: >-
+    Inside a deep slot canyon at sunset: the walls glowing deep red at the top and dark below, a wedged boulder
+    in silhouette, no people. Full-bleed textured matte painting with visible brushwork and grain, not flat
+    vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no swirling
+    shapes
+- line: 43
+  plate: ep06/71_monday_dawn
+  beat: environment
+  setting: canyon
+  camera: push_left
+  day_sub: MONDAY 28 APRIL 2003
+  transition: time
+  prompt: >-
+    Dawn seen from the bottom of a slot canyon: cold grey-blue light spreading down the walls, a pale strip of
+    sky, a wedged boulder in shadow, no people. Angular, blocky walls of flat horizontal red sandstone beds
+    broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 44
+  plate: ep06/72_sip
+  beat: hands
+  setting: canyon
+  prompt: >-
+    Close-up of one hand slowly unscrewing the cap of a plastic water bottle with only a few centimetres of
+    water left at the bottom, dim warm light, exactly one hand. Background: blurred blocky ledges of horizontal
+    red sandstone, no swirling walls
+- line: 45
+  plate: ep06/73_hood
+  beat: behind
+  setting: canyon
+  prompt: >-
+    Inside a narrow slot canyon, seen from behind: a man in a faded green long-sleeved shirt and khaki shorts
+    with a fabric rope bag pulled over his head like a hood, his right arm stretched forward into the narrow
+    crack between a boulder wedged at chest height and the right-hand canyon wall, the hand hidden in the crack,
+    cool shade. Angular, blocky walls of flat horizontal red sandstone beds broken into ledges and fractured
+    slabs; no curves, no smooth flowing or swirling shapes. One person only, no blood, no injury
+- line: 46
+  plate: ep06/74_watch
+  beat: hands
+  setting: night
+  label: "FIRST NIGHT: ABOUT 50 DEGREES F"
+  prompt: >-
+    Close-up at night of one left wrist wearing a black digital sports watch with a faint glowing blank screen,
+    the sleeve pulled back, cold blue moonlight, exactly one hand, no numbers, no text. Background: blurred
+    blocky ledges of horizontal red sandstone, no swirling walls
+- line: 46
+  plate: ep06/75_rope_wrap
+  beat: behind
+  setting: night
+  prompt: >-
+    Night in a narrow slot canyon, seen from behind: a man in a faded green long-sleeved shirt and khaki shorts
+    with coils of climbing rope and webbing wrapped around his legs and shoulders for warmth, his right arm
+    stretched forward into the narrow crack between a boulder wedged at chest height and the right-hand canyon
+    wall, the hand hidden in the crack, cold moonlight. Angular, blocky walls of flat horizontal red sandstone
+    beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes. One person
+    only, no blood, no injury
+- line: 47
+  plate: ep06/76_bladder
+  beat: hands
+  setting: canyon
+  prompt: >-
+    One hand holding an empty soft plastic hydration bladder with a drinking tube in a dim slot canyon,
+    afternoon light, exactly one hand, no logos. Background: blurred blocky ledges of horizontal red sandstone,
+    no swirling walls
+- line: 47
+  plate: ep06/77_afternoon
+  beat: environment
+  setting: canyon
+  prompt: >-
+    Afternoon in a narrow slot canyon: a slanting band of sunlight crossing the upper walls, a wedged boulder in
+    shadow below, still air, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into
+    ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 48
+  plate: ep06/78_pray
+  beat: silhouette
+  setting: canyon
+  transition: time
+  prompt: >-
+    Inside a slot canyon at dusk: a lone man in black silhouette with his head bowed in prayer, left hand on his
+    chest, beside a wedged boulder, a glow of fading light behind. Angular, blocky walls of flat horizontal red
+    sandstone beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes. One
+    person only
+- line: 49
+  plate: ep06/79_stars
+  beat: environment
+  setting: night
+  day: 4
+  day_sub: TUESDAY 29 APRIL 2003
+  transition: time
+  prompt: >-
+    Looking up from deep inside a slot canyon at night: the Milky Way and dense stars in the narrow strip of
+    sky, the walls black, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into
+    ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 49
+  plate: ep06/80_shiver
+  beat: silhouette
+  setting: night
+  label: DARK. COLD. STARS. SPACE. SHIVERING.
+  day: 4
+  prompt: >-
+    Night in a narrow slot canyon: a lone man in dark silhouette hunched and shivering, arms close to his body,
+    beside a wedged boulder, cold blue starlight. Angular, blocky walls of flat horizontal red sandstone beds
+    broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes. One person only
+- line: 50
+  plate: ep06/81_spill
+  beat: hands
+  setting: night
+  label: LESS THAN 3 OUNCES LEFT
+  day: 4
+  prompt: >-
+    Pre-dawn blue light in a canyon: one hand fumbling a plastic water bottle, a small splash of water spilling
+    onto the khaki shorts on a knee, exactly one hand. Background: blurred blocky ledges of horizontal red
+    sandstone, no swirling walls
+- line: 50
+  plate: ep06/82_wet_sand
+  beat: environment
+  setting: canyon
+  day: 4
+  prompt: >-
+    Close view of a few drops of spilled water darkening the dry red sand on a slot canyon floor in cold
+    pre-dawn blue light, a plastic bottle cap lying nearby, no people. Angular, blocky walls of flat horizontal
+    red sandstone beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 51
+  plate: ep06/83_gas_pump
+  beat: environment
+  setting: night
+  camera: push_left
+  day: 4
+  prompt: >-
+    An old gas pump at a small roadside gas station in a Colorado mountain town at night, lit by a lone overhead
+    light, snow on the ground, empty, no signs, no lettering, no logos
+- line: 51
+  plate: ep06/84_map_card
+  beat: map
+  setting: map
+  label: GAS IN COLORADO · GROCERIES IN MOAB
+  day: 4
+  prompt: >-
+    Top-down painted relief map of western Colorado and eastern Utah: snowy Rocky Mountains on the right, red
+    canyon country on the left, a river winding between them, muted parchment colours
+- line: 52
+  plate: ep06/85_lens
+  beat: hands
+  setting: canyon
+  label: "\"MOM, DAD, I REALLY LOVE YOU GUYS.\""
+  day: 4
+  prompt: >-
+    Close-up of a small early-2000s camcorder held in one hand, the lens catching early morning light, a slot
+    canyon wall softly blurred behind, exactly one hand, no logos. Background: blurred blocky ledges of
+    horizontal red sandstone, no swirling walls
+- line: 52
+  plate: ep06/86_morning_back
+  beat: behind
+  setting: canyon
+  day: 4
+  prompt: >-
+    Inside a slot canyon in early morning, seen from behind and a little above: a man in a faded green
+    long-sleeved shirt and khaki shorts, head bowed, his right arm stretched forward into the narrow crack
+    between a boulder wedged at chest height and the right-hand canyon wall, the hand hidden in the crack,
+    sunlight high on the rim. Angular, blocky walls of flat horizontal red sandstone beds broken into ledges and
+    fractured slabs; no curves, no smooth flowing or swirling shapes. One person only, no blood, no injury
+- line: 53
+  plate: ep06/87_meadow
+  beat: environment
+  setting: snow
+  camera: push_left
+  label: HIS SISTER SONJA · MARRIED IN AUGUST
+  day: 4
+  prompt: >-
+    A sunny mountain meadow in Colorado in summer with wildflowers, a few empty white chairs set out in rows
+    facing the peaks, a soft dreamlike light, no people
+- line: 54
+  plate: ep06/88_dull_blade
+  beat: hands
+  setting: canyon
+  day: 4
+  prompt: >-
+    Close-up of the short dull blade of a cheap folding multi-tool held up in one left hand against the morning
+    light, the edge worn and blunted by rock, no skin, no blood, exactly one hand. Background: blurred blocky
+    ledges of horizontal red sandstone, no swirling walls
+- line: 54
+  plate: ep06/89_boulder_morning
+  beat: environment
+  setting: canyon
+  day: 4
+  prompt: >-
+    A big wedged boulder in a narrow slot canyon in morning light, scuffs and scratches on its surface, a rope
+    sling around it, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into ledges
+    and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 55
+  plate: ep06/90_blade_ledge
+  beat: hands
+  setting: canyon
+  label: "\"I COULDN'T EVEN CUT THE HAIR OFF OF MY ARM.\""
+  day: 4
+  prompt: >-
+    A small open multi-tool lying on a sandstone ledge among grit and rock dust, one hand resting nearby, warm
+    dim light, exactly one hand, no blood. Background: blurred blocky ledges of horizontal red sandstone, no
+    swirling walls
+- line: 56
+  plate: ep06/91_last_drop
+  beat: hands
+  setting: canyon
+  camera: pull_out
+  label: "TUESDAY: THE LAST OF HIS WATER"
+  day: 4
+  prompt: >-
+    Close-up of a plastic water bottle tipped upside down in one hand, the very last drop falling from its
+    mouth, backlit by a shaft of light, exactly one hand. Background: blurred blocky ledges of horizontal red
+    sandstone, no swirling walls
+- line: 57
+  plate: ep06/92_bladder_dark
+  beat: environment
+  setting: canyon
+  day: 4
+  prompt: >-
+    A soft plastic hydration bladder hanging from a carabiner on the slot canyon wall in shadow, half full of
+    cloudy yellowish liquid, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into
+    ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
+- line: 58
+  plate: ep06/93_aspen_street
+  beat: establishing
+  setting: snow
+  label: ASPEN, COLORADO
+  day: 4
+  prompt: >-
+    A quiet street in Aspen, Colorado, in spring: small shop fronts below snowy mountains, morning light, a
+    closed mountaineering shop door, nobody about, no signs, no lettering
+- line: 59
+  plate: ep06/94_police_night
+  beat: environment
+  setting: night
+  label: MISSING PERSON REPORT
+  day: 4
+  prompt: >-
+    A small-town police station building in a Colorado mountain town at night, warm light in the windows, a
+    patrol car parked outside with no markings, snowy peaks dark behind, no people, no signs, no lettering
+- line: 60
+  plate: ep06/95_keyboard
+  beat: hands
+  setting: interior
+  label: OFFICER ADAM CRIDER · ASPEN POLICE
+  day: 5
+  day_sub: WEDNESDAY 30 APRIL 2003
+  prompt: >-
+    Close-up of two hands typing on a beige early-2000s computer keyboard on an office desk, a coffee mug,
+    papers with no readable writing, soft daylight, exactly two hands
+- line: 60
+  plate: ep06/96_glenwood
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: "GAS: GLENWOOD SPRINGS"
+  day: 5
+  prompt: >-
+    Wide view of Glenwood Canyon in Colorado: a highway winding along a river at the bottom of steep layered
+    rock cliffs, spring green, a small town in the distance, no signs, no text
+- line: 60
+  plate: ep06/97_moab
+  beat: establishing
+  setting: desert
+  label: "GROCERIES: MOAB"
+  day: 5
+  prompt: >-
+    Wide view of the small desert town of Moab, Utah, in a valley below towering red sandstone cliffs, green
+    cottonwoods, snowy La Sal mountains beyond, afternoon light, no signs, no text
+- line: 61
+  plate: ep06/98_crt
+  beat: environment
+  setting: interior
+  day: 5
+  prompt: >-
+    A dark room at night with an early-2000s computer monitor glowing softly on a desk, an empty chair, the
+    screen showing only a blank bright glow, no text, no people
+- line: 61
+  plate: ep06/99_map_utah
+  beat: map
+  setting: map
+  label: PROBABLY UTAH
+  day: 5
+  prompt: >-
+    Top-down painted relief map of the Colorado Plateau: the snowy Rocky Mountains, the Colorado and Green
+    rivers, and the red canyon country of southeast Utah, muted parchment colours
+- line: 62
+  plate: ep06/100_ranger_road
+  beat: establishing
+  setting: desert
+  label: LOOKING FOR A MAROON TOYOTA PICKUP
+  day: 5
+  prompt: >-
+    A white park ranger pickup truck with no markings, tiny and far away, driving along a dusty dirt road
+    through the red canyon country of Utah, dust plume behind it, wide sky
+- line: 63
+  plate: ep06/101_maroon_truck
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: NEAR BLUE JOHN CANYON
+  day: 6
+  day_sub: THURSDAY 1 MAY 2003
+  prompt: >-
+    A lone maroon early-2000s Toyota pickup truck parked at a remote dusty trailhead in the Utah desert in
+    morning light, sandstone outcrops and juniper, no people, no signs
+- line: 64
+  plate: ep06/102_vehicles
+  beat: establishing
+  setting: desert
+  label: "EMERY COUNTY SHERIFF'S OFFICE"
+  day: 6
+  prompt: >-
+    Several search and rescue vehicles with no markings parked on a dirt road in the Utah desert, tiny figures
+    of searchers far away gathering beside them, morning light, red mesas, no text
+- line: 64
+  plate: ep06/103_searchers
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: STATE · PARK SERVICE · BLM · 3 COUNTIES
+  day: 6
+  prompt: >-
+    A line of tiny searchers walking across bare slickrock toward canyon rims, seen from behind and far away,
+    morning light, vast red rock country
+- line: 65
+  plate: ep06/104_heli_trailhead
+  beat: establishing
+  setting: desert
+  label: UTAH HIGHWAY PATROL HELICOPTER
+  day: 6
+  prompt: >-
+    A small white single-engine police helicopter with no markings landed on the desert near a lone maroon
+    pickup at a remote trailhead, three tiny men in uniform standing near it, seen from far away, midday
+- line: 65
+  plate: ep06/105_heli_lift
+  beat: establishing
+  setting: desert
+  camera: pull_out
+  label: ABOUT 1 PM
+  day: 6
+  prompt: >-
+    A small white single-engine helicopter with no markings lifting off from the red desert in a swirl of dust,
+    rotor blur, canyon rims beyond, early afternoon light, no text
