@@ -13,6 +13,10 @@
 # crest painted out; 145, 163, 172 painted signatures removed; 097 cropped to drop an invented landmass; 131 cropped
 # to drop a fully rigged boat; 144 cropped above the hairdresser's face. 42 rejected (mostly a standing rig after the
 # capsize) and 3 never generated: corrected prompts kept outside the repo for the regeneration batch.
+# Round 2 (two variants each of the 45): 29 more imported (26 picked as generated; 067 and 165 signatures and 099
+# page writing painted out). The 16 still failing were whole-boat views that kept coming back fully rigged, plus two
+# rowing-boat silhouettes: their concepts now avoid painting the whole boat (stump close-ups, deck and cockpit views,
+# bow-pulpit views, top-down aerials, a tow line from the bow) and they wait for a third batch.
 script: episodes/ep07-oldham-script.md
 title: Alone on a Broken Boat for 41 Days
 voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75,
@@ -83,9 +87,10 @@ frames:
   camera: slow_push
   label: 41 DAYS
   prompt: >-
-    High wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
-    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
-    tiny and alone on the open Pacific, long blue swells to every horizon, late afternoon light
+    Very high aerial view looking straight down on the open Pacific: a small white fibreglass yacht hull seen from
+    directly above, the deck bare except for two short jagged broken aluminium mast stumps no taller than a person seen
+    from above as two short dots, a tiny triangular storm jib on a short pole at the bow, long blue swells in every
+    direction, late afternoon light
 - line: 6
   plate: ep07/009_title_night
   beat: title
@@ -429,11 +434,11 @@ frames:
     the glass
 - line: 32
   plate: ep07/050_after_calm
-  beat: establishing
+  beat: environment
   camera: push_in
   prompt: >-
-    Wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging sitting
-    low in a calm, glassy grey sea after a hurricane, soft overcast light, total stillness
+    Close-up of the jagged broken top of an aluminium mast stump rising only a metre from a white fibreglass deck, torn
+    wires hanging from it, a calm glassy grey sea and soft overcast sky behind, total stillness after a hurricane
 - line: 33
   plate: ep07/051_cabin_flood
   beat: environment
@@ -455,8 +460,8 @@ frames:
   beat: environment
   camera: push_right
   prompt: >-
-    On deck of a wrecked sailboat after a storm: two masts snapped off near the deck, sails and wires trailing in the sea,
-    a calm grey morning
+    Looking down over the side of a white fibreglass hull: a torn white sail and tangled wires trailing in calm grey
+    water, the bent stanchions of the rail in the foreground, a calm grey morning
 - line: 34
   plate: ep07/054_sail_water
   beat: environment
@@ -507,16 +512,17 @@ frames:
   camera: push_right
   transition: time
   prompt: >-
-    Night over a calm sea, a dismasted yacht listing slightly, dark, a few stars through cloud, no lights
+    Night on the deck of a crippled yacht: a bent guard rail and one jagged broken mast stump dark against a sky with a
+    few stars through cloud, the calm sea faintly lit, deck tilted slightly, no lights
 - line: 39
   plate: ep07/062_morning_afloat
-  beat: establishing
+  beat: environment
   camera: tilt_up
   day: 3
   transition: time
   prompt: >-
-    Early morning sun on a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
-    still afloat on a calm blue sea, gentle swell
+    Early morning sun skimming low across the white deck of a crippled yacht: a jagged broken mast stump in the
+    foreground casting a long shadow, coiled wires, a calm blue sea and gentle swell beyond
 - line: 40
   plate: ep07/063_pump_hands
   beat: hands
@@ -644,12 +650,12 @@ frames:
     wind, blue sky
 - line: 48
   plate: ep07/079_tiny_sail
-  beat: establishing
+  beat: environment
   camera: push_left
   prompt: >-
-    Wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
-    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
-    moving slowly across a blue sea under its one small sail, bright afternoon
+    From the cockpit of a yacht looking forward along a bare white deck with two short jagged broken aluminium mast
+    stumps no taller than a person: far forward at the bow, a short 9-foot pole lashed upright carrying one tiny
+    triangular storm jib filled with wind, bright afternoon, blue sea
 - line: 49
   plate: ep07/080_hand_wheel
   beat: hands
@@ -785,14 +791,13 @@ frames:
     ocean leading toward them, parchment tones
 - line: 58
   plate: ep07/098_squall
-  beat: establishing
+  beat: environment
   setting: storm
   camera: push_in
   day: 11
   prompt: >-
-    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
-    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull heeled under a dark
-    rain squall, grey sea, the small sail straining
+    From the cockpit of a yacht in a dark rain squall: rain lashing the bare white deck, two short jagged broken
+    aluminium mast stumps no taller than a person, the tiny storm jib on its short bow pole straining, grey heaving sea
 - line: 59
   plate: ep07/099_log_write
   beat: hands
@@ -899,7 +904,8 @@ frames:
   setting: night
   camera: slow_push
   prompt: >-
-    Dark silhouette of a woman sitting alone at the stern of a small boat under a sky full of stars, the sea faintly lit
+    Close, tight framing: dark silhouette of a woman sitting alone in a yacht cockpit beside the steering wheel, a sky
+    full of stars above, the sea faintly lit, only the wheel and the cockpit coaming in frame
 - line: 68
   plate: ep07/113_empty_cockpit
   beat: environment
@@ -930,13 +936,12 @@ frames:
     people
 - line: 70
   plate: ep07/117_moon_path
-  beat: establishing
+  beat: environment
   setting: night
   camera: push_right
   prompt: >-
-    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
-    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull small under a full
-    moon, a silver path of moonlight on the sea
+    A full moon over the open Pacific, a silver path of moonlight on the swell, seen from just above the water at the
+    low bow of a yacht, only the bow pulpit rail in the lower corner, no mast, no rigging
 - line: 71
   plate: ep07/118_ship_two
   beat: environment
@@ -989,8 +994,8 @@ frames:
   day: 40
   label: HAWAII
   prompt: >-
-    From far out at sea: the green east coast of the Big Island of Hawaii, low cloud on the slopes of Mauna Kea rising out
-    of the ocean as the clouds lift, golden light, a small sailboat in the foreground
+    Seen over the bow pulpit rail of a yacht with no mast: far ahead, the green east coast of the Big Island of Hawaii,
+    low cloud lifting off the slopes of Mauna Kea, golden light on the sea
 - line: 76
   plate: ep07/125_last_beer
   beat: hands
@@ -1027,14 +1032,13 @@ frames:
     the bay, blue water, parchment tones
 - line: 79
   plate: ep07/129_tack_dark
-  beat: establishing
+  beat: environment
   setting: night
   camera: pan_left
   day: 40
   prompt: >-
-    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
-    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull sailing slowly in
-    the dark offshore, a faint grey glow of dawn on the horizon, shore lights in the distance
+    At night from the cockpit of a small yacht: the steering wheel dark in the foreground, a black sea, and far off a
+    dark coast with a few scattered town lights and a faint grey glow of dawn on the horizon
 - line: 79
   plate: ep07/130_dawn_wait
   beat: silhouette
@@ -1042,8 +1046,8 @@ frames:
   camera: push_in
   day: 40
   prompt: >-
-    Dark silhouette of a woman sitting at the wheel of a small boat before dawn, the horizon just turning grey, a dark coast
-    behind
+    Close, tight framing from behind: dark silhouette of a woman's head and shoulders and her hands on a yacht's
+    steering wheel before dawn, the horizon just turning grey, a dark coast ahead
 - line: 80
   plate: ep07/131_dawn_hilo
   beat: establishing
@@ -1089,14 +1093,12 @@ frames:
     a big ship's white side above, morning light, exactly two hands
 - line: 84
   plate: ep07/136_tow
-  beat: establishing
+  beat: environment
   camera: slow_push
   day: 41
   prompt: >-
-    Wide view of a white 200-foot Japanese fisheries research ship of the 1980s with a tall bridge and cranes, no lettering
-    towing a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short
-    stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull on a long
-    line toward a harbour breakwater, green coast and mountains behind, morning
+    From the bow of a small yacht: a thick tow line rising taut over the bow roller to the white stern of a big 1980s
+    Japanese research ship ahead, no lettering, its wake, a harbour breakwater and green coast beyond, morning
 - line: 84
   plate: ep07/137_cg_boat
   beat: environment
@@ -1271,9 +1273,9 @@ frames:
   beat: establishing
   camera: pan_left
   prompt: >-
-    Wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
-    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
-    alone on a vast evening sea, one small sail
+    Very high aerial view looking straight down at an evening sea: one small white yacht hull alone, two short jagged
+    broken aluminium mast stumps no taller than a person seen from above, a tiny storm jib at the bow, a thin wake, long
+    golden light across the swell
 - line: 97
   plate: ep07/162_radio_play
   beat: environment
@@ -1293,8 +1295,8 @@ frames:
   beat: establishing
   camera: pull_out
   prompt: >-
-    A turquoise lagoon off Fiji with green islands, a lone dismasted sailboat replica offshore, a few tiny figures on a
-    beach far away
+    A turquoise lagoon off Fiji with green islands at dusk: a film crew's lights on stands on the beach, small motor
+    boats with camera crews on the water, a few tiny figures far away, no sailboats
 - line: 98
   plate: ep07/165_set_back
   beat: behind
@@ -1318,12 +1320,11 @@ frames:
     sea
 - line: 100
   plate: ep07/168_dusk_sail
-  beat: establishing
+  beat: environment
   camera: slow_push
   prompt: >-
-    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
-    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull sailing toward a
-    golden sunset on a long calm swell
+    Looking back over the stern of a small yacht at a golden sunset: the steering wheel in dark silhouette in the
+    foreground, a faint wake on a long calm swell, nobody in frame
 - line: 100
   plate: ep07/169_stars_wheel
   beat: behind
