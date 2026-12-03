@@ -1,0 +1,82 @@
+name: publish
+# Renders queued videos from this repository and uploads them to YouTube (scripts/publish.py,
+# publish/queue.yaml, docs/publisher.md). Free minutes on a public repository. It does nothing
+# until the owner adds the repository secrets YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN.
+on:
+  schedule:
+    - cron: "37 5 * * *"  # 05:37 UTC daily: well before the 17:00 UTC publish slot
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the plan"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330  # under the 6-hour job limit; one episode render per run
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - name: Check for credentials
+        id: creds
+        run: |
+          if [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ] && [ -n "$YT_REFRESH_TOKEN" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::YouTube secrets are not set; nothing to publish. See docs/publisher.md."
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Dry run
+        if: steps.creds.outputs.ok != 'true' || inputs.dry_run
+        run: |
+          pip install pyyaml
+          python scripts/publish.py --dry-run
+      - name: Install ffmpeg
+        if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libsndfile1
+      - name: Install the engine
+        if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        # the voice stack pinned to the versions the queued Shorts were timed on
+        run: pip install -e ".[voice]" "kokoro-onnx==0.6.1" "onnxruntime==1.29.0"
+      - name: Cache the voice model
+        if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-${{ hashFiles('scripts/get_models.sh') }}
+      - name: Download the voice model
+        if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        run: bash scripts/get_models.sh
+      - name: Publish
+        if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        run: python scripts/publish.py
+      - name: Save publish/state.json
+        if: always() && steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        run: |
+          if git diff --quiet -- publish/state.json; then
+            echo "state unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publish/state.json
+          git commit -m "Record publish state" -m "Written by the publish workflow after a run, so the next run does not upload the same item twice."
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::Could not push publish/state.json"
+          exit 1
