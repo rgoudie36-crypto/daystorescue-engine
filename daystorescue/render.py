@@ -204,6 +204,9 @@ def shot_at(ep: Episode, t: float) -> Shot:
     return ep.shots[-1]
 
 
+HUD = True  # labels, title cards, the day badge and burned captions; off for clean Shorts renders
+
+
 def frame(ep: Episode, t: float) -> Image.Image:
     Boil.set_time(t)
     shot = shot_at(ep, t)
@@ -246,6 +249,8 @@ def frame(ep: Episode, t: float) -> Image.Image:
     _props(img, draw(img), shot, lt, front=True)
 
     out = _camera(img, shot, lt, t).convert("RGBA")
+    if not HUD:  # clean frames (for vertical Shorts, which crop the picture and carry their own text)
+        return _finish(out, t)
     _props(out, draw(out), shot, lt, front="hud")
     if "day" in shot.spec:
         scenery.day_box(out, f"DAY {int(at(shot.spec['day'], lt))}", shot.get("day_sub", lt))
@@ -356,6 +361,36 @@ def render(ep: Episode, out: Path, stills: Path | None = None, stills_every: flo
             p.stdin.write(raw)
             if i in marks:
                 Image.frombytes("RGB", (OUT_W, OUT_H), raw).save(stills / f"shot_{i:05d}.png")
+    p.stdin.close()
+    if p.wait() != 0:
+        raise RuntimeError("ffmpeg failed")
+    wav.unlink(missing_ok=True)
+    return out
+
+
+def render_range(ep: Episode, out: Path, start: float, end: float, hud: bool = False) -> Path:
+    """Render only [start, end) seconds of an episode, by default without the on-screen text, with its audio."""
+    import soundfile as sf
+
+    global HUD
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    wav = out.with_suffix(".wav")
+    audio = mix_audio(ep)
+    sf.write(wav, audio[int(start * SR):int(end * SR)], SR)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OUT_W}x{OUT_H}", "-r", str(FPS),
+           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p", "-crf", "16",
+           "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    import multiprocessing as mp
+    prev, HUD = HUD, hud
+    try:
+        ctx = mp.get_context("fork")
+        with ctx.Pool(max(1, (mp.cpu_count() or 1) - 1), initializer=_init_worker, initargs=(ep,)) as pool:
+            for raw in pool.imap(_render_one, range(int(start * FPS), int(end * FPS)), chunksize=8):
+                p.stdin.write(raw)
+    finally:
+        HUD = prev
     p.stdin.close()
     if p.wait() != 0:
         raise RuntimeError("ffmpeg failed")

@@ -99,23 +99,46 @@ def overlay(hook: str, dst: Path) -> None:
     img.save(dst)
 
 
+def clean_segments(stem: str, segments, tmp: Path):
+    """Render each segment from the episode's scene file without its on-screen text (labels, title cards,
+    day badge), so the picture can be cropped to 9:16 without cutting words in half. Needs the episode's
+    voice cache (present after any full render). Returns None when the scene file is missing."""
+    yaml_path = ROOT / "episodes" / f"{stem}.yaml"
+    if not yaml_path.exists():
+        return None
+    sys.path.insert(0, str(ROOT))
+    from daystorescue.episode import load
+    from daystorescue.render import render_range
+    ep = load(yaml_path, ROOT / "cache" / "voice", ROOT / "models")
+    return [render_range(ep, tmp / f"seg{i}.mp4", a, b) for i, (a, b) in enumerate(segments)]
+
+
 def main() -> None:
     stem, segs, hook, out = sys.argv[1:5]
     crop_x = float(sys.argv[5]) if len(sys.argv) > 5 else 0.5
     segments = [tuple(ts(x) for x in s.split("-")) for s in segs.split(",")]
-    src = ROOT / "out" / f"{stem}.mp4"
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         captions(ROOT / "out" / f"{stem}.srt", segments, tmp / "cap.srt")
         overlay(hook, tmp / "top.png")
-        parts, labels = [], []
-        for i, (a, b) in enumerate(segments):
-            parts.append(f"[0:v]trim=start={a}:end={b},setpts=PTS-STARTPTS[v{i}];"
-                         f"[0:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,"
-                         f"afade=t=out:st={max(0.0, b - a - 0.12)}:d=0.12[a{i}];")
-            labels.append(f"[v{i}][a{i}]")
+        clips = clean_segments(stem, segments, tmp)
+        if clips:  # one input per clean segment, each already trimmed
+            inputs = [x for c in clips for x in ("-i", str(c))]
+            parts = [f"[{i}:a]afade=t=in:d=0.08,afade=t=out:st={max(0.0, b - a - 0.12)}:d=0.12[a{i}];"
+                     for i, (a, b) in enumerate(segments)]
+            labels = [f"[{i}:v][a{i}]" for i in range(len(segments))]
+            ov = len(segments)
+        else:  # fall back to cutting the finished episode
+            inputs = ["-i", str(ROOT / "out" / f"{stem}.mp4")]
+            parts, labels = [], []
+            for i, (a, b) in enumerate(segments):
+                parts.append(f"[0:v]trim=start={a}:end={b},setpts=PTS-STARTPTS[v{i}];"
+                             f"[0:a]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,"
+                             f"afade=t=out:st={max(0.0, b - a - 0.12)}:d=0.12[a{i}];")
+                labels.append(f"[v{i}][a{i}]")
+            ov = 1
         pic_w = round(PIC_H * 16 / 9)
         x = round((pic_w - SW) * crop_x)
         # libass measures .srt sizes and margins on a 288-px-tall canvas: FontSize 14 ~ 95 px,
@@ -126,9 +149,9 @@ def main() -> None:
               f"[cv]split[p][q];"
               f"[p]scale=-2:{SH},crop={SW}:{SH},boxblur=30:2,eq=brightness=-0.32:saturation=0.75[bg];"
               f"[q]scale={pic_w}:{PIC_H},crop={SW}:{PIC_H}:{x}:0[fg];"
-              f"[bg][fg]overlay=0:{PIC_Y}[v1];[v1][1:v]overlay=0:0[v2];"
+              f"[bg][fg]overlay=0:{PIC_Y}[v1];[v1][{ov}:v]overlay=0:0[v2];"
               f"[v2]subtitles={tmp / 'cap.srt'}:fontsdir={FONTS}:original_size={SW}x{SH}:force_style='{style}'[v]")
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-i", str(tmp / "top.png"),
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(tmp / "top.png"),
                "-filter_complex", vf, "-map", "[v]", "-map", "[ca]",
                "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)]
