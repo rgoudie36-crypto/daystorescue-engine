@@ -210,8 +210,10 @@ def day_box(img: Image.Image, label_text: str, sub: str | None = None):
     d.rounded_rectangle([28, 24, 28 + tw + 44, 106], 10, fill=INK, outline=LINE, width=3)
     d.rectangle([30, 26, 42, 104], fill=RED)
     d.text((56, 30), label_text, font=f, fill=DARK)
-    if sub:
-        d.text((32, 114), sub, font=font("display", 22, 600), fill=INK, stroke_width=3, stroke_fill=LINE)
+    if sub:  # a dark translucent backing keeps the date readable over bright plates
+        fs = font("display", 22, 600)
+        d.rounded_rectangle([26, 110, 32 + d.textlength(sub, font=fs) + 10, 144], 8, fill=(*LINE, 185))
+        d.text((32, 114), sub, font=fs, fill=INK, stroke_width=3, stroke_fill=LINE)
 
 
 def caption_chunks(line: str, max_chars: int = 34, min_chars: int = 14) -> list[str]:

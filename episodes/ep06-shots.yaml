@@ -6,6 +6,9 @@
 # Plate 05 moved to line 41 (line 2 is 4.9 s, too short for two frames).
 # Plates 01-12 generated 2026-12-03 with gemini-2.5-flash-image (14 images, 2 retried); 03 is mirrored so the
 # trapped hand is a right hand.
+# QA fixes 2026-12-03 (no new images): 17 and 101 truck grille emblem and door badge painted out; 172 mirrored
+# (prosthetic on his right arm); 54 -> reuse 114_icebox; 135 -> reuse 109_sky_far; cold open starts on 03, aerial
+# second, 07 carries line 1 and 02 moves to line 3; 158 and 163 dropped (labels kept on 159 and 162).
 script: episodes/ep06-ralston-script.md
 title: Trapped by a Boulder for 6 Days
 voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75, style: 0.0, speed: 1.0}
@@ -16,35 +19,36 @@ chapters: {0: The canyon}
 frames:
 # -- cold open --------------------------------------------------------------------------------------
 - line: 0
-  plate: ep06/01_aerial
-  beat: establishing
-  setting: desert
-  camera: push_down
-  prompt: >-
-    High aerial establishing view of the Utah desert canyon country at midday: flat red-orange sandstone plateau cut
-    by a single dark, very narrow winding crack of a slot canyon, distant buttes and mesas, harsh sun, heat haze,
-    empty and vast, no people, no vehicles
-- line: 0
-  plate: ep06/02_slot_walker
-  beat: behind
-  setting: canyon
-  label: BLUE JOHN CANYON · UTAH
-  prompt: >-
-    Inside a deep, very narrow slot canyon in Utah canyon country: tall rough red-orange and tan sandstone walls with
-    horizontal layers and cracks, nearly vertical, barely shoulder-width apart, a sandy floor scattered with fallen
-    rocks, several boulders wedged between the walls overhead as chockstones, a thin strip of pale sky far above.
-    Far away down the slot, one lone hiker with a backpack walking away, small dark figure
-- line: 1
   plate: ep06/03_hand_pinned
   beat: hands
   setting: canyon
-  transition: cut
   camera: push_in
   prompt: >-
     Close-up in a narrow desert slot canyon at chest height: a heavy rough boulder wedged between two red sandstone
     walls. A human right forearm in a long-sleeved shirt reaches into the gap between boulder and wall; the hand is
     trapped inside, hidden from view. Exactly one arm, no other people, no blood, no injury. Fine dust drifting in a shaft of
     reflected orange light. Rough, broken, layered sandstone walls with horizontal strata; not smooth swirling walls.
+- line: 0
+  plate: ep06/01_aerial
+  beat: establishing
+  setting: desert
+  camera: push_down
+  label: BLUE JOHN CANYON · UTAH
+  prompt: >-
+    High aerial establishing view of the Utah desert canyon country at midday: flat red-orange sandstone plateau cut
+    by a single dark, very narrow winding crack of a slot canyon, distant buttes and mesas, harsh sun, heat haze,
+    empty and vast, no people, no vehicles
+- line: 1
+  plate: ep06/07_silhouette
+  beat: silhouette
+  setting: canyon
+  transition: cut
+  prompt: >-
+    Wide side view inside a deep, narrow slot canyon: a lone man in pure black silhouette stands on the sandy
+    floor, his right side pressed against a huge boulder wedged at waist height; his right arm is hidden behind the
+    boulder; his left arm hangs loose; head bowed, exhausted. Narrow strip of clear blue sky far above, no clouds.
+    Rough, broken, layered sandstone walls with horizontal strata, orange near the top and dark brown below; not
+    smooth swirling walls. One person only
 - line: 2
   plate: ep06/04_supplies
   beat: hands
@@ -65,16 +69,14 @@ frames:
     thin crack of sky and lands as a glowing patch on the red-orange rock wall, the rest in deep warm-brown shadow,
     floating dust in the light beam, wedged chockstones above. Rough, broken, layered sandstone walls with horizontal strata; not smooth swirling walls.
 - line: 3
-  plate: ep06/07_silhouette
-  beat: silhouette
+  plate: ep06/02_slot_walker
+  beat: behind
   setting: canyon
-  transition: cut
   prompt: >-
-    Wide side view inside a deep, narrow slot canyon: a lone man in pure black silhouette stands on the sandy
-    floor, his right side pressed against a huge boulder wedged at waist height; his right arm is hidden behind the
-    boulder; his left arm hangs loose; head bowed, exhausted. Narrow strip of clear blue sky far above, no clouds.
-    Rough, broken, layered sandstone walls with horizontal strata, orange near the top and dark brown below; not
-    smooth swirling walls. One person only
+    Inside a deep, very narrow slot canyon in Utah canyon country: tall rough red-orange and tan sandstone walls with
+    horizontal layers and cracks, nearly vertical, barely shoulder-width apart, a sandy floor scattered with fallen
+    rocks, several boulders wedged between the walls overhead as chockstones, a thin strip of pale sky far above.
+    Far away down the slot, one lone hiker with a backpack walking away, small dark figure
 - line: 4
   plate: ep06/08_night_slot
   beat: title
@@ -495,13 +497,14 @@ frames:
     a wedged boulder, lit by pale moonlight, no people. Angular, blocky walls of flat horizontal red sandstone
     beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
 - line: 31
-  plate: ep06/54_harness_seat
-  beat: hands
+  plate: ep06/114_icebox   # reuse (QA 2026-12-03: 54_harness_seat showed two free hands while pinned)
+  beat: environment
   setting: night
+  camera: pull_out
   prompt: >-
-    Close-up at night in cold moonlight: two hands of one man buckling a climbing harness waist belt, nylon
-    webbing and a carabiner, a rope running up out of frame, exactly two hands, five fingers each. Background:
-    dark blocky ledges of horizontal sandstone
+    Night inside a deep slot canyon: cold blue moonlight on the rock, deep black shadows, a wedged boulder, a
+    feeling of bitter cold, no people. Angular, blocky walls of flat horizontal red sandstone beds broken into
+    ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
 - line: 32
   plate: ep06/55_star_strip
   beat: environment
@@ -1259,16 +1262,15 @@ frames:
     not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured slabs; no
     swirling shapes. One person only, no blood, no injury
 - line: 89
-  plate: ep06/135_squeeze
-  beat: behind
+  plate: ep06/109_sky_far   # reuse (QA 2026-12-03: 135_squeeze showed his right hand on the wall)
+  beat: environment
   setting: canyon
+  camera: push_up
   label: ANOTHER 150 FT OF SLOT
   prompt: >-
-    Back view inside an extremely narrow slot canyon: a man in a faded green long-sleeved shirt and khaki shorts
-    crawling away from the viewer on his knees through a low tight gap, dragging a daypack, small in the frame,
-    his right side turned to the wall and out of view. Full-bleed textured matte painting with visible brushwork
-    and grain, not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and fractured
-    slabs; no swirling shapes. One person only, no blood, no injury
+    Looking straight up from the bottom of a very deep narrow slot canyon: a tiny distant sliver of sky, the
+    walls closing overhead, dizzying height, no people. Angular, blocky walls of flat horizontal red sandstone
+    beds broken into ledges and fractured slabs; no curves, no smooth flowing or swirling shapes
 - line: 89
   plate: ep06/136_pack_drag
   beat: hands
@@ -1445,19 +1447,11 @@ frames:
     Close-up of two hands holding a park ranger's flat-brimmed hat against a grey-green uniform, soft indoor
     light, exactly two hands, no face, no badges with text
 - line: 103
-  plate: ep06/158_grand_junction
-  beat: establishing
-  setting: desert
-  camera: pull_out
-  label: "ST. MARY'S HOSPITAL, GRAND JUNCTION"
-  prompt: >-
-    A small white helicopter tiny against the evening sky flying over the Grand Valley of western Colorado,
-    towering red rock cliffs and the flat Grand Mesa beyond, city lights starting to glow below
-- line: 103
   plate: ep06/159_surgery_lights
   beat: environment
   setting: interior
   transition: time
+  label: "ST. MARY'S HOSPITAL, GRAND JUNCTION"
   prompt: >-
     Round surgical lights glowing in a dim hospital operating theatre at night, seen from below, soft blue-green
     shadows, no people, nothing graphic
@@ -1480,18 +1474,10 @@ frames:
   plate: ep06/162_tracks
   beat: environment
   setting: desert
+  label: A FEW MINUTES EITHER WAY
   prompt: >-
     Footprints in the sand of a wide canyon wash, one trail of a lone walker meeting the footprints of a small
     group, afternoon light, red cliffs, no people
-- line: 106
-  plate: ep06/163_shadows
-  beat: environment
-  setting: desert
-  camera: push_left
-  label: A FEW MINUTES EITHER WAY
-  prompt: >-
-    An empty bend in a sandy canyon wash in late afternoon, long shadows reaching across, a dry cottonwood,
-    wind-rippled sand, no people
 - line: 107
   plate: ep06/164_workers
   beat: establishing
@@ -1565,7 +1551,7 @@ frames:
     brushwork and grain, not flat vector art. Rough, broken walls of horizontal red sandstone beds in ledges and
     fractured slabs; no swirling shapes
 - line: 113
-  plate: ep06/172_pick
+  plate: ep06/172_pick   # mirrored 2026-12-03 so the prosthetic is his right arm
   beat: hands
   setting: snow
   camera: pull_out

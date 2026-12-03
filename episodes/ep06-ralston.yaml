@@ -20,6 +20,16 @@ shots:
   chapter: The canyon
   frames:
   - from: 0.0
+    plate: ep06/03_hand_pinned
+    camera:
+      move: push_in
+    fade: 0.5
+    props:
+    - type: motes
+      n: 40
+      alpha: 120
+      front: true
+  - from: 0.5
     plate: ep06/01_aerial
     camera:
       move: push_down
@@ -28,16 +38,6 @@ shots:
     - type: haze
       alpha: 30
       front: true
-    - type: motes
-      n: 40
-      alpha: 120
-      front: true
-  - from: 0.5
-    plate: ep06/02_slot_walker
-    camera:
-      move: push_in
-    fade: 0.5
-    props:
     - type: motes
       n: 40
       alpha: 120
@@ -61,9 +61,9 @@ shots:
 - line: His right hand is pinned against the canyon wall by a boulder.
   frames:
   - from: 0.0
-    plate: ep06/03_hand_pinned
+    plate: ep06/07_silhouette
     camera:
-      move: push_in
+      move: tilt_up
     fade: 0.0
     props:
     - type: motes
@@ -121,10 +121,10 @@ shots:
       - 190
       - 46
   - from: 0.5
-    plate: ep06/07_silhouette
+    plate: ep06/02_slot_walker
     camera:
-      move: tilt_up
-    fade: 0.0
+      move: push_in
+    fade: 0.5
     props:
     - type: motes
       n: 40
@@ -994,9 +994,9 @@ shots:
       move: push_in
     fade: 0.5
   - from: 0.5
-    plate: ep06/54_harness_seat
+    plate: ep06/114_icebox
     camera:
-      move: slow_push
+      move: pull_out
     fade: 0.5
 - line: 'Every twenty minutes he switches: stand, then sit, then stand.'
   day: 1
@@ -2347,9 +2347,9 @@ shots:
   day: 6
   frames:
   - from: 0.0
-    plate: ep06/135_squeeze
+    plate: ep06/109_sky_far
     camera:
-      move: push_in
+      move: push_up
     fade: 0.5
     props:
     - type: motes
@@ -2797,34 +2797,22 @@ shots:
   day: 6
   frames:
   - from: 0.0
-    plate: ep06/158_grand_junction
+    plate: ep06/159_surgery_lights
     camera:
-      move: pull_out
-    fade: 0.5
+      move: push_in
+    fade: 1.2
     props:
-    - type: haze
-      alpha: 30
-      front: true
-    - type: motes
-      n: 40
-      alpha: 120
-      front: true
     - type: label
       text: ST. MARY'S HOSPITAL, GRAND JUNCTION
       x: 70
       y: 612
       size: 30
       fade: 0.6
-      start: 0.5
+      start: 1.2
       color:
       - 246
       - 190
       - 46
-  - from: 0.5
-    plate: ep06/159_surgery_lights
-    camera:
-      move: push_in
-    fade: 1.2
 - line: If he hadn't gotten himself out, the sergeant said, they would never have seen him from the air.
   day: 6
   frames:
@@ -2864,19 +2852,6 @@ shots:
     plate: ep06/162_tracks
     camera:
       move: push_in
-    fade: 0.5
-    props:
-    - type: haze
-      alpha: 30
-      front: true
-    - type: motes
-      n: 40
-      alpha: 120
-      front: true
-  - from: 0.5
-    plate: ep06/163_shadows
-    camera:
-      move: push_left
     fade: 0.5
     props:
     - type: haze

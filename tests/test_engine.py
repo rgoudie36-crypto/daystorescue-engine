@@ -104,3 +104,16 @@ def test_chapters_follow_youtube_rules(tmp_path):
     out = write_chapters(ep, tmp_path / "c.txt")
     lines = out.read_text().splitlines()
     assert lines[0].startswith("0:00 ") and len(lines) >= 3
+
+
+def test_day_sub_has_dark_backing():
+    """The date under the day badge sits on a dark backing, so it reads over a bright plate."""
+    from daystorescue.scenery import day_box
+
+    img = Image.new("RGB", (1280, 720), (250, 250, 250))
+    day_box(img, "DAY 1", "SATURDAY 26 APRIL 2003")
+    r, g, b = img.getpixel((29, 140))  # inside the backing, below the glyphs
+    assert max(r, g, b) < 120
+    plain = Image.new("RGB", (1280, 720), (250, 250, 250))
+    day_box(plain, "DAY 1")
+    assert plain.getpixel((29, 140)) == (250, 250, 250)
