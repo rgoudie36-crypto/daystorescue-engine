@@ -1,0 +1,1354 @@
+# Episode 7 shot list (painted style, docs/style-painted.md). One entry per painted frame.
+# Build: python scripts/painted.py build episodes/ep07-shots.yaml --voiced  ->  episodes/ep07-oldham.yaml
+# Generated from a frame table (one entry per frame); frame counts per line follow `painted.py plan`.
+# References: the Hazana, an about-44-ft (UPI: 43-ft) fibreglass cruising yacht with TWO masts ("both masts",
+# UPI 1983), white hull, early 1980s; make not given in any source read, so no make is named. After the
+# storm: both masts snapped near the deck; a ~9-ft spinnaker pole stepped forward as a jury mast carrying one
+# small storm jib. The open Pacific at about 12-19 N; Hurricane Raymond (Cat 4, Oct 1983); Hilo, Big Island of
+# Hawaii (green east coast, Mauna Kea, long breakwater, offshore reef); Hokusei Maru, a ~200-ft Japanese
+# research vessel. Tami Oldham (23, long sun-bleached blonde hair) and Richard Sharp (34) are real people:
+# never a face, no likeness of them or of the film's actors. Backs, hands, silhouettes, wide shots only.
+# No images generated yet (plates/ep07/ is empty). Do not generate until the script is reviewed.
+script: episodes/ep07-oldham-script.md
+title: Alone on a Broken Boat for 41 Days
+voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75,
+  style: 0.0, speed: 1.0}
+music: {generate: ambient, gain: 0.1}
+lead: 0.6
+gap: 0.6
+chapters: {0: Alone at sea}
+frames:
+- line: 0
+  plate: ep07/001_cabin_wake
+  beat: environment
+  setting: interior
+  camera: pan_left
+  prompt: >-
+    Inside the small wooden cabin of a 1980s sailing yacht: teak panels, a chart table, a short companionway ladder, portholes,
+    half-flooded with seawater, cushions, charts and tins floating, grey daylight through the portholes, everything smashed
+    and tilted, eerie stillness
+- line: 0
+  plate: ep07/002_hand_floor
+  beat: hands
+  setting: interior
+  camera: push_left
+  prompt: >-
+    Close-up of one woman's hand resting palm down in shallow seawater on a cabin floor of teak boards, a floating pencil
+    and a chart nearby, dim grey light, exactly one hand, no blood
+- line: 1
+  plate: ep07/003_mast_stumps
+  beat: environment
+  camera: pan_right
+  label: NO MASTS · NO ENGINE · NO RADIO
+  prompt: >-
+    On the deck of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging:
+    two jagged broken mast stumps, slack wires trailing over the side into a calm grey sea after a storm, morning light
+- line: 2
+  plate: ep07/004_deck_back
+  beat: behind
+  camera: pull_out
+  prompt: >-
+    Seen from behind and from a distance: a young woman with long sun-bleached blonde hair standing alone on the wrecked
+    deck of a dismasted yacht, one hand on a broken rail, looking out over a flat grey ocean after a storm
+- line: 3
+  plate: ep07/005_tether_cleat
+  beat: environment
+  camera: push_right
+  prompt: >-
+    Close-up on a yacht deck: a heavy safety tether line still clipped by its carabiner to a steel deck cleat, the line
+    trailing over the side into grey water, wet fibreglass, no people, no hands
+- line: 3
+  plate: ep07/006_empty_sea
+  beat: environment
+  camera: tilt_up
+  transition: cut
+  prompt: >-
+    A vast empty grey Pacific Ocean after a hurricane, low sun breaking through torn clouds onto the swells, nothing on
+    the water
+- line: 4
+  plate: ep07/007_map_pacific
+  beat: map
+  setting: map
+  label: ABOUT 1,500 MILES TO LAND
+  prompt: >-
+    Top-down painted relief map of the central Pacific Ocean: the Hawaiian island chain as small green-brown islands at
+    the top left, endless blue ocean, faint swell texture, muted parchment border tones
+- line: 5
+  plate: ep07/008_wreck_wide
+  beat: establishing
+  camera: slow_push
+  label: 41 DAYS
+  prompt: >-
+    High wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
+    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
+    tiny and alone on the open Pacific, long blue swells to every horizon, late afternoon light
+- line: 6
+  plate: ep07/009_title_night
+  beat: title
+  setting: night
+  title: ADRIFT
+  subtitle: THE TRUE STORY
+  dim: 0.55
+  transition: time
+  prompt: >-
+    Night on the open Pacific: a dark sea under a sky thick with stars, a faint line of the Milky Way, the small dark shape
+    of a dismasted sailboat far away, no lights
+- line: 7
+  plate: ep07/010_sd_harbor
+  beat: establishing
+  camera: push_in
+  label: SAN DIEGO
+  prompt: >-
+    San Diego Bay in the early 1980s at golden hour: rows of sailboat masts in a marina, Point Loma beyond, calm water,
+    gulls, no text, no signs
+- line: 8
+  plate: ep07/011_couple_back
+  beat: behind
+  camera: pan_right
+  prompt: >-
+    Seen from behind and far away: two young sailors, a woman with long blonde hair and a taller man with sandy hair, sitting
+    side by side on the bow of a small sailboat, looking at a tropical lagoon at sunset
+- line: 9
+  plate: ep07/012_mayaluga
+  beat: establishing
+  camera: pull_out
+  label: THE MAYALUGA
+  prompt: >-
+    A small 36-foot sailboat with one mast anchored in a turquoise South Pacific lagoon, palm-covered island and green peaks
+    behind, early 1980s, no people visible, no lettering
+- line: 10
+  plate: ep07/013_trade_sail
+  beat: behind
+  camera: push_right
+  label: ABOUT 50,000 MILES SAILED TOGETHER
+  prompt: >-
+    Seen from behind on the stern of a sailboat at sea: a man at the wheel and a woman beside him, both small in frame,
+    sails full, bright blue ocean and white trade-wind clouds
+- line: 10
+  plate: ep07/014_chart_hands
+  beat: hands
+  camera: tilt_up
+  prompt: >-
+    Close-up of two pairs of hands on an old paper nautical chart of the Pacific spread on a teak table: dividers, a pencil,
+    a brass parallel rule, warm lamp light, exactly four hands
+- line: 11
+  plate: ep07/015_papeete_quay
+  beat: establishing
+  camera: push_left
+  label: PAPEETE, TAHITI
+  prompt: >-
+    Papeete harbour, Tahiti, early 1980s: yachts moored stern-to along a quay, the green jagged peaks of Tahiti behind,
+    morning light, no signs, no text
+- line: 11
+  plate: ep07/016_hazana_moored
+  beat: environment
+  camera: slow_push
+  label: THE HAZANA
+  prompt: >-
+    A white-hulled 44-foot two-masted fibreglass cruising sailboat of the early 1980s, no name or lettering on the hull
+    moored in calm turquoise water off a Tahitian quay, sails furled on both masts, green mountains behind
+- line: 12
+  plate: ep07/017_hazana_side
+  beat: environment
+  camera: pan_left
+  label: ABOUT 44 FT
+  prompt: >-
+    Side view of a white-hulled 44-foot two-masted fibreglass cruising sailboat of the early 1980s, no name or lettering
+    on the hull under full sail on a sparkling blue sea, mainsail and mizzen set, bright sun
+- line: 12
+  plate: ep07/018_map_route
+  beat: map
+  setting: map
+  label: ABOUT 4,000 MILES
+  prompt: >-
+    Top-down painted relief map of the eastern Pacific: French Polynesia's small islands at the bottom left, the coast of
+    Baja California and southern California at the top right, a wide blue ocean between, parchment tones
+- line: 13
+  plate: ep07/019_logbook
+  beat: hands
+  camera: pan_right
+  label: ABOUT 3 WEEKS
+  prompt: >-
+    Close-up of a hand writing in an open ship's logbook on a chart table with a pencil, a brass ship's clock on the bulkhead,
+    warm light, exactly one hand, the page has only faint illegible lines
+- line: 14
+  plate: ep07/020_depart
+  beat: establishing
+  camera: pull_out
+  label: 22 SEPTEMBER 1983
+  prompt: >-
+    A white-hulled 44-foot two-masted fibreglass cruising sailboat of the early 1980s, no name or lettering on the hull
+    sailing out of a lagoon pass through a coral reef into the open ocean, Tahiti's peaks behind, morning sun
+- line: 15
+  plate: ep07/021_calm_days
+  beat: environment
+  camera: push_right
+  prompt: >-
+    The empty teak cockpit of a cruising yacht under sail on a calm sunny sea, a coiled rope, a mug on the seat, the wheel
+    turning slightly, no people
+- line: 16
+  plate: ep07/022_radio
+  beat: hands
+  setting: interior
+  camera: tilt_up
+  prompt: >-
+    Close-up of a hand turning the dial of an early-1980s marine single-sideband radio set in a teak cabin, glowing green
+    dial, a microphone on a hook, exactly one hand
+- line: 17
+  plate: ep07/023_satellite_storm
+  beat: environment
+  camera: push_left
+  prompt: >-
+    View from space of a tropical storm forming over the eastern Pacific: a swirl of white cloud over dark blue ocean, the
+    curve of the Earth, no text, no labels
+- line: 17
+  plate: ep07/024_wheel_course
+  beat: behind
+  camera: slow_push
+  prompt: >-
+    Seen from behind: a man in a T-shirt at the wheel of a yacht, holding course on a blue sea, a high wall of dark cloud
+    on the far horizon
+- line: 18
+  plate: ep07/025_raymond_eye
+  beat: environment
+  camera: pan_left
+  label: HURRICANE RAYMOND · CATEGORY 4
+  day_sub: OCTOBER 1983
+  transition: time
+  prompt: >-
+    View from space of a powerful hurricane over the Pacific: a tight spiral of white cloud with a small clear eye, dark
+    ocean around it, no text, no labels
+- line: 18
+  plate: ep07/026_cloud_wall
+  beat: establishing
+  setting: storm
+  camera: push_in
+  prompt: >-
+    A white-hulled 44-foot two-masted fibreglass cruising sailboat of the early 1980s, no name or lettering on the hull
+    small in the frame, sailing fast with reefed sails ahead of a towering black wall of storm cloud, rain curtains, rising
+    grey sea
+- line: 19
+  plate: ep07/027_palms_wind
+  beat: environment
+  setting: storm
+  camera: pan_right
+  label: WINDS ABOUT 143 MPH AT ITS PEAK
+  prompt: >-
+    Huge grey-green hurricane seas about forty feet high with torn white crests and flying spray, dark low sky, the wind
+    tearing the tops off the waves into long streaks of white foam, no boats, no people
+- line: 19
+  plate: ep07/028_spray_rig
+  beat: environment
+  setting: storm
+  camera: pull_out
+  prompt: >-
+    Close view of a yacht's wire rigging and a furled sail shaking violently in hurricane wind, spray flying horizontally,
+    dark sky, no people
+- line: 20
+  plate: ep07/029_run_north
+  beat: establishing
+  setting: storm
+  camera: push_right
+  label: NEARLY 3 DAYS RUNNING
+  prompt: >-
+    High wide view of a white-hulled 44-foot two-masted fibreglass cruising sailboat of the early 1980s, no name or lettering
+    on the hull running before a building storm on a heaving grey sea, low cloud racing overhead
+- line: 20
+  plate: ep07/030_compass
+  beat: hands
+  setting: storm
+  camera: tilt_up
+  prompt: >-
+    Close-up of a wet ship's binnacle compass on a yacht's steering pedestal, a hand in a foul-weather sleeve gripping the
+    wheel rim beside it, rain streaking, exactly one hand
+- line: 21
+  plate: ep07/031_calendar
+  beat: environment
+  setting: interior
+  camera: push_left
+  label: 11 OR 12 OCTOBER 1983
+  prompt: >-
+    Inside the small wooden cabin of a 1980s sailing yacht: teak panels, a chart table, a short companionway ladder, portholes,
+    swinging oil lamp, a ship's clock and a barometer on the bulkhead, tilted, in dim storm light, no people
+- line: 21
+  plate: ep07/032_barometer
+  beat: environment
+  setting: interior
+  camera: slow_push
+  prompt: >-
+    Close-up of a brass ship's barometer on a teak bulkhead, the needle far down at the low end of the dial, water droplets
+    on the glass, no text legible
+- line: 22
+  plate: ep07/033_bare_poles
+  beat: establishing
+  setting: storm
+  camera: pan_left
+  prompt: >-
+    A white-hulled 44-foot two-masted fibreglass cruising sailboat of the early 1980s, no name or lettering on the hull
+    with every sail down, bare masts, climbing a huge grey hurricane wave, spray exploding off the bow
+- line: 22
+  plate: ep07/034_wheel_her
+  beat: behind
+  setting: storm
+  camera: push_in
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair soaked in a yellow rain jacket, both hands on a yacht's
+    steering wheel, a giant grey wave rising ahead
+- line: 23
+  plate: ep07/035_forty_ft
+  beat: environment
+  setting: storm
+  camera: pan_right
+  label: WAVES ABOUT 40 FT
+  prompt: >-
+    Huge grey-green hurricane seas about forty feet high with torn white crests and flying spray, dark low sky, seen from
+    low down in a trough, a wave face towering overhead, no boats, no people
+- line: 23
+  plate: ep07/036_pellets
+  beat: hands
+  setting: storm
+  camera: pull_out
+  prompt: >-
+    Close-up of two hands in wet yellow foul-weather sleeves gripping a steering wheel, rain and spray hitting like pellets,
+    exactly two hands
+- line: 24
+  plate: ep07/037_anemometer
+  beat: environment
+  setting: interior
+  camera: push_right
+  label: 140 KNOTS ON THE GAUGE
+  prompt: >-
+    Close-up of a 1980s yacht wind-speed dial with its needle pinned at the far end, a red glow, dark cabin, rain on the
+    window behind, no legible text
+- line: 24
+  plate: ep07/038_rogue_dark
+  beat: environment
+  setting: storm
+  camera: tilt_up
+  prompt: >-
+    Huge grey-green hurricane seas about forty feet high with torn white crests and flying spray, dark low sky, almost black,
+    a white-capped ridge of water collapsing, lightning far off, no boats, no people
+- line: 25
+  plate: ep07/039_cockpit_him
+  beat: behind
+  setting: storm
+  camera: push_left
+  prompt: >-
+    Seen from behind: a man in yellow foul-weather gear alone in the cockpit of a yacht, clipped on by a tether to the deck,
+    both hands on the wheel, facing a mountain of grey water
+- line: 25
+  plate: ep07/040_tether_clip
+  beat: hands
+  setting: storm
+  camera: slow_push
+  prompt: >-
+    Close-up of a hand in a wet sleeve clipping a steel carabiner of a safety tether onto a deck fitting, rain and spray,
+    exactly one hand
+- line: 26
+  plate: ep07/041_hatch
+  beat: behind
+  setting: storm
+  camera: pan_left
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair climbing down a yacht's companionway hatch into the
+    dark cabin, a man's yellow-sleeved arm pointing below, storm light
+- line: 26
+  plate: ep07/042_clock_1300
+  beat: environment
+  setting: interior
+  camera: push_in
+  prompt: >-
+    A brass ship's clock on a teak bulkhead in a dark rolling cabin, hands at one o'clock, a canvas hammock swinging, no
+    people
+- line: 27
+  plate: ep07/043_hammock
+  beat: silhouette
+  setting: interior
+  camera: pan_right
+  prompt: >-
+    Dark silhouette of a woman curled in a canvas hammock in a dim yacht cabin, swinging hard, a porthole full of grey water
+- line: 27
+  plate: ep07/044_wave_rise
+  beat: environment
+  setting: storm
+  camera: pull_out
+  transition: cut
+  prompt: >-
+    From a yacht's cockpit, an enormous breaking wave rising over the stern, blotting out the sky, white foam crest curling,
+    no people
+- line: 28
+  plate: ep07/045_impact
+  beat: environment
+  setting: storm
+  camera: push_right
+  transition: cut
+  prompt: >-
+    A white-hulled 44-foot two-masted fibreglass cruising sailboat of the early 1980s, no name or lettering on the hull
+    struck on the side by a towering breaking wave, an explosion of white water, the hull heeled over, dark sky, seen from
+    a distance
+- line: 29
+  plate: ep07/046_pitchpole
+  beat: establishing
+  setting: storm
+  camera: tilt_up
+  transition: cut
+  prompt: >-
+    A small sailboat flipping end over end down the face of a gigantic hurricane wave, silhouetted against a pale streak
+    of storm light, seen from far away, no people visible
+- line: 30
+  plate: ep07/047_dark_cabin
+  beat: environment
+  setting: interior
+  camera: push_left
+  transition: cut
+  dim: 0.3
+  prompt: >-
+    Inside the small wooden cabin of a 1980s sailing yacht: teak panels, a chart table, a short companionway ladder, portholes,
+    upside down and in chaos, loose objects in mid-air, water pouring in, almost total darkness, no people
+- line: 31
+  plate: ep07/048_black_still
+  beat: environment
+  setting: night
+  camera: slow_push
+  transition: time
+  label: ABOUT 27 HOURS
+  prompt: >-
+    A dark yacht cabin in near silence, a single shaft of grey light through a porthole onto still water on the floor, no
+    people
+- line: 31
+  plate: ep07/049_porthole_calm
+  beat: environment
+  setting: interior
+  camera: pan_left
+  prompt: >-
+    Looking out through a round brass porthole of a yacht at a calm grey sea and a pale sky after a storm, a crack across
+    the glass
+- line: 32
+  plate: ep07/050_after_calm
+  beat: establishing
+  camera: push_in
+  prompt: >-
+    Wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging sitting
+    low in a calm, glassy grey sea after a hurricane, soft overcast light, total stillness
+- line: 33
+  plate: ep07/051_cabin_flood
+  beat: environment
+  setting: interior
+  camera: pan_right
+  prompt: >-
+    Inside the small wooden cabin of a 1980s sailing yacht: teak panels, a chart table, a short companionway ladder, portholes,
+    half full of seawater, broken crockery, books and tins floating, the chart table smashed, pale light
+- line: 33
+  plate: ep07/052_bandage_hand
+  beat: hands
+  setting: interior
+  camera: pull_out
+  prompt: >-
+    Close-up of a woman's hand holding a folded white cloth, a first-aid tin open on a wet teak table, dim light, exactly
+    one hand, no blood visible
+- line: 34
+  plate: ep07/053_stumps_wide
+  beat: environment
+  camera: push_right
+  prompt: >-
+    On deck of a wrecked sailboat after a storm: two masts snapped off near the deck, sails and wires trailing in the sea,
+    a calm grey morning
+- line: 34
+  plate: ep07/054_sail_water
+  beat: environment
+  camera: tilt_up
+  prompt: >-
+    Close view of a torn white sail floating waterlogged beside a yacht's hull in calm grey water, tangled lines, no people
+- line: 35
+  plate: ep07/055_cleat_line
+  beat: environment
+  camera: push_left
+  label: THE LINE STILL ON THE CLEAT
+  prompt: >-
+    Close-up of a safety tether line still tied to a steel cleat on a yacht deck, the line hanging slack over the side into
+    calm water, wet fibreglass, no people
+- line: 35
+  plate: ep07/056_dring
+  beat: environment
+  camera: slow_push
+  prompt: >-
+    Close-up of the empty end of a safety tether lying on a wet yacht deck, a torn webbing strap and an opened steel ring,
+    no people, no blood
+- line: 36
+  plate: ep07/057_calling
+  beat: behind
+  camera: pan_left
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair at the stern of a dismasted yacht, cupping her hands
+    to call out over an empty grey ocean
+- line: 37
+  plate: ep07/058_empty_horizon
+  beat: environment
+  camera: push_in
+  label: RICHARD SHARP · 34
+  prompt: >-
+    A calm grey Pacific to the horizon under a pale overcast sky, a single seabird far away, nothing else
+- {line: 37, plate: ep07/059_mourning_sky, beat: environment, camera: pan_right, prompt: 'Dawn breaking red over a calm
+    empty Pacific Ocean, low clouds lit from below, quiet'}
+- line: 38
+  plate: ep07/060_liferaft
+  beat: silhouette
+  camera: pull_out
+  prompt: >-
+    Dark silhouette of a person curled up inside a small yellow inflatable life raft lying on a yacht's deck, dusk sky
+- line: 38
+  plate: ep07/061_night_list
+  beat: environment
+  setting: night
+  camera: push_right
+  transition: time
+  prompt: >-
+    Night over a calm sea, a dismasted yacht listing slightly, dark, a few stars through cloud, no lights
+- line: 39
+  plate: ep07/062_morning_afloat
+  beat: establishing
+  camera: tilt_up
+  day: 3
+  transition: time
+  prompt: >-
+    Early morning sun on a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
+    still afloat on a calm blue sea, gentle swell
+- line: 40
+  plate: ep07/063_pump_hands
+  beat: hands
+  setting: interior
+  camera: push_left
+  prompt: >-
+    Close-up of two hands working the long handle of a manual bilge pump in a yacht's cockpit, water gushing from an outlet,
+    exactly two hands
+- line: 40
+  plate: ep07/064_dry_hull
+  beat: environment
+  setting: interior
+  camera: slow_push
+  prompt: >-
+    Inside the bilge of a fibreglass yacht, lifted floorboards, the last few centimetres of water draining away, a torch
+    beam, no people
+- line: 41
+  plate: ep07/065_peanut_jar
+  beat: hands
+  setting: interior
+  camera: pan_left
+  prompt: >-
+    Close-up of a hand reaching for a glass jar of peanut butter floating in shallow seawater inside a yacht cabin, exactly
+    one hand, no label text
+- line: 41
+  plate: ep07/066_spoon
+  beat: hands
+  setting: interior
+  camera: push_in
+  prompt: >-
+    Close-up of a hand holding a spoonful of peanut butter over an open glass jar, wet teak behind, exactly one hand, no
+    label text
+- line: 42
+  plate: ep07/067_tins
+  beat: hands
+  setting: interior
+  camera: pan_right
+  label: FOOD FOR ABOUT 40 DAYS
+  prompt: >-
+    Rows of unlabelled tin cans laid out on a wet teak cabin table, two hands counting them, exactly two hands, no text
+    on the tins
+- line: 42
+  plate: ep07/068_tally
+  beat: hands
+  setting: interior
+  camera: pull_out
+  prompt: >-
+    Close-up of a hand making pencil tally marks on the back of a damp paper chart, a few tins beside it, exactly one hand,
+    no letters or numbers
+- line: 43
+  plate: ep07/069_water_bag
+  beat: environment
+  setting: interior
+  camera: push_right
+  prompt: >-
+    A clear flexible water storage bladder strapped in the cramped shower space of an old yacht's heads, a little water
+    inside, dim light, no people
+- line: 43
+  plate: ep07/070_sips
+  beat: hands
+  setting: interior
+  camera: tilt_up
+  label: A FEW SIPS A DAY
+  prompt: >-
+    Close-up of a hand holding a small plastic cup with a little fresh water, a yacht cabin blurred behind, exactly one
+    hand
+- line: 44
+  plate: ep07/071_dead_radio
+  beat: environment
+  setting: interior
+  camera: push_left
+  prompt: >-
+    A water-damaged 1980s marine radio and navigation set in a yacht's chart table, dials dark, salt crust, a loose wire,
+    no people, no legible text
+- line: 44
+  plate: ep07/072_sextant_watch
+  beat: hands
+  setting: interior
+  camera: slow_push
+  prompt: >-
+    Close-up of a brass sextant and a 1980s digital wristwatch on a wet teak chart table, one hand resting beside them,
+    exactly one hand, the watch face blank
+- line: 45
+  plate: ep07/073_pole_night
+  beat: environment
+  setting: storm
+  camera: pan_left
+  prompt: >-
+    Night before a hurricane on a yacht deck: a long aluminium spinnaker pole fallen across the deck in gale wind, spray,
+    a deck light, no people
+- line: 45
+  plate: ep07/074_pole_lashed
+  beat: hands
+  camera: push_in
+  prompt: >-
+    Close-up of two hands lashing a long aluminium spar to a yacht's deck rail with rope, wet deck, exactly two hands
+- line: 46
+  plate: ep07/075_pole_cut
+  beat: environment
+  camera: pan_right
+  label: ABOUT 9 FT OF POLE
+  prompt: >-
+    A broken aluminium spinnaker pole lying on a yacht deck, one end sheared off, about nine feet left, calm sea behind,
+    no people
+- line: 46
+  plate: ep07/076_pole_hold
+  beat: behind
+  camera: pull_out
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair kneeling on a wrecked yacht deck, lifting a short
+    aluminium pole upright, a calm blue sea
+- line: 47
+  plate: ep07/077_rig_bow
+  beat: behind
+  camera: push_right
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair at the bow of a dismasted yacht, tying a short pole
+    upright with ropes, a small folded sail at her feet
+- line: 47
+  plate: ep07/078_jib_up
+  beat: environment
+  camera: tilt_up
+  prompt: >-
+    A small triangular orange storm sail rising on a short stubby pole at the bow of a dismasted white yacht, filling with
+    wind, blue sky
+- line: 48
+  plate: ep07/079_tiny_sail
+  beat: establishing
+  camera: push_left
+  prompt: >-
+    Wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
+    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
+    moving slowly across a blue sea under its one small sail, bright afternoon
+- line: 49
+  plate: ep07/080_hand_wheel
+  beat: hands
+  camera: slow_push
+  prompt: >-
+    Close-up of two sunburnt hands on the spokes of a yacht's steering wheel, a broken self-steering unit hanging loose
+    behind, blue sea, exactly two hands
+- line: 49
+  plate: ep07/081_long_watch
+  beat: behind
+  camera: pan_left
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair sitting at the wheel of a dismasted yacht, steering
+    into a long blue swell, afternoon sun
+- line: 50
+  plate: ep07/082_wake
+  beat: environment
+  camera: push_in
+  day: 9
+  prompt: >-
+    Looking back over the stern of a small sailboat at a faint white wake on a deep blue sea, late sun, no people
+- line: 50
+  plate: ep07/083_course_set
+  beat: establishing
+  camera: pan_right
+  day: 9
+  prompt: >-
+    Aerial view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
+    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
+    a thin wake behind it on a sparkling blue ocean
+- line: 51
+  plate: ep07/084_mid_pacific
+  beat: establishing
+  camera: pull_out
+  label: ABOUT 12° NORTH
+  prompt: >-
+    Very high view of the open Pacific Ocean, deep blue water, long trade-wind swells, nothing on the horizon, a tiny white
+    dot of a boat in the centre, clouds casting shadows on the water
+- line: 51
+  plate: ep07/085_map_options
+  beat: map
+  setting: map
+  prompt: >-
+    Top-down painted relief map of the eastern Pacific: Baja California and Mexico at the right edge, the Hawaiian islands
+    far to the upper left, wide blue ocean, parchment tones
+- line: 51
+  plate: ep07/086_wind_sea
+  beat: environment
+  camera: tilt_up
+  prompt: >-
+    Trade-wind sea from a yacht's deck: lines of blue swell marching west under small white clouds, no people
+- line: 52
+  plate: ep07/087_map_hilo
+  beat: map
+  setting: map
+  label: HILO, HAWAII
+  prompt: >-
+    Top-down painted relief map of the Big Island of Hawaii: the volcanoes Mauna Kea and Mauna Loa, green east coast and
+    a small bay on the east side, blue ocean, parchment tones
+- line: 53
+  plate: ep07/088_sextant_sun
+  beat: hands
+  camera: slow_push
+  prompt: >-
+    Close-up of two hands holding a brass marine sextant up to the eye level of an unseen person, the sun's glare on the
+    horizon of a blue sea, exactly two hands, no face
+- line: 53
+  plate: ep07/089_noon_shadow
+  beat: environment
+  camera: pan_left
+  prompt: >-
+    A brass sextant resting on a yacht's cockpit seat, the sun high overhead, a short shadow, blue sea, no people
+- line: 53
+  plate: ep07/090_latitude
+  beat: hands
+  setting: interior
+  camera: push_in
+  prompt: >-
+    Close-up of a hand drawing a straight pencil line across a damp paper ocean chart with a brass parallel rule, exactly
+    one hand, no legible text
+- line: 54
+  plate: ep07/091_bilge_last
+  beat: hands
+  setting: interior
+  camera: pan_right
+  prompt: >-
+    Close-up of hands lifting a dripping digital wristwatch out of a yacht's bilge, the watch face lit and working, exactly
+    two hands, no legible digits
+- line: 54
+  plate: ep07/092_watch_wrist
+  beat: hands
+  camera: pull_out
+  prompt: >-
+    Close-up of a woman's wrist wearing a simple 1980s digital watch, resting on a yacht's wheel, bright sea light, exactly
+    one hand
+- line: 55
+  plate: ep07/093_sun_low
+  beat: environment
+  camera: push_right
+  prompt: >-
+    The sun low over a blue Pacific horizon seen from a yacht deck, a sextant on the cockpit seat in the foreground, no
+    people
+- line: 55
+  plate: ep07/094_nav_table
+  beat: hands
+  setting: interior
+  camera: tilt_up
+  prompt: >-
+    Close-up of a hand writing small figures in pencil on a damp chart beside a brass sextant and a digital watch, exactly
+    one hand, the marks illegible
+- line: 56
+  plate: ep07/095_dividers
+  beat: hands
+  setting: interior
+  camera: push_left
+  prompt: >-
+    Close-up of a hand walking brass dividers across a paper ocean chart, a pencil line of small crosses marking a route,
+    exactly one hand, no legible text
+- line: 57
+  plate: ep07/096_current
+  beat: environment
+  camera: slow_push
+  label: THE 19TH PARALLEL
+  prompt: >-
+    Deep blue ocean current seen from just above the water, long lines of ripples and floating sargassum all streaming the
+    same way, bright sun
+- line: 57
+  plate: ep07/097_map_parallel
+  beat: map
+  setting: map
+  prompt: >-
+    Top-down painted relief map of the central Pacific: the Hawaiian islands at the left, a faint pale line across the blue
+    ocean leading toward them, parchment tones
+- line: 58
+  plate: ep07/098_squall
+  beat: establishing
+  setting: storm
+  camera: push_in
+  day: 11
+  prompt: >-
+    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
+    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull heeled under a dark
+    rain squall, grey sea, the small sail straining
+- line: 59
+  plate: ep07/099_log_write
+  beat: hands
+  setting: interior
+  camera: pan_right
+  day: 11
+  prompt: >-
+    Close-up of a hand writing in a water-stained logbook by lantern light in a yacht cabin, exactly one hand, the pages
+    show only faint illegible scribble
+- line: 59
+  plate: ep07/100_lantern
+  beat: environment
+  setting: night
+  camera: pull_out
+  day: 11
+  prompt: >-
+    A small brass oil lantern swinging in a dark yacht cabin at night, a closed logbook and a pencil on the table, no people
+- line: 60
+  plate: ep07/101_ship_far
+  beat: environment
+  camera: push_right
+  day: 16
+  label: DAY 16
+  prompt: >-
+    A cargo ship far away on the horizon of a blue sea, tiny and grey, seen from the low deck of a small sailboat, no people
+- line: 61
+  plate: ep07/102_flare
+  beat: hands
+  camera: tilt_up
+  day: 16
+  transition: cut
+  prompt: >-
+    Close-up of a hand holding up a burning red handheld distress flare, red smoke streaming over a blue sea, exactly one
+    hand
+- line: 61
+  plate: ep07/103_tshirt_oar
+  beat: behind
+  camera: push_left
+  day: 16
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair standing on a dismasted yacht's deck, waving a red
+    T-shirt tied to the end of an oar toward a distant ship
+- line: 62
+  plate: ep07/104_ship_gone
+  beat: environment
+  camera: slow_push
+  day: 16
+  prompt: >-
+    A distant ship's smoke trail fading on an empty horizon, a long blue swell, late light, no people
+- line: 63
+  plate: ep07/105_tin_open
+  beat: hands
+  camera: pan_left
+  transition: time
+  prompt: >-
+    Close-up of two hands opening a small unlabelled tin can with a folding tin opener in a yacht cockpit, a fork beside
+    it, exactly two hands
+- line: 64
+  plate: ep07/106_cigar_dusk
+  beat: silhouette
+  camera: push_in
+  prompt: >-
+    Dark silhouette of a woman sitting in a yacht cockpit at dusk, a thin line of smoke rising from a cigar, a red sky over
+    the sea
+- line: 64
+  plate: ep07/107_beer_can
+  beat: hands
+  camera: pan_right
+  prompt: >-
+    Close-up of a hand holding a plain unlabelled beer can on a yacht's cockpit coaming at sunset, exactly one hand, no
+    text
+- line: 65
+  plate: ep07/108_head_bowed
+  beat: silhouette
+  camera: pull_out
+  prompt: >-
+    Dark silhouette of a young woman sitting on a yacht deck with her head bowed onto her knees, a vast empty sea and a
+    pale sky
+- line: 66
+  plate: ep07/109_shirt_pillow
+  beat: hands
+  setting: interior
+  camera: push_right
+  prompt: >-
+    Close-up of two hands wrapping a man's faded blue shirt around a pillow on a narrow yacht bunk, soft light, exactly
+    two hands
+- line: 66
+  plate: ep07/110_bunk
+  beat: environment
+  setting: interior
+  camera: tilt_up
+  prompt: >-
+    A narrow bunk in a yacht cabin, a pillow wrapped in a man's blue shirt, a porthole of evening light, no people
+- line: 67
+  plate: ep07/111_line_beside
+  beat: hands
+  camera: push_left
+  prompt: >-
+    Close-up of a hand resting on a coiled safety tether line still tied to a deck cleat, the cockpit seat beside it, golden
+    light, exactly one hand
+- line: 68
+  plate: ep07/112_voice_stars
+  beat: silhouette
+  setting: night
+  camera: slow_push
+  prompt: >-
+    Dark silhouette of a woman sitting alone at the stern of a small boat under a sky full of stars, the sea faintly lit
+- line: 68
+  plate: ep07/113_empty_cockpit
+  beat: environment
+  setting: night
+  camera: pan_left
+  prompt: >-
+    An empty yacht cockpit at night lit by moonlight, the wheel, a coiled line on the seat beside where someone would sit,
+    no people
+- line: 69
+  plate: ep07/114_bail
+  beat: hands
+  camera: push_in
+  prompt: >-
+    Close-up of two hands bailing water out of a yacht cockpit with a plastic bucket, splashing, exactly two hands
+- line: 69
+  plate: ep07/115_on_course
+  beat: behind
+  camera: pan_right
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair steering a dismasted yacht toward a glowing sunrise,
+    sail filled
+- line: 70
+  plate: ep07/116_air_thick
+  beat: environment
+  camera: pull_out
+  prompt: >-
+    Golden evening light over a calm Pacific seen from a yacht cockpit, warm haze, a second empty seat at the wheel, no
+    people
+- line: 70
+  plate: ep07/117_moon_path
+  beat: establishing
+  setting: night
+  camera: push_right
+  prompt: >-
+    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
+    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull small under a full
+    moon, a silver path of moonlight on the sea
+- line: 71
+  plate: ep07/118_ship_two
+  beat: environment
+  camera: tilt_up
+  day: 34
+  label: DAY 34
+  prompt: >-
+    A large ship crossing far away on the horizon at dusk, its lights coming on, a red flare's smoke drifting in the foreground
+    over the water, no people
+- line: 72
+  plate: ep07/119_plane
+  beat: environment
+  camera: push_left
+  day: 34
+  prompt: >-
+    A small grey military patrol plane flying low over an open blue sea, seen from far below, clouds, no markings
+- line: 73
+  plate: ep07/120_vast
+  beat: establishing
+  camera: slow_push
+  day: 37
+  prompt: >-
+    Very high view of the open Pacific Ocean, deep blue water, long trade-wind swells, nothing on the horizon, one tiny
+    dismasted boat in the middle, nothing else for hundreds of miles
+- line: 73
+  plate: ep07/121_doubt
+  beat: silhouette
+  camera: pan_left
+  day: 37
+  prompt: >-
+    Dark silhouette of a woman standing at a yacht's bow scanning an empty horizon, hand shading her eyes, an overcast sky
+- line: 74
+  plate: ep07/122_cloud_island
+  beat: environment
+  camera: push_in
+  transition: time
+  prompt: >-
+    A faint grey shape on the horizon of a blue sea that might be an island or a bank of cloud, seen from a yacht's deck,
+    hazy afternoon, no people
+- line: 74
+  plate: ep07/123_clouds_close
+  beat: environment
+  camera: pan_right
+  prompt: >-
+    Thick white clouds rolling across the horizon over a blue sea, hiding everything, late light, no people
+- line: 75
+  plate: ep07/124_big_island
+  beat: establishing
+  camera: pull_out
+  day: 40
+  label: HAWAII
+  prompt: >-
+    From far out at sea: the green east coast of the Big Island of Hawaii, low cloud on the slopes of Mauna Kea rising out
+    of the ocean as the clouds lift, golden light, a small sailboat in the foreground
+- line: 76
+  plate: ep07/125_last_beer
+  beat: hands
+  camera: push_right
+  day: 40
+  prompt: >-
+    Close-up of a hand raising a plain unlabelled beer can toward a distant island on the horizon, sunset, exactly one hand,
+    no text
+- line: 77
+  plate: ep07/126_hilo_night
+  beat: environment
+  setting: night
+  camera: tilt_up
+  day: 40
+  label: ABOUT 2 MILES OFF HILO
+  prompt: >-
+    Night off the coast of Hilo, Hawaii: a few scattered town lights along a dark shore, black sea, stars, a lighthouse
+    beam, seen from a small boat
+- line: 78
+  plate: ep07/127_reef
+  beat: environment
+  setting: night
+  camera: push_left
+  day: 40
+  prompt: >-
+    Moonlit white surf breaking along a long offshore reef and stone breakwater in the dark, black sea, no boats, no people
+- line: 78
+  plate: ep07/128_map_bay
+  beat: map
+  setting: map
+  day: 40
+  prompt: >-
+    Top-down painted relief map of Hilo Bay on the Big Island of Hawaii: the curving green shore, a long breakwater across
+    the bay, blue water, parchment tones
+- line: 79
+  plate: ep07/129_tack_dark
+  beat: establishing
+  setting: night
+  camera: pan_left
+  day: 40
+  prompt: >-
+    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
+    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull sailing slowly in
+    the dark offshore, a faint grey glow of dawn on the horizon, shore lights in the distance
+- line: 79
+  plate: ep07/130_dawn_wait
+  beat: silhouette
+  setting: night
+  camera: push_in
+  day: 40
+  prompt: >-
+    Dark silhouette of a woman sitting at the wheel of a small boat before dawn, the horizon just turning grey, a dark coast
+    behind
+- line: 80
+  plate: ep07/131_dawn_hilo
+  beat: establishing
+  camera: pan_right
+  day_sub: SUNDAY · NOVEMBER 1983
+  transition: time
+  day: 41
+  prompt: >-
+    Dawn over the green east coast of the Big Island of Hawaii, low cloud on the slopes of Mauna Kea, a long stone breakwater,
+    pink and gold sky, calm sea, a tiny dismasted sailboat in the foreground
+- line: 81
+  plate: ep07/132_ship_out
+  beat: environment
+  camera: pull_out
+  label: HOKUSEI MARU
+  day: 41
+  prompt: >-
+    A white 200-foot Japanese fisheries research ship of the 1980s with a tall bridge and cranes, no lettering steaming
+    out of a harbour at dawn past a breakwater, green hills behind, calm sea
+- line: 81
+  plate: ep07/133_ship_near
+  beat: environment
+  camera: push_right
+  day: 41
+  prompt: >-
+    A white 200-foot Japanese fisheries research ship of the 1980s with a tall bridge and cranes, no lettering, seen from
+    sea level in golden morning light, bow wave, gulls
+- line: 82
+  plate: ep07/134_flare_dawn
+  beat: hands
+  camera: tilt_up
+  transition: cut
+  day: 41
+  prompt: >-
+    Close-up of a hand holding up a burning red flare against a pink dawn sky over the sea, red smoke, exactly one hand
+- line: 83
+  plate: ep07/135_coffee
+  beat: hands
+  camera: push_left
+  day: 41
+  prompt: >-
+    Close-up of two hands catching a red apple in a yacht cockpit, a mug of steaming coffee hanging on a rope lowered from
+    a big ship's white side above, morning light, exactly two hands
+- line: 84
+  plate: ep07/136_tow
+  beat: establishing
+  camera: slow_push
+  day: 41
+  prompt: >-
+    Wide view of a white 200-foot Japanese fisheries research ship of the 1980s with a tall bridge and cranes, no lettering
+    towing a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short
+    stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull on a long
+    line toward a harbour breakwater, green coast and mountains behind, morning
+- line: 84
+  plate: ep07/137_cg_boat
+  beat: environment
+  camera: pan_left
+  day: 41
+  prompt: >-
+    A small United States Coast Guard boat of the early 1980s, white with a red diagonal stripe, approaching a harbour breakwater
+    in morning light, no lettering, no logos
+- line: 85
+  plate: ep07/138_ashore
+  beat: behind
+  camera: push_in
+  label: '"THE LADY HAS SOME GUTS"'
+  day: 41
+  prompt: >-
+    Seen from behind and far away: a young woman with long sun-bleached blonde hair wrapped in a blanket, stepping from
+    a small boat onto a harbour quay, two figures helping her, morning light, green hills
+- line: 85
+  plate: ep07/139_breakwater
+  beat: environment
+  camera: pan_right
+  day: 41
+  prompt: >-
+    Hilo harbour breakwater on a calm bright morning, a dismasted white sailboat tied alongside, green hills and clouds
+    behind, no people
+- line: 86
+  plate: ep07/140_airport
+  beat: establishing
+  camera: pull_out
+  prompt: >-
+    A small tropical island airport of the early 1980s seen from afar: a passenger jet on the runway, green hills, palm
+    trees, no text, no logos
+- line: 87
+  plate: ep07/141_hands_held
+  beat: hands
+  camera: push_right
+  prompt: >-
+    Close-up of an older woman's hand holding a younger woman's sunburnt hand, both resting on a blanket, soft daylight,
+    exactly two hands
+- line: 87
+  plate: ep07/142_harbour_day
+  beat: environment
+  camera: tilt_up
+  prompt: >-
+    Hilo bay on a sunny afternoon, small boats at moorings, green shoreline, calm water, no people
+- line: 88
+  plate: ep07/143_hair_brush
+  beat: hands
+  camera: push_left
+  prompt: >-
+    Close-up of hands working a wide-toothed comb through long, badly matted sun-bleached blonde hair, seen from behind
+    the head, exactly two hands, no face
+- line: 88
+  plate: ep07/144_hair_back
+  beat: behind
+  camera: slow_push
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair, very long matted hair down her back, sitting on
+    a chair by a window, another woman's hands combing it
+- line: 88
+  plate: ep07/145_window
+  beat: environment
+  setting: interior
+  camera: pan_left
+  prompt: >-
+    A sunny window in a small 1980s room, a hairbrush and comb on the sill, palm leaves outside, no people
+- line: 89
+  plate: ep07/146_crowd_back
+  beat: behind
+  camera: push_in
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair standing still on a busy street, small, the people
+    around her blurred and walking past, overcast, no faces
+- line: 89
+  plate: ep07/147_rain_window
+  beat: environment
+  camera: pan_right
+  prompt: >-
+    Rain running down a window, a blurred harbour full of sailboat masts beyond, grey light, no people
+- line: 90
+  plate: ep07/148_book_closed
+  beat: hands
+  setting: interior
+  camera: pull_out
+  label: 6 YEARS WITHOUT READING A BOOK
+  prompt: >-
+    Close-up of a hand resting on a closed hardback book on a table, lamp light, exactly one hand, no text on the cover
+- line: 90
+  plate: ep07/149_quiet_room
+  beat: environment
+  setting: interior
+  camera: push_right
+  prompt: >-
+    A quiet room with a lamp, a closed book and a mug on a table, evening light through a window, no people
+- line: 91
+  plate: ep07/150_sail_again
+  beat: establishing
+  camera: tilt_up
+  label: NEARLY 10 MORE YEARS AT SEA
+  prompt: >-
+    A small sailboat under full sail on a sunlit blue sea, one tiny figure at the tiller, white clouds, freedom
+- line: 92
+  plate: ep07/151_ring_family
+  beat: hands
+  camera: push_left
+  prompt: >-
+    Close-up of an adult's hand holding a small child's hand on a wooden dock, sea and boats behind, soft light, exactly
+    two hands
+- line: 93
+  plate: ep07/152_typewriter
+  beat: hands
+  setting: interior
+  camera: slow_push
+  label: RED SKY IN MOURNING
+  prompt: >-
+    Close-up of two hands typing on a 1990s word processor keyboard on a desk, a stack of handwritten pages beside it, lamp
+    light, exactly two hands, no legible text
+- line: 93
+  plate: ep07/153_pages
+  beat: environment
+  setting: interior
+  camera: pan_left
+  prompt: >-
+    A stack of typed manuscript pages and an old logbook on a desk by a window, red sunset sky outside, no people, no legible
+    text
+- {line: 94, plate: ep07/154_red_sky, beat: environment, camera: push_in, prompt: 'A deep red sky at sunrise over a calm
+    sea, dark clouds lit crimson, no boats, no people'}
+- line: 94
+  plate: ep07/155_photo_hands
+  beat: hands
+  camera: pan_right
+  prompt: >-
+    Close-up of two hands holding a small faded photograph turned face-down, sea light behind, exactly two hands, the photo
+    shows nothing
+- line: 95
+  plate: ep07/156_rose_ring
+  beat: hands
+  camera: pull_out
+  prompt: >-
+    Close-up of two hands placing a single red rose with a small ring tied to its stem onto the surface of the sea from
+    a boat, exactly two hands
+- line: 95
+  plate: ep07/157_rose_drift
+  beat: environment
+  camera: push_right
+  prompt: >-
+    A single red rose floating away on a calm blue-grey sea, gentle ripples, soft light, no people
+- line: 96
+  plate: ep07/158_film_set
+  beat: establishing
+  camera: tilt_up
+  label: ADRIFT (2018)
+  prompt: >-
+    A film crew far away on a beach in Fiji at dusk, small silhouettes, lights on stands, a replica sailboat offshore, no
+    faces, no text
+- line: 96
+  plate: ep07/159_two_deck
+  beat: silhouette
+  camera: push_left
+  prompt: >-
+    Two dark silhouettes, a man and a woman, sitting together on the deck of a dismasted sailboat at sunset, no features
+    visible
+- line: 96
+  plate: ep07/160_one_deck
+  beat: silhouette
+  camera: slow_push
+  transition: cut
+  prompt: >-
+    The same kind of dismasted sailboat deck at sunset with one dark silhouette of a woman sitting alone where two had been
+- line: 96
+  plate: ep07/161_true_alone
+  beat: establishing
+  camera: pan_left
+  prompt: >-
+    Wide view of a white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging,
+    a short stubby pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull,
+    alone on a vast evening sea, one small sail
+- line: 97
+  plate: ep07/162_radio_play
+  beat: environment
+  setting: night
+  camera: push_in
+  prompt: >-
+    An empty yacht cockpit at night, a faint warm glow by the wheel, starlight on the sea, no people
+- line: 97
+  plate: ep07/163_tether_moon
+  beat: environment
+  setting: night
+  camera: pan_right
+  prompt: >-
+    A coiled safety line lying on a yacht's cockpit seat under moonlight, calm sea beyond, no people
+- line: 98
+  plate: ep07/164_fiji
+  beat: establishing
+  camera: pull_out
+  prompt: >-
+    A turquoise lagoon off Fiji with green islands, a lone dismasted sailboat replica offshore, a few tiny figures on a
+    beach far away
+- line: 98
+  plate: ep07/165_set_back
+  beat: behind
+  camera: push_right
+  prompt: >-
+    Seen from behind and far away: a woman standing alone on a beach watching a small sailboat offshore, her hand to her
+    mouth, sunset
+- line: 99
+  plate: ep07/166_kit
+  beat: hands
+  camera: tilt_up
+  prompt: >-
+    Still life on a weathered teak cockpit seat: a brass sextant, a 1980s digital wristwatch and a short broken aluminium
+    pole, warm late light, a calm sea behind, no people
+- line: 99
+  plate: ep07/167_small_sail
+  beat: environment
+  camera: push_left
+  prompt: >-
+    A small triangular storm sail on a short stubby pole at the bow of a dismasted white yacht, glowing in late sun, blue
+    sea
+- line: 100
+  plate: ep07/168_dusk_sail
+  beat: establishing
+  camera: slow_push
+  prompt: >-
+    A white-hulled 44-foot fibreglass sailboat with both masts snapped off near the deck and torn rigging, a short stubby
+    pole lashed upright near the bow carrying one small triangular storm sail, no lettering on the hull sailing toward a
+    golden sunset on a long calm swell
+- line: 100
+  plate: ep07/169_stars_wheel
+  beat: behind
+  setting: night
+  camera: pan_left
+  prompt: >-
+    Seen from behind: a young woman with long sun-bleached blonde hair at the wheel of a small yacht at night under a sky
+    of stars
+- line: 101
+  plate: ep07/170_hilo_morning
+  beat: establishing
+  camera: push_in
+  label: '"I ACTUALLY MADE IT THERE MYSELF"'
+  prompt: >-
+    Wide morning view of the green east coast of the Big Island of Hawaii, low cloud on the slopes of Mauna Kea, a long
+    stone breakwater, a small dismasted sailboat at the harbour entrance, calm sea
+- line: 101
+  plate: ep07/171_calm_close
+  beat: environment
+  camera: pan_right
+  prompt: >-
+    A calm, sunlit Pacific seen from a yacht's bow, a short stubby pole and a small sail at the edge of frame, no people
+- line: 102
+  plate: ep07/172_end_night
+  beat: environment
+  setting: night
+  camera: pull_out
+  transition: time
+  title: DAY 41
+  dim: 0.55
+  prompt: >-
+    Night over a calm Pacific Ocean, a sky full of stars, the faint glow of a coast on the horizon, no boats, no people
