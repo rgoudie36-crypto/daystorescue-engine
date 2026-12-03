@@ -9,3 +9,6 @@ Each experiment changes one thing, names a success metric and a decision date, a
 | 3 | 2026-12-05 | Long episodes at 18-19 min (Thai cave, Andes) vs 8-12 min from ep6 | Average view percentage and watch hours per video | 2027-01-02 | |
 | 4 | 2026-12-03 | Visual style test, same 27 s scene: stick figures vs painted frames | Council verdict, then eps 6+ vs eps 4-5 on average view % and CTR | 2027-01-02 | Council chose painted; adopted from ep6 |
 | 5 | 2026-12-03 | ElevenLabs narration (Steven) vs Kokoro | Average view % of ep6+ vs eps 4-5; re-voiced Shorts vs originals | 2027-01-02 | Adopted from ep6 |
+
+## Baselines
+- 2026-12-03, Studio Content tab, last 28 days: 43 thumbnail impressions, 13.9% CTR (~6 clicks; too few impressions to judge CTR). Reach, not packaging, is the bottleneck. Watch impressions per week: target > 1,000/week by mid-December; under 200/week on 15 Dec means the Shorts hook format changes.
