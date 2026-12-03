@@ -12,7 +12,24 @@
 # gear and hands. Harrison Okene is a living person: never a face, no likeness; hands, backs and silhouettes only. The
 # diver's helmet-camera video is NOT recreated: no figure lit in a diver's beam, no reaching arm; the find is shown as
 # lamp light, bubbles, a glove and the control room from behind. The dead crew are never shown; no bodies anywhere.
-# Plates: none generated yet (no paid image calls in this commit).
+# Plates, 2026-12-03: 165 generated in one batch, every one checked by eye on contact sheets (and corners zoomed for
+# signatures). No regeneration. 141 plates used for 144 frames. Voiced timing ran shorter than the plan, so 16 lines of
+# about 4.5 s had two frames of ~2.3 s; each now keeps one frame (004 040 041 044 055 057 075 090 093 099 107 118 121
+# 133 143 146 dropped; labels on 004 and 041 moved to the kept frame).
+# Rejected and replaced by a reuse: 003 (ring structure on the seabed) -> 057; 037 (upright boat, figures on the
+# seabed) -> 085 moved from line 52; 048 (house living room) -> 040; 067 (open sea over a deck) -> 055; 078 (rock
+# cave) -> 075; 083 (pillared cistern) -> 004; 088 (a figure lying still, reads as a body) -> 107; 095 (East Africa)
+# -> 010; 096 (vintage brass helmets) -> 007; 154 (vintage helmet, a figure unlike Okene) -> 094.
+# Rejected and dropped: 001 (upright ship with a diver; line 0 holds on 002), 059 (gloved hand at a porthole), 105
+# (upright superstructure), 120 (part of a face, wrong skin tone), 044 (a skylight 30 m down, a figure unlike
+# Okene) and 121 (vintage brass helmet, signature), both on lines that keep one frame anyway.
+# Free fixes: 008, 110, 142 letterbox bars the importer missed, cropped; 007, 014, 094, 102, 111, 125, 129, 150
+# painted signatures removed; 014 lettered posters and notice painted out; 113 screen pseudo-text blurred; 080
+# cropped above lettered panels, dial lettering painted out; 006 a dark shape in the water painted out; crops: 045
+# (horizon), 046 (upright rowboat), 051 and 091 (shirt; he wore only underwear), 068 (lit window), 069 (mountains),
+# 085 (upright bow), 098 (upright deck rail), 124 (upright wreck beside the bell).
+# plate_qa.py flags hundreds of near-duplicate pairs: the dark, centre-lit plates of this episode defeat the 8x8
+# hash (111 corridor ~ 125 bell hatch at distance 0). Every flagged neighbour pair was checked by eye and differs.
 
 script: episodes/ep08-okene-script.md
 title: 60 Hours Inside a Sunken Tugboat
@@ -24,47 +41,28 @@ gap: 0.6
 chapters: {0: The air pocket}
 frames:
 - line: 0
-  plate: ep08/001_seabed_hull
-  beat: establishing
-  particles: [motes]
-  camera: slow_push
-  label: 30 METRES DOWN
-  prompt: >-
-    Deep underwater off West Africa, about thirty metres down: the dark, rounded bottom of an ordinary small ship's
-    hull lying upside down on a sandy grey-green seabed, seen from a distance in murky blue-green water, faint shafts
-    of daylight from far above, no masts, no cranes, no rigging, no lettering
-- line: 0
   plate: ep08/002_surface_far
   beat: environment
   particles: [motes]
   camera: tilt_up
+  label: 30 METRES DOWN
   prompt: >-
     Looking straight up from the seabed through thirty metres of murky green Atlantic water toward a faint, rippling
     silver surface far above, drifting particles, nothing else in the water
 - line: 1
-  plate: ep08/003_pocket_glint
+  plate: ep08/057_level_still   # reuse (QA: 003 showed an open ring structure on the seabed, not an interior)
   beat: environment
   setting: interior
   camera: push_in
   prompt: >-
-    Inside a small steel offshore tugboat that has capsized and lies upside down on the seabed: a tiny pocket of
-    trapped air under a steel floor that is now the ceiling, its flat water surface catching one faint glint of light,
-    almost total darkness
-- line: 2
-  plate: ep08/004_bubble_line
-  beat: environment
-  setting: interior
-  camera: pan_left
-  label: AN AIR POCKET ABOUT 4 FEET HIGH
-  prompt: >-
-    Close view of the waterline inside a dark flooded steel room turned upside down: black water rising to about chest
-    height, a thin layer of trapped air above it against riveted steel, a few droplets on the steel, very dim blue
-    light
+    The same kind of black waterline stopped just short of a steel ceiling, perfectly calm, a faint silver line of
+    trapped air
 - line: 2
   plate: ep08/005_back_waterline
   beat: silhouette
   setting: interior
   camera: tilt_down
+  label: AN AIR POCKET ABOUT 4 FEET HIGH
   prompt: >-
     A lone man seen from behind as a faint dark silhouette, standing chest-deep in black water in a cramped
     upside-down steel compartment, his head just below a low steel ceiling, a faint blue glow on the water's surface
@@ -362,15 +360,6 @@ frames:
     An open steel door leading into a small upside-down ship's toilet beside an officer's cabin, the doorway half
     underwater, dim green light
 - line: 23
-  plate: ep08/037_hull_sinking
-  beat: establishing
-  particles: [motes]
-  camera: tilt_down
-  day: 1
-  prompt: >-
-    Underwater: the dark rounded underside of an ordinary small ship's hull sinking upside down through green water
-    toward a sandy seabed, a cloud of bubbles and sediment, seen from far below, no masts, no rigging, no lettering
-- line: 23
   plate: ep08/038_sediment
   beat: environment
   camera: pull_out
@@ -379,6 +368,15 @@ frames:
   prompt: >-
     A cloud of sand and silt billowing up from a grey seabed thirty metres down after something heavy has landed, dark
     green water, a faint edge of dark steel at the side of the frame
+- line: 23
+  plate: ep08/085_sea_seal   # moved from line 52 (QA: 037 showed an upright boat and figures on the seabed)
+  beat: environment
+  particles: [motes]
+  camera: pan_right
+  day: 1
+  prompt: >-
+    Underwater: dark green seawater pressing against the outside of a riveted steel hull plate on the seabed, fine
+    silt drifting
 - line: 24
   plate: ep08/039_basin_ceiling
   beat: environment
@@ -389,31 +387,13 @@ frames:
     Inside a small steel offshore tugboat that has capsized and lies upside down on the seabed: a small toilet room
     turned upside down, the stainless washbasin and tap now hanging from the ceiling, the toilet bowl above, the floor
     tiles overhead, black water below
-- line: 24
-  plate: ep08/040_air_corner
-  beat: environment
-  setting: interior
-  camera: push_right
-  day: 1
-  prompt: >-
-    Close view of a narrow gap of trapped air between black water and an upside-down tiled floor, in one corner of a
-    sunken room, a faint silver sheen on the surface
-- line: 25
-  plate: ep08/041_pocket_section
-  beat: environment
-  setting: interior
-  camera: hold
-  day: 1
-  label: ABOUT 4 FEET OF AIR
-  prompt: >-
-    A cutaway-style painting of a small dark upside-down steel compartment underwater: the room almost full of water,
-    a band of trapped air about four feet high at the top, the waterline glowing faintly
 - line: 25
   plate: ep08/042_pocket_ripple
   beat: environment
   setting: interior
   camera: pan_left
   day: 1
+  label: ABOUT 4 FEET OF AIR
   prompt: >-
     The surface of dark water just under an upside-down steel floor, ripples spreading, a pocket of air above, cold
     blue light
@@ -426,15 +406,6 @@ frames:
   prompt: >-
     Close-up of a man's hand gripping the rim of an upside-down stainless steel washbasin hanging from a ceiling,
     black water just below, near darkness
-- line: 26
-  plate: ep08/044_chin_water
-  beat: behind
-  setting: interior
-  camera: push_left
-  day: 1
-  prompt: >-
-    Seen from behind and above in near darkness: a man's head and shoulders just above black water in a cramped
-    upside-down steel room, one arm raised holding a fixture, no face visible
 - line: 27
   plate: ep08/045_cold_shoulders
   beat: silhouette
@@ -463,14 +434,14 @@ frames:
   prompt: >-
     A large silver air bubble trapped under dark riveted steel underwater, wobbling, pressed flat by the water
 - line: 29
-  plate: ep08/048_waterline_hold
+  plate: ep08/040_air_corner   # reuse (QA: 048 painted a house living room, not a tug)
   beat: environment
   setting: interior
   camera: pan_right
   day: 1
   prompt: >-
-    Black water standing level just below the ceiling of a dark upside-down room, perfectly still, a thin layer of air
-    held above it
+    Close view of a narrow gap of trapped air between black water and an upside-down tiled floor, in one corner of a
+    sunken room, a faint silver sheen on the surface
 - line: 29
   plate: ep08/049_hatch_far
   beat: environment
@@ -527,15 +498,6 @@ frames:
   prompt: >-
     A barely visible dark silhouette of a man's head and shoulders from behind in a black flooded compartment, only
     the waterline catching a trace of light
-- line: 33
-  plate: ep08/055_drip
-  beat: environment
-  setting: interior
-  camera: push_in
-  day: 1
-  prompt: >-
-    A single drop of water falling from a dark upside-down steel floor into black water, a ring spreading, near
-    darkness
 - line: 34
   plate: ep08/056_water_rise
   beat: environment
@@ -545,15 +507,6 @@ frames:
   prompt: >-
     Black water creeping up a riveted steel wall toward the ceiling of a dark upside-down room, a narrow band of air
     remaining
-- line: 34
-  plate: ep08/057_level_still
-  beat: environment
-  setting: interior
-  camera: pan_left
-  day: 1
-  prompt: >-
-    The same kind of black waterline stopped just short of a steel ceiling, perfectly calm, a faint silver line of
-    trapped air
 - line: 35
   plate: ep08/058_night_surface
   beat: establishing
@@ -566,14 +519,6 @@ frames:
   prompt: >-
     The surface of the Atlantic at midnight off Nigeria, calm black water under a cloudy sky, the distant lights of an
     offshore platform on the horizon, no ships near
-- line: 36
-  plate: ep08/059_door_underwater
-  beat: hands
-  setting: interior
-  camera: push_right
-  day: 2
-  prompt: >-
-    Close-up underwater in near darkness: a man's hand pushing open a submerged steel cabin door, a stream of bubbles
 - line: 36
   plate: ep08/060_cabin_upside
   beat: environment
@@ -639,13 +584,14 @@ frames:
   prompt: >-
     Close-up in dim light of a man's two empty cupped hands resting on his knees, wrinkled from water
 - line: 41
-  plate: ep08/067_salt_water
+  plate: ep08/055_drip   # reuse (QA: 067 was open sea washing over a deck, he is inside)
   beat: environment
   setting: interior
   camera: push_right
   day: 2
   prompt: >-
-    Dark salty seawater in close-up, a film of salt crystals on wet steel at the waterline, cold light
+    A single drop of water falling from a dark upside-down steel floor into black water, a ring spreading, near
+    darkness
 - line: 42
   plate: ep08/068_coke_bottle
   beat: environment
@@ -704,15 +650,6 @@ frames:
   prompt: >-
     A modest bungalow in Warri in the Niger Delta at dusk, a lit doorway and a palm tree, a red earth road, nobody
     outside
-- line: 45
-  plate: ep08/075_cupped_dark
-  beat: silhouette
-  setting: interior
-  camera: pull_out
-  day: 2
-  prompt: >-
-    A dark silhouette of a man from behind sitting on mattresses in a flooded compartment, head bowed, almost lost in
-    darkness
 - line: 46
   plate: ep08/076_lifeboats
   beat: environment
@@ -733,13 +670,14 @@ frames:
   prompt: >-
     Near-total darkness inside a sunken steel compartment, a thin silver line of water surface, nothing else
 - line: 48
-  plate: ep08/078_breath_mist
-  beat: environment
+  plate: ep08/075_cupped_dark   # reuse (QA: 078 painted a rock cave)
+  beat: silhouette
   setting: interior
   camera: slow_push
   day: 3
   prompt: >-
-    A faint cloud of breath mist hanging in a cramped dark air pocket over black water, lit by a trace of blue light
+    A dark silhouette of a man from behind sitting on mattresses in a flooded compartment, head bowed, almost lost in
+    darkness
 - line: 49
   plate: ep08/079_air_thick
   beat: environment
@@ -777,14 +715,16 @@ frames:
   prompt: >-
     A few slow bubbles rising through black water toward a pocket of trapped air under steel, near darkness
 - line: 51
-  plate: ep08/083_deeper_dark
+  plate: ep08/004_bubble_line   # reuse (QA: 083 painted a pillared cistern, not a tug)
   beat: environment
   setting: interior
   camera: {push: 0.12}
   day: 3
   label: 'ABOUT 79 HOURS: UNCONSCIOUS'
   prompt: >-
-    Darkness closing in around a faint silver waterline in a sunken room, the edges of the frame fading to black
+    Close view of the waterline inside a dark flooded steel room turned upside down: black water rising to about chest
+    height, a thin layer of trapped air above it against riveted steel, a few droplets on the steel, very dim blue
+    light
 - line: 52
   plate: ep08/084_water_absorb
   beat: environment
@@ -794,15 +734,6 @@ frames:
   prompt: >-
     Extreme close-up of the boundary between trapped air and dark seawater, tiny bubbles dissolving into the water,
     cold blue light
-- line: 52
-  plate: ep08/085_sea_seal
-  beat: environment
-  particles: [motes]
-  camera: pan_left
-  day: 3
-  prompt: >-
-    Underwater: dark green seawater pressing against the outside of a riveted steel hull plate on the seabed, fine
-    silt drifting
 - line: 52
   plate: ep08/086_pocket_calm
   beat: environment
@@ -820,15 +751,15 @@ frames:
   prompt: >-
     Close-up of a man's hands lying open and still on a wet mattress, palms up, near darkness
 - line: 53
-  plate: ep08/088_fade_black
-  beat: silhouette
+  plate: ep08/107_back_to_air   # reuse (QA: 088 read as a body lying on the mattresses)
+  beat: environment
   setting: interior
   camera: pull_out
   day: 3
   transition: time
   prompt: >-
-    A tiny dark silhouette of a man lying on mattresses above black water, seen from behind, the frame almost entirely
-    black
+    The surface of black water in a tiny air pocket under steel, broken and rippling as if someone has just come up,
+    no people visible
 - line: 54
   plate: ep08/089_boat_above
   beat: environment
@@ -839,15 +770,6 @@ frames:
   prompt: >-
     Looking up from the seabed thirty metres down at the dark shape of a ship's hull on the bright surface far above,
     its anchor chain dropping through green water, a plume of bubbles
-- line: 55
-  plate: ep08/090_strip_wall
-  beat: hands
-  setting: interior
-  camera: push_left
-  day: 3
-  prompt: >-
-    Close-up of a man's hands tearing a wooden panel away to bare riveted steel inside a dark cabin, splinters, water
-    dripping
 - line: 55
   plate: ep08/091_hammer_steel
   beat: hands
@@ -867,15 +789,6 @@ frames:
   prompt: >-
     From the seabed looking up: the dark shape of a boat hull on the silver surface far above, moving away, its wake
     fading
-- line: 56
-  plate: ep08/093_steel_silent
-  beat: environment
-  setting: interior
-  camera: slow_push
-  day: 3
-  prompt: >-
-    A bare steel wall in a dark flooded cabin, a dent in it, a hammer resting below on a wet mattress, silence, no
-    people
 - line: 57
   plate: ep08/094_dsv_deck
   beat: establishing
@@ -886,23 +799,24 @@ frames:
     On the open deck of an offshore dive support ship in daylight: a large round yellow diving bell under a steel
     A-frame crane, coiled umbilical hoses, the calm sea beyond the rail, no names or lettering
 - line: 57
-  plate: ep08/095_map_field
+  plate: ep08/010_map_delta   # reuse (QA: 095 painted East Africa, not the Gulf of Guinea)
   beat: map
   setting: map
   camera: hold
   day: 3
   label: ABOUT 120 KM AWAY
   prompt: >-
-    Top-down painted relief map of the Nigerian coast and the Gulf of Guinea, blue open sea with two distant points
-    far apart offshore
+    Top-down painted relief map of the Niger Delta coast of Nigeria and the Gulf of Guinea: the green, river-cut delta
+    coastline with many creeks, the blue Atlantic beyond, a small area of open sea offshore
 - line: 58
-  plate: ep08/096_dive_helmets
+  plate: ep08/007_divers_descend   # reuse (QA: 096 showed vintage brass helmets, wrong period)
   beat: environment
   camera: push_right
   day: 3
+  particles: [motes]
   prompt: >-
-    Three yellow commercial diving helmets lined up on a steel bench on a dive ship deck, coiled umbilical hoses,
-    morning light, no people
+    Underwater in murky green water: two thick yellow diving umbilical hoses and a weighted guide line descending from
+    the bright surface toward the dark seabed, a diver's lamp glowing far below, no divers visible
 - line: 59
   plate: ep08/097_empty_quay
   beat: establishing
@@ -921,14 +835,6 @@ frames:
   prompt: >-
     Underwater: a diver's gloved hand striking the dark upturned steel hull of a sunken ship with a hammer, shockwaves
     in the silt, murky green water, only the gloved hand and hammer visible
-- line: 60
-  plate: ep08/099_ripple_listen
-  beat: environment
-  setting: interior
-  camera: slow_push
-  day: 3
-  prompt: >-
-    Black water inside a dark sunken cabin trembling in tiny concentric rings, as if from a distant knock
 - line: 61
   plate: ep08/100_dispenser
   beat: hands
@@ -974,14 +880,6 @@ frames:
   prompt: >-
     A diver's lamp beam sweeping past the doorway of a dark flooded cabin and moving away down the passage, the light
     fading
-- line: 63
-  plate: ep08/105_door_dark
-  beat: environment
-  setting: interior
-  camera: push_left
-  day: 3
-  prompt: >-
-    A dark open doorway in a flooded sunken ship, the last trace of a light disappearing beyond it, black water
 - line: 64
   plate: ep08/106_swim_dark
   beat: environment
@@ -990,15 +888,6 @@ frames:
   day: 3
   prompt: >-
     Black, murky water in a flooded ship corridor, a few bubbles drifting, a faint glimmer far away, no figure visible
-- line: 64
-  plate: ep08/107_back_to_air
-  beat: environment
-  setting: interior
-  camera: slow_push
-  day: 3
-  prompt: >-
-    The surface of black water in a tiny air pocket under steel, broken and rippling as if someone has just come up,
-    no people visible
 - line: 65
   plate: ep08/108_control_room
   beat: establishing
@@ -1090,14 +979,6 @@ frames:
   prompt: >-
     Close-up of a diver's gloved hand directing a hose of steaming hot water in a lamp beam underwater, warm vapour
     and bubbles
-- line: 70
-  plate: ep08/118_water_bottle
-  beat: hands
-  setting: interior
-  camera: push_left
-  day: 3
-  prompt: >-
-    Close-up of a diver's gloved hand passing a small water bottle to a bare hand in lamp light, just above dark water
 - line: 71
   plate: ep08/119_lamp_waterline
   beat: environment
@@ -1107,24 +988,6 @@ frames:
   prompt: >-
     A diver's lamp resting on the edge of a mattress, lighting the waterline in a small capsized cabin, steel ceiling
     glinting, no people visible
-- line: 71
-  plate: ep08/120_glove_shoulder
-  beat: hands
-  setting: interior
-  camera: push_in
-  day: 3
-  prompt: >-
-    Close-up of a diver's black gloved hand resting reassuringly on a bare shoulder in lamp light, only the glove and
-    shoulder in frame
-- line: 72
-  plate: ep08/121_spare_helmet
-  beat: environment
-  setting: interior
-  camera: slow_push
-  day: 3
-  prompt: >-
-    A spare yellow commercial diving helmet and harness held in lamp light underwater inside a sunken ship, bubbles
-    rising, no person wearing it
 - line: 72
   plate: ep08/122_harness_buckle
   beat: hands
@@ -1219,14 +1082,6 @@ frames:
   prompt: >-
     A large white steel decompression chamber on a ship's deck at night: a horizontal cylinder with a small round
     porthole glowing warm inside, valves, gauges without numbers, hoses, no text
-- line: 78
-  plate: ep08/133_valve_hand
-  beat: hands
-  setting: interior
-  camera: push_left
-  prompt: >-
-    Close-up of a technician's hand slowly turning a brass valve wheel on a decompression chamber panel, gauges
-    without numbers, warm light
 - line: 79
   plate: ep08/134_porthole_glow
   beat: environment
@@ -1298,13 +1153,6 @@ frames:
   prompt: >-
     A single orange life ring hanging on the rail of a ship, the empty sea behind, evening light
 - line: 84
-  plate: ep08/143_cemetery
-  beat: establishing
-  camera: slow_push
-  prompt: >-
-    A cemetery in the Niger Delta under a grey sky, palm trees, red earth, small figures in white far away and tiny,
-    seen from a distance
-- line: 84
   plate: ep08/144_home_window
   beat: behind
   setting: interior
@@ -1320,14 +1168,6 @@ frames:
   prompt: >-
     Inside a simple Pentecostal church in Nigeria, rows of plastic chairs, a wooden pulpit, ceiling fans, afternoon
     light through windows, empty
-- line: 85
-  plate: ep08/146_pastor_back
-  beat: behind
-  setting: interior
-  camera: push_left
-  prompt: >-
-    Seen from behind and far away: a pastor in a dark suit at a pulpit in a simple church, a congregation of small
-    seated figures from behind, warm light, no faces
 - line: 86
   plate: ep08/147_night_window
   beat: silhouette
@@ -1380,13 +1220,13 @@ frames:
   prompt: >-
     Close-up of a cook's hands stirring a big pot of red stew in a busy hotel kitchen on land, steam, warm light
 - line: 90
-  plate: ep08/154_dive_school
-  beat: behind
+  plate: ep08/094_dsv_deck   # reuse (QA: 154 showed a vintage helmet and a figure unlike Harrison Okene)
+  beat: establishing
   camera: push_in
   label: 2015 · COMMERCIAL DIVER
   prompt: >-
-    Seen from behind: a man in a wetsuit sitting on the edge of a training pool holding a commercial diving helmet,
-    morning light, no face visible
+    On the open deck of an offshore dive support ship in daylight: a large round yellow diving bell under a steel
+    A-frame crane, coiled umbilical hoses, the calm sea beyond the rail, no names or lettering
 - line: 91
   plate: ep08/155_diploma_hands
   beat: hands
