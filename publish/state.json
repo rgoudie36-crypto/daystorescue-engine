@@ -1,3 +1,19 @@
 {
-  "items": {}
+  "items": {
+    "ep01": {
+      "at": "2026-12-03T08:00:13Z",
+      "status": "updated",
+      "video_id": "YWZfgJrn9vg"
+    },
+    "ep02": {
+      "at": "2026-12-03T08:00:13Z",
+      "status": "updated",
+      "video_id": "kDuZKUb80OU"
+    },
+    "ep03": {
+      "at": "2026-12-03T08:00:13Z",
+      "status": "updated",
+      "video_id": "yO89cZZ5oHc"
+    }
+  }
 }
