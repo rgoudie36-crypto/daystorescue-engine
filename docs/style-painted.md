@@ -1,0 +1,120 @@
+# Painted documentary style (episode 6 on)
+
+Decided 2026-12-03 (docs/decisions.md): the channel drops the stick figures. An episode is a sequence of
+AI-painted cinematic frames with camera moves, particles, fact labels, maps and the day counter. Reference
+test approved by the council: the Andes opening rendered as "style B". Episodes 4-5 stay in the old style
+as the control.
+
+## Pipeline
+
+1. Script: `episodes/<ep>-script.md`, narration lines `> ...` under `## N. Chapter — DAY n` headings.
+2. Plan: `python scripts/painted.py plan <script> [--lines a-b] [--voiced]` prints each line's shot
+   length and how many frames it needs (3-6 s each), with the image count and cost.
+3. Shot list: `episodes/<ep>-shots.yaml`, one entry per frame (format in the `scripts/painted.py`
+   docstring; example: `episodes/ep06-shots.yaml`).
+4. Prompts: `python scripts/painted.py prompts <shot list>` prints each full prompt (scene + beat policy
+   line + style suffix). Generate them (below), download each image within the hour.
+5. Import and QA: `python scripts/plate_qa.py <downloads> --episode <ep> --shotlist <shot list>` trims
+   letterbox bars, fits to 1280x720 JPEG q90 under `plates/<ep>/`, flags near-duplicates and writes one
+   contact sheet per chapter to `out/qa/<ep>/`. A person or model then looks at every sheet (checklist
+   below) and failed frames are regenerated.
+6. Build: `python scripts/painted.py build <shot list> --voiced --out episodes/<ep>.yaml`; it reports
+   frames outside 3-6 s, policy problems and missing plates.
+7. Render: `python -m daystorescue render episodes/<ep>.yaml [--limit 45] [--stills]`.
+
+## Generation
+
+- Model: Gemini `gemini-2.5-flash-image` through Composio `GEMINI_GENERATE_IMAGE`, `aspect_ratio: 16:9`
+  (returns 1344x768 PNG, often with black or white bars baked in: the importer removes them).
+- Cost: about $0.04 per image. Budget a retry rate of 15-25%.
+- Prompts stay under 1,000 characters. One frame per call; batch the calls in parallel.
+- The download link is a presigned URL that expires after an hour: download as soon as the batch returns.
+
+## Prompt template
+
+    <scene: place, light, what is in frame, who (if anyone) and how they are seen>. <beat policy line>.
+    Cinematic digital painting, graphic-novel documentary style, painterly brushwork, dramatic lighting,
+    full-bleed widescreen frame, no text, no letters, no logos, no borders, no watermark.
+
+The style suffix is `STYLE_SUFFIX` in `scripts/painted.py`; the beat policy lines are `BEAT_SUFFIX`. Name
+real places and their look ("red-orange Navajo sandstone, layered near-vertical walls, chockstones"),
+period details ("2000s handheld camcorder"), counts ("exactly one hand", "two burritos"), and say what
+must not be there ("no people", "no vehicles", "no blood").
+
+## Shot grammar
+
+| Beat | What it shows | Default camera | Use for |
+|---|---|---|---|
+| `establishing` | wide landscape, people tiny or absent | `slow_push` | a new place, chapter openings, time and date |
+| `environment` | the place in detail, no people | `push_in` | mood, conditions, the passing of time |
+| `hands` | hands and objects only | `slow_push` | gear, food, water, tools, what someone does |
+| `behind` | one figure from behind, face hidden | `push_in` | the person on the move, alone |
+| `silhouette` | one figure dark against light | `tilt_up` | the hard moments, the decision |
+| `map` | painted relief terrain with no text; places and routes drawn by the engine (labels, `cave_map`-style props) | `hold` | where, how far |
+| `title` | a dark frame behind a title card (dimmed to ~0.45) | `hold` | the hook, numbers, chapter breaks |
+
+Camera moves (`CAMERA_MOVES` in `daystorescue/render.py`): `hold`, `slow_push`, `push_in`, `pull_out`,
+`pan_left`, `pan_right`, `tilt_up`, `tilt_down`, `push_left`, `push_right`, `push_up`, `push_down`. A
+shot list can also give a dict: `{push: 0.1, drift: [-60, 0]}` (zoom gained, centre travel in layout px;
+negative push pulls out), plus keyed `zoom`, `cx`, `cy`, `shake`. Alternate directions between
+neighbouring frames so the cut never feels like one long zoom.
+
+Transitions: `dissolve` (0.5 s, the default between frames of a line), `cut` (hard beats: the boulder
+shifts, the hand is caught, the decision), `time` (1.2 s dissolve for a time jump: night, the next day).
+The first frame of a line dissolves from the last frame of the line before.
+
+## Pace
+
+- One new image every 3-6 seconds: 12-15 images a minute, about 200-250 for a 17-minute episode
+  (about $8-10 at $0.04, plus retries). The builder warns outside 3-6 s.
+- Frames per line come from the line's spoken length (`frames_for`); frame start times are fractions of
+  the shot, so they follow the real voice whatever its speed.
+- A few recurring images may come back (the boulder, the crack of sky) but not two in a row and never
+  as the same framing: the QA hash flags near-duplicates.
+
+## Particles per setting
+
+| Setting | Particles |
+|---|---|
+| `canyon` | `dust` (motes hanging in reflected light) |
+| `desert` | `haze` + `dust` |
+| `snow` | `snow`; `blizzard` for storms |
+| `storm` | `rain` + `flicker` |
+| `fire` | `firelight` (warm, unsteady flicker) |
+| `night`, `interior`, `map` | none |
+
+Shafts of sunlight get `motes` + a light `flicker`. Particles are drawn in screen space, over the camera
+move, so they read as being in front of the lens.
+
+## Text on screen
+
+- No text inside the paintings, ever. Every word on screen is drawn by the engine.
+- Fact labels (`label`, `label2`): bottom left (y 612 and 556), gold for the main fact, appear 0.3 s into
+  the frame. Short, numeric where possible ("ABOUT 1 LITRE OF WATER · 2 BURRITOS"); hedged figures keep
+  "ABOUT".
+- Day counter: the badge top left on every shot of a chapter with a day; the first shot of a day can
+  carry `day_sub` ("SATURDAY 26 APRIL 2003"). The cold open has no day.
+- Title cards (`title`, `subtitle`): one per chapter break at most, on a dimmed `title` frame.
+- Disclosure: a small "Dramatized illustrations" note (`note` prop) bottom right for the first ~6 seconds
+  of every episode. In YouTube Studio, altered or synthetic content is ticked Yes.
+- Captions are not burned in; the render writes an .srt and chapters (from the `chapters` map).
+
+## Policy (reject the frame if any fails)
+
+1. Never several faces in close-up. Groups are wide, from behind or in shadow.
+2. Real people, living or dead, are never shown with a recognisable face: hands, backs, silhouettes,
+   wide shots. No likeness of the real person and no actor's likeness from a film about them.
+3. Reject frames with duplicated faces or people, extra or missing fingers, extra hands, or hands that
+   belong to no one.
+4. Vehicles, gear and places match the references in the shot list header (the canyon's rock and shape,
+   the aircraft type, the period of the equipment). Mirror a frame if that is all it takes (record it).
+5. Nothing graphic: injuries are told, not shown.
+6. No text, logos, signs or watermarks in the image.
+7. Painted frames never carry the old stick-figure actors or crowds (`check_policy` enforces this).
+
+## QA checklist (scripts/plate_qa.py)
+
+Automatic: letterbox bars found and trimmed; 1280x720 JPEG; near-duplicate pairs (difference hash,
+10/64 bits); every plate the shot list names exists. Manual, on each chapter's contact sheet: faces,
+hands, duplicates, references, stray text. A failed frame is regenerated with a sharper prompt; two
+failures of the same frame means a different beat (hands or environment instead of a figure).
