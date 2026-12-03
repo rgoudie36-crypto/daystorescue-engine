@@ -175,6 +175,28 @@ def ep05() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
+def ep06() -> Image.Image:
+    """NOBODY KNEW: looking up the slot canyon at the wedged boulder. No figure: he is a living person."""
+    Boil.set_time(0.0)
+    size = (W * K, H * K)
+    bg = scenery.plate_image("ep06/35_boulder", size).convert("RGB")
+    # zoom from the left edge so the boulder sits right of centre and the left wall takes the words
+    z = 1.3
+    cw, ch = size[0] / z, size[1] / z
+    bg = bg.resize(size, Image.LANCZOS, box=(0, 0, cw, ch))
+    bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(1.0)).enhance(1.15)
+    img = bg.convert("RGBA")
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = draw(shade)
+    sd.rectangle([0, 0, 560, H], fill=(20, 8, 4, 170))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(70 * K)))
+    d = draw(img)
+    f2 = font("display", 150, 700)
+    for k, word in enumerate(("NOBODY", "KNEW")):
+        d.text((40, 190 + k * 175), word, font=f2, fill=(250, 196, 46), stroke_width=13, stroke_fill=LINE)
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
 def save(thumb: Image.Image, name: str) -> None:
     out = ROOT / "episodes" / f"{name}-thumbnail.jpg"
     thumb.save(out, quality=92)
@@ -190,9 +212,9 @@ def save(thumb: Image.Image, name: str) -> None:
 
 
 def main() -> None:
-    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05"]
+    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05", "ep06"]
     for name in which:
-        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05}[name](), name)
+        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05, "ep06": ep06}[name](), name)
 
 
 if __name__ == "__main__":
