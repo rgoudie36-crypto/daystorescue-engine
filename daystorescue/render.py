@@ -455,11 +455,14 @@ def render(ep: Episode, out: Path, stills: Path | None = None, stills_every: flo
     import multiprocessing as mp
     workers = max(1, (mp.cpu_count() or 1) - 1)
     ctx = mp.get_context("fork")
+    n = int(total * FPS)
+    window = 240  # imap does not wait for the encoder; bound how many finished frames can queue up in memory
     with ctx.Pool(workers, initializer=_init_worker, initargs=(ep,)) as pool:  # frames drawn in parallel, written in order
-        for i, raw in enumerate(pool.imap(_render_one, range(int(total * FPS)), chunksize=8)):
-            p.stdin.write(raw)
-            if i in marks:
-                Image.frombytes("RGB", (OUT_W, OUT_H), raw).save(stills / f"shot_{i:05d}.png")
+        for w0 in range(0, n, window):
+            for i, raw in enumerate(pool.imap(_render_one, range(w0, min(n, w0 + window)), chunksize=8), start=w0):
+                p.stdin.write(raw)
+                if i in marks:
+                    Image.frombytes("RGB", (OUT_W, OUT_H), raw).save(stills / f"shot_{i:05d}.png")
     p.stdin.close()
     if p.wait() != 0:
         raise RuntimeError("ffmpeg failed")
