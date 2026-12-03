@@ -117,7 +117,7 @@ def _crowd(d, c: dict, lt: float) -> None:
                         **look, **style)
 
 
-HUD_TYPES = {"label", "title"}  # text: drawn after the camera, so zooms never crop or move it
+HUD_TYPES = {"label", "title", "note"}  # text: drawn after the camera, so zooms never crop or move it
 
 
 def _layer(p: dict) -> str:
@@ -159,21 +159,107 @@ def _tint(layer: Image.Image, rgb) -> Image.Image:
     return Image.merge("RGBA", (r, g, b, a))
 
 
-def _camera(img: Image.Image, shot: Shot, lt: float, t: float) -> Image.Image:
-    cam = shot.spec.get("camera", {})
-    dur = max(0.5, shot.end - shot.start)
-    default_zoom = 1.0 + float(cam.get("push", 0.05)) * ease(lt / dur)  # every shot drifts in a little
-    zoom = max(1.0, float(at(cam.get("zoom", default_zoom), lt)))
+# named camera moves: (push, drift) where push is the zoom gained over the shot (negative pulls out) and
+# drift is how far the centre travels, in layout pixels, over the shot
+CAMERA_MOVES = {
+    "hold": (0.02, (0, 0)), "push_in": (0.12, (0, 0)), "slow_push": (0.06, (0, 0)), "pull_out": (-0.12, (0, 0)),
+    "pan_left": (0.0, (-90, 0)), "pan_right": (0.0, (90, 0)), "tilt_up": (0.0, (0, -60)), "tilt_down": (0.0, (0, 60)),
+    "push_left": (0.08, (-60, 0)), "push_right": (0.08, (60, 0)), "push_up": (0.08, (0, -40)), "push_down": (0.08, (0, 40)),
+}
+
+
+def cam_box(cam: dict, lt: float, dur: float, t: float) -> tuple[float, float, float, float]:
+    """The part of the 1280x720 layout the camera sees: (x0, y0, w, h).
+
+    `move` names a preset from CAMERA_MOVES; `push` and `drift` set the same thing by hand (a push with a
+    drift is a push in a direction). `zoom`, `cx`, `cy` and `shake` can be keyed and override the move."""
+    dur = max(0.5, dur)
+    push, drift = CAMERA_MOVES.get(cam.get("move", ""), (0.05, (0, 0)))  # every shot drifts in a little
+    push = float(cam.get("push", push))
+    dx, dy = (float(v) for v in cam.get("drift", drift))
+    u = ease(lt / dur)
+    base = 1.0 + (-push if push < 0 else 0.0)  # a pull-out starts pushed in
+    zoom = max(1.0, float(at(cam.get("zoom", base + push * u), lt)))
+    zoom = max(zoom, W / max(1.0, W - abs(dx)), H / max(1.0, H - abs(dy)))  # room to drift without an edge
     shake = float(at(cam.get("shake", 0.0), lt))
     r = random.Random(int(t * FPS))
     ox, oy = r.uniform(-shake, shake), r.uniform(-shake, shake)
-    cx, cy = float(at(cam.get("cx", W / 2), lt)), float(at(cam.get("cy", H / 2), lt))
+    cx = float(at(cam.get("cx", W / 2), lt)) + dx * (u - 0.5)
+    cy = float(at(cam.get("cy", H / 2), lt)) + dy * (u - 0.5)
     zoom = max(zoom, 1.0 + 2.2 * shake / W)  # leave room to shake without showing the edge
     w, h = W / zoom, H / zoom
     x0 = min(max(cx - w / 2 + ox, 0), W - w)
     y0 = min(max(cy - h / 2 + oy, 0), H - h)
+    return x0, y0, w, h
+
+
+def _camera(img: Image.Image, shot: Shot, lt: float, t: float) -> Image.Image:
+    x0, y0, w, h = cam_box(shot.spec.get("camera", {}), lt, shot.end - shot.start, t)
     k = img.width / W
     return img.resize((OUT_W, OUT_H), Image.LANCZOS, box=(x0 * k, y0 * k, (x0 + w) * k, (y0 + h) * k))
+
+
+# -- painted frames ---------------------------------------------------------------------------------
+# A shot can carry `frames:`, a list of painted plates shown in turn while its line is spoken. Each frame
+# starts at `from` (a fraction 0..1 of the shot, so it follows the real voice timing), has its own camera
+# move, props (particles, labels) and `fade` (seconds of cross-dissolve from the frame before; 0 = cut).
+# The first frame of a shot dissolves from the previous shot's last frame the same way.
+
+FRAME_FADE = 0.5
+
+
+def frame_starts(shot: Shot) -> list[float]:
+    dur = shot.end - shot.start
+    return [float(f.get("from", 0.0)) * dur for f in shot.spec["frames"]]
+
+
+def _frame_index(shot: Shot, lt: float) -> tuple[int, list[float]]:
+    starts = frame_starts(shot)
+    i = 0
+    for j, s0 in enumerate(starts):
+        if lt >= s0:
+            i = j
+    return i, starts
+
+
+def _painted_view(fr: dict, flt: float, fdur: float, t: float) -> Image.Image:
+    """One painted frame through its camera, at output size, with its particles drawn in screen space."""
+    src = scenery.plate_image(fr["plate"])
+    x0, y0, w, h = cam_box(fr.get("camera", {}), flt, fdur, t)
+    k = src.width / W
+    out = src.resize((OUT_W, OUT_H), Image.LANCZOS, box=(x0 * k, y0 * k, (x0 + w) * k, (y0 + h) * k))
+    dim = at(fr.get("dim"), flt)
+    if dim is not None and float(dim) < 0.999:
+        out = Image.blend(Image.new("RGBA", out.size, (12, 10, 9, 255)), out, float(dim))
+    _props(out, draw(out), Shot(fr), flt, front=False)
+    _props(out, draw(out), Shot(fr), flt, front=True)
+    return out
+
+
+def _painted(ep: Episode, shot: Shot, lt: float, t: float) -> tuple[Image.Image, dict, float]:
+    """The picture for a shot with frames, including any dissolve. Returns (image, frame, time into frame)."""
+    frs = shot.spec["frames"]
+    dur = shot.end - shot.start
+    i, starts = _frame_index(shot, lt)
+    fr, f0 = frs[i], starts[i]
+    f1 = starts[i + 1] if i + 1 < len(frs) else dur
+    flt = lt - f0
+    out = _painted_view(fr, flt, f1 - f0, t)
+    fade = float(fr.get("fade", shot.spec.get("plate_fade", FRAME_FADE)))
+    if fade > 0 and flt < fade:
+        prev = None
+        if i > 0:
+            prev = (frs[i - 1], lt - starts[i - 1], f0 - starts[i - 1])
+        else:
+            k = ep.shots.index(shot)
+            if k > 0 and ep.shots[k - 1].spec.get("frames"):
+                ps = ep.shots[k - 1]
+                pi, pst = _frame_index(ps, ps.end - ps.start)
+                prev = (ps.spec["frames"][pi], t - ps.start - pst[pi], ps.end - ps.start - pst[pi])
+        if prev:
+            # the outgoing frame holds the end of its move through the dissolve
+            out = Image.blend(_painted_view(prev[0], prev[1], max(prev[2], prev[1]), t), out, ease(flt / fade))
+    return out, fr, flt
 
 
 @lru_cache(maxsize=1)
@@ -211,6 +297,14 @@ def frame(ep: Episode, t: float) -> Image.Image:
     Boil.set_time(t)
     shot = shot_at(ep, t)
     lt = t - shot.start
+    if shot.spec.get("frames"):
+        out, fr, flt = _painted(ep, shot, lt, t)
+        _props(out, draw(out), shot, lt, front=False)  # shot-wide particles, in screen space
+        _props(out, draw(out), shot, lt, front=True)
+        if not HUD:
+            return _finish(out, t)
+        _props(out, draw(out), Shot(fr), flt, front="hud")
+        return _hud(ep, shot, out, lt, t)
     size = (W * K, H * K)
     img = Image.new("RGBA", size, DARK + (255,))
     d = draw(img)
@@ -225,9 +319,10 @@ def frame(ep: Episode, t: float) -> Image.Image:
         else:
             img.alpha_composite(scenery.plate_image(plate, size))
             prev, tc = last_change(shot.spec.get("plate"), lt)
-            if prev and lt - tc < PLATE_FADE:  # cross-fade from the previous background
+            fade = float(shot.spec.get("plate_fade", PLATE_FADE))
+            if prev and fade > 0 and lt - tc < fade:  # cross-fade from the previous background
                 img.alpha_composite(Image.blend(scenery.plate_image(prev, size), scenery.plate_image(plate, size),
-                                                (lt - tc) / PLATE_FADE))
+                                                (lt - tc) / fade))
         if loc in scenery.OVERLAYS:
             scenery.OVERLAYS[loc](d, **largs)
     else:
@@ -251,6 +346,10 @@ def frame(ep: Episode, t: float) -> Image.Image:
     out = _camera(img, shot, lt, t).convert("RGBA")
     if not HUD:  # clean frames (for vertical Shorts, which crop the picture and carry their own text)
         return _finish(out, t)
+    return _hud(ep, shot, out, lt, t)
+
+
+def _hud(ep: Episode, shot: Shot, out: Image.Image, lt: float, t: float) -> Image.Image:
     _props(out, draw(out), shot, lt, front="hud")
     if "day" in shot.spec:
         scenery.day_box(out, f"DAY {int(at(shot.spec['day'], lt))}", shot.get("day_sub", lt))

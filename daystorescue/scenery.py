@@ -138,10 +138,18 @@ def note_paper(img: Image.Image, d, lt, lines=("Estamos bien en el", "refugio lo
     img.alpha_composite(paper, pos)
 
 
+def _fade_in_out(lt: float, fade: float, start: float = 0.0, end: float | None = None, out: float = 0.4) -> float:
+    """Opacity 0..1: fades in over `fade` seconds from `start`, and out over `out` seconds before `end`."""
+    a = ease((lt - start) / fade) if fade else (1.0 if lt >= start else 0.0)
+    if end is not None:
+        a *= 1 - ease((lt - (end - out)) / out) if out else (1.0 if lt < end else 0.0)
+    return a
+
+
 def label(img, d, lt, text: str = "", x: float = 0, y: float = 0, size: int = 34, color=INK, center: bool = False,
-          fade: float = 0.0, panel: bool = True, **_):
+          fade: float = 0.0, panel: bool = True, start: float = 0.0, end: float | None = None, **_):
     f = font("body", size, 700)
-    a = ease(lt / fade) if fade else 1.0
+    a = _fade_in_out(lt, fade, start, end)
     if a <= 0:
         return
     col = tuple(color if isinstance(color, tuple) else tuple(color))
@@ -156,9 +164,12 @@ def label(img, d, lt, text: str = "", x: float = 0, y: float = 0, size: int = 34
            stroke_fill=(0, 0, 0, int(255 * a)))
 
 
-def title(img, d, lt, text: str = "", y: float = 200, size: int = 120, color=INK, fade: float = 0.8, **_):
+def title(img, d, lt, text: str = "", y: float = 200, size: int = 120, color=INK, fade: float = 0.8, start: float = 0.0,
+          end: float | None = None, **_):
     f = font("display", size, 700)
-    a = ease(lt / fade) if fade else 1.0
+    a = _fade_in_out(lt, fade, start, end)
+    if a <= 0:
+        return
     col = tuple(color if isinstance(color, tuple) else tuple(color)) + (int(255 * a),)
     d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=col, stroke_width=max(2, size // 22),
            stroke_fill=(0, 0, 0, int(255 * a)))
@@ -736,3 +747,47 @@ PLATE_TINT.update({"andes/interior": (0.86, 0.9, 1.0), "andes/interior_night": (
                    "andes/wreck": (0.95, 0.97, 1.0), "andes/blizzard": (0.82, 0.86, 0.94), "andes/avalanche": (0.66, 0.72, 0.9),
                    "andes/rock_night": (0.62, 0.66, 0.86), "andes/tail_inside": (0.86, 0.86, 0.9), "andes/river": (0.86, 0.8, 0.86),
                    "andes/climb": (0.92, 0.95, 1.0), "andes/summit": (0.95, 0.97, 1.0), "andes/memorial": (1.0, 0.94, 0.82)})
+
+
+# -- painted style (episode 6 on) ------------------------------------------------------------------
+
+def note(img, d, lt, text: str = "Dramatized illustrations", x: float | None = None, y: float = 676, size: int = 18,
+         fade: float = 0.6, start: float = 0.0, end: float | None = 6.0, **_):
+    """A small, quiet disclosure line (bottom right by default): no panel, light text with a soft outline."""
+    a = _fade_in_out(lt, fade, start, end, out=0.8)
+    if a <= 0:
+        return
+    f = font("body", size, 500)
+    tw = d.textlength(text, font=f)
+    x = W - tw - 34 if x is None else x
+    d.text((x, y), text, font=f, fill=(236, 230, 218, int(215 * a)), stroke_width=2, stroke_fill=(0, 0, 0, int(150 * a)))
+
+
+def flicker(img, d, lt, strength: float = 0.12, speed: float = 1.0, color=(255, 214, 160), seed: int = 0, **_):
+    """Unsteady light: the whole frame brightens warm and dips dark, like firelight or sun through moving cloud."""
+    s = lt * speed + seed * 1.7
+    n = 0.55 * math.sin(s * 7.3) + 0.3 * math.sin(s * 13.1 + 1.3) + 0.15 * math.sin(s * 23.7 + 0.4)
+    if n >= 0:
+        img.alpha_composite(Image.new("RGBA", img.size, tuple(color)[:3] + (int(110 * strength * n),)))
+    else:
+        img.alpha_composite(Image.new("RGBA", img.size, (0, 0, 0, int(255 * strength * -n))))
+
+
+def motes(img, d, lt, n: int = 40, color=(255, 232, 190), alpha: int = 120, rise: float = 8.0, size: float = 1.0, **_):
+    """Dust hanging in a beam of light, drifting slowly."""
+    col = tuple(color)[:3]
+    for i in range(n):
+        r = random.Random(i * 7919 + 3)
+        x = (r.uniform(0, W) + lt * r.uniform(-10, 10) + 6 * math.sin(lt * r.uniform(0.3, 0.9) + i)) % W
+        y = (r.uniform(0, H) - lt * r.uniform(0.3, 1.0) * rise) % H
+        s = r.uniform(0.8, 2.4) * size
+        a = int(alpha * (0.55 + 0.45 * math.sin(lt * r.uniform(0.5, 1.5) + i)))
+        d.ellipse([x - s, y - s, x + s, y + s], fill=col + (max(0, a),))
+
+
+def haze(img, d, lt, color=(214, 170, 120), alpha: int = 40, **_):
+    """A flat wash of dusty air (heat haze in the desert)."""
+    img.alpha_composite(Image.new("RGBA", img.size, tuple(color)[:3] + (int(alpha),)))
+
+
+PROPS.update({"note": note, "flicker": flicker, "motes": motes, "haze": haze})
