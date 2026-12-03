@@ -2,6 +2,7 @@
 
 Engines:
 * "kokoro": free, open-source Kokoro TTS, runs locally (models from scripts/get_models.sh).
+* "elevenlabs": paid ElevenLabs API, see tts_elevenlabs.py (`name` is the voice_id, `opts` the settings).
 * "silent": no audio; each line's length is estimated from its word count. Used by tests and
   for quick layout checks.
 A recorded human narration can replace this later: drop one wav per line in the cache folder
@@ -25,6 +26,7 @@ class Voice:
     engine: str = "kokoro"
     name: str = "am_michael"
     speed: float = 0.95
+    opts: tuple = ()  # engine-specific settings as (key, value) pairs; used by "elevenlabs"
 
 
 def clip_path(cache: Path, text: str, v: Voice) -> Path:
@@ -35,6 +37,10 @@ def clip_path(cache: Path, text: str, v: Voice) -> Path:
 def synth(text: str, v: Voice, cache: Path, models: Path) -> np.ndarray:
     if v.engine == "silent":
         return np.zeros(int((len(text.split()) / WORDS_PER_SECOND + 0.3) * SR), np.float32)
+    if v.engine == "elevenlabs":
+        from . import tts_elevenlabs as el
+
+        return el.synth(text, el.Settings.from_opts(v.name, {**dict(v.opts), "speed": v.speed}), el.cache_dir(cache))
     import soundfile as sf
 
     path = clip_path(cache, text, v)
