@@ -14,6 +14,63 @@
       "at": "2026-12-03T08:00:13Z",
       "status": "updated",
       "video_id": "yO89cZZ5oHc"
+    },
+    "ep04": {
+      "at": "2026-12-03T09:25:39Z",
+      "publish_at": "2026-12-05T17:00:00Z",
+      "status": "adopted",
+      "steps": {
+        "captions": "done",
+        "playlist": "done",
+        "thumbnail": "done"
+      },
+      "video_id": "CM6P5GJSEik"
+    },
+    "playlist-shorts": {
+      "at": "2026-12-03T09:25:39Z",
+      "playlist_id": "PLYoPZMgQlRKc",
+      "status": "partial"
+    },
+    "playlist-survival": {
+      "at": "2026-12-03T09:25:39Z",
+      "playlist_id": "PLS1iDvFl5UZw",
+      "status": "partial"
+    },
+    "short-ep04-coldopen": {
+      "at": "2026-12-03T09:25:39Z",
+      "publish_at": "2026-12-07T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "xWneaajZcC0"
+    },
+    "short-ep04-found": {
+      "at": "2026-12-03T09:25:39Z",
+      "publish_at": "2026-12-06T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "o8LaMn7bCa4"
+    },
+    "short-ep04-lastday": {
+      "at": "2026-12-03T09:25:39Z",
+      "publish_at": "2026-12-11T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "OqERcPBZ2no"
+    },
+    "short-ep04-plan": {
+      "at": "2026-12-03T09:25:39Z",
+      "publish_at": "2026-12-09T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "fiyNOb6g-dE"
     }
   }
 }
