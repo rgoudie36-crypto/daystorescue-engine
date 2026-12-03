@@ -8,7 +8,11 @@
 # Hawaii (green east coast, Mauna Kea, long breakwater, offshore reef); Hokusei Maru, a ~200-ft Japanese
 # research vessel. Tami Oldham (23, long sun-bleached blonde hair) and Richard Sharp (34) are real people:
 # never a face, no likeness of them or of the film's actors. Backs, hands, silhouettes, wide shots only.
-# No images generated yet (plates/ep07/ is empty). Do not generate until the script is reviewed.
+# Plates, 2026-12-03: 127 of 172 imported after QA (contact-sheet review of all 169 generated). Free fixes, no
+# regeneration: 009 boat painted out (it had a full rig); 022 and 092 display digits blanked; 137 hull lettering and
+# crest painted out; 145, 163, 172 painted signatures removed; 097 cropped to drop an invented landmass; 131 cropped
+# to drop a fully rigged boat; 144 cropped above the hairdresser's face. 42 rejected (mostly a standing rig after the
+# capsize) and 3 never generated: corrected prompts kept outside the repo for the regeneration batch.
 script: episodes/ep07-oldham-script.md
 title: Alone on a Broken Boat for 41 Days
 voice: {engine: elevenlabs, voice_id: VMCgCMbBs53ElBxVD4VB, model: eleven_multilingual_v2, stability: 0.5, similarity: 0.75,
@@ -1300,7 +1304,7 @@ frames:
     mouth, sunset
 - line: 99
   plate: ep07/166_kit
-  beat: hands
+  beat: environment
   camera: tilt_up
   prompt: >-
     Still life on a weathered teak cockpit seat: a brass sextant, a 1980s digital wristwatch and a short broken aluminium
