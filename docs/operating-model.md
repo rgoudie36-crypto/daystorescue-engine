@@ -24,6 +24,17 @@ final calls. The owner is told about larger expenses before they happen and gets
 Seats are hired and dropped as the work needs. Reviewers get the material, not the agent's opinion, so
 their reads are not anchored.
 
+### Big decisions: sealed counter-plan, bets, clean data
+Adopted 2026-12-03 from the Did The AI Work? lane, which ran it first.
+- **Sealed counter-plan.** For any decision that goes to the Advisor, a Counter-planner subagent builds its own
+  plan from the same evidence without seeing ours. The Skeptic and the Advisor get both, labelled only A and B.
+- **Every decision is a bet.** It names one metric, a number and a date (e.g. "Shorts impressions > 1,000/week
+  by 15 Dec"). Bets are logged in docs/experiments.md and scored on their date. Once each side has 6 scored bets,
+  the track record (orchestrator vs Counter-planner) breaks ties. A habit behind 2 misses in a row gets a
+  written lesson in docs/decisions.md.
+- **Audit the data first.** Before a decision rests on analytics, check the pull for duplicate rows, overlapping
+  date ranges and Shorts counted twice (the other lane found 23% double-counting in its social data).
+
 ## The loop
 1. Measure (weekly analytics plus the Reach screenshot).
 2. Decide 2-3 experiments, each with one change, a success metric and a decision date.
