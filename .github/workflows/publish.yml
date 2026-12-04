@@ -5,6 +5,9 @@ name: publish
 on:
   schedule:
     - cron: "37 5 * * *"  # 05:37 UTC daily: well before the 17:00 UTC publish slot
+    # Backup: GitHub can skip or delay scheduled runs (it skipped 4 Dec 2026). A run with nothing
+    # left to do exits after the plan, so the second run costs a few minutes and almost no quota.
+    - cron: "41 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
