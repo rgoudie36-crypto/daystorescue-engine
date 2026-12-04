@@ -66,7 +66,10 @@ jobs:
         run: python scripts/voice_pack.py unpack
       - name: Fetch map data
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
-        # Natural Earth GeoJSON (public domain, no key) for the real-map frames of episode 9 on
+        # Natural Earth GeoJSON (public domain, no key) for the real-map frames of episode 9 on.
+        # Non-blocking: a failed download must not stop uploads of episodes without maps; an
+        # episode that needs a map then fails its own render with a clear "run make maps" error.
+        continue-on-error: true
         run: python -m daystorescue.maps fetch
       - name: Publish
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
