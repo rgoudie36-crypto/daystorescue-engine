@@ -26,13 +26,24 @@
       },
       "video_id": "CM6P5GJSEik"
     },
+    "ep06": {
+      "at": "2026-12-04T19:54:19Z",
+      "publish_at": "2026-12-10T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "captions": "done",
+        "playlist": "done",
+        "thumbnail": "done"
+      },
+      "video_id": "BWHuDjlzY2U"
+    },
     "playlist-shorts": {
-      "at": "2026-12-04T14:02:37Z",
+      "at": "2026-12-04T19:54:19Z",
       "playlist_id": "PLYoPZMgQlRKc",
       "status": "partial"
     },
     "playlist-survival": {
-      "at": "2026-12-04T14:02:37Z",
+      "at": "2026-12-04T19:54:19Z",
       "playlist_id": "PLS1iDvFl5UZw",
       "status": "partial"
     },
@@ -125,6 +136,42 @@
         "playlist": "done"
       },
       "video_id": "fiyNOb6g-dE"
+    },
+    "short-ep06-coldopen": {
+      "at": "2026-12-04T19:54:19Z",
+      "publish_at": "2026-12-17T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "tq1co-64p2U"
+    },
+    "short-ep06-son": {
+      "at": "2026-12-04T19:54:19Z",
+      "publish_at": "2026-12-19T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "sxS0dYSvOVI"
+    },
+    "short-ep06-tapes": {
+      "at": "2026-12-04T19:54:19Z",
+      "publish_at": "2026-12-21T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "mkV-r62JF5M"
+    },
+    "short-ep06-utah": {
+      "at": "2026-12-04T19:54:19Z",
+      "publish_at": "2026-12-23T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "OwEl4772wC4"
     }
   }
 }
