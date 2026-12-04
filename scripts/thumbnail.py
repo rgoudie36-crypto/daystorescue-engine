@@ -1,6 +1,7 @@
 """Episode thumbnails, built from the same art as the video.
 
     python scripts/thumbnail.py            # writes episodes/ep01-thumbnail.jpg and a small-size preview
+    python scripts/thumbnail.py variants   # A/B/C candidates in episodes/thumbs/ plus a contact sheet
 
 YouTube: 1280x720, JPG/PNG under 2 MB. Most people see it at ~168-360 px wide, so everything
 important must read at that size: one face, two or three words, the day badge.
@@ -11,7 +12,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -244,6 +245,149 @@ def ep08() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
+# --- A/B/C candidates for YouTube Studio's Test & Compare -----------------------------------------
+# A is the episode's original thumbnail (the functions above). B and C are built from the same painted
+# plates, cropped hard onto one subject so it still reads at phone size. Living people are only ever a
+# silhouette, from behind, or in shadow; nothing graphic.
+
+YELLOW = (250, 196, 46)
+
+
+def _zoomed(name: str, cx: float, cy: float, z: float) -> Image.Image:
+    """The plate zoomed z times around (cx, cy), given as fractions of the frame; the crop stays inside it."""
+    size = (W * K, H * K)
+    bg = scenery.plate_image(name, size).convert("RGB")
+    cw, ch = size[0] / z, size[1] / z
+    x0 = min(max(0.0, cx * size[0] - cw / 2), size[0] - cw)
+    y0 = min(max(0.0, cy * size[1] - ch / 2), size[1] - ch)
+    return bg.resize(size, Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
+
+
+def _grade(bg: Image.Image, bright: float = 1.0, contrast: float = 1.2, sat: float = 1.2) -> Image.Image:
+    bg = ImageEnhance.Brightness(bg).enhance(bright)
+    bg = ImageEnhance.Contrast(bg).enhance(contrast)
+    return ImageEnhance.Color(bg).enhance(sat).convert("RGBA")
+
+
+def _vignette(img: Image.Image, cx: float, cy: float, strength: int = 170, tint=(0, 0, 0)) -> None:
+    """Darken everything away from the subject at (cx, cy) in layout units, so the eye lands there."""
+    mask = Image.new("L", img.size, strength)
+    md = draw(mask, "L")
+    r = 430
+    md.ellipse([cx - r * 1.25, cy - r, cx + r * 1.25, cy + r], fill=0)
+    mask = mask.filter(ImageFilter.GaussianBlur(110 * K))
+    img.alpha_composite(Image.composite(Image.new("RGBA", img.size, tint + (255,)), Image.new("RGBA", img.size, (0, 0, 0, 0)), mask))
+
+
+def _shade(img: Image.Image, box, alpha: int = 160, tint=(8, 6, 4), blur: int = 60) -> None:
+    """A soft dark patch behind the words."""
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw(sh).rectangle(box, fill=tint + (alpha,))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur * K)))
+
+
+def _words(d, lines, x: float, y: float, size: int, fill=YELLOW, gap: float = 1.08, right: bool = False) -> None:
+    f = font("display", size, 700)
+    for k, word in enumerate(lines):
+        tx = x - d.textlength(word, font=f) if right else x
+        d.text((tx, y + k * size * gap), word, font=f, fill=fill, stroke_width=max(8, size // 12), stroke_fill=LINE)
+
+
+def _ring(d, box, width: int = 14) -> None:
+    """A hand-drawn-looking red ring: dark outline under a red stroke."""
+    x0, y0, x1, y1 = box
+    d.ellipse([x0 - 3, y0 - 3, x1 + 3, y1 + 3], outline=LINE, width=width + 8)
+    d.ellipse(box, outline=RED, width=width)
+
+
+def _arrow(d, x0: float, y0: float, x1: float, y1: float, width: int = 22) -> None:
+    """A thick red arrow from (x0, y0) with its head at (x1, y1)."""
+    import math
+
+    a = math.atan2(y1 - y0, x1 - x0)
+    head = width * 2.8
+    bx, by = x1 - head * math.cos(a), y1 - head * math.sin(a)
+    px, py = -math.sin(a), math.cos(a)
+    tri = [(x1, y1), (bx + px * head * 0.75, by + py * head * 0.75), (bx - px * head * 0.75, by - py * head * 0.75)]
+    for col, extra in ((LINE, 10), (RED, 0)):
+        d.line([(x0, y0), (bx, by)], fill=col, width=width + extra)
+        if extra:
+            ox, oy = math.cos(a) * 7, math.sin(a) * 7
+            d.polygon([(tri[0][0] + ox, tri[0][1] + oy), (tri[1][0] - ox + px * 7, tri[1][1] - oy + py * 7),
+                       (tri[2][0] - ox - px * 7, tri[2][1] - oy - py * 7)], fill=col)
+        else:
+            d.polygon(tri, fill=col)
+
+
+def _out(img: Image.Image) -> Image.Image:
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
+def ep06b() -> Image.Image:
+    """TOLD NO ONE: one silhouette, head bowed, beside the wedged boulder, lit from the gap behind him."""
+    img = _grade(_zoomed("ep06/51_head_bowed", 0.36, 0.62, 1.6), 1.0, 1.25, 1.25)
+    _vignette(img, 930, 560, 150, (20, 8, 4))
+    _shade(img, [0, 0, 470, H], 170, (20, 8, 4))
+    _words(draw(img), ("TOLD", "NO", "ONE"), 44, 60, 170, gap=1.0)
+    return _out(img)
+
+
+def ep06c() -> Image.Image:
+    """800 LB: the boulder overhead at night, a dark figure under it, an arrow on the rock. Weight as reported [LAT]."""
+    img = _grade(_zoomed("ep06/117_dark_figure", 0.6, 0.45, 1.3), 1.05, 1.25, 1.2)
+    _vignette(img, 600, 280, 120)
+    _shade(img, [0, 430, 640, H], 170)
+    d = draw(img)
+    _words(d, ("800 LB",), 40, 520, 150)
+    _arrow(d, 430, 500, 540, 320, 26)
+    return _out(img)
+
+
+def ep07b() -> Image.Image:
+    """NOBODY SAW HER: from behind, waving a red shirt on an oar at a ship that sails on. Ringed: the ship."""
+    img = _grade(_zoomed("ep07/103_tshirt_oar", 0.40, 0.45, 1.35), 1.0, 1.2, 1.25)
+    _vignette(img, 760, 380, 140, (4, 10, 28))
+    _shade(img, [0, 0, 560, H], 150, (4, 10, 28))
+    d = draw(img)
+    _words(d, ("NOBODY", "SAW HER"), 36, 380, 130)
+    _ring(d, [860, 400, 1050, 500])
+    return _out(img)
+
+
+def ep07c() -> Image.Image:
+    """1,500 MILES OUT: from behind, she lashes a pole between the snapped mast stumps."""
+    img = _grade(_zoomed("ep07/076_pole_hold", 0.38, 0.45, 1.4), 1.0, 1.25, 1.3)
+    _vignette(img, 800, 420, 130, (4, 10, 28))
+    _shade(img, [0, 0, 500, H], 120, (4, 10, 28))
+    _words(draw(img), ("1,500", "MILES", "OUT"), 40, 70, 150, gap=1.0)
+    return _out(img)
+
+
+def ep08b() -> Image.Image:
+    """4 FT OF AIR: one man from behind, up to his shoulders, the steel ceiling just above him."""
+    img = _grade(_zoomed("ep08/005_back_waterline", 0.5, 0.62, 1.5), 1.15, 1.3, 1.2)
+    _vignette(img, 640, 520, 140)
+    d = draw(img)
+    _words(d, ("4 FT", "OF AIR"), 40, 40, 150)
+    return _out(img)
+
+
+def ep08c() -> Image.Image:
+    """AIR RUNNING OUT: a curled silhouette on a raft of mattresses in the flooded cabin."""
+    img = _grade(_zoomed("ep08/065_curled_dark", 0.35, 0.5, 1.5), 1.15, 1.3, 1.15)
+    _vignette(img, 960, 380, 150)
+    _shade(img, [0, 0, 480, H], 150)
+    _words(draw(img), ("AIR", "RUNNING", "OUT"), 40, 100, 128, gap=1.05)
+    return _out(img)
+
+
+VARIANTS = {
+    "ep06": {"A": ep06, "B": ep06b, "C": ep06c},
+    "ep07": {"A": ep07, "B": ep07b, "C": ep07c},
+    "ep08": {"A": ep08, "B": ep08b, "C": ep08c},
+}
+
+
 def save(thumb: Image.Image, name: str) -> None:
     out = ROOT / "episodes" / f"{name}-thumbnail.jpg"
     thumb.save(out, quality=92)
@@ -258,7 +402,41 @@ def save(thumb: Image.Image, name: str) -> None:
     print(out, round(out.stat().st_size / 1e6, 2), "MB")
 
 
+def save_variants(eps: list[str]) -> None:
+    """episodes/thumbs/<ep>-A|B|C.jpg, each with a phone-size check in out/, and one labelled contact sheet."""
+    folder = ROOT / "episodes" / "thumbs"
+    folder.mkdir(parents=True, exist_ok=True)
+    (ROOT / "out").mkdir(exist_ok=True)
+    for ep in eps:
+        for v, fn in VARIANTS[ep].items():
+            thumb = fn()
+            out = folder / f"{ep}-{v}.jpg"
+            thumb.save(out, quality=90)
+            thumb.resize((320, 180), Image.LANCZOS).save(ROOT / "out" / f"{ep}-{v}-320.png")
+            print(out, round(out.stat().st_size / 1e6, 2), "MB")
+    contact_sheet(folder)
+
+
+def contact_sheet(folder: Path) -> None:
+    """All candidates in one image: a row per episode, A/B/C across, each at feed size (320x180)."""
+    eps = sorted(VARIANTS)
+    tw, th, pad, lab = 320, 180, 12, 30
+    sheet = Image.new("RGB", (pad + 3 * (tw + pad), pad + len(eps) * (th + lab + pad)), (24, 22, 21))
+    d = ImageDraw.Draw(sheet)
+    f = font("body", 20, 600)
+    for r, ep in enumerate(eps):
+        for c, v in enumerate("ABC"):
+            x, y = pad + c * (tw + pad), pad + r * (th + lab + pad)
+            d.text((x, y + 2), f"{ep}-{v}", font=f, fill=INK)
+            sheet.paste(Image.open(folder / f"{ep}-{v}.jpg").resize((tw, th), Image.LANCZOS), (x, y + lab))
+    sheet.save(folder / "sheet.jpg", quality=88)
+    print(folder / "sheet.jpg")
+
+
 def main() -> None:
+    if sys.argv[1:2] == ["variants"]:   # python scripts/thumbnail.py variants [ep06 ep07 ep08]
+        save_variants(sys.argv[2:] or sorted(VARIANTS))
+        return
     which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05", "ep06", "ep07", "ep08"]
     for name in which:
         save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05, "ep06": ep06, "ep07": ep07, "ep08": ep08}[name](), name)
