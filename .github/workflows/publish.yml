@@ -64,6 +64,10 @@ jobs:
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
         # ElevenLabs episodes carry their narration in voice/; CI has no ElevenLabs key
         run: python scripts/voice_pack.py unpack
+      - name: Fetch map data
+        if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
+        # Natural Earth GeoJSON (public domain, no key) for the real-map frames of episode 9 on
+        run: python -m daystorescue.maps fetch
       - name: Publish
         if: steps.creds.outputs.ok == 'true' && !inputs.dry_run
         env:

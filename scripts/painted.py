@@ -27,6 +27,11 @@ The shot list is YAML: episode settings plus one entry per painted frame:
       day: 4                      # optional: this line's day badge, when a chapter spans several days
       transition: dissolve        # dissolve (default) | cut (hard beats) | time (a time jump: slow fade)
       weight: 1                   # share of the line's time (default equal)
+    - line: 7                     # a source card: real source as typography (daystorescue/cards.py)
+      plate: ep08/002_surface_far # optional: darkened (dim 0.4) and softened (blur 3) behind it; else a dark desk
+      card: {source: Reuters, date: 2 Jun 2013, title: "...", quote: "...", kind: News report}
+    - line: 8                     # a real map from Natural Earth (daystorescue/maps.py); no plate, no prompt
+      map: {center: [4.6, 6.2], zoom_km: 800, pins: [{at: [4.4, 5.6], label: JASCON-4}], route: [...], distance: km}
 
 Every line becomes one shot; its frames are shown in turn at fractions of the shot, so they follow the
 real voice timing at render. Frame lengths are checked against the 3-6 s rule with the loader's timing
@@ -185,7 +190,8 @@ def particles_for(fr: dict) -> list[dict]:
 
 
 def camera_for(fr: dict) -> dict:
-    cam = fr.get("camera", BEATS.get(fr.get("beat", ""), {}).get("camera", "slow_push"))
+    default = "slow_push" if fr.get("map") or fr.get("card") else BEATS.get(fr.get("beat", ""), {}).get("camera", "slow_push")
+    cam = fr.get("camera", default)
     return {"move": cam} if isinstance(cam, str) else dict(cam)
 
 
@@ -194,7 +200,15 @@ def _label(text, y):
 
 
 def frame_spec(fr: dict, start: float) -> dict:
-    spec = {"from": start, "plate": fr["plate"], "camera": camera_for(fr)}
+    spec = {"from": start, "camera": camera_for(fr)}
+    if fr.get("plate"):
+        spec["plate"] = fr["plate"]
+    if fr.get("map"):
+        spec["map"] = dict(fr["map"])
+    if fr.get("card"):
+        spec["card"] = dict(fr["card"])
+        if fr.get("plate"):  # the plate steps back behind the evidence
+            spec["dim"], spec["blur"] = fr.get("dim", 0.4), fr.get("blur", 3)
     tr = fr.get("transition", "dissolve")
     spec["fade"] = TRANSITIONS[tr] if isinstance(tr, str) else float(tr)
     props = particles_for(fr)
@@ -210,7 +224,7 @@ def frame_spec(fr: dict, start: float) -> dict:
         if fr.get("subtitle"):
             props.append({"type": "title", "text": fr["subtitle"], "y": fr.get("title_y", 270) + 130, "size": 36,
                           "color": list(GOLD), "fade": 0.8, "start": t0 + 0.8})
-    elif fr.get("dim") is not None:
+    elif fr.get("dim") is not None and not fr.get("card"):
         spec["dim"] = fr["dim"]
     if props:
         spec["props"] = props
@@ -267,7 +281,17 @@ def build(shotlist: dict, script_text: str, durations: list[float] | None = None
 def check_policy(shotlist: dict) -> list[str]:
     """Shot-list checks a script can make: no actors or crowds, no faces asked for, prompts within limits."""
     problems = []
+    from daystorescue import cards
+
     for n, fr in enumerate(shotlist["frames"], 1):
+        if not (fr.get("plate") or fr.get("map") or fr.get("card")):
+            problems.append(f"frame {n}: needs a plate, a map or a card")
+        if fr.get("card"):
+            problems += [f"frame {n}: {c}" for c in cards.check(**fr["card"])]
+        if fr.get("map") and not fr["map"].get("center"):
+            problems.append(f"frame {n}: map needs a center [lat, lon]")
+        if not fr.get("prompt"):
+            continue
         p = fr.get("prompt", "").lower()
         for bad in ("portrait", "close-up of his face", "close-up of her face", "facial expression", "looking at the camera"):
             if bad in p:
@@ -324,12 +348,18 @@ def main(argv: list[str] | None = None) -> int:
     sl = yaml.safe_load(a.shotlist.read_text())
     if a.cmd == "prompts":
         for fr in sl["frames"]:
+            if not fr.get("prompt"):  # maps and cards are drawn, not generated
+                continue
             print(json.dumps({"plate": fr["plate"], "prompt": full_prompt(fr)}, ensure_ascii=False))
         return 0
 
     problems = check_policy(sl)
     for pr in problems:
         print("POLICY:", pr)
+    if any(f.get("map") for f in sl["frames"]):
+        from daystorescue import maps
+        if not maps.have_data():
+            print("MAPS: no Natural Earth data in cache/maps; run `make maps` before rendering")
     script_text = (ROOT / sl["script"]).read_text()
     lines, _ = parse_script(script_text)
     lo, hi = sl.get("lines", [0, len(lines) - 1])
@@ -338,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     doc, warnings = build(sl, script_text, durs)
     for w in warnings:
         print("TIMING:", w)
-    missing = sorted({f["plate"] for f in sl["frames"] if not (ROOT / "plates" / f"{f['plate']}.jpg").exists()})
+    missing = sorted({f["plate"] for f in sl["frames"] if f.get("plate") and not (ROOT / "plates" / f"{f['plate']}.jpg").exists()})
     for m in missing:
         print("MISSING PLATE:", m)
     out = a.out or ROOT / "episodes" / f"{a.shotlist.stem.replace('-shots', '')}.yaml"

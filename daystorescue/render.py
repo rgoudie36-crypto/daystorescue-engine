@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from . import scenery
+from . import cards, maps, scenery
 from .episode import Episode, Shot, at, last_change
 from .look import DARK, FPS, OUT_H, OUT_W, H, K, W, Boil, draw, ease
 from .mocap import pose_at
@@ -222,9 +222,19 @@ def _frame_index(shot: Shot, lt: float) -> tuple[int, list[float]]:
     return i, starts
 
 
+def _source(fr: dict, flt: float) -> Image.Image:
+    """A frame's picture before the camera: a real map, a plate (softened behind a source card) or the desk."""
+    if fr.get("map"):
+        return maps.map_frame(fr["map"], flt)
+    if fr.get("plate"):
+        blur = float(fr.get("blur", 0) or 0)
+        return scenery.plate_blur(fr["plate"], round(blur * 2) / 2) if blur > 0 else scenery.plate_image(fr["plate"])
+    return cards.desk()
+
+
 def _painted_view(fr: dict, flt: float, fdur: float, t: float) -> Image.Image:
     """One painted frame through its camera, at output size, with its particles drawn in screen space."""
-    src = scenery.plate_image(fr["plate"])
+    src = _source(fr, flt)
     x0, y0, w, h = cam_box(fr.get("camera", {}), flt, fdur, t)
     k = src.width / W
     out = src.resize((OUT_W, OUT_H), Image.LANCZOS, box=(x0 * k, y0 * k, (x0 + w) * k, (y0 + h) * k))
@@ -233,6 +243,8 @@ def _painted_view(fr: dict, flt: float, fdur: float, t: float) -> Image.Image:
         out = Image.blend(Image.new("RGBA", out.size, (12, 10, 9, 255)), out, float(dim))
     _props(out, draw(out), Shot(fr), flt, front=False)
     _props(out, draw(out), Shot(fr), flt, front=True)
+    if fr.get("card"):  # the source card sits over the picture with its own slow drift
+        cards.card(out, draw(out), flt, **fr["card"])
     return out
 
 
@@ -449,6 +461,7 @@ def render(ep: Episode, out: Path, stills: Path | None = None, stills_every: flo
            "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p", "-crf", "18",
            "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    maps.warm(fr["map"] for s in ep.shots for fr in s.spec.get("frames") or [] if fr.get("map"))  # once, before the fork
     if stills:
         stills.mkdir(parents=True, exist_ok=True)
     marks = {int((s.start + (s.end - s.start) * 0.6) * FPS) for s in ep.shots} if stills else set()

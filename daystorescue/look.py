@@ -33,9 +33,11 @@ FONT_DIR = Path(__file__).parent / "fonts"
 @lru_cache(maxsize=None)
 def font(name: str, size: int, weight: int | None = None) -> ImageFont.FreeTypeFont:
     files = {"display": "SpaceGrotesk-Variable.ttf", "body": "InterTight-Variable.ttf", "hand": "Fraunces-Variable.ttf",
-             "marker": "Caveat-Variable.ttf"}
+             "marker": "Caveat-Variable.ttf", "serif": "Fraunces-Variable.ttf"}
     f = ImageFont.truetype(str(FONT_DIR / files[name]), max(1, int(round(size))))
-    if weight:
+    if name == "serif":  # Fraunces with its axes set properly: optical size, weight, softness, wonky off
+        f.set_variation_by_axes([min(144, max(9, size)), weight or 400, 0, 0])
+    elif weight:
         try:
             f.set_variation_by_axes([weight])
         except Exception:  # a face without a weight axis keeps its default

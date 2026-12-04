@@ -53,7 +53,7 @@ must not be there ("no people", "no vehicles", "no blood").
 | `hands` | hands and objects only | `slow_push` | gear, food, water, tools, what someone does |
 | `behind` | one figure from behind, face hidden | `push_in` | the person on the move, alone |
 | `silhouette` | one figure dark against light | `tilt_up` | the hard moments, the decision |
-| `map` | painted relief terrain with no text; places and routes drawn by the engine (labels, `cave_map`-style props) | `hold` | where, how far |
+| `map` | a real map drawn by the engine from Natural Earth (`map:`, below); painted relief maps only for old episodes | `slow_push` | where, how far |
 | `title` | a dark frame behind a title card (dimmed to ~0.45) | `hold` | the hook, numbers, chapter breaks |
 
 Camera moves (`CAMERA_MOVES` in `daystorescue/render.py`): `hold`, `slow_push`, `push_in`, `pull_out`,
@@ -65,6 +65,59 @@ neighbouring frames so the cut never feels like one long zoom.
 Transitions: `dissolve` (0.5 s, the default between frames of a line), `cut` (hard beats: the boulder
 shifts, the hand is caught, the decision), `time` (1.2 s dissolve for a time jump: night, the next day).
 The first frame of a line dissolves from the last frame of the line before.
+
+## Evidence frames: source cards and real maps (episode 9 on)
+
+YouTube's "mass-produced or repetitive content" policy is the monetisation risk for a channel of painted
+frames. Two frame types make an episode read as researched: the source on screen, and real geography. Both are
+drawn by the engine (no generation, no prompt, nothing to QA) and take the place of a plate in the shot list.
+
+**Source card** (`daystorescue/cards.py`): the real source as clean typography on an index card. Never a scan or
+screenshot of anyone's page (their layout and photos are their copyright); we set the facts in our own type.
+
+    - line: 41
+      plate: ep09/030_sea        # optional: dimmed to 0.4 and blurred behind the card; without it, a dark desk
+      card:
+        source: Reuters          # publication, agency, court or agency report (required)
+        date: 12 Jun 2013        # as published
+        title: After two days trapped in freezing cold water...   # the real headline or document title (required)
+        quote: "..."             # optional, verbatim, under 25 words (the builder and the renderer refuse more)
+        kind: News report        # optional tag: News report, Inquiry report, Court record, Press release
+        ref: reuters.com         # optional foot line: site, report number, "quoting DCN Diving's statement"
+
+- About one per chapter, at the chapter's main claim, held 3-6 s (it fades and rises in over 0.7 s, then drifts).
+- The source must be in the script's `## Sources` with its link; title, date and quote copied exactly. Shorten a
+  long headline with "..." rather than rewording it. No logos or mastheads, only the name in our type.
+- Over a plate it follows the frame's camera move (default `slow_push`); fact labels still sit bottom left.
+
+**Real map** (`daystorescue/maps.py`): coastline, lakes, rivers and borders from Natural Earth, drawn in the
+muted palette (slate sea with lighter shallows, ochre land, inked coast, faint graticule, paper grain), with a
+scale bar and a small "Map data: Natural Earth (public domain)" credit top right.
+
+    - line: 12
+      beat: map
+      map:
+        center: [4.9, 6.1]       # [lat, lon] at the frame centre
+        zoom_km: 600             # km across the frame width (1:10m data up to 2,500 km, 1:50m beyond)
+        pins:                    # gold pin with a label panel (sub: a gold second line); appear 0.45 s apart
+        - {at: [4.4, 5.6], label: Jascon-4, sub: About 30 m down}
+        - {at: [5.52, 5.75], label: Warri, kind: place}     # small white dot + plain name
+        route: [[5.52, 5.75], [4.4, 5.6]]                  # drawn in over route_dur (1.8 s) from route_start (0.6 s)
+        distance: both           # km | mi | both | true | your own text: great-circle length at the route's middle
+        labels: [{at: [5.75, 6.75], text: Niger Delta}, {at: [3.95, 4.8], text: Gulf of Guinea, kind: sea}]
+        # borders, rivers, graticule, scale, credit: true by default; pin `side: left|right`; label `size`
+
+- Use one whenever geography matters (where it happened, how far from help, the route), in place of a painted
+  map. Pin positions come from a source (a report's coordinates, a named place); write "ABOUT" in any label for a
+  position the sources only give roughly. Keep text out of the top-left corner (the day badge).
+- Data: Natural Earth 1:10m and 1:50m vector layers (land, lakes, rivers, country borders), version 5.1.2, public
+  domain (naturalearthdata.com/about/terms-of-use: no permission or credit needed; we credit it anyway).
+  `make maps` fetches the GeoJSON once into `cache/maps/` (about 29 MB, gitignored, no API key); the publish
+  workflow fetches it before rendering. A map frame with no data fails loudly rather than drawing empty sea.
+- Tests read a tiny clipped copy in `tests/fixtures/maps/` (`python -m daystorescue.maps fixture` rebuilds it).
+
+Demo: `episodes/demo-cards-maps.yaml` (20 s: one card, a wide and a close map of the Niger Delta);
+`python -m daystorescue render episodes/demo-cards-maps.yaml`.
 
 ## Pace
 
@@ -91,7 +144,7 @@ move, so they read as being in front of the lens.
 
 ## Text on screen
 
-- No text inside the paintings, ever. Every word on screen is drawn by the engine.
+- No text inside the paintings, ever. Every word on screen is drawn by the engine (including source cards and maps).
 - Fact labels (`label`, `label2`): bottom left (y 612 and 556), gold for the main fact, appear 0.3 s into
   the frame. Short, numeric where possible ("ABOUT 1 LITRE OF WATER · 2 BURRITOS"); hedged figures keep
   "ABOUT".

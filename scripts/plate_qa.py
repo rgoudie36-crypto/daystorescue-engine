@@ -61,6 +61,8 @@ def chapter_groups(shotlist: Path | None, plates_dir: Path, episode: str) -> lis
         from scripts.painted import parse_script  # noqa: E402  (same folder; imported lazily)
         _, script_chapters = parse_script((ROOT / sl["script"]).read_text())
     for n, fr in enumerate(sl["frames"], 1):
+        if not fr.get("plate"):  # maps and source cards are drawn by the engine
+            continue
         line = int(fr["line"])
         ch = "?"
         for start, c in sorted(script_chapters.items()):

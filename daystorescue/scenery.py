@@ -442,6 +442,13 @@ def plate_image(name: str, size: tuple[int, int] = (W, H)) -> Image.Image:
     return im if im.size == size else im.resize(size, Image.LANCZOS)
 
 
+@_lru(maxsize=8)
+def plate_blur(name: str, radius: float) -> Image.Image:
+    """A plate softened (layout px of blur), to sit behind a source card."""
+    im = plate_image(name)
+    return im.filter(ImageFilter.GaussianBlur(radius * im.width / W))
+
+
 @_lru(maxsize=16)
 def plate_dim(name: str, size: tuple[int, int], dim: float) -> Image.Image:
     """A plate darkened and softened, to sit behind title cards."""

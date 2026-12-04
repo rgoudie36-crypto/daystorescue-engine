@@ -1,0 +1,63 @@
+# Demo of the two evidence frames (docs/style-painted.md): a source card and two real maps, 20 seconds, no voice.
+# Render: make maps && python -m daystorescue render episodes/demo-cards-maps.yaml --stills
+# The frames below use the same `card:` and `map:` keys a shot list takes; scripts/painted.py passes them through.
+# Facts come from the episode 8 script's sources: ABC News, Jun 2013, quoting DCN Diving's statement ("After 62
+# hours trapped in the air pocket"); 26 May 2013. The wreck pin at about 4.4N 5.6E is an example position (the
+# sources say about 20 miles offshore at a Chevron platform); the Warri route only shows the syntax.
+title: Cards and maps demo
+style: painted
+voice: {engine: silent}
+music: {generate: ambient, gain: 0.1}
+lead: 0.0
+gap: 0.0
+shots:
+- hold: 6
+  frames:
+  - from: 0.0
+    plate: ep08/002_surface_far
+    dim: 0.4
+    blur: 3
+    camera: {move: slow_push}
+    fade: 0.0
+    card:
+      source: ABC News
+      date: Jun 2013
+      title: Man Survives Nearly 3 Days Submerged in Capsized Boat
+      quote: After 62 hours trapped in the air pocket
+      kind: News report
+      ref: Quoting the statement of DCN Diving, the rescue contractor
+- hold: 6
+  frames:
+  - from: 0.0
+    camera: {push: 0.06, drift: [30, 0]}
+    fade: 0.8
+    map:
+      center: [6.4, 6.0]
+      zoom_km: 1600
+      labels:
+      - {at: [9.2, 8.2], text: Nigeria}
+      - {at: [9.9, 2.35], text: Benin, size: 22}
+      - {at: [5.4, 11.6], text: Cameroon, size: 22}
+      - {at: [3.2, 3.6], text: Gulf of Guinea, kind: sea}
+      pins:
+      - {at: [6.45, 3.39], label: Lagos, kind: place, start: 0.4}
+      - {at: [4.4, 5.6], label: Jascon-4, sub: Capsized 26 May 2013, start: 0.9}
+- hold: 8
+  day: 1
+  frames:
+  - from: 0.0
+    camera: {push: 0.05, drift: [-24, 0]}
+    fade: 0.8
+    map:
+      center: [4.95, 6.1]
+      zoom_km: 600
+      labels:
+      - {at: [5.75, 6.75], text: Niger Delta, size: 26}
+      - {at: [3.95, 4.8], text: Gulf of Guinea, kind: sea, size: 24}
+      pins:
+      - {at: [5.52, 5.75], label: Warri, kind: place, start: 0.3}
+      - {at: [4.82, 7.03], label: Port Harcourt, kind: place, start: 0.5}
+      - {at: [4.4, 5.6], label: Jascon-4, sub: About 30 m down, start: 0.8}
+      route: [[5.52, 5.75], [4.4, 5.6]]
+      route_start: 1.4
+      distance: both
