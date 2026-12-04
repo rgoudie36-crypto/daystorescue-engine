@@ -291,7 +291,7 @@ items:
   - id: playlist-survival
     kind: playlist
     title: "Survival, Day by Day"
-    description: "Real survival stories, told day by day with stick figures. Every fact is sourced; the sources are in each episode's description."
+    description: "Real survival stories, told day by day with painted illustrations and real maps. Every fact is sourced; the sources are in each episode's description."
     privacy: public
     videos: [ep01, ep02, ep03, ep04, ep05, ep06, ep07, ep08]
   - id: playlist-shorts
