@@ -12,3 +12,4 @@ Each experiment changes one thing, names a success metric and a decision date, a
 
 ## Baselines
 - 2026-12-03, Studio Content tab, last 28 days: 43 thumbnail impressions, 13.9% CTR (~6 clicks; too few impressions to judge CTR). Reach, not packaging, is the bottleneck. Watch impressions per week: target > 1,000/week by mid-December; under 200/week on 15 Dec means the Shorts hook format changes.
+- 2026-12-05 (check-in). Analytics API, 28 Nov-2 Dec (latest data available): 11 views, 5 watch minutes, 0 subs. Traffic: channel page 7, subscriber 2, search 1, other 1; no browse, suggested or Shorts feed yet. Live counts 19:00 UTC 5 Dec: short-ep01-note 61 views two hours after going public (first public Short; the Shorts feed is testing it), ep04 2 views, eps 1-3 at 6/12/1.
