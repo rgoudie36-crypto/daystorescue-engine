@@ -37,13 +37,24 @@
       },
       "video_id": "BWHuDjlzY2U"
     },
+    "ep07": {
+      "at": "2026-12-05T19:29:28Z",
+      "publish_at": "2026-12-13T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "captions": "done",
+        "playlist": "done",
+        "thumbnail": "done"
+      },
+      "video_id": "4VpO8piNPJc"
+    },
     "playlist-shorts": {
-      "at": "2026-12-05T14:42:06Z",
+      "at": "2026-12-05T19:29:28Z",
       "playlist_id": "PLYoPZMgQlRKc",
-      "status": "partial"
+      "status": "complete"
     },
     "playlist-survival": {
-      "at": "2026-12-05T14:42:06Z",
+      "at": "2026-12-05T19:29:28Z",
       "playlist_id": "PLS1iDvFl5UZw",
       "status": "partial"
     },
@@ -190,6 +201,42 @@
         "playlist": "done"
       },
       "video_id": "OwEl4772wC4"
+    },
+    "short-ep07-coldopen": {
+      "at": "2026-12-05T19:29:28Z",
+      "publish_at": "2026-12-18T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "bl0lY2C3tJE"
+    },
+    "short-ep07-pole": {
+      "at": "2026-12-05T19:29:28Z",
+      "publish_at": "2026-12-20T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "HKPq4ucUsCQ"
+    },
+    "short-ep07-sextant": {
+      "at": "2026-12-05T19:29:28Z",
+      "publish_at": "2026-12-24T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "aLXHIDxUTYA"
+    },
+    "short-ep07-ships": {
+      "at": "2026-12-05T19:29:28Z",
+      "publish_at": "2026-12-22T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "-nVOB8yEMWA"
     }
   }
 }
