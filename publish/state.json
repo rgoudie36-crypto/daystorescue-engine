@@ -38,12 +38,12 @@
       "video_id": "BWHuDjlzY2U"
     },
     "playlist-shorts": {
-      "at": "2026-12-04T19:54:19Z",
+      "at": "2026-12-05T14:42:06Z",
       "playlist_id": "PLYoPZMgQlRKc",
       "status": "partial"
     },
     "playlist-survival": {
-      "at": "2026-12-04T19:54:19Z",
+      "at": "2026-12-05T14:42:06Z",
       "playlist_id": "PLS1iDvFl5UZw",
       "status": "partial"
     },
@@ -100,6 +100,24 @@
         "playlist": "done"
       },
       "video_id": "f0RbiVzKt9w"
+    },
+    "short-ep03-lostfound": {
+      "at": "2026-12-05T14:42:06Z",
+      "publish_at": "2026-12-10T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "lZjC77TYNkw"
+    },
+    "short-ep03-search": {
+      "at": "2026-12-05T14:42:06Z",
+      "publish_at": "2026-12-14T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "yXhEBUNz8P8"
     },
     "short-ep04-coldopen": {
       "at": "2026-12-03T09:25:39Z",
