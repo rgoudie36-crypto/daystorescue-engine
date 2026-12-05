@@ -405,3 +405,23 @@ def test_access_token_renewed_before_it_ages_out():
     now[0] = 50 * 60  # a long render later
     yt.my_channel()
     assert seen == ["Bearer t1", "Bearer t2"]
+
+
+def test_merge_states_keeps_both_runs_items():
+    theirs = {"items": {"a": {"video_id": "A1", "status": "uploaded", "steps": {"thumbnail": "done"}},
+                        "b": {"video_id": "B1"}}}
+    ours = {"items": {"a": {"video_id": "A1", "status": "uploaded",
+                            "steps": {"thumbnail": "pending", "captions": "done"}},
+                      "c": {"video_id": "C1"}}}
+    merged, warnings = publish.merge_states(ours, theirs)
+    assert set(merged["items"]) == {"a", "b", "c"}
+    assert merged["items"]["a"]["steps"] == {"thumbnail": "done", "captions": "done"}
+    assert warnings == []
+
+
+def test_merge_states_flags_a_double_upload_and_keeps_mains_id():
+    theirs = {"items": {"a": {"video_id": "A1"}}}
+    ours = {"items": {"a": {"video_id": "A2"}}}
+    merged, warnings = publish.merge_states(ours, theirs)
+    assert merged["items"]["a"]["video_id"] == "A1"
+    assert warnings and "A2" in warnings[0]

@@ -89,10 +89,18 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add publish/state.json
-          git commit -m "Record publish state" -m "Written by the publish workflow after a run, so the next run does not upload the same item twice."
+          cp publish/state.json "$RUNNER_TEMP/ours.json"
           for i in 1 2 3 4; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            # Merge this run's items into whatever is on main now, so an overlapping run's
+            # state.json never makes the push fail (a lost record means a second upload).
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            git show origin/main:publish/state.json > "$RUNNER_TEMP/theirs.json" 2>/dev/null || echo '{"items": {}}' > "$RUNNER_TEMP/theirs.json"
+            python scripts/publish.py --merge-state "$RUNNER_TEMP/ours.json" "$RUNNER_TEMP/theirs.json"
+            if git diff --quiet -- publish/state.json; then echo "state already on main"; exit 0; fi
+            git add publish/state.json
+            git commit -q -m "Record publish state" -m "Written by the publish workflow after a run, so the next run does not upload the same item twice."
+            git push origin HEAD:main && exit 0
             sleep $((i * 10))
           done
           echo "::error::Could not push publish/state.json"

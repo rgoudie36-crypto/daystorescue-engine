@@ -267,6 +267,37 @@ def save_state(state: dict, path: Path = STATE) -> None:
     path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
 
 
+def merge_states(ours: dict, theirs: dict) -> tuple[dict, list[str]]:
+    """Fold this run's state (ours) into the state already on main (theirs).
+
+    Two runs can overlap (a scheduled run that GitHub starts late next to a manual one), so the
+    save step can meet a newer state.json on main. Items only one side knows are kept. For an item
+    both know, ours wins field by field, steps are united with "done" winning, and if both sides
+    uploaded the item under different video ids, main's id is kept (it is the one later runs and
+    Shorts already point at) and the other id is returned as a warning: a duplicate to delete.
+    """
+    merged = {"items": {k: dict(v) for k, v in theirs.get("items", {}).items()}}
+    warnings = []
+    for qid, mine in ours.get("items", {}).items():
+        base = merged["items"].get(qid)
+        if base is None:
+            merged["items"][qid] = dict(mine)
+            continue
+        entry = {**base, **mine}
+        steps = dict(base.get("steps", {}))
+        for step, val in mine.get("steps", {}).items():
+            if steps.get(step) != "done":
+                steps[step] = val
+        if steps:
+            entry["steps"] = steps
+        old, new = base.get("video_id"), mine.get("video_id")
+        if old and new and old != new:
+            entry = {**mine, **base, "steps": steps} if steps else {**mine, **base}
+            warnings.append(f"{qid} was uploaded twice: kept {old}, duplicate {new}")
+        merged["items"][qid] = entry
+    return merged, warnings
+
+
 def video_id(q: Queue, state: dict, ref: str) -> str | None:
     """The YouTube id behind a queue id (or a raw video id)."""
     item = q.by_id(ref)
@@ -770,7 +801,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--queue", type=Path, default=QUEUE)
     ap.add_argument("--state", type=Path, default=STATE)
     ap.add_argument("--now", help="pretend it is this UTC time (ISO), for planning")
+    ap.add_argument("--merge-state", nargs=2, type=Path, metavar=("OURS", "THEIRS"),
+                    help="merge this run's state file into main's and write the result to --state")
     a = ap.parse_args(argv)
+    if a.merge_state:
+        merged, warnings = merge_states(load_state(a.merge_state[0]), load_state(a.merge_state[1]))
+        save_state(merged, a.state)
+        for w in warnings:
+            print(f"::warning::{w}")
+        return 0
     now = parse_time(a.now) if a.now else datetime.now(UTC).replace(microsecond=0)
     q = load_queue(a.queue)
     state = load_state(a.state)
