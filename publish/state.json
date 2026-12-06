@@ -59,15 +59,26 @@
       },
       "video_id": "4VpO8piNPJc"
     },
+    "ep08": {
+      "at": "2026-12-06T19:30:09Z",
+      "publish_at": "2026-12-19T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "captions": "done",
+        "playlist": "done",
+        "thumbnail": "done"
+      },
+      "video_id": "aY3Bl318Plo"
+    },
     "playlist-shorts": {
       "at": "2026-12-05T19:29:28Z",
       "playlist_id": "PLYoPZMgQlRKc",
       "status": "complete"
     },
     "playlist-survival": {
-      "at": "2026-12-06T14:41:53Z",
+      "at": "2026-12-06T19:30:09Z",
       "playlist_id": "PLS1iDvFl5UZw",
-      "status": "partial"
+      "status": "complete"
     },
     "short-ep01-capsule": {
       "at": "2026-12-04T08:17:28Z",
