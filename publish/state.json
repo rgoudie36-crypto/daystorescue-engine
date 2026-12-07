@@ -259,6 +259,24 @@
         "playlist": "done"
       },
       "video_id": "-nVOB8yEMWA"
+    },
+    "short-ep08-capsize": {
+      "at": "2026-12-07T17:32:13Z",
+      "publish_at": "2026-12-27T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "4AgN8rNLtZY"
+    },
+    "short-ep08-coldopen": {
+      "at": "2026-12-07T17:32:13Z",
+      "publish_at": "2026-12-25T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "2rRWtvdx2L8"
     }
   }
 }
