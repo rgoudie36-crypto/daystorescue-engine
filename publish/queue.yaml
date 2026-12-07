@@ -287,6 +287,96 @@ items:
     playlist: "Survival Shorts"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
 
+  # Episodes 5 and 8, alternating, after the queue above ends on 24 Dec (ep05 public 16 Dec,
+  # ep08 19 Dec). Each cut starts and ends on a whole narration line; the Andes cuts leave out
+  # the decision about food.
+  - id: short-ep08-coldopen
+    kind: short
+    parent: ep08
+    segments: "0.6-22.89"
+    hook: "ONE MAN IS STILL BREATHING"
+    crop_x: 0.5
+    title: "Alive in an Air Pocket 30 Metres Down"
+    publish_at: 2026-12-25T17:00:00Z
+    playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep05-crash
+    kind: short
+    parent: ep05
+    segments: "93.6-125.25,133.71-138.93"
+    hook: "ONE WING. THEN THE OTHER."
+    crop_x: 0.5
+    title: "How Flight 571 Came Down in the Andes"
+    publish_at: 2026-12-26T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep08-capsize
+    kind: short
+    parent: ep08
+    segments: "68.86-98.72,109.51-125.5"
+    hook: "THE TUG ROLLED. HE FOUND AIR."
+    crop_x: 0.5
+    title: "Trapped When His Tugboat Capsized"
+    publish_at: 2026-12-27T17:00:00Z
+    playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep05-radio
+    kind: short
+    parent: ep05
+    segments: "224.27-230.35,369.74-401.11"
+    hook: "DAY 11. THE SEARCH IS OVER."
+    crop_x: 0.5
+    title: "They Heard Their Own Search Called Off"
+    publish_at: 2026-12-28T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep08-breath
+    kind: short
+    parent: ep08
+    segments: "231.0-277.2"
+    hook: "HIS AIR WAS RUNNING OUT"
+    crop_x: 0.5
+    title: "Hour 43: His Own Breath Became the Danger"
+    publish_at: 2026-12-29T17:00:00Z
+    playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep05-avalanche
+    kind: short
+    parent: ep05
+    segments: "401.41-439.63,462.47-469.49"
+    hook: "BURIED IN THEIR SLEEP"
+    crop_x: 0.5
+    title: "An Avalanche Buried Their Plane on Day 17"
+    publish_at: 2026-12-30T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep08-hand
+    kind: short
+    parent: ep08
+    segments: "298.29-315.86,326.69-351.36"
+    hook: "THEN THE HAND GRABBED HIM"
+    crop_x: 0.5
+    title: "The Diver Reached for a Hand in the Wreck"
+    publish_at: 2026-12-31T17:00:00Z
+    playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep05-river
+    kind: short
+    parent: ep05
+    segments: "821.33-852.59,895.76-908.35"
+    hook: "DAY 69. A MAN ON HORSEBACK."
+    crop_x: 0.35  # keeps the two walkers in frame on the riverbank
+    title: "The Herdsman Who Found the Andes Survivors"
+    publish_at: 2027-01-01T17:00:00Z
+    playlist: "Survival Shorts"
+  - id: short-ep08-after
+    kind: short
+    parent: ep08
+    segments: "456.17-485.34"
+    hook: "HE MADE ONE PROMISE DOWN THERE"
+    crop_x: 0.5
+    title: "He Swore Never to Go Back to Sea"
+    publish_at: 2027-01-02T17:00:00Z
+    playlist: "Survival Shorts"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+
   # -- playlists ---------------------------------------------------------------------------------
   - id: playlist-survival
     kind: playlist
@@ -303,4 +393,6 @@ items:
              short-ep03-lostfound, short-ep04-lastday, short-ep01-ration, short-ep02-birds,
              short-ep03-search, short-ep01-capsule, short-ep02-fish, short-ep06-coldopen,
              short-ep07-coldopen, short-ep06-son, short-ep07-pole, short-ep06-tapes, short-ep07-ships,
-             short-ep06-utah, short-ep07-sextant]
+             short-ep06-utah, short-ep07-sextant,
+             short-ep08-coldopen, short-ep05-crash, short-ep08-capsize, short-ep05-radio,
+             short-ep08-breath, short-ep05-avalanche, short-ep08-hand, short-ep05-river, short-ep08-after]

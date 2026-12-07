@@ -35,6 +35,15 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 | ep07-ships.mp4 | 2 Ships Sailed Right Past Her | Tami Oldham episode |
 | ep06-utah.mp4 | The Only Clue Was 1 Word: Utah | Aron Ralston episode |
 | ep07-sextant.mp4 | Finding Hawaii With a Watch in 1983 | Tami Oldham episode |
+| ep08-coldopen.mp4 | Alive in an Air Pocket 30 Metres Down | Harrison Okene episode |
+| ep05-crash.mp4 | How Flight 571 Came Down in the Andes | Andes episode |
+| ep08-capsize.mp4 | Trapped When His Tugboat Capsized | Harrison Okene episode |
+| ep05-radio.mp4 | They Heard Their Own Search Called Off | Andes episode |
+| ep08-breath.mp4 | Hour 43: His Own Breath Became the Danger | Harrison Okene episode |
+| ep05-avalanche.mp4 | An Avalanche Buried Their Plane on Day 17 | Andes episode |
+| ep08-hand.mp4 | The Diver Reached for a Hand in the Wreck | Harrison Okene episode |
+| ep05-river.mp4 | The Herdsman Who Found the Andes Survivors | Andes episode |
+| ep08-after.mp4 | He Swore Never to Go Back to Sea | Harrison Okene episode |
 
 ## Calendar
 | Date | Long video and one-time jobs | Short of the day |
@@ -53,6 +62,7 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 | 14 Dec | | ep02-fish |
 | 16 Dec | Andes goes public (indexed before the 22-23 Dec anniversary) | Andes Shorts from here, the strongest on 22 Dec |
 | 17-24 Dec | | Episode 6 and 7 Shorts, one a day, alternating (queued in publish/queue.yaml); ep06 Short titles never mention the arm or the cutting |
+| 25 Dec-2 Jan | | Episode 8 and 5 Shorts, one a day, alternating (queued); Andes Shorts never mention what they ate |
 | about 2 Jan | Episode 6, 8-12 minutes | its cold open |
 
 On every long video: an end screen pointing to one specific next episode, and a pinned comment that asks

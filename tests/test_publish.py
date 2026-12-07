@@ -39,7 +39,7 @@ def write_queue(tmp_path, items, settings=None):
 def test_seed_queue_parses(q):
     kinds = [i.kind for i in q.items]
     assert kinds.count("update") == 3 and kinds.count("episode") == 5
-    assert kinds.count("short") == 20 and kinds.count("playlist") == 2
+    assert kinds.count("short") == 29 and kinds.count("playlist") == 2
     ep04 = q.by_id("ep04")
     assert ep04.description.startswith("In June 2018, twelve boys")
     assert "pinned comment" not in ep04.description.splitlines()[0]
@@ -161,8 +161,8 @@ def test_late_short_takes_the_next_free_slot_after_its_parent(q):
     late = datetime(2026, 12, 8, 6, tzinfo=UTC)  # ep04 went up late, public now
     state = {"items": {"ep04": {"video_id": "v0000000004", "publish_at": "2026-12-08T06:00:00Z"}}}
     when, note = publish.effective_time(q, state, q.by_id("short-ep04-found"), late)
-    # 8 Dec is ep02-coldopen's day, 9 Dec ep04-plan's...: every day to 24 Dec is taken
-    assert when == datetime(2026, 12, 25, 17, tzinfo=UTC)
+    # 8 Dec is ep02-coldopen's day, 9 Dec ep04-plan's...: every day to 2 Jan is taken
+    assert when == datetime(2027, 1, 3, 17, tzinfo=UTC)
     assert note.startswith("late")
 
 
