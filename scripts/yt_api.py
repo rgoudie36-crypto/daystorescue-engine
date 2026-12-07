@@ -34,6 +34,7 @@ QUOTA_REASONS = {"quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded", "up
 COSTS = {
     "videos.insert": 0,  # own bucket, counted separately (see Budget.inserts)
     "videos.update": 50,
+    "videos.delete": 50,
     "videos.list": 1,
     "thumbnails.set": 50,
     "captions.insert": 400,
@@ -245,6 +246,10 @@ class YouTube:
 
     def update_video(self, body: dict, parts: str = "snippet,status") -> dict:
         return self._call("videos.update", "PUT", f"{API}/videos?part={parts}", body)
+
+    def delete_video(self, video_id: str) -> dict:
+        """videos.delete (50 units). Deleting a video also takes it out of every playlist."""
+        return self._call("videos.delete", "DELETE", f"{API}/videos?id={urllib.parse.quote(video_id)}")
 
     def create_playlist(self, title: str, description: str, privacy: str) -> dict:
         body = {"snippet": {"title": title, "description": description, "defaultLanguage": "en"},

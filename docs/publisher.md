@@ -36,6 +36,34 @@ Safety:
   timing differs, each cut moves with its sentence, and a Short whose sentences changed is skipped
   with a warning instead of cut wrong.
 
+## Replacing a scheduled Short
+
+To swap a Short that is already uploaded but not yet public for a new cut (new hook, new segments, a
+new opening in `scripts/shorts.py`), add `replaces: <its video id>` to its queue item, keeping the
+title and `publish_at`. The id must be the one `publish/state.json` holds for the item. The next run
+that renders its parent episode then:
+
+1. cuts the new Short first, so a failed cut never leaves the slot empty;
+2. reads the old video (videos.list) and deletes it (videos.delete) **only if** it is on this channel
+   (`snippet.channelId` equals the token's channel), `privacyStatus` is `private`, and it has a
+   `publishAt` more than an hour away. A public or unlisted video, another channel's video, a video
+   with no schedule, a missing video or a time within the hour is never touched: the run prints
+   `::error::`, records `replace_skipped` (the reason) in state.json and moves on. Delete that key to
+   try again;
+3. records the old id under `replaced` in state.json before anything else happens, then uploads the
+   new cut with the same title, publish time, metadata and playlist. Deleting a video takes it out
+   of every playlist; the new one is added at the old one's place in the queue's playlist order.
+
+Idempotent: once state.json holds a new id, `replaces` no longer matches it and nothing happens. If
+the delete went through but the upload did not, the item has no video id, so the next run uploads it
+(it ignores the deleted id when it checks the channel for an upload with the same title). The plan
+never offers a replacement whose publish time is past or within an hour, and the run checks the
+clock again after its render; then the old video simply stays. Replacements go in publish-time
+order, one parent episode per run like any upload; `--dry-run` marks them `[replaces <id>]`.
+
+By hand afterwards, in YouTube Studio: set each new Short's **Related video** to its full episode
+again (the API cannot), and check any comment you pinned on the old one.
+
 ## Quota
 
 Costs from Google's table (https://developers.google.com/youtube/v3/determine_quota_cost, checked
@@ -45,7 +73,7 @@ draws on the 10,000-unit daily pool, which resets at midnight Pacific time.
 | Call | Units |
 |---|---|
 | videos.insert | 1 (own 100-a-day bucket) |
-| videos.update, thumbnails.set, playlistItems.insert, playlists.insert | 50 |
+| videos.update, videos.delete, thumbnails.set, playlistItems.insert, playlists.insert | 50 |
 | captions.insert | 400 |
 | videos.list, channels.list, playlistItems.list, playlists.list | 1 |
 

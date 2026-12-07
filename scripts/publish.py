@@ -13,6 +13,12 @@ Each run:
    now (an episode) or takes the next free daily Short slot (a Short).
 3. `playlist` items: create the playlist when missing and add the listed videos that exist.
 
+A `short` item may carry `replaces: <video id>`, the id state.json holds for it: the run re-cuts the
+Short, deletes the old video only if it is on this channel, private and scheduled more than an hour
+ahead, uploads the new cut with the same title, time and playlist, and keeps the old id under
+`replaced` in state.json. Anything else (a public video, another channel, a time too close) is
+logged as an error and the old video is left alone.
+
 State lives in publish/state.json (queue id -> video id, status, steps). It is written after every
 step, so a crash never uploads the same queue id twice; before each upload the channel's recent
 uploads are also checked for an identical title (a crash between upload and state write).
@@ -58,6 +64,8 @@ DEFAULTS = {
 }
 # Estimated cost of each item, in pool units, for the budget check before it starts.
 ITEM_COST = {"update": 51, "episode": 1 + 50 + 400 + 52, "short": 1 + 52, "playlist": 2}
+REPLACE_COST = 1 + 1 + 50  # channels.list, videos.list and videos.delete before the new upload
+REPLACE_MARGIN = timedelta(hours=1)  # never replace a video that publishes sooner than this
 FAILED_STEP_RETRIES = 3
 
 
@@ -228,6 +236,8 @@ def validate(q: Queue) -> None:
                 raise QueueError(f"{qid}: publishes before its parent episode {parent.id} is public")
             if not 0 <= float(r.get("crop_x", 0.5)) <= 1:
                 raise QueueError(f"{qid}: crop_x must be between 0 and 1")
+        if "replaces" in r and (item.kind != "short" or not re.fullmatch(r"[\w-]{11}", str(r["replaces"]))):
+            raise QueueError(f"{qid}: replaces takes the 11-character video id of a Short already up")
         if item.kind == "playlist":
             if r.get("privacy", "public") not in ("public", "unlisted", "private"):
                 raise QueueError(f"{qid}: privacy must be public, unlisted or private")
@@ -283,6 +293,13 @@ def merge_states(ours: dict, theirs: dict) -> tuple[dict, list[str]]:
         if base is None:
             merged["items"][qid] = dict(mine)
             continue
+        # a replacement: the side that has already retired the other side's video id is newer
+        if base.get("video_id") in _replaced_ids(mine):
+            merged["items"][qid] = dict(mine)
+            continue
+        if mine.get("video_id") in _replaced_ids(base) or (
+                not mine.get("video_id") and _replaced_ids(base) - _replaced_ids(mine)):
+            continue
         entry = {**base, **mine}
         steps = dict(base.get("steps", {}))
         for step, val in mine.get("steps", {}).items():
@@ -296,6 +313,27 @@ def merge_states(ours: dict, theirs: dict) -> tuple[dict, list[str]]:
             warnings.append(f"{qid} was uploaded twice: kept {old}, duplicate {new}")
         merged["items"][qid] = entry
     return merged, warnings
+
+
+def _replaced_ids(entry: dict) -> set[str]:
+    return {r.get("video_id") for r in entry.get("replaced", []) if r.get("video_id")}
+
+
+def replacement_due(item: Item, state: dict, now: datetime | None = None) -> str | None:
+    """The old video id this Short should replace now, or None: the item names it in `replaces`,
+    state.json still holds it, no earlier run refused it, and (given `now`) it publishes more than
+    REPLACE_MARGIN from now. Past that, the old video stays and the item counts as done."""
+    old = item.get("replaces")
+    if item.kind != "short" or not old:
+        return None
+    entry = state["items"].get(item.id, {})
+    if entry.get("video_id") != old or (entry.get("replace_skipped") or {}).get("replaces") == old:
+        return None
+    if now is not None:
+        when = min(item.raw["publish_at"], parse_time(entry.get("publish_at") or item.raw["publish_at"]))
+        if when <= now + REPLACE_MARGIN:
+            return None
+    return old
 
 
 def video_id(q: Queue, state: dict, ref: str) -> str | None:
@@ -326,8 +364,10 @@ def steps_left(item: Item, entry: dict) -> list[str]:
             and not (isinstance(steps.get(s), dict) and steps[s].get("attempts", 0) >= FAILED_STEP_RETRIES)]
 
 
-def is_done(item: Item, state: dict) -> bool:
+def is_done(item: Item, state: dict, now: datetime | None = None) -> bool:
     entry = state["items"].get(item.id, {})
+    if replacement_due(item, state, now):
+        return False
     if item.kind == "update":
         return entry.get("status") == "updated"
     if item.kind == "playlist":
@@ -385,7 +425,7 @@ def effective_time(q: Queue, state: dict, item: Item, now: datetime) -> tuple[da
 
 def pending_uploads(q: Queue, state: dict, now: datetime) -> list[Item]:
     horizon = now + timedelta(days=q.settings["lookahead_days"])
-    items = [i for i in q.items if i.kind in ("episode", "short") and not is_done(i, state)
+    items = [i for i in q.items if i.kind in ("episode", "short") and not is_done(i, state, now)
              and i.raw["publish_at"] <= horizon]
     order = {"episode": 0, "short": 1}
     return sorted(items, key=lambda i: (i.raw["publish_at"], order[i.kind], i.id))
@@ -401,9 +441,10 @@ def plan(q: Queue, state: dict, now: datetime) -> dict:
     playlists."""
     updates = [i for i in q.items if i.kind == "update" and not is_done(i, state)]
     pend = pending_uploads(q, state, now)
-    followups = [i for i in pend if uploaded(state, i.id)]
+    replacing = {i.id: replacement_due(i, state, now) for i in pend if replacement_due(i, state, now)}
+    followups = [i for i in pend if uploaded(state, i.id) and i.id not in replacing]
     stem, batch, waiting = None, [], []
-    for item in (i for i in pend if not uploaded(state, i.id)):
+    for item in (i for i in pend if not uploaded(state, i.id) or i.id in replacing):
         # a Short may follow its parent episode when both are cut from this run's render
         ok = eligible(q, state, item) or (item.kind == "short" and q.parent(item) in batch)
         if stem is None and ok:
@@ -414,13 +455,14 @@ def plan(q: Queue, state: dict, now: datetime) -> dict:
             waiting.append(item)
     playlists = [i for i in q.items if i.kind == "playlist" and not is_done(i, state)]
     return {"updates": updates, "followups": followups, "stem": stem, "batch": batch,
-            "waiting": waiting, "playlists": playlists}
+            "waiting": waiting, "playlists": playlists, "replacing": replacing}
 
 
 def estimate(p: dict) -> tuple[int, int]:
     units = 2  # channels.list + playlistItems.list for the duplicate check
     units += sum(ITEM_COST[i.kind] for i in p["updates"] + p["batch"] + p["followups"] + p["playlists"])
     units += 1 if p["batch"] else 0  # playlists.list
+    units += REPLACE_COST * sum(1 for i in p["batch"] if i.id in p.get("replacing", {}))
     inserts = sum(1 for i in p["batch"])
     return units, inserts
 
@@ -441,11 +483,14 @@ def print_plan(q: Queue, state: dict, p: dict, now: datetime) -> None:
         when, note = effective_time(q, state, i, now)
         what = f"private, publishAt {iso(when)}" if when else "public now"
         extra = f" [{note}]" if note != "scheduled" else ""
+        if i.id in p["replacing"]:
+            extra += f" [replaces {p['replacing'][i.id]}]"
         print(f"  {i.id} ({i.kind}): {i.title!r} -> {what}{extra}")
     print(f"Waiting for a later run ({len(p['waiting'])}):")
     for i in p["waiting"]:
-        print(f"  {iso(i.raw['publish_at'])}  {i.id} ({i.kind}, {q.stem_of(i)}): {i.title!r}")
-    later = [i for i in q.items if i.kind in ("episode", "short") and not is_done(i, state)
+        extra = f" [replaces {p['replacing'][i.id]}]" if i.id in p["replacing"] else ""
+        print(f"  {iso(i.raw['publish_at'])}  {i.id} ({i.kind}, {q.stem_of(i)}): {i.title!r}{extra}")
+    later = [i for i in q.items if i.kind in ("episode", "short") and not is_done(i, state, now)
              and i not in p["batch"] + p["waiting"] + p["followups"]]
     if later:
         print(f"Beyond the {q.settings['lookahead_days']}-day look-ahead ({len(later)}): "
@@ -456,7 +501,12 @@ def print_plan(q: Queue, state: dict, p: dict, now: datetime) -> None:
     units, inserts = estimate(p)
     print(f"\nEstimated quota: {units} units of the 10,000-unit pool, {inserts} videos.insert "
           f"of the 100-a-day bucket")
-    done = [i.id for i in q.items if is_done(i, state)]
+    stale = [i.id for i in q.items if i.get("replaces") and not replacement_due(i, state, now)
+             and state["items"].get(i.id, {}).get("video_id") == i.get("replaces")]
+    if stale:
+        print(f"Replacements not made (published within {REPLACE_MARGIN} or refused; the old video "
+              f"stays): {', '.join(stale)}")
+    done = [i.id for i in q.items if is_done(i, state, now)]
     print(f"Already done ({len(done)}): {', '.join(done) or 'none'}")
 
 
@@ -550,8 +600,10 @@ def metadata(q: Queue, state: dict, item: Item, when: datetime | None) -> dict:
 
 class Publisher:
     def __init__(self, q: Queue, state: dict, yt: yt_api.YouTube, now: datetime,
-                 state_path: Path = STATE, media: Any = None) -> None:
+                 state_path: Path = STATE, media: Any = None, clock: Any = None) -> None:
         self.q, self.state, self.yt, self.now = q, state, yt, now
+        self.clock = clock or (lambda: self.now)  # the time now; a render can take an hour
+        self._channel: str | None = None
         self.state_path = state_path
         self.media = media or Media(q)
         self._recent: dict[str, str] | None = None
@@ -570,7 +622,9 @@ class Publisher:
         print(f"::warning::{text}", flush=True)
 
     def afford(self, item: Item) -> bool:
-        ok = self.yt.budget.can(ITEM_COST[item.kind], 1 if item.kind in ("episode", "short") and not uploaded(self.state, item.id) else 0)
+        replacing = bool(replacement_due(item, self.state, self.now))
+        new = item.kind in ("episode", "short") and (not uploaded(self.state, item.id) or replacing)
+        ok = self.yt.budget.can(ITEM_COST[item.kind] + (REPLACE_COST if replacing else 0), 1 if new else 0)
         if not ok:
             print(f"::notice::Quota budget reached before {item.id}; the next run continues.")
         return ok
@@ -603,17 +657,76 @@ class Publisher:
 
     # uploads
 
-    def recent_titles(self) -> dict[str, str]:
+    def recent_titles(self) -> dict[str, list[str]]:
         if self._recent is None:
-            self._recent = {r["title"]: r["video_id"] for r in self.yt.recent_uploads()}
+            self._recent = {}
+            for r in self.yt.recent_uploads():
+                self._recent.setdefault(r["title"], []).append(r["video_id"])
         return self._recent
+
+    # replacing a scheduled Short
+
+    def channel_id(self) -> str:
+        if self._channel is None:
+            self._channel = self.yt.my_channel()["id"]
+        return self._channel
+
+    def refuse(self, item: Item, old: str, reason: str) -> bool:
+        print(f"::error::{item.id}: not replacing {old}: {reason}. The old video is left as it is.", flush=True)
+        self.entry(item.id)["replace_skipped"] = {"replaces": old, "reason": reason[:200], "at": iso(self.clock())}
+        self.save()
+        return False
+
+    def retire(self, item: Item, old: str) -> bool:
+        """Delete the old video of a Short being replaced, only if it is ours, private and scheduled
+        more than REPLACE_MARGIN ahead. Records it under `replaced` before anything else happens."""
+        try:
+            v = self.yt.video(old)
+        except yt_api.QuotaExceeded:
+            raise
+        except yt_api.YouTubeError as err:
+            if err.status == 404:
+                return self.refuse(item, old, "it is not on YouTube or not visible to this account")
+            print(f"::error::{item.id}: could not read {old} ({err}); trying again next run", flush=True)
+            return False
+        snippet, status = v.get("snippet", {}), v.get("status", {})
+        publish_at = status.get("publishAt")
+        if snippet.get("channelId") != self.channel_id():
+            return self.refuse(item, old, "it is not on this channel")
+        if status.get("privacyStatus") != "private":
+            return self.refuse(item, old, f"it is {status.get('privacyStatus')!r}, not private")
+        if not publish_at:
+            return self.refuse(item, old, "it has no scheduled publish time")
+        if parse_time(publish_at) <= self.clock() + REPLACE_MARGIN:
+            return self.refuse(item, old, f"it publishes at {publish_at}, within {REPLACE_MARGIN}")
+        self.yt.delete_video(old)
+        e = self.entry(item.id)
+        e.setdefault("replaced", []).append({"video_id": old, "publish_at": e.get("publish_at") or publish_at,
+                                             "deleted_at": iso(self.clock())})
+        for key in ("video_id", "steps", "warning"):
+            e.pop(key, None)
+        e["status"] = "replacing"
+        self.save()
+        print(f"Deleted {old} (private, scheduled {publish_at}) to replace {item.id}", flush=True)
+        return True
 
     def do_upload(self, item: Item) -> None:
         e = self.entry(item.id)
+        path = None
+        old = replacement_due(item, self.state, self.now)
+        if old:
+            if not replacement_due(item, self.state, self.clock()):
+                self.warn(f"{item.id}: publishes within {REPLACE_MARGIN} now; kept {old}, not replaced")
+                return
+            path = self.media.file_for(item)  # cut the new Short before touching the old one
+            if not self.retire(item, old):
+                self.media.done(item)
+                return
         if not e.get("video_id"):
             when, note = effective_time(self.q, self.state, item, self.now)
             meta = metadata(self.q, self.state, item, when)
-            existing = self.recent_titles().get(item.title)
+            gone = _replaced_ids(e)
+            existing = next((v for v in self.recent_titles().get(item.title, []) if v not in gone), None)
             if existing:
                 e.update({"video_id": existing, "status": "adopted", "at": iso(self.now),
                           "publish_at": iso(when or self.now)})
@@ -621,7 +734,7 @@ class Publisher:
                 self.warn(f"{item.id}: a video titled {item.title!r} is already on the channel "
                           f"({existing}); recorded it instead of uploading again")
             else:
-                path = self.media.file_for(item)
+                path = path or self.media.file_for(item)
                 print(f"Uploading {item.id} ({path.stat().st_size / 1e6:.0f} MB): {item.title!r}, "
                       f"{meta['status']['privacyStatus']} {meta['status'].get('publishAt', '')} {note}", flush=True)
                 video = self.yt.upload(path, meta)
@@ -634,7 +747,8 @@ class Publisher:
                     self.warn(f"{item.id}: YouTube kept {vid} private (an unaudited API project's "
                               "uploads stay private; see docs/publisher.md)")
                 self.save()
-                self._recent = None if self._recent is None else {**self._recent, item.title: vid}
+                if self._recent is not None:
+                    self._recent.setdefault(item.title, []).insert(0, vid)
                 print(f"Uploaded {item.id}: https://youtu.be/{vid}")
                 self.media.done(item)
         self.follow_up(item)
@@ -654,7 +768,8 @@ class Publisher:
                         raise yt_api.YouTubeError("no .srt for this episode")
                     self.yt.insert_captions(e["video_id"], srt)
                 elif step == "playlist":
-                    self.add_to_playlist(item.playlist, e["video_id"])
+                    self.add_to_playlist(item.playlist, e["video_id"],
+                                         self.playlist_position(item.playlist, e["video_id"]) if e.get("replaced") else None)
                 steps[step] = "done"
             except yt_api.QuotaExceeded:
                 raise
@@ -693,6 +808,14 @@ class Publisher:
             have.insert(position, vid)
         else:
             have.append(vid)
+
+    def playlist_position(self, title: str, vid: str) -> int | None:
+        """Where a replacement goes in its playlist: the old one's place in the queue's order."""
+        spec = next((i for i in self.q.items if i.kind == "playlist" and i.title == title), None)
+        if spec is None:
+            return None
+        want = [v for v in (video_id(self.q, self.state, str(r)) for r in spec.videos) if v]
+        return want.index(vid) if vid in want else None
 
     def do_playlist(self, item: Item) -> None:
         pid = self.playlist_id(item.title)
@@ -832,7 +955,8 @@ def main(argv: list[str] | None = None) -> int:
     budget = yt_api.Budget(units=int(q.settings["budget_units"]), inserts=int(q.settings["max_uploads"]))
     print_plan(q, state, plan(q, state, now), now)
     yt = yt_api.YouTube(token, budget, refresh=lambda: yt_api.access_token(*creds))
-    return Publisher(q, state, yt, now, a.state).run()
+    clock = (lambda: datetime.now(UTC).replace(microsecond=0)) if not a.now else None
+    return Publisher(q, state, yt, now, a.state, clock=clock).run()
 
 
 if __name__ == "__main__":

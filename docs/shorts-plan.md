@@ -82,6 +82,15 @@ Views, watch time and traffic sources can be pulled through the YouTube connecti
 Early tests: if no Short passes 500 views by about 15 Dec, the hooks are the problem; rewrite the first
 second before cutting more. If under half of viewers keep watching a Short, change its opening.
 
+## New opening (7 Dec)
+short-ep04-found, our best Short (908 Shorts-feed views), kept only 24% of viewers past the swipe (healthy is
+60-70%). Its first frame was a dark cave painting under a thin hook line and the voice took a beat to start.
+From now on every Short opens with the hook big in the top third (white, heavy black outline, dark band), the
+picture already on frame 0, the voice within about 0.05 s, a 100->108% push-in over 1.5 s and a lift of a
+dark first frame for 2 s (scripts/shorts.py). The six Shorts scheduled 9-14 Dec (except ep02-coldopen on
+8 Dec) are re-cut with sharper 3-6 word hooks and shorter clips (18-26 s) and swapped for the uploaded ones
+through `replaces:` in publish/queue.yaml (docs/publisher.md). Watch their stayed-to-watch against 24%.
+
 ## Standing rules from the council
 - New long episodes are 8-12 minutes until a retention curve exists.
 - Visible human work (for the monetisation review): a structure that fits each story, sources on screen,

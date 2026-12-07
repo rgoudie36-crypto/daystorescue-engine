@@ -7,6 +7,8 @@
 #   episode   yaml, title, description, tags, category, thumbnail, publish_at (UTC), playlist.
 #   short     parent (the queue id of its episode), segments, hook, crop_x, title, publish_at, playlist.
 #             The description is the standard Short text plus the parent's title and link.
+#             replaces: <video id> re-cuts a Short that is already up, private and scheduled, and swaps
+#             it for the new cut (same title, time and playlist); see docs/publisher.md.
 #   playlist  title, description, privacy, videos (queue ids or video ids, in order).
 # description and tags take inline text or {path: episodes/epNN-description.md, section: Description}.
 # Times are UTC. A Short must publish after its parent episode. Titles must be unique (the
@@ -136,8 +138,9 @@ items:
   - id: short-ep04-plan
     kind: short
     parent: ep04
-    segments: "775.25-781.55,741.55-762.95,767.72-774.85"
-    hook: "THE DOCTOR EXPECTED THEM TO DROWN"
+    segments: "775.25-781.55,741.55-752.05,767.72-774.85"
+    hook: "SEDATE THEM. THEN DIVE."
+    replaces: fiyNOb6g-dE  # re-cut with the new opening (24% stayed to watch on short-ep04-found)
     crop_x: 0.5
     title: "He Expected the First Two to Drown"
     publish_at: 2026-12-09T17:00:00Z
@@ -145,8 +148,9 @@ items:
   - id: short-ep03-lostfound
     kind: short
     parent: ep03
-    segments: "0.6-16.71,200.46-215.40"
-    hook: "LOST IN THE AMAZON AT 13"
+    segments: "0.6-16.71,200.46-210.35"
+    hook: "4 KIDS. NO ADULTS. 40 DAYS."
+    replaces: lZjC77TYNkw
     crop_x: 0.5
     title: "Lost in the Amazon at 13"
     publish_at: 2026-12-10T17:00:00Z
@@ -154,8 +158,9 @@ items:
   - id: short-ep04-lastday
     kind: short
     parent: ep04
-    segments: "908.70-921.95,922.32-932.0,932.33-940.9,961.58-964.5"
-    hook: "THE LAST DAY IN THE CAVE"
+    segments: "922.32-940.9"
+    hook: "LOST UNDERWATER, HOLDING A BOY"
+    replaces: OqERcPBZ2no
     crop_x: 0.5
     title: "The Last Day of the Thai Cave Rescue"
     publish_at: 2026-12-11T17:00:00Z
@@ -163,8 +168,9 @@ items:
   - id: short-ep01-ration
     kind: short
     parent: ep01
-    segments: "105.95-139.30"
-    hook: "FOOD FOR 2 DAYS. 33 MEN."
+    segments: "105.95-119.67,127.57-139.30"
+    hook: "THEIR RATION: 2 SPOONFULS OF TUNA"
+    replaces: 4w9R_YXK_ss
     crop_x: 0.5
     title: "33 Men, Food for Two Days"
     publish_at: 2026-12-12T17:00:00Z
@@ -172,8 +178,9 @@ items:
   - id: short-ep02-birds
     kind: short
     parent: ep02
-    segments: "197.74-232.42"
-    hook: "THE BIRDS THAT SAVED HIM"
+    segments: "206.56-232.42"
+    hook: "WHY WERE BIRDS CIRCLING THERE?"
+    replaces: byRaiuUPAig
     crop_x: 0.5
     title: "Saved by Birds After 76 Days"
     publish_at: 2026-12-13T17:00:00Z
@@ -181,8 +188,9 @@ items:
   - id: short-ep03-search
     kind: short
     parent: ep03
-    segments: "102.22-116.97,132.12-150.67"
-    hook: "4 KIDS. 16 DAYS. JUST FOOTPRINTS."
+    segments: "102.22-116.97,143.69-150.67"
+    hook: "WHERE DID THE 4 KIDS GO?"
+    replaces: yXhEBUNz8P8
     crop_x: 0.5
     title: "Footprints, but No Children"
     publish_at: 2026-12-14T17:00:00Z

@@ -46,7 +46,7 @@ def test_seed_queue_parses(q):
     assert "thai cave rescue" in ep04.tags
     assert ep04.publish_at == datetime(2026, 12, 5, 17, tzinfo=UTC)
     assert q.by_id("ep01").video_id == "YWZfgJrn9vg"
-    assert q.by_id("short-ep04-plan").segments == [(775.25, 781.55), (741.55, 762.95), (767.72, 774.85)]
+    assert q.by_id("short-ep04-plan").segments == [(775.25, 781.55), (741.55, 752.05), (767.72, 774.85)]
 
 
 def test_section_reads_between_the_rules():
@@ -425,3 +425,233 @@ def test_merge_states_flags_a_double_upload_and_keeps_mains_id():
     merged, warnings = publish.merge_states(ours, theirs)
     assert merged["items"]["a"]["video_id"] == "A1"
     assert warnings and "A2" in warnings[0]
+
+
+# -- replacing a scheduled Short ------------------------------------------------------------------
+
+LATER = datetime(2026, 12, 8, 14, 40, tzinfo=UTC)
+OLD = "fiyNOb6g-dE"
+
+
+def replace_queue(tmp_path, publish_at="2026-12-09T17:00:00Z"):
+    items = [{"id": "ep", "kind": "update", "video_id": "YWZfgJrn9vg", "yaml": "episodes/ep04-thai-cave.yaml",
+              "title": "Parent"},
+             {"id": "s", "kind": "short", "parent": "ep", "segments": "1-2", "hook": "H", "title": "S",
+              "publish_at": publish_at, "playlist": "Survival Shorts", "replaces": OLD},
+             {"id": "pl", "kind": "playlist", "title": "Survival Shorts", "videos": ["s", "abcdefghijk"]}]
+    return publish.load_queue(write_queue(tmp_path, items))
+
+
+def replace_state():
+    return {"items": {"ep": {"status": "updated", "video_id": "YWZfgJrn9vg"},
+                      "pl": {"status": "complete", "playlist_id": "PL1"},
+                      "s": {"video_id": OLD, "publish_at": "2026-12-09T17:00:00Z", "status": "uploaded",
+                            "steps": {"playlist": "done"}}}}
+
+
+class ReplaceYouTube(FakeYouTube):
+    """FakeYouTube with an old video on (or off) the channel, and videos.delete."""
+
+    def __init__(self, budget, old=None):
+        super().__init__(budget)
+        self.old = old  # the old video's resource, or None when it is gone
+        self.deleted = []
+        self.playlist_adds = []
+
+    def my_channel(self):
+        self._spend("channels.list")
+        return {"id": "UCours", "title": "Day Count Files"}
+
+    def video(self, vid):
+        self._spend("videos.list")
+        if self.old is None or vid in self.deleted:
+            raise yt_api.YouTubeError(f"video {vid} not found on this channel", 404)
+        return self.old
+
+    def delete_video(self, vid):
+        self._spend("videos.delete")
+        self.deleted.append(vid)
+
+    def playlists(self):
+        self._spend("playlists.list")
+        return [{"id": "PLSurvivalShorts", "snippet": {"title": "Survival Shorts"}}]
+
+    def playlist_video_ids(self, pid):
+        self._spend("playlistItems.list")
+        return ["abcdefghijk"]  # the old Short left the playlist when it was deleted
+
+    def add_to_playlist(self, pid, vid, position=None):
+        super().add_to_playlist(pid, vid, position)
+        self.playlist_adds.append((pid, vid, position))
+
+
+def old_video(privacy="private", publish_at="2026-12-09T17:00:00Z", channel="UCours"):
+    status = {"privacyStatus": privacy}
+    if publish_at:
+        status["publishAt"] = publish_at
+    return {"snippet": {"title": "S", "channelId": channel}, "status": status}
+
+
+def replace_run(q, state, tmp_path, old, now=LATER):
+    yt = ReplaceYouTube(yt_api.Budget(units=5000, inserts=12), old)
+    media = FakeMedia(tmp_path)
+    publish.Publisher(q, state, yt, now, tmp_path / "state.json", media).run()
+    return yt, media
+
+
+def test_replacement_is_planned_and_costed(tmp_path):
+    q = replace_queue(tmp_path)
+    p = publish.plan(q, replace_state(), LATER)
+    assert [i.id for i in p["batch"]] == ["s"] and p["replacing"] == {"s": OLD}
+    assert p["followups"] == []
+    assert publish.estimate(p) == (2 + 53 + 1 + publish.REPLACE_COST, 1)
+
+
+def test_replaces_must_be_a_video_id_on_a_short(tmp_path):
+    items = [{"id": "u", "kind": "update", "video_id": "YWZfgJrn9vg", "replaces": "YWZfgJrn9vg"}]
+    with pytest.raises(publish.QueueError, match="replaces"):
+        publish.load_queue(write_queue(tmp_path, items))
+
+
+def test_replacement_deletes_a_private_scheduled_video_and_uploads_the_new_cut(tmp_path):
+    q, state = replace_queue(tmp_path), replace_state()
+    yt, media = replace_run(q, state, tmp_path, old_video())
+    assert yt.deleted == [OLD]
+    assert yt.calls.index("videos.delete") < yt.calls.index("videos.insert")
+    e = state["items"]["s"]
+    assert e["video_id"] == "new00000001" and e["video_id"] != OLD
+    assert e["publish_at"] == "2026-12-09T17:00:00Z"  # the same slot
+    assert e["replaced"][0]["video_id"] == OLD and e["replaced"][0]["publish_at"] == "2026-12-09T17:00:00Z"
+    assert e["steps"] == {"playlist": "done"}
+    assert yt.playlist_adds == [("PLSurvivalShorts", "new00000001", 0)]
+    saved = json.loads((tmp_path / "state.json").read_text())
+    assert saved["items"]["s"]["video_id"] == "new00000001"
+    assert publish.is_done(q.by_id("s"), state, LATER)
+
+
+@pytest.mark.parametrize("old, reason", [
+    (old_video(privacy="public", publish_at=None), "public"),
+    (old_video(privacy="unlisted"), "unlisted"),
+    (old_video(publish_at=None), "no scheduled publish time"),
+    (old_video(channel="UCsomeoneelse"), "not on this channel"),
+    (old_video(publish_at="2026-12-08T15:10:00Z"), "within"),
+    (None, "not on YouTube"),
+])
+def test_replacement_refuses_anything_but_our_private_scheduled_video(tmp_path, capsys, old, reason):
+    q, state = replace_queue(tmp_path), replace_state()
+    yt, media = replace_run(q, state, tmp_path, old)
+    assert yt.deleted == [] and "videos.insert" not in yt.calls
+    e = state["items"]["s"]
+    assert e["video_id"] == OLD and "replaced" not in e
+    assert e["replace_skipped"]["replaces"] == OLD and reason in e["replace_skipped"]["reason"]
+    assert "::error::" in capsys.readouterr().out
+    # a refused replacement counts as done: later runs neither retry it nor render for it
+    assert publish.is_done(q.by_id("s"), state, LATER)
+    assert publish.plan(q, state, LATER)["batch"] == []
+
+
+def test_rerun_after_a_replacement_does_nothing(tmp_path):
+    q, state = replace_queue(tmp_path), replace_state()
+    replace_run(q, state, tmp_path, old_video())
+    again = publish.load_state(tmp_path / "state.json")
+    yt, media = replace_run(q, again, tmp_path, old_video())
+    assert yt.deleted == [] and "videos.insert" not in yt.calls and media.prepared == []
+    assert again["items"]["s"]["video_id"] == "new00000001"
+    assert len(again["items"]["s"]["replaced"]) == 1
+
+
+def test_delete_done_but_upload_failed_uploads_on_the_next_run(tmp_path):
+    q, state = replace_queue(tmp_path), replace_state()
+
+    class Crash(ReplaceYouTube):
+        def upload(self, path, meta):
+            raise yt_api.QuotaExceeded("videos.insert: HTTP 403 uploadLimitExceeded", 403, ("uploadLimitExceeded",))
+
+    yt = Crash(yt_api.Budget(units=5000, inserts=12), old_video())
+    publish.Publisher(q, state, yt, LATER, tmp_path / "state.json", FakeMedia(tmp_path)).run()
+    saved = publish.load_state(tmp_path / "state.json")
+    assert yt.deleted == [OLD] and not saved["items"]["s"].get("video_id")
+    assert saved["items"]["s"]["replaced"][0]["video_id"] == OLD
+    # the old video is gone, but the uploads list still shows its title for a while: not adopted
+    yt2 = ReplaceYouTube(yt_api.Budget(units=5000, inserts=12), old_video())
+    yt2.existing = {"S": OLD}
+    publish.Publisher(q, saved, yt2, LATER, tmp_path / "state.json", FakeMedia(tmp_path)).run()
+    assert yt2.deleted == [] and yt2.calls.count("videos.insert") == 1
+    assert saved["items"]["s"]["video_id"] == "new00000001"
+
+
+def test_no_replacement_within_an_hour_of_publishing(tmp_path, capsys):
+    q, state = replace_queue(tmp_path), replace_state()
+    close = datetime(2026, 12, 9, 16, 5, tzinfo=UTC)
+    p = publish.plan(q, state, close)
+    assert p["batch"] == [] and p["replacing"] == {}
+    yt, media = replace_run(q, state, tmp_path, old_video(), now=close)
+    assert yt.calls == [] and state["items"]["s"]["video_id"] == OLD
+
+
+def test_replacement_checks_the_clock_again_after_the_render(tmp_path):
+    q, state = replace_queue(tmp_path), replace_state()
+    yt = ReplaceYouTube(yt_api.Budget(units=5000, inserts=12), old_video())
+    late = datetime(2026, 12, 9, 16, 30, tzinfo=UTC)  # the render took until here
+    publish.Publisher(q, state, yt, datetime(2026, 12, 9, 14, 40, tzinfo=UTC), tmp_path / "state.json",
+                      FakeMedia(tmp_path), clock=lambda: late).run()
+    assert yt.deleted == [] and "videos.insert" not in yt.calls
+    assert state["items"]["s"]["video_id"] == OLD
+
+
+def test_merge_keeps_a_replacement_over_mains_older_id():
+    theirs = {"items": {"s": {"video_id": OLD, "steps": {"playlist": "done"}}}}
+    ours = {"items": {"s": {"video_id": "new00000001", "steps": {"playlist": "done"},
+                            "replaced": [{"video_id": OLD}]}}}
+    merged, warnings = publish.merge_states(ours, theirs)
+    assert merged["items"]["s"]["video_id"] == "new00000001" and warnings == []
+    half = {"items": {"s": {"status": "replacing", "replaced": [{"video_id": OLD}]}}}
+    merged, _ = publish.merge_states(half, theirs)
+    assert "video_id" not in merged["items"]["s"]  # deleted, upload pending: the next run uploads
+    merged, _ = publish.merge_states(theirs, {"items": {"s": ours["items"]["s"]}})
+    assert merged["items"]["s"]["video_id"] == "new00000001"  # a stale run never brings back the old id
+
+
+def test_seed_queue_replaces_six_scheduled_shorts_in_date_order():
+    q = publish.load_queue()
+    state = publish.load_state()
+    ids = ["short-ep04-plan", "short-ep03-lostfound", "short-ep04-lastday", "short-ep01-ration",
+           "short-ep02-birds", "short-ep03-search"]
+    for qid in ids:
+        assert q.by_id(qid).replaces == state["items"][qid]["video_id"] or \
+            q.by_id(qid).replaces in publish._replaced_ids(state["items"][qid])
+    assert q.by_id("short-ep02-coldopen").get("replaces") is None
+    for qid in ids:
+        segs = q.by_id(qid).segments
+        assert 15 <= sum(b - a for a, b in segs) <= 30, qid
+
+
+def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
+    q = publish.load_queue()
+    state = json.loads(json.dumps(publish.load_state()))
+    if not publish.replacement_due(q.by_id("short-ep04-plan"), state, LATER):
+        pytest.skip("the replacements have already run")
+    order = []
+    for _ in range(4):
+        p = publish.plan(q, state, LATER)
+        order.append((p["stem"], [i.id for i in p["batch"]]))
+        for i in p["batch"]:
+            state["items"][i.id] = {"video_id": f"x{i.id[-10:]:>10}", "replaced": [{"video_id": i.replaces}],
+                                    "steps": {"playlist": "done"}, "publish_at": publish.iso(i.publish_at)}
+    assert order == [("ep04-thai-cave", ["short-ep04-plan", "short-ep04-lastday"]),
+                     ("ep03-amazon", ["short-ep03-lostfound", "short-ep03-search"]),
+                     ("ep01-chile-mine", ["short-ep01-ration"]),
+                     ("ep02-adrift", ["short-ep02-birds"])]
+
+
+def test_delete_video_spends_fifty_units():
+    calls = []
+
+    def send(method, url, headers, data):
+        calls.append((method, url))
+        return yt_api.Response(204, {}, b"")
+
+    yt = yt_api.YouTube("t", yt_api.Budget(units=100, inserts=0), send=send)
+    yt.delete_video("abcdefghijk")
+    assert calls == [("DELETE", "https://www.googleapis.com/youtube/v3/videos?id=abcdefghijk")]
+    assert yt.budget.spent == 50
