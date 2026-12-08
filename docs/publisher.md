@@ -64,6 +64,16 @@ order, one parent episode per run like any upload; `--dry-run` marks them `[repl
 By hand afterwards, in YouTube Studio: set each new Short's **Related video** to its full episode
 again (the API cannot), and check any comment you pinned on the old one.
 
+## The end note on Shorts (off)
+
+`scripts/shorts.py --end-note` puts a gold "FULL VIDEO" badge with an arrow pointing down over a
+Short's last 3 seconds, on the left just above the player's title and channel name, where the
+Related video link shows; captions in those seconds move up to clear it. It is off: pointing at a
+link that is not there would confuse viewers. Once Related video can be set on new Shorts, turn it on
+for every Short cut from then with `shorts_end_note: true` under `settings` in `publish/queue.yaml`,
+or for one Short with `end_note: true` on its item (`end_note: false` keeps one off). It changes only
+Shorts cut after the switch; a Short already up keeps its cut unless it is replaced.
+
 ## Quota
 
 Costs from Google's table (https://developers.google.com/youtube/v3/determine_quota_cost, checked

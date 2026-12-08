@@ -9,6 +9,7 @@
 #             The description is the standard Short text plus the parent's title and link.
 #             replaces: <video id> re-cuts a Short that is already up, private and scheduled, and swaps
 #             it for the new cut (same title, time and playlist); see docs/publisher.md.
+#             end_note: true/false overrides settings.shorts_end_note for this Short.
 #   playlist  title, description, privacy, videos (queue ids or video ids, in order).
 # description and tags take inline text or {path: episodes/epNN-description.md, section: Description}.
 # Times are UTC. A Short must publish after its parent episode. Titles must be unique (the
@@ -19,6 +20,8 @@ settings:
   max_uploads: 12        # per run, of the 100-a-day videos.insert bucket
   lookahead_days: 21     # upload an item at most this long before its publish time
   slot_hour_utc: 17      # a late Short moves to the next free day at this hour
+  shorts_end_note: false # a "FULL VIDEO" badge pointing at the Related video link for a Short's last 3 s;
+                         # turn on once Related video can be set for new Shorts (an item's end_note wins)
 
 defaults:                # for episode and short items
   category: 27           # Education
@@ -198,8 +201,9 @@ items:
   - id: short-ep01-capsule
     kind: short
     parent: ep01
-    segments: "305.52-340.71"
-    hook: "33 MEN. ONE CAPSULE."
+    segments: "305.52-327.41,335.20-340.71"
+    hook: "33 RIDES UP THROUGH SOLID ROCK"
+    replaces: 3QEyiPddrCE  # re-cut with the new opening
     crop_x: 0.5
     title: "33 Men Pulled Up One by One"
     publish_at: 2026-12-15T17:00:00Z
@@ -207,8 +211,9 @@ items:
   - id: short-ep02-fish
     kind: short
     parent: ep02
-    segments: "119.01-155.95"
-    hook: "HE LIVED ON WHAT SWAM BELOW HIM"
+    segments: "129.81-156.25"
+    hook: "A WHOLE WORLD UNDER HIS RAFT"
+    replaces: f0RbiVzKt9w  # re-cut with the new opening
     crop_x: 0.5
     title: "How He Ate for 76 Days on a Raft"
     publish_at: 2026-12-16T17:00:00Z
@@ -218,7 +223,8 @@ items:
     kind: short
     parent: ep06
     segments: "0.6-27.35"
-    hook: "ONE BOULDER. ONE LITRE OF WATER."
+    hook: "AN 800-POUND BOULDER WON'T MOVE"
+    replaces: tq1co-64p2U  # re-cut with the new opening
     crop_x: 0.5
     title: "6 Days Pinned in a Canyon, Nobody Knew"
     publish_at: 2026-12-17T17:00:00Z
@@ -228,7 +234,8 @@ items:
     kind: short
     parent: ep07
     segments: "0.6-27.53"
-    hook: "MASTS GONE. RADIO DEAD."
+    hook: "HIS LINE WAS STILL CLIPPED ON"
+    replaces: bl0lY2C3tJE  # re-cut with the new opening
     crop_x: 0.5
     title: "Alone 1,500 Miles From Land"
     publish_at: 2026-12-18T17:00:00Z
@@ -237,8 +244,9 @@ items:
   - id: short-ep06-son
     kind: short
     parent: ep06
-    segments: "480.93-504.25,716.65-725.53"
-    hook: "HE SAW A SON HE DIDN'T HAVE YET"
+    segments: "480.93-498.55,716.65-725.53"
+    hook: "THE BOY HE HADN'T MET YET"
+    replaces: sxS0dYSvOVI  # re-cut with the new opening
     crop_x: 0.5
     title: "The Vision That Kept Him Alive on Day 5"
     publish_at: 2026-12-19T17:00:00Z
@@ -247,8 +255,9 @@ items:
   - id: short-ep07-pole
     kind: short
     parent: ep07
-    segments: "230.36-260.27,265.63-270.29"
+    segments: "237.46-260.32,265.63-270.29"
     hook: "NO ENGINE. NO RADIO. NO MAST."
+    replaces: HKPq4ucUsCQ  # re-cut with the new opening
     crop_x: 0.5
     title: "The 9-Foot Pole That Saved Her Life"
     publish_at: 2026-12-20T17:00:00Z
@@ -257,8 +266,9 @@ items:
   - id: short-ep06-tapes
     kind: short
     parent: ep06
-    segments: "266.69-291.55,350.70-356.71,450.81-461.6"
+    segments: "266.69-286.21,350.70-356.71"
     hook: "TRAPPED, HE TURNED ON A CAMERA"
+    replaces: mkV-r62JF5M  # re-cut with the new opening
     crop_x: 0.5
     title: "The Real Goodbye Tapes of 127 Hours"
     publish_at: 2026-12-21T17:00:00Z
@@ -267,8 +277,9 @@ items:
   - id: short-ep07-ships
     kind: short
     parent: ep07
-    segments: "321.28-331.97,376.82-404.74"
+    segments: "321.28-331.97,376.82-390.77,401.24-404.74"
     hook: "SHE FIRED EVERY FLARE. NOTHING."
+    replaces: -nVOB8yEMWA  # re-cut with the new opening
     crop_x: 0.5
     title: "2 Ships Sailed Right Past Her"
     publish_at: 2026-12-22T17:00:00Z
@@ -277,8 +288,9 @@ items:
   - id: short-ep06-utah
     kind: short
     parent: ep06
-    segments: "87.07-96.42,381.84-412.4"
+    segments: "87.07-96.42,381.84-385.48,397.39-412.4"
     hook: "NOBODY KNEW WHERE TO LOOK"
+    replaces: OwEl4772wC4  # re-cut with the new opening
     crop_x: 0.5
     title: "The Only Clue Was 1 Word: Utah"
     publish_at: 2026-12-23T17:00:00Z
@@ -287,8 +299,9 @@ items:
   - id: short-ep07-sextant
     kind: short
     parent: ep07
-    segments: "270.64-311.88"
-    hook: "SHE STEERED BY THE SUN"
+    segments: "270.64-283.39,292.41-303.39,306.66-311.88"
+    hook: "HER WATCH WAS STILL RUNNING"
+    replaces: aLXHIDxUTYA  # re-cut with the new opening
     crop_x: 0.5
     title: "Finding Hawaii With a Watch in 1983"
     publish_at: 2026-12-24T17:00:00Z
@@ -302,7 +315,8 @@ items:
     kind: short
     parent: ep08
     segments: "0.6-22.89"
-    hook: "ONE MAN IS STILL BREATHING"
+    hook: "THE DIVERS CAME FOR BODIES"
+    replaces: 2rRWtvdx2L8  # re-cut with the new opening
     crop_x: 0.5
     title: "Alive in an Air Pocket 30 Metres Down"
     publish_at: 2026-12-25T17:00:00Z
@@ -320,8 +334,9 @@ items:
   - id: short-ep08-capsize
     kind: short
     parent: ep08
-    segments: "68.86-98.72,109.51-125.5"
-    hook: "THE TUG ROLLED. HE FOUND AIR."
+    segments: "85.80-98.72,109.51-125.5"
+    hook: "UPSIDE DOWN ON THE SEABED"
+    replaces: 4AgN8rNLtZY  # re-cut with the new opening
     crop_x: 0.5
     title: "Trapped When His Tugboat Capsized"
     publish_at: 2026-12-27T17:00:00Z

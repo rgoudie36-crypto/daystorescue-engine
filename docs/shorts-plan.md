@@ -91,6 +91,15 @@ dark first frame for 2 s (scripts/shorts.py). The six Shorts scheduled 9-14 Dec 
 8 Dec) are re-cut with sharper 3-6 word hooks and shorter clips (18-26 s) and swapped for the uploaded ones
 through `replaces:` in publish/queue.yaml (docs/publisher.md). Watch their stayed-to-watch against 24%.
 
+8 Dec, the owner approved rolling it out: the twelve Shorts already uploaded for 15-27 Dec are re-cut the
+same way (new 3-6 word hooks, clips of 24-29 s that start on a line and end on a whole sentence) and
+swapped one parent episode per run, in date order after the six above: ep01 and ep02 on 10-11 Dec,
+ep06 12 Dec, ep07 13 Dec, ep08 14 Dec. Shorts not yet uploaded get the new opening when they are cut.
+Two fixes to the opening at the same time: the "Full story" tag keeps at least 30 px of clear space
+under a 3-line hook (the hook shrinks to fit), and captions moved down from the middle of the picture,
+where they could cover a face, to its lower third, just above the player's title and channel name.
+An optional "FULL VIDEO" end note is ready but off until Related video links work (docs/publisher.md).
+
 ## Standing rules from the council
 - New long episodes are 8-12 minutes until a retention curve exists.
 - Visible human work (for the monetisation review): a structure that fits each story, sources on screen,

@@ -3,7 +3,7 @@ idempotency through state.json, and the dry-run plan."""
 
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -626,22 +626,155 @@ def test_seed_queue_replaces_six_scheduled_shorts_in_date_order():
         assert 15 <= sum(b - a for a, b in segs) <= 30, qid
 
 
-def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
+def pre_replacement_state():
+    """state.json as it was before any replacement ran: each Short that names `replaces` holds that id."""
     q = publish.load_queue()
     state = json.loads(json.dumps(publish.load_state()))
-    if not publish.replacement_due(q.by_id("short-ep04-plan"), state, LATER):
-        pytest.skip("the replacements have already run")
-    order = []
-    for _ in range(4):
-        p = publish.plan(q, state, LATER)
-        order.append((p["stem"], [i.id for i in p["batch"]]))
+    for item in q.items:
+        old = item.get("replaces")
+        e = state["items"].get(item.id)
+        if old and e and old in publish._replaced_ids(e):
+            e.update({"video_id": old, "status": "uploaded", "steps": {"playlist": "done"},
+                      "publish_at": next(r["publish_at"] for r in e["replaced"] if r["video_id"] == old)})
+            e.pop("replaced")
+    return q, state
+
+
+def simulate_runs(q, state, times):
+    """The plan of each run at `times`, marking its batch done as a successful run would."""
+    runs = []
+    for now in times:
+        p = publish.plan(q, state, now)
+        runs.append((now, p))
         for i in p["batch"]:
-            state["items"][i.id] = {"video_id": f"x{i.id[-10:]:>10}", "replaced": [{"video_id": i.replaces}],
-                                    "steps": {"playlist": "done"}, "publish_at": publish.iso(i.publish_at)}
-    assert order == [("ep04-thai-cave", ["short-ep04-plan", "short-ep04-lastday"]),
-                     ("ep03-amazon", ["short-ep03-lostfound", "short-ep03-search"]),
-                     ("ep01-chile-mine", ["short-ep01-ration"]),
-                     ("ep02-adrift", ["short-ep02-birds"])]
+            e = state["items"].setdefault(i.id, {})
+            if i.id in p["replacing"]:
+                e.setdefault("replaced", []).append({"video_id": i.replaces})
+            e.update({"video_id": f"n{i.id[-10:]:>10}", "steps": {"playlist": "done"},
+                      "publish_at": publish.iso(i.publish_at)})
+    return runs
+
+
+def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
+    q, state = pre_replacement_state()
+    times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 17)]
+    runs = simulate_runs(q, state, times)
+    stems = [p["stem"] for _, p in runs]
+    assert stems[:7] == ["ep04-thai-cave", "ep03-amazon", "ep01-chile-mine", "ep02-adrift",
+                         "ep06-ralston", "ep07-oldham", "ep08-okene"]
+    assert [i.id for i in runs[0][1]["batch"]] == ["short-ep04-plan", "short-ep04-lastday"]
+    six = {"short-ep04-plan", "short-ep03-lostfound", "short-ep04-lastday", "short-ep01-ration",
+           "short-ep02-birds", "short-ep03-search"}
+    done = {i.id for _, p in runs[:4] for i in p["batch"]}
+    assert six <= done  # the six earliest are all re-cut in the first four runs
+    replaced = {}
+    for now, p in runs:
+        assert len({q.stem_of(i) for i in p["batch"]}) <= 1
+        units, inserts = publish.estimate(p)
+        assert units <= q.settings["budget_units"] and inserts <= q.settings["max_uploads"]
+        for i in p["batch"]:
+            if i.id in p["replacing"]:
+                replaced[i.id] = now
+    want = {i.id for i in q.items if i.get("replaces")}
+    assert set(replaced) == want  # every replacement is made
+    for qid, at in replaced.items():  # each one days before it publishes, never near the hour
+        assert q.by_id(qid).publish_at - at >= timedelta(days=1), qid
+    firsts = [min(q.by_id(i.id).publish_at for i in p["batch"] if i.id in p["replacing"])
+              for _, p in runs if p["replacing"].keys() & {i.id for i in p["batch"]}]
+    assert firsts == sorted(firsts)  # runs take the replacements in publish-date order
+
+
+ROLLOUT = ["short-ep01-capsule", "short-ep02-fish", "short-ep06-coldopen", "short-ep07-coldopen",
+           "short-ep06-son", "short-ep07-pole", "short-ep06-tapes", "short-ep07-ships",
+           "short-ep06-utah", "short-ep07-sextant", "short-ep08-coldopen", "short-ep08-capsize"]
+
+
+def test_every_scheduled_short_from_15_dec_gets_the_new_opening():
+    q, state = pre_replacement_state()
+    cutoff = datetime(2026, 12, 15, 17, tzinfo=UTC)
+    for item in q.items:
+        if item.kind != "short":
+            continue
+        e = state["items"].get(item.id, {})
+        if item.publish_at >= cutoff and e.get("video_id"):
+            assert item.get("replaces") == e["video_id"], item.id
+        if item.id in ROLLOUT:
+            assert item.publish_at >= cutoff
+    later = [i.id for i in q.items if i.get("replaces") and i.publish_at >= cutoff]
+    assert later == ROLLOUT
+    # nothing publishing before 15 Dec is touched beyond the first six
+    early = [i.id for i in q.items if i.get("replaces") and i.publish_at < cutoff]
+    assert len(early) == 6 and "short-ep02-coldopen" not in early
+
+
+def boundaries_ok(cues, a, b):
+    starts = [c for c in cues if abs(c[0] - a) < 0.02]
+    ends = [k for k, c in enumerate(cues) if c[1] <= b + 1e-6 and
+            (k + 1 == len(cues) or cues[k + 1][0] >= b - 1e-6)]
+    return bool(starts) and any(abs(cues[k][1] - b) <= 0.35 for k in ends)
+
+
+@pytest.mark.parametrize("qid", ROLLOUT)
+def test_rollout_cuts_are_tight_whole_lines_with_short_hooks(qid):
+    q = publish.load_queue()
+    item = q.by_id(qid)
+    cues = publish.read_cues(publish.REF_SRT / f"{q.stem_of(item)}.srt")
+    assert 15 <= sum(b - a for a, b in item.segments) <= 30
+    for a, b in item.segments:  # starts on a line, ends after a whole line in the pause
+        assert boundaries_ok(cues, a, b), (qid, a, b)
+        k = next(k for k, c in enumerate(cues) if abs(c[0] - a) < 0.02)
+        assert k == 0 or cues[k][0] - cues[k - 1][1] >= 0.3, (qid, a)  # a pause before the start
+    hook = item.hook.upper()
+    assert 3 <= len(hook.split()) <= 6
+    assert hook.rstrip(".") != item.title.upper().rstrip(".")
+
+
+def test_hooks_and_titles_keep_the_standing_rules():
+    q = publish.load_queue()
+    for item in q.items:
+        if item.kind != "short":
+            continue
+        text = f"{item.hook} {item.title}".lower()
+        if item.raw["parent"] == "ep06":
+            for word in ("cut off", "amputat", " arm"):
+                assert word not in f" {text}", item.id
+        if item.raw["parent"] == "ep05":
+            for word in ("cannibal", " eat", " ate ", "flesh", "food"):
+                assert word not in f" {text} ", item.id
+
+
+def test_end_note_is_off_by_default_and_switchable(tmp_path):
+    q = publish.load_queue()
+    assert q.settings["shorts_end_note"] is False
+    assert not any(publish.wants_end_note(q, i) for i in q.items if i.kind == "short")
+    base = {"id": "ep", "kind": "update", "video_id": "YWZfgJrn9vg", "yaml": "episodes/ep01-chile-mine.yaml"}
+
+    def short(qid, **kw):
+        return {"id": qid, "kind": "short", "parent": "ep", "segments": "1-20", "hook": "A B C",
+                "title": qid, "publish_at": "2026-12-20T17:00:00Z", **kw}
+
+    q2 = publish.load_queue(write_queue(tmp_path, [base, short("a"), short("b", end_note=True)]))
+    assert [publish.wants_end_note(q2, i) for i in q2.items[1:]] == [False, True]
+    q3 = publish.load_queue(write_queue(tmp_path, [base, short("a"), short("b", end_note=False)],
+                                        {"shorts_end_note": True}))
+    assert [publish.wants_end_note(q3, i) for i in q3.items[1:]] == [True, False]
+    with pytest.raises(publish.QueueError, match="end_note"):
+        publish.load_queue(write_queue(tmp_path, [base, short("a", end_note="yes")]))
+    with pytest.raises(publish.QueueError, match="shorts_end_note"):
+        publish.load_queue(write_queue(tmp_path, [base], {"shorts_end_note": "on"}))
+
+
+def test_cut_short_passes_the_end_note_flag_only_when_on(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(publish, "run", lambda cmd: calls.append(cmd))
+    monkeypatch.setattr(publish, "OUT", tmp_path)
+    monkeypatch.setattr(publish, "REF_SRT", tmp_path / "none")
+    q = publish.load_queue()
+    item = q.by_id("short-ep06-coldopen")
+    publish.cut_short(q, item, tmp_path / "a.mp4")
+    item.raw["end_note"] = True
+    publish.cut_short(q, item, tmp_path / "b.mp4")
+    assert "--end-note" not in calls[0] and calls[1][-1] == "--end-note"
 
 
 def test_delete_video_spends_fifty_units():

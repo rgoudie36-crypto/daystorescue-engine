@@ -61,6 +61,7 @@ DEFAULTS = {
     "lookahead_days": 21,   # upload items at most this far ahead of their publish time
     "slot_hour_utc": 17,    # the daily Short slot, used when a Short's own time has passed
     "schedule_margin_minutes": 30,  # a publish time closer than this is treated as past
+    "shorts_end_note": False,  # a "FULL VIDEO" badge over a Short's last 3 s; an item's end_note wins
 }
 # Estimated cost of each item, in pool units, for the budget check before it starts.
 ITEM_COST = {"update": 51, "episode": 1 + 50 + 400 + 52, "short": 1 + 52, "playlist": 2}
@@ -219,6 +220,8 @@ def parse_segments(text: str) -> list[tuple[float, float]]:
 
 
 def validate(q: Queue) -> None:
+    if not isinstance(q.settings.get("shorts_end_note"), bool):
+        raise QueueError("settings: shorts_end_note is true or false")
     titles: dict[str, str] = {}
     for item in q.items:
         r, qid = item.raw, item.id
@@ -236,6 +239,8 @@ def validate(q: Queue) -> None:
                 raise QueueError(f"{qid}: publishes before its parent episode {parent.id} is public")
             if not 0 <= float(r.get("crop_x", 0.5)) <= 1:
                 raise QueueError(f"{qid}: crop_x must be between 0 and 1")
+        if "end_note" in r and (item.kind != "short" or not isinstance(r["end_note"], bool)):
+            raise QueueError(f"{qid}: end_note is true or false, on a short item")
         if "replaces" in r and (item.kind != "short" or not re.fullmatch(r"[\w-]{11}", str(r["replaces"]))):
             raise QueueError(f"{qid}: replaces takes the 11-character video id of a Short already up")
         if item.kind == "playlist":
@@ -564,6 +569,12 @@ def remap(segments: list[tuple[float, float]], ref: list, new: list) -> list[tup
     return [(move(a), move(b)) for a, b in segments]
 
 
+def wants_end_note(q: Queue, item: Item) -> bool:
+    """Whether the Short gets the "FULL VIDEO" end note: its own end_note, else the queue's
+    shorts_end_note setting (off by default until Related video links can be set)."""
+    return bool(item.get("end_note", q.settings.get("shorts_end_note", False)))
+
+
 def cut_short(q: Queue, item: Item, dst: Path) -> None:
     stem = q.stem_of(item)
     segs = item.raw["segments"]
@@ -572,7 +583,8 @@ def cut_short(q: Queue, item: Item, dst: Path) -> None:
         segs = remap(segs, read_cues(ref), read_cues(OUT / f"{stem}.srt"))
     text = ",".join(f"{a:.3f}-{b:.3f}" for a, b in segs)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    run([sys.executable, "scripts/shorts.py", stem, text, item.hook, str(dst), str(item.get("crop_x", 0.5))])
+    run([sys.executable, "scripts/shorts.py", stem, text, item.hook, str(dst), str(item.get("crop_x", 0.5)),
+         *(["--end-note"] if wants_end_note(q, item) else [])])
 
 
 # -- the run -----------------------------------------------------------------------------------
