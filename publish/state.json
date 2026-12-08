@@ -81,13 +81,20 @@
       "status": "complete"
     },
     "short-ep01-capsule": {
-      "at": "2026-12-04T08:17:28Z",
+      "at": "2026-12-08T22:37:44Z",
       "publish_at": "2026-12-15T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-08T22:59:08Z",
+          "publish_at": "2026-12-15T17:00:00Z",
+          "video_id": "3QEyiPddrCE"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "3QEyiPddrCE"
+      "video_id": "gDOhJ09Nauo"
     },
     "short-ep01-note": {
       "at": "2026-12-04T08:17:28Z",
@@ -99,13 +106,20 @@
       "video_id": "-ovw7iB_LS8"
     },
     "short-ep01-ration": {
-      "at": "2026-12-04T08:17:28Z",
+      "at": "2026-12-08T22:37:44Z",
       "publish_at": "2026-12-12T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-08T22:56:39Z",
+          "publish_at": "2026-12-12T17:00:00Z",
+          "video_id": "4w9R_YXK_ss"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "4w9R_YXK_ss"
+      "video_id": "WCl7pTRt4o8"
     },
     "short-ep02-birds": {
       "at": "2026-12-04T14:02:37Z",
