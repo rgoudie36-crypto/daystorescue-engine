@@ -171,22 +171,36 @@
       "video_id": "o8LaMn7bCa4"
     },
     "short-ep04-lastday": {
-      "at": "2026-12-03T09:25:39Z",
+      "at": "2026-12-08T00:46:10Z",
       "publish_at": "2026-12-11T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-08T02:24:25Z",
+          "publish_at": "2026-12-11T17:00:00Z",
+          "video_id": "OqERcPBZ2no"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "OqERcPBZ2no"
+      "video_id": "mWZJ8IcdMuo"
     },
     "short-ep04-plan": {
-      "at": "2026-12-03T09:25:39Z",
+      "at": "2026-12-08T00:46:10Z",
       "publish_at": "2026-12-09T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-08T02:19:45Z",
+          "publish_at": "2026-12-09T17:00:00Z",
+          "video_id": "fiyNOb6g-dE"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "fiyNOb6g-dE"
+      "video_id": "WWAL5n7okrY"
     },
     "short-ep06-coldopen": {
       "at": "2026-12-04T19:54:19Z",
