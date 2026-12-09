@@ -122,13 +122,20 @@
       "video_id": "WCl7pTRt4o8"
     },
     "short-ep02-birds": {
-      "at": "2026-12-04T14:02:37Z",
+      "at": "2026-12-09T19:26:11Z",
       "publish_at": "2026-12-13T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-09T19:45:04Z",
+          "publish_at": "2026-12-13T17:00:00Z",
+          "video_id": "byRaiuUPAig"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "byRaiuUPAig"
+      "video_id": "3n6bwQtI5V8"
     },
     "short-ep02-coldopen": {
       "at": "2026-12-04T14:02:37Z",
@@ -140,13 +147,20 @@
       "video_id": "JEAVySWnRR8"
     },
     "short-ep02-fish": {
-      "at": "2026-12-04T14:02:37Z",
+      "at": "2026-12-09T19:26:11Z",
       "publish_at": "2026-12-16T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-09T19:47:17Z",
+          "publish_at": "2026-12-16T17:00:00Z",
+          "video_id": "f0RbiVzKt9w"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "f0RbiVzKt9w"
+      "video_id": "YEh77N_lsqA"
     },
     "short-ep03-lostfound": {
       "at": "2026-12-08T17:10:35Z",
