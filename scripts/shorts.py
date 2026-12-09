@@ -20,11 +20,19 @@ The opening is built to stop the swipe (short-ep04-found kept only 24% of Shorts
 already shows the hook and the picture (no fade from black), the voice starts within about 0.05 s (the
 first segment's lead-in before the voice is trimmed), the picture pushes in from 100% to 108% over the
 first 1.5 s, and a dark opening frame is lifted for the first 2 s, easing back by 3 s.
+
+--dashboard '<json>' draws the survival dashboard (daystorescue/dashboard.py: a day or hour counter and up to
+three gauges) at the top left of the picture, just under the gold line. Its key times are seconds into the
+Short or words of the narration (looked up in the Short's own subtitles). --source 'Source: AP, 9 Apr 1943'
+adds a small source line at the bottom left of the picture for the last SOURCE_SECONDS; captions in those
+seconds move up to clear it (and it sits above the end note when both show). Both are off unless given
+(publish/queue.yaml: per-item `dashboard:` and `source:`).
 """
 
 from __future__ import annotations
 
 import io
+import json
 import math
 import subprocess
 import sys
@@ -36,6 +44,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from daystorescue import dashboard  # noqa: E402
+
 FONTS = ROOT / "daystorescue" / "fonts"
 SW, SH = 1080, 1920
 PIC_H, PIC_Y = 1150, 600  # the picture band, under the hook band (the top third)
@@ -61,6 +72,11 @@ ZOOM, ZOOM_SECONDS = 1.08, 1.5  # the opening push-in
 LIFT_SECONDS, LIFT_EASE = 2.0, 1.0  # a dark opening is lifted this long, then eased back
 DARK_LUMA, TARGET_LUMA = 80, 92  # mean luma (0-255) under which the opening is lifted, and the aim
 MAX_LEAD = 0.6  # never trim more than this before the first word
+# The survival dashboard (optional): top left of the picture, under the gold line, at the Short's scale.
+DASH_X, DASH_Y, DASH_SCALE = 36, PIC_Y + 26, 1.25
+# The source line (optional): small, bottom left of the picture, for the last SOURCE_SECONDS.
+SOURCE_SECONDS, SOURCE_FADE, SOURCE_MAX = 4.0, 0.4, 70
+SRC_X, SRC_BOTTOM, SRC_SIZE, SRC_H, SRC_PAD, SRC_GAP = 40, SH - UI_BOTTOM - 14, 31, 50, 18, 22
 
 
 def ts(s: str) -> float:
@@ -115,17 +131,23 @@ def ass_ts(t: float) -> str:
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
-def caption_bottom(start: float, end: float, note_from: float | None) -> int:
+def caption_bottom(start: float, end: float, note_from: float | None, source_from: float | None = None,
+                   note_on: bool = False) -> int:
     """Where the bottom of a caption shown from `start` to `end` sits (px from the top): CAP_BOTTOM,
-    or above the end-note badge when it is on screen at the same time."""
+    or above the end-note badge and the source line when they are on screen at the same time."""
+    bottom = CAP_BOTTOM
     if note_from is not None and end > note_from:
-        return NOTE_BOTTOM - note_size()[1] - NOTE_GAP
-    return CAP_BOTTOM
+        bottom = NOTE_BOTTOM - note_size()[1] - NOTE_GAP
+    if source_from is not None and end > source_from:
+        bottom = min(bottom, source_box_top(note_on) - SRC_GAP)
+    return bottom
 
 
-def captions(src: Path, segments, dst: Path, note_from: float | None = None, words: int = 3) -> None:
+def captions(src: Path, segments, dst: Path, note_from: float | None = None, words: int = 3,
+             source_from: float | None = None, note_on: bool = False) -> None:
     """The burned-in captions as an .ass file on a 1080x1920 canvas, so every position is in frame
-    pixels. `note_from`: when the end note shows, captions from then on are raised above it."""
+    pixels. `note_from`: when the end note shows, captions from then on are raised above it;
+    `source_from` the same for the source line (`note_on`: the end note is on in this Short)."""
     head = ("[Script Info]\nScriptType: v4.00+\n"
             f"PlayResX: {SW}\nPlayResY: {SH}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
@@ -137,7 +159,8 @@ def captions(src: Path, segments, dst: Path, note_from: float | None = None, wor
     lines = []
     for a, b, text in caption_chunks(src, segments, words):
         text = text.replace("\\", "/").replace("{", "(").replace("}", ")")
-        lines.append(f"Dialogue: 0,{ass_ts(a)},{ass_ts(b)},Cap,,0,0,{SH - caption_bottom(a, b, note_from)},,{text}")
+        bottom = caption_bottom(a, b, note_from, source_from, note_on)
+        lines.append(f"Dialogue: 0,{ass_ts(a)},{ass_ts(b)},Cap,,0,0,{SH - bottom},,{text}")
     dst.write_text(head + "\n".join(lines) + "\n")
 
 
@@ -260,6 +283,90 @@ def end_note(dst: Path) -> tuple[int, int, int, int]:
     return x0, y0, x1, y1
 
 
+def source_box_top(note_on: bool = False) -> int:
+    """Top of the source line's panel (px): just above the player's UI, or above the end note when it is on."""
+    bottom = NOTE_BOTTOM - NOTE_H - SRC_GAP if note_on else SRC_BOTTOM
+    return bottom - SRC_H
+
+
+def source_font(text: str) -> ImageFont.FreeTypeFont:
+    """The source line's font: SRC_SIZE, smaller if needed so the line fits inside the picture's margins."""
+    d = ImageDraw.Draw(Image.new("L", (1, 1)))
+    for size in range(SRC_SIZE, 21, -1):
+        f = _font("InterTight-Variable.ttf", size, 650)
+        if d.textlength(text, font=f) + 2 * SRC_PAD <= SW - 2 * SRC_X:
+            return f
+    return f
+
+
+def source_line(text: str, dst: Path, note_on: bool = False) -> tuple[int, int, int, int]:
+    """The source-line layer: the source in small light letters on a dark pill, bottom left of the picture;
+    the words up to the first colon ("Source:") in gold. Returns the pill's box (left, top, right, bottom)."""
+    f = source_font(text)
+    img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    w = d.textlength(text, font=f)
+    x0, y0 = SRC_X, source_box_top(note_on)
+    x1, y1 = round(x0 + SRC_PAD + w + SRC_PAD), y0 + SRC_H
+    d.rounded_rectangle([x0, y0, x1, y1], radius=SRC_H // 2, fill=(*INK, 190))
+    bx = d.textbbox((0, 0), text, font=f)
+    ty = y0 + (SRC_H - (bx[3] - bx[1])) / 2 - bx[1]
+    head, sep, rest = text.partition(":")
+    if sep:
+        d.text((x0 + SRC_PAD, ty), head + sep, font=f, fill=(*GOLD, 255))
+        d.text((x0 + SRC_PAD + d.textlength(head + sep, font=f), ty), rest, font=f, fill=(240, 236, 228, 255))
+    else:
+        d.text((x0 + SRC_PAD, ty), text, font=f, fill=(240, 236, 228, 255))
+    img.save(dst)
+    return x0, y0, x1, y1
+
+
+def short_spans(src: Path, segments) -> list[tuple[float, float, str]]:
+    """The narration cues inside the Short, on the Short's own clock: (start, end, text)."""
+    out, offset = [], 0.0
+    for s0, s1 in segments:
+        for a, b, text in cues(src):
+            if b > s0 and a < s1:
+                out.append((offset + max(a, s0) - s0, offset + min(b, s1) - s0, text))
+        offset += s1 - s0
+    return out
+
+
+def short_dashboard(spec: dict, src: Path, segments) -> "dashboard.Dash":
+    """A queue item's `dashboard:` block, its word times looked up in the Short's subtitles."""
+    spans = short_spans(src, segments) if src.exists() else []
+    return dashboard.build(spec, lambda a: dashboard.word_time(spans, a) if isinstance(a, str) else a)
+
+
+def dash_box(dash) -> tuple[int, int, int, int]:
+    """The largest box the dashboard covers over the Short (left, top, right, bottom), in frame px."""
+    w, h = dashboard.max_size(dash, DASH_SCALE)
+    return DASH_X, DASH_Y, DASH_X + w, DASH_Y + h
+
+
+def dashboard_frames(dash, dur: float, folder: Path) -> Path:
+    """One PNG per frame of the Short with the dashboard panel on a fixed transparent canvas (identical
+    frames are hard links of one file). Returns the ffmpeg image-sequence pattern."""
+    import os
+    folder.mkdir(parents=True, exist_ok=True)
+    w, h = dashboard.max_size(dash, DASH_SCALE)
+    canvas = (w + 40, h + 40)  # room for the counter's pop
+    prev_key, prev_path = None, None
+    for i in range(int(math.ceil(dur * FPS)) + 1):
+        img = Image.new("RGBA", canvas, (0, 0, 0, 0))
+        p = dashboard.panel(dash, i / FPS, DASH_SCALE)
+        if p is not None:
+            img.alpha_composite(p.crop((0, 0, min(p.width, canvas[0]), min(p.height, canvas[1]))))
+        raw = img.tobytes()
+        path = folder / f"{i:05d}.png"
+        if raw == prev_key:
+            os.link(prev_path, path)
+        else:
+            img.save(path)
+            prev_key, prev_path = raw, path
+    return folder / "%05d.png"
+
+
 def voice_onset(samples: np.ndarray, sr: int, window: float = 0.02, drop_db: float = 12.0) -> float:
     """Seconds of lead-in before the voice in a clip's opening (mono float samples): the first
     20 ms window within `drop_db` of the loudest one, less one window so the first consonant
@@ -333,8 +440,15 @@ def clean_segments(stem: str, segments, tmp: Path):
 
 
 def main() -> None:
-    args = [a for a in sys.argv[1:] if a != "--end-note"]
-    with_note = "--end-note" in sys.argv[1:]
+    argv, opts = sys.argv[1:], {}
+    for name in ("--dashboard", "--source"):  # options that take a value
+        if name in argv:
+            i = argv.index(name)
+            opts[name] = argv[i + 1]
+            del argv[i:i + 2]
+    args = [a for a in argv if a != "--end-note"]
+    with_note = "--end-note" in argv
+    source = (opts.get("--source") or "").strip() or None
     stem, segs, hook, out = args[:4]
     crop_x = float(args[4]) if len(args) > 4 else 0.5
     segments = [tuple(ts(x) for x in s.split("-")) for s in segs.split(",")]
@@ -348,10 +462,18 @@ def main() -> None:
         tmp = Path(tmp)
         dur = sum(b - a for a, b in segments)
         note_from = max(0.0, dur - END_NOTE_SECONDS) if with_note else None
-        captions(ROOT / "out" / f"{stem}.srt", segments, tmp / "cap.ass", note_from)
+        source_from = max(0.0, dur - SOURCE_SECONDS) if source else None
+        srt = ROOT / "out" / f"{stem}.srt"
+        if source_from is None:
+            captions(srt, segments, tmp / "cap.ass", note_from)
+        else:
+            captions(srt, segments, tmp / "cap.ass", note_from, source_from=source_from, note_on=with_note)
+        dash = short_dashboard(json.loads(opts["--dashboard"]), srt, segments) if opts.get("--dashboard") else None
         overlay(hook, tmp / "top.png")
         if with_note:
             end_note(tmp / "note.png")
+        if source:
+            source_line(source, tmp / "source.png", note_on=with_note)
         clips = clean_segments(stem, segments, tmp)
         gamma = lift_gamma(frame_luma(clips[0]) if clips else frame_luma(episode, segments[0][0]))
         if clips:  # one input per clean segment, each already trimmed
@@ -376,22 +498,39 @@ def main() -> None:
               f"[cv]split[p][q];"
               f"[p]scale=-2:{SH},crop={SW}:{SH},boxblur=30:2,eq=brightness=-0.32:saturation=0.75[bg];"
               f"[q]scale={pic_w}:{PIC_H},crop={SW}:{PIC_H}:{x}:0,{opening_filters(gamma)}[fg];"
-              f"[bg][fg]overlay=0:{PIC_Y}[v1];[v1][{ov}:v]overlay=0:0[v2];"
-              f"[v2]subtitles={tmp / 'cap.ass'}:fontsdir={FONTS}[v3];")
+              f"[bg][fg]overlay=0:{PIC_Y}[v1];[v1][{ov}:v]overlay=0:0[v2];")
+        extra_in, nxt = [], ov + 1 + (1 if with_note else 0)
+        if dash is not None:  # the dashboard sits on the picture, under the captions
+            pattern = dashboard_frames(dash, dur, tmp / "dash")
+            extra_in += ["-framerate", str(FPS), "-i", str(pattern)]
+            vf += f"[{nxt}:v]format=rgba[dash];[v2][dash]overlay={DASH_X}:{DASH_Y}:eof_action=pass[v2d];"
+            nxt += 1
+            v2 = "v2d"
+        else:
+            v2 = "v2"
+        vf += f"[{v2}]subtitles={tmp / 'cap.ass'}:fontsdir={FONTS}[v3];"
+        if source:  # the source line fades in over the last SOURCE_SECONDS
+            extra_in += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(tmp / "source.png")]
+            vf += (f"[{nxt}:v]format=rgba,fade=t=in:st={source_from:.3f}:d={SOURCE_FADE}:alpha=1[src];"
+                   f"[v3][src]overlay=0:0:enable='gte(t,{source_from:.3f})'[v3s];")
+            v3 = "v3s"
+        else:
+            v3 = "v3"
         if with_note:  # the badge fades in over the last END_NOTE_SECONDS
             vf += (f"[{ov + 1}:v]format=rgba,fade=t=in:st={note_from:.3f}:d={END_NOTE_FADE}:alpha=1[note];"
-                   f"[v3][note]overlay=0:0:enable='gte(t,{note_from:.3f})'[v]")
+                   f"[{v3}][note]overlay=0:0:enable='gte(t,{note_from:.3f})'[v]")
             note_in = ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(tmp / "note.png")]
         else:
-            vf += "[v3]null[v]"
+            vf += f"[{v3}]null[v]"
             note_in = []
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(tmp / "top.png"), *note_in,
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(tmp / "top.png"), *note_in, *extra_in,
                "-filter_complex", vf, "-map", "[v]", "-map", "[ca]",
                "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)]
         subprocess.run(cmd, check=True)
     print(out, round(out.stat().st_size / 1e6, 1), "MB", round(dur, 1), "s",
-          f"(lead trimmed {lead:.2f}s, opening gamma {gamma}, end note {'on' if with_note else 'off'})")
+          f"(lead trimmed {lead:.2f}s, opening gamma {gamma}, end note {'on' if with_note else 'off'}"
+          + (", dashboard on" if opts.get("--dashboard") else "") + (", source line on" if source else "") + ")")
 
 
 if __name__ == "__main__":

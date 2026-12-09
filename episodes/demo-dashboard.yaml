@@ -1,0 +1,56 @@
+# Demo of the survival dashboard on 16:9 (docs/style-painted.md, "Survival dashboard"): about 20 seconds, no voice.
+# Render: python -m daystorescue render episodes/demo-dashboard.yaml --stills
+# Facts and plates from episode 5 (episodes/ep05-andes-script.md): the radio news on the eleventh day [3][4]; the
+# food on board gone within about a week [10][3]; the wall of seats, luggage and snow [6][14]; Sunday night 29 Oct,
+# day 17 [1][3]; the avalanche pours into the plane [1]; eight die that night [1][3][17]. The card shows the
+# survivors' own site as a source; it carries no quote.
+title: Dashboard demo
+style: painted
+voice: {engine: silent}
+music: {generate: ambient, gain: 0.1}
+burn_captions: true
+lead: 0.3
+gap: 0.4
+dashboard:
+  counter: DAY
+  day1: 1972-10-13
+  gauges: [RATIONS, SHELTER]
+  keys:
+  - at: 0
+    day: 11
+    levels: {RATIONS: 0, SHELTER: 0.6}
+    fact: "The radio news on the eleventh day [3][4]; food on board gone within about a week [10][3]; a wall of seats, luggage and snow [6][14]"
+  - at: "Day seventeen"
+    day: 17
+    fact: "Sunday night, 29 October, day 17 [1][3]"
+  - at: "pours into the plane"
+    levels: {SHELTER: 0.2}
+    fact: "An avalanche pours into the plane [1]"
+shots:
+- line: And then, on the eleventh day, by the survivors' accounts, the radio gives them the news.
+  frames:
+  - {from: 0.0, plate: andes/interior_night, camera: {move: slow_push}, fade: 0.0}
+  props:
+  - {type: note, text: Dramatized illustrations}
+- line: Sunday night, the twenty-ninth of October. Day seventeen. Most of the survivors are asleep on the floor of the fuselage.
+  frames:
+  - {from: 0.0, plate: andes/interior, camera: {move: push_left}}
+- line: An avalanche comes down the mountain and pours into the plane.
+  frames:
+  - from: 0.0
+    plate: andes/avalanche
+    camera: {move: push_in}
+    props:
+    - {type: label, text: THE NIGHT OF 29 OCTOBER, x: 70, y: 612, size: 30, fade: 0.4, color: [246, 190, 46]}
+- line: Eight people die that night.
+  frames:
+  - from: 0.0
+    plate: andes/buried
+    dim: 0.4
+    blur: 3
+    camera: {move: slow_push}
+    card:
+      source: Viven
+      title: Día a día
+      kind: Survivors' account
+      ref: viven.com.uy, the survivors' own site

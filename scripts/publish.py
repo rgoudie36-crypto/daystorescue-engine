@@ -42,7 +42,9 @@ from typing import Any
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import yt_api  # noqa: E402
+from daystorescue import dashboard  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "publish" / "queue.yaml"
@@ -50,6 +52,7 @@ STATE = ROOT / "publish" / "state.json"
 REF_SRT = ROOT / "publish" / "srt"
 OUT = ROOT / "out"
 KINDS = ("update", "episode", "short", "playlist")
+SOURCE_MAX = 70  # a Short's source line (scripts/shorts.py SOURCE_MAX)
 TITLE_MAX = 100
 DESCRIPTION_MAX_BYTES = 5000
 TAGS_MAX_CHARS = 500
@@ -241,6 +244,15 @@ def validate(q: Queue) -> None:
                 raise QueueError(f"{qid}: crop_x must be between 0 and 1")
         if "end_note" in r and (item.kind != "short" or not isinstance(r["end_note"], bool)):
             raise QueueError(f"{qid}: end_note is true or false, on a short item")
+        if "dashboard" in r:
+            if item.kind != "short":
+                raise QueueError(f"{qid}: dashboard goes on a short item")
+            problems = dashboard.check(r["dashboard"])
+            if problems:
+                raise QueueError(f"{qid}: " + "; ".join(problems))
+        if "source" in r and (item.kind != "short" or not isinstance(r["source"], str)
+                              or not 0 < len(r["source"].strip()) <= SOURCE_MAX):
+            raise QueueError(f"{qid}: source is a line of 1-{SOURCE_MAX} characters, on a short item")
         if "replaces" in r and (item.kind != "short" or not re.fullmatch(r"[\w-]{11}", str(r["replaces"]))):
             raise QueueError(f"{qid}: replaces takes the 11-character video id of a Short already up")
         if item.kind == "playlist":
@@ -584,7 +596,17 @@ def cut_short(q: Queue, item: Item, dst: Path) -> None:
     text = ",".join(f"{a:.3f}-{b:.3f}" for a, b in segs)
     dst.parent.mkdir(parents=True, exist_ok=True)
     run([sys.executable, "scripts/shorts.py", stem, text, item.hook, str(dst), str(item.get("crop_x", 0.5)),
-         *(["--end-note"] if wants_end_note(q, item) else [])])
+         *(["--end-note"] if wants_end_note(q, item) else []), *short_options(item)])
+
+
+def short_options(item: Item) -> list[str]:
+    """shorts.py options for a Short's optional survival dashboard and source line (none when absent)."""
+    out = []
+    if item.get("dashboard"):
+        out += ["--dashboard", json.dumps(item.raw["dashboard"], default=str)]
+    if item.get("source"):
+        out += ["--source", str(item.raw["source"]).strip()]
+    return out
 
 
 # -- the run -----------------------------------------------------------------------------------

@@ -66,6 +66,7 @@ class Episode:
     music: np.ndarray | None = None
     music_gain: float = 0.12
     burn_captions: bool = False
+    dashboard: Any = None  # a dashboard.Dash when the file has a `dashboard:` block (off otherwise)
 
 
 def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode:
@@ -125,8 +126,13 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
                 idx = np.arange(0, len(m), msr / SR)
                 m = np.interp(idx, np.arange(len(m)), m).astype(np.float32)
             music = m / (np.abs(m).max() + 1e-9)
+    dash = None
+    if data.get("dashboard") is not None:  # the survival dashboard (daystorescue/dashboard.py); words time to lines
+        from . import dashboard
+        spans = [(s.line_start, s.line_end, s.spec["line"]) for s in shots if s.line_start is not None]
+        dash = dashboard.build(data["dashboard"], lambda a: dashboard.word_time(spans, a) if isinstance(a, str) else a)
     return Episode(data.get("title", Path(path).stem), shots, audio, duration, sfx, music,
-                   float((data.get("music") or {}).get("gain", 0.12)), bool(data.get("burn_captions", False)))
+                   float((data.get("music") or {}).get("gain", 0.12)), bool(data.get("burn_captions", False)), dash)
 
 
 def last_change(v, lt: float):

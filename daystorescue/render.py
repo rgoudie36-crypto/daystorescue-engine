@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from . import cards, maps, scenery
+from . import cards, dashboard, maps, scenery
 from .episode import Episode, Shot, at, last_change
 from .look import DARK, FPS, OUT_H, OUT_W, H, K, W, Boil, draw, ease
 from .mocap import pose_at
@@ -361,9 +361,24 @@ def frame(ep: Episode, t: float) -> Image.Image:
     return _hud(ep, shot, out, lt, t)
 
 
+# The survival dashboard on 16:9 (top left, where the day badge sits; it takes the badge's place when an
+# episode has one). Position in layout px; panel scale 0.94 on the 1920 px output frame (Shorts use 1.25).
+DASH_XY, DASH_SCALE = (28, 24), 0.94
+
+
+def dash_box(ep: Episode) -> tuple[float, float, float, float]:
+    """The largest box the episode's dashboard covers, in layout px (left, top, right, bottom)."""
+    w, h = dashboard.max_size(ep.dashboard, DASH_SCALE)
+    k = OUT_W / W
+    return DASH_XY[0], DASH_XY[1], DASH_XY[0] + w / k, DASH_XY[1] + h / k
+
+
 def _hud(ep: Episode, shot: Shot, out: Image.Image, lt: float, t: float) -> Image.Image:
     _props(out, draw(out), shot, lt, front="hud")
-    if "day" in shot.spec:
+    if ep.dashboard is not None:
+        k = out.width / W
+        dashboard.draw_on(out, ep.dashboard, t, (round(DASH_XY[0] * k), round(DASH_XY[1] * k)), DASH_SCALE * out.width / OUT_W)
+    elif "day" in shot.spec:
         scenery.day_box(out, f"DAY {int(at(shot.spec['day'], lt))}", shot.get("day_sub", lt))
     if ep.burn_captions and shot.line_start is not None and shot.line_start - 0.1 <= t <= shot.line_end + 0.2:
         scenery.caption(out, shot.spec["line"], (t - shot.line_start) / max(0.01, shot.line_end - shot.line_start))

@@ -100,6 +100,31 @@ under a 3-line hook (the hook shrinks to fit), and captions moved down from the 
 where they could cover a face, to its lower third, just above the player's title and channel name.
 An optional "FULL VIDEO" end note is ready but off until Related video links work (docs/publisher.md).
 
+## Survival dashboard and source line (9 Dec)
+
+Owner approved: a signature look for the channel and research visible in every Short (also a defence against
+YouTube's mass-produced content policy). Two optional fields on a Short's queue item, both off unless set:
+
+- `dashboard:` the survival dashboard (docs/style-painted.md, "Survival dashboard"): a DAY or HOUR counter with the
+  date, and up to three gauges. Its key times are seconds into the Short or words of the Short's own narration
+  (looked up in its subtitles, so they follow a fresh render's timing). It sits top left of the picture, just
+  under the gold line, clear of the captions (y about 1480), the end note and the bottom 420 px of player UI.
+- `source:` one line, for example "Source: AP, 9 Apr 1943" (70 characters at most), shown small at the bottom
+  left of the picture for the last 4 s; captions in those seconds move up to clear it, and it sits above the
+  "FULL VIDEO" end note when that is on.
+
+The four Andes Shorts carry both (facts from episodes/ep05-andes-script.md; DAY 1 = 13 Oct 1972):
+
+| Short | Counter | Gauges | Source line |
+|---|---|---|---|
+| short-ep05-crash | DAY 1 · 13 OCT 1972 | none (the record gives nothing to measure) | Sources: History Hit; Los Andes (Mendoza) |
+| short-ep05-radio | DAY 11 · 23 OCT 1972 | RATIONS empty (food on board gone within about a week) | Sources: Time, 8 Jan 1973; Irish Examiner, 2024 |
+| short-ep05-avalanche | DAY 17 · 29 OCT 1972 | RATIONS empty; SHELTER 3 of 5, falling to 1 as the avalanche pours in | Sources: Viven (survivors' site); Irish Examiner, 2024 |
+| short-ep05-river | DAY 69 · 20 DEC 1972, ticking to DAY 70 · 21 DEC at "The next morning" | none | Sources: Viven (survivors' site); Infobae, 2022 |
+
+No Andes gauge ever refills RATIONS or mentions what they ate. New Shorts: add both when cutting, from the parent
+script's day numbers and sources; a Short cut from an episode with a dashboard can copy its keys for the same lines.
+
 ## Standing rules from the council
 - New long episodes are 8-12 minutes until a retention curve exists.
 - Visible human work (for the monetisation review): a structure that fits each story, sources on screen,

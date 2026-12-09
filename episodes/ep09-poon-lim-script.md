@@ -557,6 +557,37 @@ Maps (`beat: map`; Natural Earth; no text top-left):
    ```
    No route: the boat's track is unknown and a straight line would cross land.
 
+## Dashboard plan (survival dashboard: docs/style-painted.md, "Survival dashboard")
+
+Counter DAY with `day1: 1942-11-24` (DAY 1 = Tuesday 24 Nov, as in "Day counting" above); the engine works out each
+date. Two gauges, FOOD and WATER, five pips each: 5 = the raft's stores untouched, 0 = gone. Levels are qualitative
+and change only at the moments below, each resting on a row of the fact check; between them they hold (he rationed,
+but no source gives amounts, so nothing drains on its own). "(about)" marks a day the record gives only roughly: the
+key sets `about: true` and the date line reads "ABOUT ...". Key times are words of the narration (`at:`).
+
+| Ch | At (narration) | Counter | FOOD | WATER | Source for the change |
+|---|---|---|---|---|---|
+| 0-2 | (cold open, the ship, the sinking) | hidden | - | - | The sinking (23 Nov) has no badge; DAY 1 is 24 Nov ("Day counting") |
+| 3 | "Day one. Tuesday..." | DAY 1 · 24 NOV 1942 | 5 | 5 | Stores untouched, meant for several men [AP43]; his list incl. ten gallons of water [GS]; provisions for about fifty days [LG] |
+| 4 | "Day seven. Monday..." | DAY 7 · 30 NOV 1942 | 5 | 5 | Day 7 [AP43][UP43]; no change: rationed [ES0722], amounts not recorded |
+| 5 | "Day fifty-five. Sunday..." | DAY 55 · 17 JAN 1943 | 0 | 5 | "The food lasted for 55 days." [AP43][NAVY] |
+| 5 | "His catch, he said, was good." | DAY 55 | 2 | 5 | Hooks from the flashlight spring and a nail [NAVY][AP43]; "His catch was good." [UP43] |
+| 5 | "But not for much longer." | DAY 55 | 2 | 1 | The water held out ten days longer than the food [AP43] |
+| 6 | "Day sixty-five. Wednesday..." | DAY 65 · 27 JAN 1943 | 2 | 0 | "The water held out for 65 days." [AP43][UP43] |
+| 6 | "Then, it rains." | DAY 70 (about) · 1 FEB 1943 | 2 | 1 | Five days without water, then rain caught in the life-jacket cover [LG]; 65 + 5, so about |
+| 6 | "From now on, the sky is his only supply." | DAY 70 (about) | 2 | 1 | Rain run off the canvas into the empty tank [GS][AP43]; stays low (rain only) |
+| 7 | "Around the eighty-third day..." | DAY 84 (about) · 15 FEB 1943 | 2 | 1 | The 83-day record passed [UP43][WIKI]; "around", so about |
+| 7 | "Around the hundredth day..." | DAY 100 (about) · 3 MAR 1943 | 2 | 1 | Six planes, by his 1978 account [GS] |
+| 8 | "Day one hundred and twenty-eight..." | DAY 128 (about) · 31 MAR 1943 | 2 | 1 | "After about 128 days" [AP43] |
+| 9 | "Day one hundred and thirty-three..." | DAY 133 · 5 APR 1943 | 2 | 1 | 133 days [LG]; 5 April [WIKI][GS] (conflicts in the fact check) |
+| 9 | "A small Brazilian fishing boat finds him..." | DAY 133 | hidden | hidden | Picked up [UBN][WIKI]: the gauges come off (`null`), the counter stays |
+| 10-11 | (After; what it comes down to) | hidden | - | - | `hide: true`: the story leaves the raft |
+
+FOOD stays at 2 from the catch to the rescue: fish [UP43][GS] and, from about day 65, birds [LG][GS][AP43] are food,
+but no source says how much, so it never climbs back. The gauges never show the sea or the fish as a measure of
+health; his dizziness and fever [AP43] stay in the narration. The panel sits top left; map frames keep their text out
+of that corner already, and card frames are centred clear of it.
+
 ## Fact check
 
 Every number and date in the narration, with its source. "Conflict" rows say what was chosen and why.

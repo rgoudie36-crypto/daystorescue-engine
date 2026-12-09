@@ -119,6 +119,47 @@ scale bar and a small "Map data: Natural Earth (public domain)" credit top right
 Demo: `episodes/demo-cards-maps.yaml` (20 s: one card, a wide and a close map of the Niger Delta);
 `python -m daystorescue render episodes/demo-cards-maps.yaml`.
 
+## Survival dashboard (the channel's signature, December 2026 on)
+
+A compact HUD in the same place on every episode and Short: the running counter ("DAY 17", "HOUR 43") with the
+date under it in gold, and one to three resource gauges (WATER, FOOD, AIR, LIGHT, HEAT, SHELTER, RATIONS ...) as
+five pips each. It makes the format recognisable at a glance, and it shows research on screen: every value on it
+rests on a sourced fact, written next to it in the data. Drawn by the engine (`daystorescue/dashboard.py`), so
+nothing to generate or QA.
+
+    dashboard:                  # top level of the episode YAML; off when absent (the day badge stays as before)
+      counter: DAY              # DAY or HOUR
+      day1: 1972-10-13          # the date of DAY 1: each key's date is worked out (or give `date:` by hand)
+      gauges: [RATIONS, SHELTER]   # at most three, capitals, eight letters or fewer, in display order
+      keys:
+      - at: 0                   # seconds into the episode, or words of the narration ("Day seventeen"):
+        day: 11                 #   the moment the voice reaches them
+        levels: {RATIONS: 0, SHELTER: 0.6}
+        fact: "The radio news on the eleventh day [3][4]; food on board gone within about a week [10][3]"
+      - {at: "Day seventeen", day: 17, fact: "Sunday night, 29 October, day 17 [1][3]"}
+      - {at: "pours into the plane", levels: {SHELTER: 0.2}, fact: "An avalanche pours into the plane [1]"}
+
+Rules (`dashboard.check` refuses a block that breaks them; the publisher checks Shorts the same way):
+- Every key has a `fact`: the sourced reason for what it sets, with the script's source numbers.
+- Gauges are qualitative levels 0-1, clamped, shown as five pips (rounded, so nothing reads more precise than the
+  record). They change only at keys and hold in between; nothing drains on its own. A gauge appears only once a key
+  gives it a level and `null` removes it; leave a gauge out when the record says nothing. One pip or none turns red.
+- `about: true` on a key whose day is only roughly known: the date line reads "ABOUT 3 MAR 1943".
+- `hide: true` takes the panel off (cold open, aftermath); the next key with a value brings it back (0.3 s fade).
+- Each key keeps what earlier keys set. No constant motion: when the counter changes it pops once (a brief scale
+  and a gold flash, 0.5 s); a changing gauge slides its pips and flashes its label.
+- Never a gauge that hints at what the story keeps off screen (the Andes Shorts use RATIONS, the food on board,
+  which ran out within a week, and never show it refilling).
+
+Placement on 16:9: top left at (28, 24) layout px, where the day badge sat; with a dashboard the badge is not drawn.
+It stays clear of source cards (centred, from x 260), fact labels (y 556 and 612), burned captions and the map
+credit (top right); `tests/test_dashboard.py` checks the largest panel against all of them. Look: dark translucent
+panel, gold rule on the left, counter in white Inter Tight 900, date in gold, gauge labels in white.
+
+Demo: `episodes/demo-dashboard.yaml` (about 24 s, no voice, Andes plates): DAY 11, the tick to DAY 17, SHELTER
+falling at the avalanche, then a source card beside the panel. `python -m daystorescue render
+episodes/demo-dashboard.yaml --stills`. Shorts take the same block on their queue item (docs/shorts-plan.md).
+
 ## Pace
 
 - One new image every 3-6 seconds: 12-15 images a minute, about 200-250 for a 17-minute episode
@@ -150,6 +191,7 @@ move, so they read as being in front of the lens.
   "ABOUT".
 - Day counter: the badge top left on every shot of a chapter with a day; the first shot of a day can
   carry `day_sub` ("SATURDAY 26 APRIL 2003"). The cold open has no day.
+  An episode with a `dashboard:` block shows the survival dashboard there instead (above).
 - Title cards (`title`, `subtitle`): one per chapter break at most, on a dimmed `title` frame.
 - Disclosure: a small "Dramatized illustrations" note (`note` prop) bottom right for the first ~6 seconds
   of every episode. In YouTube Studio, altered or synthetic content is ticked Yes.
