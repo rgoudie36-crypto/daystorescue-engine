@@ -347,8 +347,11 @@ def panel(dash: Dash, t: float, scale: float) -> Image.Image | None:
                 a = fill_old + (fill_new - fill_old) * _ease(u) if moving else fill_new
                 bx = px0 + i * (m.pip_w + m.pip_gap)
                 box = [bx, y, bx + m.pip_w, y + m.pip_h]
-                d.rounded_rectangle(box, m.pip_h // 3, fill=(255, 255, 255, 38), outline=(255, 255, 255, 110),
-                                    width=max(1, round(1.5 * m.s)))
+                # an empty gauge reads as "ran out", not "no data": its empty pips go red
+                e = (_ease(u) if moving else 1.0) if after == 0 else 0.0
+                bg = tuple(round(w + (r - w) * e) for w, r in zip((255, 255, 255), LOW))
+                d.rounded_rectangle(box, m.pip_h // 3, fill=(*bg, round(38 + 52 * e)),
+                                    outline=(*bg, round(110 + 145 * e)), width=max(1, round(1.5 * m.s)))
                 if a > 0.01:
                     pc = LOW if after <= 1 else CREAM
                     d.rounded_rectangle(box, m.pip_h // 3, fill=(*pc, round(255 * a)))

@@ -354,3 +354,19 @@ def test_episode_nine_plan_dates_match_its_fact_check():
     for n, when in re.findall(r"DAY (\d+)(?: ·| \(about\) ·) (\d+ [A-Z]{3} \d{4})", plan):
         assert dashboard.date_for("1942-11-24", int(n)) == when, (n, when)
     assert len(re.findall(r"DAY \d+", plan)) >= 8
+
+
+
+def _reddish(img):
+    return sum(1 for r, g, b, a in img.getdata() if a > 60 and r > 150 and r > g + 60 and r > b + 60)
+
+
+def test_empty_gauge_draws_red():
+    """An empty gauge must read as 'ran out', not 'no data': its pips go red, a full one has none."""
+    from daystorescue import dashboard as db
+    spec = lambda lvl: {"counter": "DAY", "gauges": ["WATER"],
+                        "keys": [{"at": 0, "day": 3, "levels": {"WATER": lvl}, "fact": "test"}]}
+    empty = db.panel(db.build(spec(0), float), 5.0, 1.0)
+    full = db.panel(db.build(spec(1), float), 5.0, 1.0)
+    assert _reddish(empty) > 50
+    assert _reddish(full) == 0
