@@ -405,7 +405,7 @@ items:
   - id: short-ep08-hand
     kind: short
     parent: ep08
-    segments: "333.47-355.07"
+    segments: "330.6-355.07"
     hook: "THEN THE HAND GRABBED HIM"
     crop_x: 0.5
     title: "The Diver Reached for a Hand in the Wreck"
