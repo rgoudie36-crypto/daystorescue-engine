@@ -312,7 +312,8 @@ items:
 
   # Episodes 5 and 8, alternating, after the queue above ends on 24 Dec (ep05 public 16 Dec,
   # ep08 19 Dec). Each cut starts and ends on a whole narration line; the Andes cuts leave out
-  # the decision about food.
+  # the decision about food. Each opens on its hook beat and goes straight to the next tense line,
+  # with no scene-setting (retention fell at 4-6 s where narration turned to setup).
   - id: short-ep08-coldopen
     kind: short
     parent: ep08
@@ -327,7 +328,7 @@ items:
   - id: short-ep05-crash
     kind: short
     parent: ep05
-    segments: "93.6-125.25,133.71-138.93"
+    segments: "93.6-104.92,109.63-115.05,133.71-138.93"
     hook: "ONE WING. THEN THE OTHER."
     crop_x: 0.5
     title: "How Flight 571 Came Down in the Andes"
@@ -353,7 +354,7 @@ items:
   - id: short-ep05-radio
     kind: short
     parent: ep05
-    segments: "224.27-230.35,369.74-401.11"
+    segments: "369.74-387.13,393.43-401.11"
     hook: "DAY 11. THE SEARCH IS OVER."
     crop_x: 0.5
     title: "They Heard Their Own Search Called Off"
@@ -372,7 +373,7 @@ items:
   - id: short-ep08-breath
     kind: short
     parent: ep08
-    segments: "231.0-277.2"
+    segments: "231.0-238.26,263.02-281.84"
     hook: "HIS AIR WAS RUNNING OUT"
     crop_x: 0.5
     title: "Hour 43: His Own Breath Became the Danger"
@@ -382,7 +383,7 @@ items:
   - id: short-ep05-avalanche
     kind: short
     parent: ep05
-    segments: "401.41-439.63,462.47-469.49"
+    segments: "410.52-428.92,462.47-469.49"
     hook: "BURIED IN THEIR SLEEP"
     crop_x: 0.5
     title: "An Avalanche Buried Their Plane on Day 17"
@@ -404,7 +405,7 @@ items:
   - id: short-ep08-hand
     kind: short
     parent: ep08
-    segments: "298.29-315.86,326.69-351.36"
+    segments: "333.47-355.07"
     hook: "THEN THE HAND GRABBED HIM"
     crop_x: 0.5
     title: "The Diver Reached for a Hand in the Wreck"
@@ -414,7 +415,7 @@ items:
   - id: short-ep05-river
     kind: short
     parent: ep05
-    segments: "821.33-852.59,895.76-908.35"
+    segments: "821.33-830.07,836.28-852.59"
     hook: "DAY 69. A MAN ON HORSEBACK."
     crop_x: 0.35  # keeps the two walkers in frame on the riverbank
     title: "The Herdsman Who Found the Andes Survivors"
@@ -430,7 +431,7 @@ items:
   - id: short-ep08-after
     kind: short
     parent: ep08
-    segments: "456.17-485.34"
+    segments: "456.17-462.84,465.78-485.34"
     hook: "HE MADE ONE PROMISE DOWN THERE"
     crop_x: 0.5
     title: "He Swore Never to Go Back to Sea"
