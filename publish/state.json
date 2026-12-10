@@ -309,40 +309,68 @@
       "video_id": "mIKpftBUYv4"
     },
     "short-ep07-coldopen": {
-      "at": "2026-12-05T19:29:28Z",
+      "at": "2026-12-10T21:20:52Z",
       "publish_at": "2026-12-18T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-10T21:45:19Z",
+          "publish_at": "2026-12-18T17:00:00Z",
+          "video_id": "bl0lY2C3tJE"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "bl0lY2C3tJE"
+      "video_id": "pe-94ZVG6y0"
     },
     "short-ep07-pole": {
-      "at": "2026-12-05T19:29:28Z",
+      "at": "2026-12-10T21:20:52Z",
       "publish_at": "2026-12-20T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-10T21:47:38Z",
+          "publish_at": "2026-12-20T17:00:00Z",
+          "video_id": "HKPq4ucUsCQ"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "HKPq4ucUsCQ"
+      "video_id": "8dX1Aoo-qSA"
     },
     "short-ep07-sextant": {
-      "at": "2026-12-05T19:29:28Z",
+      "at": "2026-12-10T21:20:52Z",
       "publish_at": "2026-12-24T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-10T21:52:36Z",
+          "publish_at": "2026-12-24T17:00:00Z",
+          "video_id": "aLXHIDxUTYA"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "aLXHIDxUTYA"
+      "video_id": "dj1dNQfwPW0"
     },
     "short-ep07-ships": {
-      "at": "2026-12-05T19:29:28Z",
+      "at": "2026-12-10T21:20:52Z",
       "publish_at": "2026-12-22T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-10T21:50:06Z",
+          "publish_at": "2026-12-22T17:00:00Z",
+          "video_id": "-nVOB8yEMWA"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "-nVOB8yEMWA"
+      "video_id": "l2OUf1_O83Y"
     },
     "short-ep08-capsize": {
       "at": "2026-12-07T17:32:13Z",
