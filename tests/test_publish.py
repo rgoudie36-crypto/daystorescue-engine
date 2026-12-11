@@ -696,7 +696,9 @@ def test_every_scheduled_short_from_15_dec_gets_the_new_opening():
         if item.kind != "short":
             continue
         e = state["items"].get(item.id, {})
-        if item.publish_at >= cutoff and e.get("video_id"):
+        # only uploads made before the new opening landed (8 Dec) need replacing
+        old_cut = e.get("at", "") < "2026-12-08"
+        if item.publish_at >= cutoff and e.get("video_id") and old_cut:
             assert item.get("replaces") == e["video_id"], item.id
         if item.id in ROLLOUT:
             assert item.publish_at >= cutoff
