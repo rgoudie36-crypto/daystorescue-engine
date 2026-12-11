@@ -372,23 +372,55 @@
       },
       "video_id": "l2OUf1_O83Y"
     },
-    "short-ep08-capsize": {
-      "at": "2026-12-07T17:32:13Z",
-      "publish_at": "2026-12-27T17:00:00Z",
+    "short-ep08-breath": {
+      "at": "2026-12-11T04:43:26Z",
+      "publish_at": "2026-12-29T17:00:00Z",
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "4AgN8rNLtZY"
+      "video_id": "Gbm1_MQ8j5o"
+    },
+    "short-ep08-capsize": {
+      "at": "2026-12-11T04:43:26Z",
+      "publish_at": "2026-12-27T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-11T05:12:01Z",
+          "publish_at": "2026-12-27T17:00:00Z",
+          "video_id": "4AgN8rNLtZY"
+        }
+      ],
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "MppItzg9sRo"
     },
     "short-ep08-coldopen": {
-      "at": "2026-12-07T17:32:13Z",
+      "at": "2026-12-11T04:43:26Z",
       "publish_at": "2026-12-25T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-11T05:09:17Z",
+          "publish_at": "2026-12-25T17:00:00Z",
+          "video_id": "2rRWtvdx2L8"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "2rRWtvdx2L8"
+      "video_id": "N6mKpBAJaeU"
+    },
+    "short-ep08-hand": {
+      "at": "2026-12-11T04:43:26Z",
+      "publish_at": "2026-12-31T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "Y2jaDLCS8R4"
     }
   }
 }
