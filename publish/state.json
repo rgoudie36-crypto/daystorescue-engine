@@ -244,6 +244,42 @@
       },
       "video_id": "WWAL5n7okrY"
     },
+    "short-ep05-avalanche": {
+      "at": "2026-12-11T22:24:00Z",
+      "publish_at": "2026-12-30T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "31yrgqfXA-0"
+    },
+    "short-ep05-crash": {
+      "at": "2026-12-11T22:24:00Z",
+      "publish_at": "2026-12-26T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "KariyIlS_pU"
+    },
+    "short-ep05-radio": {
+      "at": "2026-12-11T22:24:00Z",
+      "publish_at": "2026-12-28T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "wS1aSdVpx10"
+    },
+    "short-ep05-river": {
+      "at": "2026-12-11T22:24:00Z",
+      "publish_at": "2027-01-01T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "Hxk-qqWng6I"
+    },
     "short-ep06-coldopen": {
       "at": "2026-12-10T01:44:05Z",
       "publish_at": "2026-12-17T17:00:00Z",
