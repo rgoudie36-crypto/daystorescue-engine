@@ -408,6 +408,15 @@
       },
       "video_id": "l2OUf1_O83Y"
     },
+    "short-ep08-after": {
+      "at": "2026-12-12T21:02:25Z",
+      "publish_at": "2027-01-02T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "hmE75g3Cv5Y"
+    },
     "short-ep08-breath": {
       "at": "2026-12-11T04:43:26Z",
       "publish_at": "2026-12-29T17:00:00Z",
