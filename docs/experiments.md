@@ -4,7 +4,7 @@ Each experiment changes one thing, names a success metric and a decision date, a
 
 | # | Started | Change | Metric | Decide by | Result |
 |---|---|---|---|---|---|
-| 1 | 2026-12-03 | Shorts from every episode, one a day, linked to the full episode | Shorts median views; any Short past 500 by 15 Dec; viewed-vs-swiped > 50% | 2026-12-15 | |
+| 1 | 2026-12-03 | Shorts from every episode, one a day, linked to the full episode | Shorts median views; any Short past 500 by 15 Dec; viewed-vs-swiped > 50% | 2026-12-15 | KEEP (15 Dec): two Shorts past 1,000; stayed % under 50 but up from 25% to 39% with the new opening. Shorts are 93% of views and send almost none to episodes, so the next lever is the Shorts-to-episode path (exps 6, 17) |
 | 2 | 2026-12-03 | Retitle eps 1-3 with the event name people search | Search views per video over 21 days | 2026-12-24 | |
 | 3 | 2026-12-05 | Long episodes at 18-19 min (Thai cave, Andes) vs 8-12 min from ep6 | Average view percentage and watch hours per video | 2027-01-02 | |
 | 4 | 2026-12-03 | Visual style test, same 27 s scene: stick figures vs painted frames | Council verdict, then eps 6+ vs eps 4-5 on average view % and CTR | 2027-01-02 | Council chose painted; adopted from ep6 |
@@ -23,6 +23,7 @@ Each experiment changes one thing, names a success metric and a decision date, a
 - 2026-12-15 (owner, Studio top content, last 28 days). Found Alive 1.2K, Saved by Birds 1.0K, Thai cave Last Day 225, 33 Men 173, 12 Boys 122: all five top items are Shorts; no long episode reaches 122 views in 28 days. Realtime 1,135 views in 48 h, mostly one spike (Birds). Read: the new opening lifts Shorts reach, but nothing yet flows to the long episodes, which carry the watch hours. Experiment 6 (Related video, decide 29 Dec) is the test of that link.
 - 2026-12-15 (owner, Studio). Video watermark set: brand/watermark.png (the DAY card), entire video, all videos. Desktop viewers can now subscribe from any video. No test; it is basic setup (docs/intel/subscribers.md ADOPT 3).
 - 2026-12-15 (owner, Studio). End screen set on the Andes episode (Subscribe + one video, from about 18:43), the first end screen on the channel; it is up before the episode goes public on 16 Dec. Other episodes to follow via Import from video. Subscribe element moved to lower left (clear of the day counter). Imported onto the tugboat episode and episode 9 the same day, both before launch. Owner reports importing it onto episodes 1–4, 6 and 7 too (not verifiable by API; spot-check on the 19 Dec check-in). Episode 10 waits for the swap.
+- 2026-12-15 (checkpoint, Analytics API 5-15 Dec, data through 12 Dec). 1,905 views: Shorts feed 1,776 (93%), search 64, channel page 40, other pages 19, subscriber 4, related video 2. Subscribers +5 / -2. Found Alive 1,223 views at 54% viewed, +3 subs. Long episodes get almost no views. Call: experiment 1 KEEP; no further hook change (done 8 Dec). The checkpoint prompt's episode 9 step is stale: episode 9 was built as Baalsrud and is scheduled for 22 Dec.
 | # | Started | Change | Metric | Decide by | Result |
 |---|---|---|---|---|---|
 | 6 | 2026-12-15 | Related video links from Shorts to episodes | Related-video clicks / Short views (Studio), 14 days | 2026-12-29 | <1%: Shorts stay mainly a reach tool; >=2%: add a second daily Short |
