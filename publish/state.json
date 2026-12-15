@@ -100,6 +100,17 @@
       },
       "video_id": "6b9kjowzMe8"
     },
+    "ep11": {
+      "at": "2026-12-15T16:46:06Z",
+      "publish_at": "2026-12-28T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "captions": "done",
+        "playlist": "done",
+        "thumbnail": "done"
+      },
+      "video_id": "0v-pzfd6vts"
+    },
     "playlist-shorts": {
       "at": "2026-12-05T19:29:28Z",
       "playlist_id": "PLYoPZMgQlRKc",
