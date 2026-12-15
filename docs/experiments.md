@@ -20,6 +20,7 @@ Each experiment changes one thing, names a success metric and a decision date, a
 - 2026-12-14 (owner, Studio). Saved by Birds After 76 Days: 39.4% stayed vs 60.6% swiped, 1.8 watch hours, 6 likes, 0 subs. First clean read of the new opening at scale: +14 points on Found Alive's 25.3% (old opening, similar reach). Question hook, voice from frame 0, push-in. Subscribers still don't follow from Shorts.
 - 2026-12-15 (owner). Related video set on the first 20 Shorts (eps 1-4, 6, 7). Andes and tugboat Shorts wait until their episodes are public (16 and 19 Dec); reminder set for 20 Dec. Read from here: views of the long episodes from Shorts (traffic source SHORTS / related video) before vs after 15 Dec.
 
+- 2026-12-15 (owner, Studio top content, last 28 days). Found Alive 1.2K, Saved by Birds 1.0K, Thai cave Last Day 225, 33 Men 173, 12 Boys 122: all five top items are Shorts; no long episode reaches 122 views in 28 days. Realtime 1,135 views in 48 h, mostly one spike (Birds). Read: the new opening lifts Shorts reach, but nothing yet flows to the long episodes, which carry the watch hours. Experiment 6 (Related video, decide 29 Dec) is the test of that link.
 | # | Started | Change | Metric | Decide by | Result |
 |---|---|---|---|---|---|
 | 6 | 2026-12-15 | Related video links from Shorts to episodes | Related-video clicks / Short views (Studio), 14 days | 2026-12-29 | <1%: Shorts stay mainly a reach tool; >=2%: add a second daily Short |
