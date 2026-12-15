@@ -19,3 +19,11 @@ Each experiment changes one thing, names a success metric and a decision date, a
 - 2026-12-14 (owner, Studio Shorts list). New-opening Shorts, live views: Saved by Birds After 76 Days (13 Dec, hook "WHY WERE BIRDS CIRCLING THERE?") 850 in under a day; The Last Day of the Thai Cave Rescue (11 Dec) 218; 33 Men, Food for Two Days (12 Dec) 170; Lost in the Amazon at 13 (10 Dec) 33; 0 comments on all. Read: 3 of the last 4 passed 150, against 1 of 6 before the new opening. Question and danger hooks lead; the Amazon story (a fact-list hook) and the 9 Dec plan hook trail. Still to get: Birds' stay rate.
 - 2026-12-14 (owner, Studio). Saved by Birds After 76 Days: 39.4% stayed vs 60.6% swiped, 1.8 watch hours, 6 likes, 0 subs. First clean read of the new opening at scale: +14 points on Found Alive's 25.3% (old opening, similar reach). Question hook, voice from frame 0, push-in. Subscribers still don't follow from Shorts.
 - 2026-12-15 (owner). Related video set on the first 20 Shorts (eps 1-4, 6, 7). Andes and tugboat Shorts wait until their episodes are public (16 and 19 Dec); reminder set for 20 Dec. Read from here: views of the long episodes from Shorts (traffic source SHORTS / related video) before vs after 15 Dec.
+
+| # | Started | Change | Metric | Decide by | Result |
+|---|---|---|---|---|---|
+| 6 | 2026-12-15 | Related video links from Shorts to episodes | Related-video clicks / Short views (Studio), 14 days | 2026-12-29 | <1%: Shorts stay mainly a reach tool; >=2%: add a second daily Short |
+| 7 | ep09 | Survival dashboard + one decision point in long-form | Average view % and 30 s retention vs eps 6-8 | 14 days after ep09 | keep if >= +5 points |
+| 8 | next Shorts batch | Dashboard overlaid on Shorts, 3 pairs vs matched non-dashboard Shorts | Stayed-to-watch %, related-video clicks; each Short >= 500 views | after 3 pairs | keep if stayed % >= +3 points across pairs |
+| 9 | ep09 | Thumbnail: count plus one word ("N DAYS ALONE") vs current, Studio Test & Compare | Watch-time share (Test & Compare winner) | Test & Compare result | adopt if it wins on ep09 and ep10 |
+| 10 | Shorts | One Short ending on a real A/B choice, "answer in comments" | Comments per 1,000 views | 1,000 views | 0 comments = drop |
