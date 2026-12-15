@@ -114,6 +114,7 @@ items:
   - id: ep10
     kind: episode
     yaml: episodes/ep10-t36.yaml
+    replaces: wx5h_FXfvM8  # first upload reused 16 plates; this cut has every frame on its own plate
     title: "4 Soviet Soldiers and the Enemy Carrier"
     description: {path: episodes/ep10-description.md, section: Description}
     tags: {path: episodes/ep10-description.md, section: Tags}

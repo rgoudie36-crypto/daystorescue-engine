@@ -1,3 +1,4 @@
+import copy
 """No-network tests for the YouTube publisher: the queue, the schedule, the quota budget,
 idempotency through state.json, and the dry-run plan."""
 
@@ -643,6 +644,10 @@ def pre_replacement_state():
             state["items"][item.id] = {"video_id": f"later-{item.id}", "status": "uploaded",
                                        "steps": {"playlist": "done"},
                                        "publish_at": publish.iso(item.publish_at)}
+        if item.kind == "episode" and item.get("replaces"):  # a later re-cut counts as swapped in
+            e = state["items"][item.id]
+            e["replaced"] = [{"video_id": item.replaces}]
+            e["video_id"] = f"later-{item.id}"
     return q, state
 
 
@@ -663,6 +668,7 @@ def simulate_runs(q, state, times):
 
 def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
     q, state = pre_replacement_state()
+    state0 = copy.deepcopy(state)
     times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 17)]
     runs = simulate_runs(q, state, times)
     stems = [p["stem"] for _, p in runs]
@@ -681,7 +687,7 @@ def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
         for i in p["batch"]:
             if i.id in p["replacing"]:
                 replaced[i.id] = now
-    want = {i.id for i in q.items if i.get("replaces")}
+    want = {i.id for i in q.items if i.get("replaces") and not state0["items"][i.id].get("replaced")}
     assert set(replaced) == want  # every replacement is made
     for qid, at in replaced.items():  # each one days before it publishes, never near the hour
         assert q.by_id(qid).publish_at - at >= timedelta(days=1), qid
@@ -708,7 +714,7 @@ def test_every_scheduled_short_from_15_dec_gets_the_new_opening():
             assert item.get("replaces") == e["video_id"], item.id
         if item.id in ROLLOUT:
             assert item.publish_at >= cutoff
-    later = [i.id for i in q.items if i.get("replaces") and i.publish_at >= cutoff]
+    later = [i.id for i in q.items if i.get("replaces") and i.kind == "short" and i.publish_at >= cutoff]
     assert later == ROLLOUT
     # nothing publishing before 15 Dec is touched beyond the first six
     early = [i.id for i in q.items if i.get("replaces") and i.publish_at < cutoff]
