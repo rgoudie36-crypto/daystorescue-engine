@@ -1,0 +1,319 @@
+# Story bank, 15 Dec 2026
+
+Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 Dec). These are ideas with
+evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
+data, [Verify] = a fact the script writer must check against a primary source before recording.
+
+## How to read this
+
+- **Saturation rule** (decisions.md, 15 Dec): at most 5 story videos over 100k views, AND no faceless version
+  in the last 60 days that reached over 10k views. Recent faceless uploads under 1k don't count. Data: GetAnyAPI
+  YouTube search, 1-3 searches per story (popular sort), pulled 15 Dec 2026 11:35-12:20 UTC. Counts are a lower
+  bound (about 20 results per query). I only counted videos that are about the story.
+- **Pageviews** = English Wikipedia daily average, 16 Sep-14 Dec 2026 (Wikimedia REST API, user agents only).
+  This is a free demand proxy. A story with no article gets "none".
+- **Trends** = Google Trends, worldwide, 5 years, two sets of 5 terms (GetAnyAPI). The numbers only compare
+  within a set. "Karluk" and "Polaris expedition" are polluted by other meanings, so their numbers are unreliable.
+- **Outcome**: survived / died / mixed.
+- **Window** = anniversaries between 16 Dec 2026 and 15 Mar 2027.
+- **Score** out of 35, made of seven 0-5 parts: demand, gap (saturation), dashboard fit, A/B decision,
+  timing, sources, risk (5 = low risk).
+
+A new pattern changes how to read "recent faceless competition". Almost every story I checked now has 10-30
+faceless uploads from the last 60 days with near-identical titles ("19 People Drifted 196 Days...", "Their
+Captain Walked 700 Miles..."). Nearly all of them have under 500 views. Being first is no longer possible
+for most stories. What matters is whether any version *reached an audience*, which is what the refined rule
+already measures. [Certain for the counts below]
+
+## TOP 5 and the episode 10 pick
+
+| Rank | Story | Outcome | Score | Why it ranks here |
+|---|---|---|---|---|
+| 1 | **Burke and Wills, Australia 1860-61** | mixed (7 died, King survived) | 31 | Best demand signal of any story that passes the rule (Trends 3x Mawson; 5 videos over 100k, all over 1 year old; no faceless version over 3k). Best A/B in the bank: the dig tree, missed by about nine hours. News in Nov 2026. Desert heat gives variety after ep9's snow. |
+| 2 | **Douglas Mawson, Antarctica 1912-13** | mixed (2 died) | 31 | Christmas 1912 and the 8 Jan anniversary fall inside the story. Diaries day by day. Strongest dashboard (distance, food, dogs). Demand proven (Nat Geo 827k). Flag: a Spanish faceless version got 35k four weeks ago, and it is a second cold story straight after ep9. |
+| 3 | **Barge T-36, Pacific 1960 (Ziganshin)** | survived | 28 | 17 Jan and 7 Mar anniversaries are both in the window. No English video over 1k. A Cold War A/B: accept rescue from a US carrier. Little gore risk. Weaker English demand. |
+| 4 | **Karluk, Arctic 1913-14** | mixed (11 of 25 died) | 27 | Sank 11 Jan 1914, which is in the window. Several crew diaries exist. Clean A/B: the Mackay party left against the captain's advice and died. Low demand signal (10 pageviews/day). |
+| 5 | **Stolpa family, Nevada 1992-93** | survived | 27 | The event runs 29 Dec to 6 Jan, a holiday trip, so the dates line up exactly with the ep10 window. Nothing on YouTube over 30k. A hard A/B: leave wife and baby in a cave to walk for help. Demand is unproven and the family is living. |
+
+**Episode 10 recommendation: Burke and Wills.** The reasons, in order:
+1. It has the strongest demand that still passes the saturation rule. Google Trends puts it at 12.3 against
+   Mawson's 4.1 in the same set, pageviews are 139/day, and it gets steady school-curriculum search in
+   Australia. Its five videos over 100k are all 1-12 years old, and nothing faceless in the last 60 days has
+   passed 2.6k.
+2. Its decision point is the best in the bank, and real. On 21 April 1861 (day 126 of the dash), William Brahe
+   left the Cooper Creek depot after waiting more than four months, against Burke's order of three. Burke,
+   Wills and King arrived that same evening. Then Burke chose Mount Hopeless (150 miles) over following Brahe
+   (about 400 miles), and that choice killed him. The A/B card can be "Stay at the depot or go?" (Brahe), with
+   a second card at the tree (Burke).
+3. The dashboard gets a device no competitor has: **two day counters running at once**. One is Burke's dash
+   day; the other is Brahe's wait at the depot against the deadline (3 months ordered, 4 asked for secretly by
+   Wills). They converge on 21 April. Every number comes from Wills's field books and the 1862 Royal Commission.
+4. It fits the holiday window. The dash began on 16 Dec 1860, so Christmas Day 1860 was day 9 of it [Verify
+   the entry in Wills's field book]. There is a current news hook: Sidney Nolan's Burke and Wills painting led
+   the November auctions (AFR 4 Nov, Canberra Times 25 Nov 2026), Ireland is honouring John King, the one
+   survivor (Irish News 23 Sep 2026), and Jack Thompson spoke about Burke as a "flawed hero" (The New Daily,
+   4 Oct 2026).
+5. It is a mixed outcome, as the owner asked. Graphic risk is low: the deaths are starvation and nardoo
+   poisoning (thiamine deficiency), which can be told plainly.
+6. It gives variety. Ep9 (Baalsrud) is snow, frostbite and cold. Two cold-injury stories back to back push
+   toward the "same situation, same outcome" pattern the inauthentic-content policy names.
+
+Production caution: the Yandruwandha people kept King alive. Show them with respect, with no painted likenesses
+of real Aboriginal people, and follow the Australian convention of a short note about deceased persons in the
+description. Mawson is the runner-up. Schedule it for late January or early February so it lands before the
+8 Feb anniversary (the *Aurora* sailed hours before he got back).
+
+## The bank (17 candidates)
+
+### 1. Burke and Wills: the dig tree, missed by nine hours (score 31)
+- **Hook:** They crossed Australia, came back to the depot and found it had been abandoned that morning.
+- **Date/place:** 16 Dec 1860 - 15 Sep 1861; Cooper Creek to the Gulf of Carpentaria and back (Queensland/SA).
+- **Day count:** Day 0 = 16 Dec 1860 (the dash leaves Cooper Creek). Gulf about day 57 (about 11 Feb 1861; Wiki says
+  no documentary proof they saw the sea). Depot day 126 (21 Apr). King found day 273 (15 Sep).
+- **Outcome:** mixed. 7 died over the whole expedition; Burke and Wills died about late June 1861 [Verify]; King survived.
+- **Dashboard (sourced):** food (3 months for 4 men at the start, per Burke's own plan), camels and horse left,
+  miles to the depot, Brahe's wait counter against the 3- and 4-month deadlines, water (rain-fed on the way north).
+  Nardoo eaten and still starving can be a sourced state (Wills's journal), not a percentage.
+- **Sources:** Wills's journal and field books (State Library Victoria, Burke & Wills digital archive); Royal
+  Commission report 1862 (Brahe's testimony); Sarah Murgatroyd, *The Dig Tree* (2002); King's narrative to Howitt;
+  Wikipedia "Burke and Wills expedition" (background only).
+- **Saturation [Certain]:** 5 over 100k: Scary Interesting 2.06M (2 y); Julius Manuel 505k (5 y); Astrovisuals1
+  306k (12 y); ABC Bush Tucker Man 261k (4 y); Flashback History 172k (1 y). Faceless, last 60 d: The Forgotten
+  Explorers 2.5k (2 d), Cold Case History 1.8k (3 wk), The Great Unknown 269, The Last Entry 215, others under 500.
+  **Passes** (exactly 5; none recent over 10k).
+- **Demand:** pageviews 139/day (peak 664); Trends 12.3 (5-y mean, set A, highest in set).
+- **Lead source:** news search (AFR, Canberra Times, Irish News, The New Daily).
+- **Window:** 16 Dec (start of the dash; too early for ep10), 25 Dec (day 9), about 11 Feb (Gulf).
+- **News hook:** Nolan auction, Nov 2026; John King recognition in Ireland, Sep 2026.
+- **A/B:** Brahe on day 126: stay or leave? / Burke at the tree: Mount Hopeless or follow Brahe?
+- **Graphic/ad risk:** low-moderate (starvation; Aboriginal representation needs care).
+
+### 2. Douglas Mawson: alone with half a sledge (score 31)
+- **Hook:** His two companions died. He was 100 miles from the hut, so he sawed his sledge in half and kept walking.
+- **Date/place:** Far Eastern Party, 10 Nov 1912 - 8 Feb 1913; King George V Land, Antarctica.
+- **Day count:** Day 0 = 14 Dec 1912 (Ninnis and the main food sledge lost in a crevasse, 311 miles out).
+  Mertz dies 8 Jan 1913 (day 25). Mawson reaches Cape Denison 8 Feb (day 56), hours after *Aurora* sailed. [Certain: Wikipedia, Far Eastern Party]
+- **Outcome:** mixed (Ninnis and Mertz died; Mawson survived).
+- **Dashboard:** distance to the hut, food (Mawson's diary logs rations), dogs left (eaten one by one), sledge
+  weight before and after he cut it, wind and temperature at Cape Denison. All of it is in the diaries.
+- **Sources:** Mawson, *The Home of the Blizzard* (1915, public domain); F. & E. Jacka (eds), *Mawson's Antarctic
+  Diaries* (1988); Mertz's diary; Cleland & Southcott, *Medical Journal of Australia* 1969 (vitamin A
+  hypothesis); Australian Antarctic Division pages.
+- **Saturation [Certain]:** dedicated videos over 100k: National Geographic 827k (13 y), Anurag Talks 313k
+  (Malayalam, 3 y), Today I Found Out 156k (9 y) = 3. Sideprojects' "Famous Explorers Who Just Kept Refusing to
+  Die" 139k (1 mo) is a compilation. English faceless, last 60 d: about 14 uploads, all under 1k (The Great
+  Unknown 832, Untold Odds 269, Lost Expeditions 159...). **Flag:** Crónicas Insólitas (Spanish) 35k, 4 wk.
+  **Passes for English**; the Spanish hit fails the letter of the rule.
+- **Demand:** pageviews 167/day (peak 843); Trends 4.1. Kaushik STORIES' "Why Humans Never Eat Predator Meat?"
+  (Hindi, 1.38M in 8 d) is probably built on the husky-liver detail [Likely], so the detail travels.
+- **Lead source:** YouTube (Nat Geo, and the predator-meat outlier).
+- **Window:** 25 Dec (Christmas 1912 on the march, day 11), 8 Jan (Mertz, day 25), 8 Feb (the ship sails).
+- **News hook:** none specific. An expedition ship named *Douglas Mawson* is in travel press (TIME World's
+  Greatest Places 2026), which is weak.
+- **A/B:** 8 Jan, alone: cut the sledge in half and walk on, or stay in the tent? [Verify the diary entry; he
+  quotes Robert Service in *Home of the Blizzard*].
+- **Graphic/ad risk:** moderate. Eating the dogs, and the soles of his feet coming off. Say it once, don't show it.
+
+### 3. Barge T-36: four soldiers, 49 days, and a US carrier (score 28)
+- **Hook:** A storm carried four Soviet soldiers out into the Pacific. They ate their boots and refused to give up the barge.
+- **Date/place:** 17 Jan - 7 Mar 1960; Kuril Islands (Kasatka Bay, Iturup) to the mid-Pacific.
+- **Day count:** Day 0 = 17 Jan (the storm breaks the mooring). Rescue on day 49 (7 Mar) by USS *Kearsarge*.
+  Sources disagree on where (1,000-1,200 miles off Midway or Wake) [Certain that they disagree; Wikipedia, RBTH, War History Online].
+- **Outcome:** survived (all four: Ziganshin, Poplavsky, Kryuchkovsky, Fedotov).
+- **Dashboard:** food (a loaf, potatoes, some grease, then leather), fresh water (rain, the engine cooling
+  system), fuel, days since the radio was lost. Rations are documented in the Soviet and US accounts [Verify numbers].
+- **Sources:** Wikipedia "Self-propelled barge T-36" (background); Russia Beyond (RBTH) history piece; Novaya Gazeta
+  Europe, 29 Mar 2025; US Navy / USS *Kearsarge* records; 1960 press (TIME, NYT, *Izvestia*) [Verify headlines].
+- **Saturation [Certain]:** 0 over 100k. Top: Интернет Истории 95.6k (Russian, 1 y). English faceless, last 60 d:
+  about 13, top TRAPPED: True Survival Stories 430 (2 wk); all others under 200. **Passes.**
+- **Demand:** pageviews 15/day (en), 42/day (ru article); no Trends pull. Demand in English is unproven.
+- **Lead source:** YouTube (Russian-language hit); RBTH.
+- **Window:** 17 Jan (start), 7 Mar (rescue).
+- **News hook:** none current.
+- **A/B:** day 49: a helicopter from an enemy carrier hovers overhead. Accept rescue, or ask for food and fuel and
+  keep the barge? [Verify: accounts differ on whether they hesitated].
+- **Graphic/ad risk:** low.
+
+### 4. Karluk: the captain walked 700 miles (score 27)
+- **Hook:** Their ship was crushed in the Arctic ice. Four men ignored the captain and set off on their own; the captain walked to Siberia.
+- **Date/place:** Aug 1913 - 7 Sep 1914; Chukchi Sea, Wrangel Island, Siberia.
+- **Day count:** Day 0 = 11 Jan 1914 (*Karluk* sinks; holed on 10 Jan). Bartlett leaves Wrangel Island about
+  18 Mar (day 66) [Verify]; rescue 7 Sep 1914 (day 239).
+- **Outcome:** mixed (11 of 25 died; 3 of 17 died on Wrangel Island) [Certain: Wikipedia, Karluk (ship)].
+- **Dashboard:** people alive, ice camp stores (Shipwreck Camp inventory), miles to Wrangel Island,
+  temperatures. It is a dashboard for a group, which is new for us.
+- **Sources:** Robert Bartlett, *The Last Voyage of the Karluk* (1916, public domain; LibriVox audiobook exists);
+  William McKinlay, *Karluk* (1976, diary-based); Jennifer Niven, *The Ice Master* (2000); Bowdoin Arctic Museum
+  exhibition notes; Canadian Arctic Expedition records.
+- **Saturation [Certain]:** 1 over 100k (Mode of Horror 135k, 3 y); Lost Expedition Files 37k (11 mo). Faceless,
+  last 60 d: about 20 uploads, top Incident Unknown 1.8k, Hindi Smart Hub 1.2k; English ones all under 500. **Passes.**
+- **Demand:** pageviews 10/day (Karluk (ship)); Robert Bartlett 38/day. Weak.
+- **Lead source:** Reddit r/todayilearned ("TIL of Bob Bartlett...", score 38) and r/HistoryPorn (score 32).
+- **Window:** 10-11 Jan (holed and sinks); Christmas 1913 aboard the trapped ship [Verify diary entries].
+- **News hook:** none; it links to Ada Blackjack (Wrangel Island), which has a fact-checking audience.
+- **A/B:** Feb 1914 at Shipwreck Camp: follow the captain's plan for Wrangel Island, or go with Mackay's party
+  across the ice to Alaska? (Mackay's four men were never seen again.)
+- **Graphic/ad risk:** moderate. One death on Wrangel Island is a disputed shooting [Verify]; keep it out
+  or state it once, factually.
+
+### 5. The Stolpas: a snow cave, a baby and a 50-mile walk (score 27)
+- **Hook:** On the way to a family funeral, a young couple and their 5-month-old were trapped in the Nevada snow for eight days.
+- **Date/place:** 29 Dec 1992 - 6 Jan 1993; near Vya, north-west Nevada.
+- **Day count:** Day 0 = 29 Dec 1992; truck stuck about day 1; five nights in the truck, then the cave; found
+  6 Jan 1993 (day 8). **Sources disagree** on time in the cave (3 to 6 days) and on miles walked (40, 50, 60) [Certain that they disagree].
+- **Outcome:** survived (both parents lost toes and parts of their feet).
+- **Dashboard:** food in the truck, miles Jim walked, snow depth, nights in the cave, the baby's warmth
+  (Jennifer breastfed throughout, per 1993 press) [Verify].
+- **Sources:** Seattle Times archive, 7 and 8 Jan 1993; Deseret News, 11 Jan and 2 Feb 1993; Las Vegas Sun
+  20-year retrospective (12 Dec 2013); UPI, 24 Dec 1993; CBS film *Snowbound* (1994; dramatised, not a source).
+- **Saturation [Certain]:** 0 over 100k. Top: KCRA 3 archive 29k (6 y). Faceless: Sequence of Events 759 (2 mo),
+  Lived To Tell 94 (1 mo), Sealed Files 41 (3 d), Perfect Disaster 15, Fine Print Brands 8 (5 d). **Passes.**
+- **Demand:** no article for the family; the film article gets 48/day. Trends 0 (set B). Unproven.
+- **Lead source:** 1993 newspaper archives; Las Vegas Sun retrospective.
+- **Window:** 29 Dec - 6 Jan, the ep10 window exactly.
+- **News hook:** the dates themselves; any winter stranding in the news this season.
+- **A/B:** day 5: everyone stays with the truck, or Jim walks? Then at the cave: leave Jennifer and the baby? (Both real, both documented.)
+- **Graphic/ad risk:** moderate (frostbite amputations). **The family is living**: keep to the public record,
+  no likenesses, and don't speculate about their marriage or later life.
+
+### 6. Polaris: 19 people on an ice floe, including a baby (score 25)
+- **Hook:** Their ship broke away in a storm. Nineteen people, including Inuit families and a newborn, drifted 1,500 miles on the ice. All of them lived.
+- **Date/place:** 15 Oct 1872 - 30 Apr 1873; Smith Sound to off Labrador.
+- **Day count:** Day 0 = night of 15 Oct 1872 (separation); rescued by the sealer *Tigress* about day 196-197.
+- **Outcome:** survived (all 19).
+- **Dashboard:** seals and food brought in by the hunters Hans Hendrik and Ebierbing (Tyson logs it), ice floe
+  size, miles drifted, people. The original analysis writes itself: the two Inuit hunters kept 17 others alive.
+- **Sources:** George Tyson, *Arctic Experiences* (1874, diary; public domain); US Navy report on the *Polaris*
+  (1876); Hall's exhumation, 1968 (arsenic finding, for context); newspaper coverage in 1873.
+- **Saturation [Certain]:** 0 over 100k. Top: 歴史の語りべ (Japanese) 28.5k (2 mo); **JustTheJay 6.7k in 2 days**
+  (could pass 10k soon). About 30 faceless uploads in 60 days, most under 400. **Passes today; the most crowded small field in the bank.**
+- **Demand:** pageviews 40/day; Trends unreliable (name clash).
+- **Lead source:** the YouTube faceless cluster itself (which signals what AI channels are mining).
+- **Window:** Christmas and New Year 1872 on the floe [Verify Tyson's entries].
+- **News hook:** Greenland is in US news; that is weak and political, so avoid it.
+- **A/B:** spring, with the floe breaking up: take to the overloaded boat in open water, or stay on the shrinking ice?
+- **Graphic/ad risk:** low. Tyson's suspicions about the crew are not graphic but are one-sided, so check them.
+
+### 7. Teruo Nakamura: the last holdout, found 18 Dec 1974 (score 25)
+- **Hook:** He hid in the Morotai jungle for 30 years. When he came out, the country he had fought for no longer counted him as its own.
+- **Date/place:** 1944/45 - 18 Dec 1974; Morotai, Indonesia.
+- **Day count:** about 10,900 days. A counter in years and days; the day-level record is thin.
+- **Outcome:** survived (died 1979).
+- **Dashboard:** weak. Garden, hut and supplies are described only in general terms. Use "est." labels or
+  leave it out. This is the main weakness.
+- **Sources:** 1974-75 press (Japanese, Taiwanese, Indonesian, and NYT/AP coverage) [Verify]; Wikipedia (background);
+  compensation records (about US$227 at the time, which many videos repeat) [Verify].
+- **Saturation [Certain]:** 2 over 100k, both Indonesian (JAJAGO 311k, 7 mo; Grahabudaya 247k, 14 y); English
+  top A Grain of Salt 61k (4 y). Faceless, last 60 d: about 18, top 2.6k. **Passes.**
+- **Demand:** **pageviews 463/day (peak 1,047)**, the highest of any story that passes.
+- **Lead source:** Wikipedia pageviews.
+- **Window:** 18 Dec (found).
+- **A/B:** the search party calls his name. Come out, or stay hidden?
+- **Graphic/ad risk:** low. Sensitivity: he was a Taiwanese Indigenous (Amis) soldier in the Japanese army.
+  That is the original angle, and it needs care.
+
+### 8. Tyson Steele: 23 days after his cabin burned (score 25)
+- **Hook:** In an Alaskan winter, his cabin burned down with his supplies and his dog inside. He waited 23 days for anyone to notice.
+- **Date/place:** mid-Dec 2019 - 9 Jan 2020; Susitna Valley, Alaska (about 20 miles from Skwentna).
+- **Day count:** about 23 days (NBC News: fire "in mid-December"; rescue 9 Jan) [Verify the fire date].
+- **Outcome:** survived. His dog died in the fire.
+- **Dashboard:** food rationed from the burned stores (cans), temperature, SOS in the snow, days. He gave
+  detailed interviews.
+- **Sources:** Alaska State Troopers statement; NBC News; BBC News interview; Anchorage Daily News.
+- **Saturation [Certain]:** 0 over 100k (BBC 33k, 6 y); The Dread Report 2.9k (2 mo); others under 1.5k. **Passes.**
+- **Demand:** no Wikipedia article. Reddit r/nextfuckinglevel post, 87.6k upvotes.
+- **Lead source:** Reddit.
+- **Window:** mid-Dec to 9 Jan, inside the ep10 window.
+- **A/B:** stay by the ruins and signal, or snowshoe 20 miles to Skwentna in deep snow?
+- **Graphic/ad risk:** low-moderate (the dog's death). A recent, living person: public record only.
+
+### 9. Eddie Rickenbacker: 24 days, four oranges (score 27, no window)
+- **Hook:** A WWI fighter ace's B-17 ditched in the Pacific. Eight men, three rafts, four oranges.
+- **Date/place:** 21 Oct - 13 Nov 1942; central Pacific (WWII).
+- **Outcome:** mixed (one man, Sgt Alex Kaczmarczyk, died on the rafts).
+- **Dashboard:** excellent: oranges (4), water, rafts tied or loose, days. Rickenbacker's book gives the counts.
+- **Sources:** Rickenbacker, *Seven Came Through* (1943); Whittaker, *We Thought We Heard the Angels Sing* (1943);
+  USAAF records; LIFE coverage, 1943.
+- **Saturation [Certain]:** 1 over 100k (The History Guy 103k, 7 y); faceless, last 60 d: about 10, all under 300. **Passes.**
+- **Demand:** pageviews 365/day.
+- **Window:** none (Oct-Nov). It is a strong pick for spring.
+- **A/B:** day 20: keep the rafts tied together, or cut one loose to look for land? (Cherry's raft went alone and was found first.)
+- **Graphic/ad risk:** low.
+
+### 10. Eric LeMarque: 8 days off-piste (score 24)
+- Mammoth Mountain, 6-14 Feb 2004 [Verify]; survived, lost both legs below the knee. Saturation: 1 over 100k (the film
+  trailer, 1.36M); story videos top 86k (4 y); about 9 faceless, all under 40. Pageviews 45/day. Window: 6-14 Feb.
+  A/B: follow the creek down, or climb to a ridge for signal? Sources: LeMarque's book *Crystal Clear*
+  (2017), LA Times 2004, *6 Below* (film, not a source). Risk: amputation (moderate).
+
+### 11. Rita Chretien: 49 days in a van (score 21)
+- Nevada back roads, 19 Mar - 6 May 2011; mixed (her husband died walking for help). Saturation: 0 over 100k;
+  the top story video is 1.5k (1 mo); about 10 faceless under 400. No article. Window: none (19 Mar is just outside). A/B:
+  stay with the van, or walk with Albert? Living family; the husband's remains were found in 2012. Risk moderate.
+
+### 12. Greely: Camp Clay, 1884 (score 23)
+- Lady Franklin Bay Expedition; Cape Sabine winter 1883-84; rescue 22 June 1884; mixed (6 or 7 of 25 alive).
+  Day-by-day diaries exist (Greely, Brainard). Saturation: 2 over 100k (Earth History 220k, 3 mo, outside 60 d;
+  The History Guy 140k); faceless, last 60 d, all under 500. **Passes.** Pageviews 75/day. Window: Christmas 1883 at
+  Camp Clay. **Risk high**: evidence of cannibalism and the execution of Pvt Henry for stealing food; poor
+  ad-suitability. Only if told around the decision to wait, with the dark facts stated once.
+
+### 13. City of San Francisco streamliner, Donner Pass 1952 (score 26, fails the rule)
+- 13-16 Jan 1952; 226 people snowbound on a luxury train; mostly survived [Verify deaths: at least one rescuer].
+  Window: 13-16 Jan. **Fails recency:** The Night Caravan's 2-hour "history for sleep" version, 98.6k in 3 weeks
+  (faceless). Pageviews 35/day. Reserve: re-check in March.
+
+### 14. Andrée's balloon, 1897 (score 22, fails the rule)
+- Died (3). Diaries and film found in 1930, and the photographs were developed. **Fails:** 5 over 100k plus Think
+  Deep (Telugu) 241k in 7 days and Historio 15.6k in 3 weeks. Pageviews 137/day. No window. Park it.
+
+### 15. Annette Herfkens, Vietnam 1992 (score 18, borderline)
+- 8 days beside the wreck; survived (her fiancé died). 4 dedicated videos over 100k (CNN 620k, Iris Enthoven 457k,
+  CNN 153k, Bright Side 157k); True Survival Stories posted one 2 days ago (5.5k and rising). Pageviews 6/day. Watch.
+
+### 16. 2004 tsunami: swept to sea on debris (score 19)
+- Survivors drifted days at sea after 26 Dec 2004 off Aceh (names reported include Rizal Shahputra and Ari
+  Afrizal [Verify both, and the day counts of 8 and 15]). Window: 26 Dec (22nd anniversary). The 2004 tsunami
+  article gets 4,698 pageviews/day, but the search found only one faceless video (43 views). **Risk high**:
+  a mass-casualty event, living survivors, poor ad-suitability. Not for a long episode; maybe one respectful Short on 26 Dec.
+
+### 17. Operation Grouse/Swallow, Hardangervidda 1942-43 (score 20)
+- Four Norwegian commandos survived a winter on reindeer moss, then shot a reindeer just before Christmas
+  [Verify the date]. The search returned nothing on the survival angle; pageviews 2/day (the sabotage article gets
+  242). It comes straight after ep9 (also Norway, WWII), so not now.
+
+## Checked and rejected
+
+| Story | Outcome | Why rejected | Evidence [Certain unless marked] | Pageviews/day |
+|---|---|---|---|---|
+| Titan submersible (owner suggestion) | died | Fails every test: saturated, recent families, not a day count (about 4 days, and the occupants likely died at the start) | 20/20 results over 100k; top Dhruv Rathee 17.9M | 2,023 |
+| Juliane Koepcke | survived | Saturated, though the crash was on 24 Dec 1971 | 20 over 100k; Dhruv Rathee 19.7M | 1,279 |
+| Shackleton, *Endurance* | survived | Saturated; strong news (NYT 17 Nov, BBC 30 Nov 2026) | 20 over 100k; Ink Island 644k (1 mo) | 410 |
+| Scott, Terra Nova | died | Saturated. Diary: yes. Pole anniversary 17 Jan | 17 over 100k; A toda leche compilation 167k (2 mo) | 380 |
+| Donner Party | mixed | Saturated, and cannibalism-led. Breen's diary exists; Forlorn Hope left 16 Dec 1846 | 20 over 100k; Ancient DNA Decoded 224k (2 mo) | 2,121 |
+| Franklin | died | No day-by-day record (only the Victory Point note); saturated. DNA identifications in May and Sep 2026 | 20 over 100k; Yoreed Unveiled 465k (3 wk) | 1,393 |
+| McCandless | died | Living close family central; saturated | 16 over 100k; Undiscovered Alaska 1.7M (4 wk) | 1,972 |
+| Everest 1996 | mixed | Saturated; living families | 20 over 100k | 1,246 |
+| Lady Be Good | died | Saturated; recent faceless hit. Diary (Toner) exists | 9 over 100k; Immersive Past 184k (1 mo) | 219 |
+| Grafton / Auckland Islands | survived | Swept in the last 2 months | 10 over 100k; Scary Interesting 1.48M (9 d); Atlas One 70k (1 mo) | 64 |
+| Robertson family (orcas) | survived | Recent faceless hit | "Survivor" 51.8k (1 mo) | 102 |
+| Nobile, Red Tent | mixed | Recent faceless hit | Earth History 449k (3 mo); Atlas One 42k (1 mo) | 13 |
+| Alvarenga | mixed | Saturated, recent | 30 over 100k; TerraCipher 227k (8 d) | 425 |
+| Yossi Ghinsberg | survived | Saturated (film) | 25 over 100k; True Survival Stories 15k (2 wk) | 1,004 |
+| Shoichi Yokoi | survived | Saturated (found 24 Jan 1972) | 13 over 100k; The Incredible Journey 930k (3 mo) | 241 |
+| Hiroo Onoda | survived | Saturated | 17 over 100k | 1,512 |
+| Zamperini | survived | Film-dominated | 8 over 100k (trailers) | 722 |
+| Anna Conrad, Alpine Meadows 1982 | mixed | Low demand; outside the window (31 Mar) | top story clip 12.7k | none |
+| Earlier gap list (Prosperi, Hall, Weathers, Blackjack, Megee) | — | Rejected on 15 Dec (decisions.md); not re-checked | — | 91 / 253 / 528 / 454 / 0 |
+
+## Method notes and what failed
+
+- Searches: 83 YouTube searches, with relevance filtering by eye. Non-story results (bushcraft, film trailers, fiction) were removed before counting.
+- Wikipedia pageviews: the API rate-limits after about 10 quick requests from one IP, so the requests were spaced out. Redirect titles
+  undercount (I used the canonical titles).
+- Google Trends: two GetAnyAPI calls. Name clashes make Karluk and Polaris unreliable.
+- Reddit (GetAnyAPI search): keyword matching was poor. Most queries returned unrelated top posts. Two useful leads: Tyson Steele and Karluk.
+- Chronicling America moved to loc.gov, and the new endpoint timed out from the sandbox, so no hit counts. Trove needs an
+  API key; British Newspaper Archive previews need a browser. Both are worth a manual check for Burke and Wills (*The
+  Argus*, 1861, on Trove) and Mawson (1913-14).
+- Spend for this file and 2026-12-15b.md together: see 2026-12-15b.md, "Spend".
