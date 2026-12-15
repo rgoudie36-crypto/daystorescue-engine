@@ -187,13 +187,13 @@ Top 5 ADOPTs by expected effect: 1 (end-screen Subscribe), 3 (Shorts bridge), 2 
    The painted frame dims to about 40% and keeps its slow push-in. The music resolves.
 2. **NEXT CLOCK card** (right half of the frame, same type and panel as our source cards):
    `NEXT CLOCK` / `DAY 1 · <date>` / `<place>` / one-line teaser. Example for ep09 → ep10
-   (the final date and place come from the ep10 script's DAY 1): `DAY 1 · 20 AUG 1860 · MELBOURNE`, "Four men, a depot, and a note buried under a tree."
+   (the final date and place come from the ep10 script's DAY 1): `DAY 1 · 17 JAN 1960 · KURIL ISLANDS`, "Four soldiers on a barge, torn loose into the Pacific." (Barge T-36)
    Only a story that is **already scheduled** may be named. If none is, the card names an existing episode and the
    line says "Watch next", not "next time". Nothing on the card is invented: the date and place come from that
    episode's script sources.
 3. **One narrated line**, under 8 s, after the story ends (never over it). Episodes in S1's ask arm: *"The next clock
-   starts in Melbourne, in August eighteen-sixty. If you want to be there for day one, subscribe."* Every other
-   episode: *"The next clock starts in Melbourne, in August eighteen-sixty."*
+   starts in the Kuril Islands, in January nineteen-sixty. If you want to be there for day one, subscribe."* Every other
+   episode: *"The next clock starts in the Kuril Islands, in January nineteen-sixty."*
 4. **End-screen layout, fixed for all episodes** (the owner sets it once, then uses "Import from video"):
    - Video element over the NEXT CLOCK card: that specific episode, or "Best for viewer" if it isn't public yet.
    - Subscribe element (channel avatar) directly under the stopped counter on the left.
