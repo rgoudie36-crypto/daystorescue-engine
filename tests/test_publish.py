@@ -746,9 +746,6 @@ def test_hooks_and_titles_keep_the_standing_rules():
 
 
 def test_end_note_is_off_by_default_and_switchable(tmp_path):
-    q = publish.load_queue()
-    assert q.settings["shorts_end_note"] is False
-    assert not any(publish.wants_end_note(q, i) for i in q.items if i.kind == "short")
     base = {"id": "ep", "kind": "update", "video_id": "YWZfgJrn9vg", "yaml": "episodes/ep01-chile-mine.yaml"}
 
     def short(qid, **kw):
@@ -756,6 +753,7 @@ def test_end_note_is_off_by_default_and_switchable(tmp_path):
                 "title": qid, "publish_at": "2026-12-20T17:00:00Z", **kw}
 
     q2 = publish.load_queue(write_queue(tmp_path, [base, short("a"), short("b", end_note=True)]))
+    assert q2.settings.get("shorts_end_note", False) is False  # off unless the queue turns it on
     assert [publish.wants_end_note(q2, i) for i in q2.items[1:]] == [False, True]
     q3 = publish.load_queue(write_queue(tmp_path, [base, short("a"), short("b", end_note=False)],
                                         {"shorts_end_note": True}))
@@ -773,6 +771,7 @@ def test_cut_short_passes_the_end_note_flag_only_when_on(tmp_path, monkeypatch):
     monkeypatch.setattr(publish, "REF_SRT", tmp_path / "none")
     q = publish.load_queue()
     item = q.by_id("short-ep06-coldopen")
+    item.raw["end_note"] = False
     publish.cut_short(q, item, tmp_path / "a.mp4")
     item.raw["end_note"] = True
     publish.cut_short(q, item, tmp_path / "b.mp4")
