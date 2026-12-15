@@ -21,13 +21,23 @@
 # half-profile (049), cartoon silhouettes (012), stencilled text on a crate (095), a red star on a locomotive (158),
 # five men for four (163), a modern carrier with jets (189). One free Pillow fix: 189's island hull number painted out.
 # Later, 120_apart_aerial (also the decision-hold plate) was replaced: the old barge carried shipping containers.
-# Review pass (full-size zoom of every plate with a hull, sign, label or paper): 16 plates dropped and their frames
-# pointed at clean plates already in the episode (each marked `# reuses`), because the image service had no credit
-# left for regeneration: container or crane barges and trawlers where T-36 belongs (061, 072, 077, 107, 113, 128,
-# 131, 132, 133, 188), modern ships, aircraft or electronics (058, 063, 067, 129), a lettered bow (115), shop signs
-# (163). Lettering painted out with Pillow (median fill): 007, 014, 028, 041, 044, 066, 083, 098, 186, 189, 190,
-# 194, 195, 197.
-# Near-duplicate flags 031~082, 082~143 and 102~177 are false matches (dark sea against a tally wall, sea against moon).
+# Review pass (full-size zoom of every plate with a hull, sign, label or paper): 16 plates were dropped for container
+# or crane barges and trawlers where T-36 belongs (061, 072, 077, 107, 113, 128, 131, 132, 133, 188), modern ships,
+# aircraft or electronics (058, 063, 067, 129), a lettered bow (115) and shop signs (163). Lettering painted out with
+# Pillow (median fill): 007, 014, 028, 041, 044, 066, 083, 098, 186, 189, 190, 194, 195, 197.
+# Restored (15 Dec, once image credit was back): all 16 regenerated on gemini-3.1-flash-lite-image with tightened
+# prompts (episodes/ep10-prompts-regen.jsonl, "restore" entries): the barge spelled out as a 1950s Soviet
+# self-propelled landing barge with an empty open cargo well (no containers, crane, nets or wheelhouse name), 1960
+# period for the Essex-class carrier and the HSS-1 (no missiles, radar domes or modern electronics), every prompt
+# ending "no text, no letters, no numbers, no hull markings, no logos, no flags, no insignia". 34 calls, retries
+# included. Every frame is back on its own plate; no reuse is left. Retakes: land behind a mid-ocean barge (077, 131),
+# a modern helicopter in the shadow frame (129), orange suits and too many men on deck (132), five men for four (163),
+# a ramp at the wheelhouse end and crew in orange (061). 072 is now an `environment` frame (a wave over the bare deck,
+# the lost net is told, not shown: a net in the prompt brought trawlers back). Pillow fixes, recorded: draft-mark dots
+# on 115's stem (median fill), grime like stencils on 128's ramp (light median), a faint landmass on 131's horizon
+# (sky carried down), a red band on 132's tail (tail colour) and 132's small face put in shadow.
+# Near-duplicate flags 031~082, 082~143, 102~177 and 068~163 are false matches (dark sea against a tally wall, sea
+# against moon, a starry sea against a grey street).
 script: episodes/ep10-t36-script.md
 title: 4 Soviet Soldiers and the Enemy Carrier
 voice:
@@ -564,9 +574,9 @@ frames:
   prompt: An empty snowy beach at dusk, a line of footprints ending at the water, the dark sea
   camera: pull_out
 - line: 48
-  # reuses 059_wheelhouse_window: plate 058_folded_paper was dropped (modern electronics on the wheelhouse console)
-  plate: ep10/059_wheelhouse_window
+  plate: ep10/058_folded_paper
   beat: environment
+  prompt: "Inside the cramped steel wheelhouse of a small 1950s Soviet landing barge: a folded newspaper lying face-down on a bare wooden shelf, only the blank grey back of the page showing, a riveted grey steel wall, a brass voice pipe, a plain wooden ship's wheel, a small round porthole with cold grey sea light; plain 1950s fittings only, no modern electronics, no screens, no radio sets, no gauges"
   camera: pan_left
 - line: 48
   plate: ep10/059_wheelhouse_window
@@ -589,9 +599,9 @@ frames:
   prompt: Far away over the open ocean at dusk, a thin white rocket trail arcing up into the sky, the sea empty
   camera: tilt_up
 - line: 50
-  # reuses 033_swell_aerial: plate 061_empty_aerial was dropped (barge carried shipping containers)
-  plate: ep10/033_swell_aerial
+  plate: ep10/061_empty_aerial
   beat: establishing
+  prompt: "High aerial view of a vast empty grey winter Pacific: far below, alone, a small 1950s Soviet self-propelled steel landing barge about 17 metres long, grey steel, flat empty open cargo well, a low square wheelhouse at the stern, a plain smooth bow ramp at the front end, opposite the wheelhouse; nobody on deck, no containers, no crane, no mast, no fishing nets, nothing else on the water"
   camera: pull_out
 - line: 51
   plate: ep10/062_empty_bunk
@@ -599,9 +609,9 @@ frames:
   prompt: An empty wooden bunk in an army barracks with a neatly folded grey blanket, winter light
   camera: pan_right
 - line: 51
-  # reuses 102_ship_faint: plate 063_ships_away was dropped (modern container ships, painted signature)
-  plate: ep10/102_ship_faint
+  plate: ep10/063_ships_away
   beat: establishing
+  prompt: "Two small distant 1950s steam cargo ships, each with one tall funnel and an old riveted hull, far apart on a grey winter horizon, steaming away from each other, empty sea between them, low overcast; 1960, no container ships, no modern ships, no radar domes, no modern electronics"
   camera: pan_right
 - line: 52
   plate: ep10/064_sergeant_bow
@@ -620,9 +630,9 @@ frames:
     wheelhouse at the stern, blunt bow ramp, no markings, riding a long calm swell under overcast sky, steady
   camera: push_left
 - line: 54
-  # reuses 122_ocean_vast: plate 067_warship_haze was dropped (modern cruiser on the horizon; the line needs no warship)
-  plate: ep10/122_ocean_vast
+  plate: ep10/067_warship_haze
   beat: establishing
+  prompt: "Far on the hazy horizon of a calm grey sea, the faint low grey silhouette of a 1960 Essex-class aircraft carrier, small and indistinct, angled flight deck, one island, the foreground sea calm and empty; 1960, no missiles, no radar domes, no modern electronics, no jets"
   camera: push_in
 - line: 54
   plate: ep10/068_night_stars
@@ -649,9 +659,9 @@ frames:
   setting: storm
   camera: push_left
 - line: 58
-  # reuses 169_wave_crest: plate 072_net_wave was dropped (modern trawler with a lettered hull)
-  plate: ep10/169_wave_crest
-  beat: establishing
+  plate: ep10/072_net_wave
+  beat: environment
+  prompt: "Close at deck level: a heavy grey wave breaking over the low steel side of a small 1950s Soviet landing barge, sea water pouring across the bare flat steel deck, flying spray, overcast winter light; the barge is bare grey steel, no fishing nets, no fishing gear, no mast, no rigging, no containers, no crane"
   camera: push_right
 - line: 58
   plate: ep10/073_tin_lure
@@ -677,9 +687,9 @@ frames:
   setting: snow
   camera: pan_left
 - line: 61
-  # reuses 031_night_ocean: plate 077_squall_aerial was dropped (container trawler with hull lettering)
-  plate: ep10/031_night_ocean
+  plate: ep10/077_squall_aerial
   beat: establishing
+  prompt: "High aerial view of a small 1950s Soviet self-propelled steel landing barge about 17 metres long, grey steel, flat empty open cargo well, low square wheelhouse at the stern, blunt bow ramp, alone on a dark open ocean far from any land in a passing snow squall, streaks of snow across the frame, sea to the horizon on every side; no land, no coast, no islands, no containers, no crane, no mast, no trawler"
   setting: snow
   camera: slow_push
 - line: 62
@@ -852,9 +862,9 @@ frames:
   label: 1 BOOT · 3 MATCHES
   camera: push_in
 - line: 84
-  # reuses 175_plane_glint: plate 107_plane_low was dropped (tug-like barge)
-  plate: ep10/175_plane_glint
+  plate: ep10/107_plane_low
   beat: establishing
+  prompt: "Afternoon sun over the open Pacific: a 1950s twin-engine piston navy patrol plane with a high wing and two radial engines, plain grey, flying low overhead; far below, a tiny 1950s Soviet self-propelled steel landing barge, flat empty open cargo well, low square wheelhouse aft, blunt bow ramp; 1960, no tug, no containers, no crane, no jets, no radar domes, no missiles"
   transition: cut
   camera: tilt_up
 - line: 84
@@ -890,9 +900,9 @@ frames:
     a horse-collar rescue sling lowered on a cable to the deck, rotor wash spray'
   camera: pan_left
 - line: 88
-  # reuses 005_helo_over_barge: plate 113_barge_topdown was dropped (barge carried containers and a crane)
-  plate: ep10/005_helo_over_barge
+  plate: ep10/113_barge_topdown
   beat: establishing
+  prompt: "Seen straight down from high above: a small 1950s Soviet self-propelled steel landing barge about 17 metres long, grey steel, flat empty open cargo well, low square wheelhouse at the stern, blunt bow ramp, alone on a deep blue sea with a few whitecaps; no containers, no crane, no mast, no fishing nets, no other vessels"
   camera: push_right
 - line: 89
   plate: ep10/114_look_up
@@ -901,9 +911,9 @@ frames:
     of a barge seen from behind, looking up at a hovering helicopter
   camera: push_in
 - line: 89
-  # reuses thumb_barge_carrier: plate 115_bow_looms was dropped (bulbous bow, faint hull lettering, pasted-patch artifact)
-  plate: ep10/thumb_barge_carrier
+  plate: ep10/115_bow_looms
   beat: environment
+  prompt: "From sea level, the huge grey bow of a 1960 Essex-class aircraft carrier towering over the water: an enclosed hurricane bow of smooth plain haze-grey plating, a straight stem with no bulb, the flight deck edge high above, a calm grey sea; plain unmarked hull, no missiles, no radar domes, no modern electronics"
   camera: tilt_up
 - line: 90
   plate: ep10/116_rust_barge
@@ -983,14 +993,14 @@ frames:
     ref: Andrey Sidorchik, quoting Ziganshin · our translation from Russian
   plate: ep10/127_shout_up
 - line: 102
-  # reuses 119_sling_close: plate 128_sling_away was dropped (crane barge with tyre fenders)
-  plate: ep10/119_sling_close
+  plate: ep10/128_sling_away
   beat: environment
+  prompt: "An empty horse-collar rescue sling on a steel cable swinging away above the bare grey steel deck of a small 1950s Soviet landing barge, rotor-wash spray blowing across the flat empty deck, grey sea beyond; no crane, no tyres, no fenders, no containers, no pipes"
   camera: push_right
 - line: 103
-  # reuses 118_sergeant_sky: plate 129_helo_shadow was dropped (modern tanker deck and a modern helicopter)
-  plate: ep10/118_sergeant_sky
+  plate: ep10/129_helo_shadow
   beat: environment
+  prompt: "Looking straight down at the bare grey riveted steel deck of a small 1950s Soviet landing barge, wet with sea water, cold bright sunlight: across it falls the long dark shadow of a helicopter's rotor and body; only the shadow, the deck fills the whole frame, no sky, no aircraft visible, no pipes, no containers, no crane"
   camera: push_in
 - line: 103
   plate: ep10/130_doorway
@@ -999,19 +1009,19 @@ frames:
     doorway seen from behind, looking out
   camera: push_right
 - line: 104
-  # reuses 112_helo_sling: plate 131_signal_arms was dropped (container barge and a Sea King)
-  plate: ep10/112_helo_sling
+  plate: ep10/131_signal_arms
   beat: silhouette
+  prompt: "Seen from low on the deck, backlit, one young man in a quilted winter jacket and fur hat stands on a small 1950s Soviet steel landing barge with both arms raised, signalling to a hovering 1950s Sikorsky HSS-1 Seabat navy helicopter (one large main rotor, bulbous rounded nose, cockpit set high above the nose, plain dark sea-blue), dark against a bright grey sky; open ocean to the horizon, no land, no coast, no containers"
   camera: slow_push
 - line: 105
-  # reuses 121_helo_wide: plate 132_lifted was dropped (container and crane barge)
-  plate: ep10/121_helo_wide
+  plate: ep10/132_lifted
   beat: establishing
+  prompt: "A small figure in a dark quilted winter jacket and fur hat in a horse-collar rescue sling, winched up on a cable toward a 1950s Sikorsky HSS-1 Seabat navy helicopter: one large main rotor, bulbous rounded nose, cockpit set high above the nose, tail wheel, plain dark sea-blue all over; far below, a small grey 1950s Soviet steel landing barge, flat empty cargo well, low square wheelhouse at the stern; no orange or yellow suits, no coloured bands, no mast, no containers"
   camera: pan_right
 - line: 106
-  # reuses 120_apart_aerial: plate 133_barge_left was dropped (crane pontoon and a Huey)
-  plate: ep10/120_apart_aerial
+  plate: ep10/133_barge_left
   beat: establishing
+  prompt: "Seen from high above as a helicopter climbs away: an empty small 1950s Soviet self-propelled steel landing barge, grey steel, flat empty open cargo well, low square wheelhouse at the stern, blunt bow ramp, alone and drifting on a wide grey-blue ocean, rotor-wash ripples fading; no containers, no crane, no pontoon, no other vessels, no aircraft in frame"
   camera: push_left
 - line: 107
   plate: ep10/134_carrier_sails
@@ -1201,9 +1211,9 @@ frames:
     ref: time.com archive
   plate: ep10/161_capitol_dusk
 - line: 129
-  # reuses 150_press_rollers: plate 163_four_walk_city was dropped (shop-sign lettering)
-  plate: ep10/150_press_rollers
+  plate: ep10/163_four_walk_city
   beat: behind
+  prompt: "Two pairs of young men, four in total and no fifth person, in 1960 civilian overcoats and hats, walking away side by side along a wide winter boulevard of plain grey stone buildings, seen from directly behind, heads facing straight ahead, only the backs of heads and hats, far away, bare trees, a few 1950s cars; blank facades, no shop signs, no shop windows, no billboards, no posters, no street signs"
   camera: push_left
 - line: 130
   plate: ep10/164_u2_high
@@ -1411,9 +1421,9 @@ frames:
   prompt: An empty stretch of open ocean under a high afternoon sky, nothing on the water
   camera: push_right
 - line: 147
-  # reuses 116_rust_barge: plate 188_afternoon_sea was dropped (barge carried shipping containers)
-  plate: ep10/116_rust_barge
+  plate: ep10/188_afternoon_sea
   beat: establishing
+  prompt: "A small 1950s Soviet self-propelled steel landing barge seen far away on the open Pacific in warm afternoon light, grey steel, flat empty open cargo well, low square wheelhouse aft; beyond it on the horizon, the faint grey shape of a 1960 Essex-class aircraft carrier; no containers, no crane, no mast, no fishing nets, no radar domes"
   camera: push_in
 - line: 148
   plate: ep10/189_four_carrier_deck
