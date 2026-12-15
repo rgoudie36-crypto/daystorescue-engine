@@ -81,6 +81,17 @@
       },
       "video_id": "TULV1fDDpnM"
     },
+    "ep10": {
+      "at": "2026-12-15T14:06:31Z",
+      "publish_at": "2026-12-25T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "captions": "done",
+        "playlist": "done",
+        "thumbnail": "done"
+      },
+      "video_id": "wx5h_FXfvM8"
+    },
     "playlist-shorts": {
       "at": "2026-12-05T19:29:28Z",
       "playlist_id": "PLYoPZMgQlRKc",
