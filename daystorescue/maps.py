@@ -10,6 +10,7 @@ A painted frame can carry `map:` instead of a plate:
       - {at: [5.52, 5.75], label: "WARRI", kind: place}
       route: [[5.52, 5.75], [4.4, 5.6]]   # optional line drawn in over route_dur seconds
       distance: km                # optional label at the route's middle: km | mi | both | true (= km) | any text
+      distance_at: [5.0, 6.4]     # optional [lat, lon] for that label, where the route's middle is crowded
       labels: [{at: [8.5, 7.5], text: "NIGERIA"}, {at: [2.5, 5], text: "GULF OF GUINEA", kind: sea}]
       borders: true               # country borders (default true); rivers: true; graticule: true; credit: true
 
@@ -419,7 +420,7 @@ def map_frame(spec: dict, lt: float, data: str | None = None) -> Image.Image:
         if spec.get("distance") and total > 0:
             a = ease((lt - r0 - rd * 0.6) / 0.6)
             if a > 0:
-                mx, my = _along(pts, seg, total / 2)
+                mx, my = proj.pt(spec["distance_at"]) if spec.get("distance_at") else _along(pts, seg, total / 2)
                 text = distance_text(route, spec["distance"])
                 left = mx > W * 0.62
                 _panel_label(d, mx + (-22 if left else 22), my - 12, text, size=20, alpha=a, align="right" if left else "left")

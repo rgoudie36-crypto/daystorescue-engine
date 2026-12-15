@@ -102,6 +102,14 @@ def test_route_draws_in_over_time_with_its_distance(fixture_maps):
     assert maps.map_frame(DELTA, 3.0).tobytes() != maps.map_frame(DELTA, 3.9).tobytes()  # the pin pulses
 
 
+def test_distance_label_can_be_moved_off_a_crowded_route(fixture_maps):
+    moved = dict(DELTA, distance_at=[4.6, 6.6])
+    a = np.asarray(maps.map_frame(DELTA, 3.0).convert("RGB"), np.int32)
+    b = np.asarray(maps.map_frame(moved, 3.0).convert("RGB"), np.int32)
+    x, y = maps.Projection(DELTA["center"], DELTA["zoom_km"]).pt([4.6, 6.6])
+    region = (slice(int(y * 2) - 30, int(y * 2) + 30), slice(int(x * 2) + 40, int(x * 2) + 200))
+    assert np.abs(a[region] - b[region]).sum() > 0  # the label now sits at distance_at
+
 def test_map_without_data_fails_loudly(tmp_path, monkeypatch):
     monkeypatch.setattr(maps, "DATA", tmp_path)
     with pytest.raises(FileNotFoundError, match="make maps"):

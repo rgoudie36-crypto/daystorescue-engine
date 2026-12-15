@@ -334,6 +334,7 @@ frames:
       - 18.87
       label: Toftefjorden (ABOUT)
       sub: 29 Mar 1943
+      side: left
     route:
     - - 60.137
       - -1.281
@@ -346,8 +347,8 @@ frames:
       text: Norwegian Sea
       kind: sea
     - at:
-      - 64.0
-      - 13.5
+      - 61.6
+      - 8.4
       text: Norway
     - at:
       - 64.5
@@ -1710,11 +1711,13 @@ frames:
       - 20.219
       label: Lyngseidet
       kind: place
+      side: left
     - at:
       - 69.441
       - 20.154
       label: Furuflaten
       sub: ABOUT DAY 9
+      side: left
     - at:
       - 69.523
       - 20.539
@@ -1739,6 +1742,9 @@ frames:
     - - 69.047
       - 20.797
     distance: 136 KM / 84 MI AS THE CROW FLIES
+    distance_at:
+    - 69.75
+    - 21.9
     labels:
     - at:
       - 69.2

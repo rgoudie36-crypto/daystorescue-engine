@@ -106,6 +106,7 @@ scale bar and a small "Map data: Natural Earth (public domain)" credit top right
         - {at: [5.52, 5.75], label: Warri, kind: place}     # small white dot + plain name
         route: [[5.52, 5.75], [4.4, 5.6]]                  # drawn in over route_dur (1.8 s) from route_start (0.6 s)
         distance: both           # km | mi | both | true | your own text: great-circle length at the route's middle
+        distance_at: [5.0, 6.4]  # optional: put that label here when the route's middle is crowded
         labels: [{at: [5.75, 6.75], text: Niger Delta}, {at: [3.95, 4.8], text: Gulf of Guinea, kind: sea}]
         # borders, rivers, graticule, scale, credit: true by default; pin `side: left|right`; label `size`
 
