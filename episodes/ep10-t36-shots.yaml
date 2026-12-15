@@ -1,0 +1,1480 @@
+# Episode 10 shot list (painted style, docs/style-painted.md). One entry per painted frame.
+# Build: python scripts/painted.py build episodes/ep10-t36-shots.yaml --voiced  ->  episodes/ep10-t36.yaml
+# Frame counts per line follow `painted.py plan --voiced` (212 frames for 158 lines, 830 s of narration).
+# References: the Kuril Islands (Iturup), January 1960: low dark volcanic shores, snow on the hills, grey sea. T-36: a
+# small self-propelled landing barge (about 17 m / 60 ft), grey steel, flat open cargo well, low square wheelhouse aft,
+# blunt bow ramp, no markings. The four are young conscripts in quilted winter jackets and fur hats, never with a face:
+# from behind, in silhouette, or small on a wide deck. No insignia, no red stars, no flags, no hull numbers.
+# USS Kearsarge: an Essex-class carrier (angled deck, enclosed hurricane bow, haze grey), only ever at a distance or as a
+# grey shape; the aircraft are 1950s twin-engine piston patrol planes; the helicopters are Sikorsky HSS-1 Seabats.
+# The leather is boots, a belt and accordion bellows on a crate or in a pot, never bodies. Hunger is told, not shown.
+# Evidence frames: eleven source cards (about one per chapter; Russian sources in our English, "(translated)", since the
+# card fonts carry no Cyrillic) and two Natural Earth maps (Iturup; the two rescue positions, 270 mi apart).
+# The decision point: lines 87-94 with a 7 s silent hold after line 94 (`pauses:`).
+# Experiment 16 (ask arm): line 27 is the one reason-based subscribe line; `endplate:` is the NEXT CLOCK end plate.
+# Dashboard: strict form (every level `says` or `est`), FOOD, WATER and FUEL from DAY 1 (18 Jan 1960), as the script's
+# dashboard plan; hidden from the rescue on.
+script: episodes/ep10-t36-script.md
+title: 4 Soviet Soldiers and the Enemy Carrier
+voice:
+  engine: elevenlabs
+  voice_id: VMCgCMbBs53ElBxVD4VB
+  model: eleven_multilingual_v2
+  stability: 0.5
+  similarity: 0.75
+  style: 0.0
+  speed: 1.0
+music:
+  generate: ambient
+  gain: 0.1
+lead: 0.6
+gap: 0.6
+dashboard:
+  strict: true
+  counter: DAY
+  day1: '1960-01-18'
+  gauges:
+  - FOOD
+  - WATER
+  - FUEL
+  keys:
+  - at: 0
+    hide: true
+    fact: Cold open and the storm; DAY 0 is 17 Jan 1960 [NG][RBTH]
+  - at: Day one. Monday
+    day: 1
+    levels:
+      FOOD:
+        level: 0.4
+        says: a loaf, potatoes, fat, peas, millet
+        est: true
+      WATER:
+        level: 0.4
+        says: tank broken; engine water
+        est: true
+      FUEL:
+        level: 0
+        says: tanks dry since the storm
+    fact: Inventory [NG][RBTH][AIF]; water tank broken [NG]; engine cooling water [RBTH][AIF][TI]; fuel ran out [NG][RBTH]
+  - at: One pot of soup a day
+    levels:
+      FOOD:
+        level: 0.4
+        says: one soup a day
+        est: true
+    fact: 'One soup a day: two potatoes, a spoon of fat [NG][RBTH]'
+  - at: Day two. Back on Iturup
+    day: 2
+    fact: Debris found on the second day [NG][TI]
+  - at: When it rains
+    levels:
+      WATER:
+        level: 0.4
+        says: engine water and rain
+        est: true
+    fact: Rainwater collected [AIF][TI]
+  - at: Day thirty-seven
+    day: 37
+    fact: 23 Feb 1960 [NG][AIF]; day 37 from 17 Jan [CALC]
+  - at: the last of the potatoes
+    levels:
+      FOOD:
+        level: 0
+        says: last food eaten, 23 Feb
+    fact: Last potatoes eaten on 23 Feb [AIF][NG][RBTH]
+  - at: boil it, and eat it
+    levels:
+      FOOD:
+        level: 0
+        says: 'leather: belt, accordion, boots'
+    fact: Belt, accordion leather, boot leather [NG][AIF][RBTH]
+  - at: Day forty-nine
+    day: 49
+    fact: 6 Mar 1960, the 49th whole day [CALC]
+  - at: one boot left
+    levels:
+      FOOD:
+        level: 0
+        says: one boot left
+      WATER:
+        level: 0.2
+        says: none, or half a kettle
+        est: true
+    fact: 'One boot and three matches [RBTH][AIF]; water: none [DOD] vs half a kettle [RBTH]'
+  - at: The next afternoon, the seventh of March
+    hide: true
+    fact: Rescue, 7 Mar local [NG][WIKI]; 6 Mar 11 pm EST [DOD]
+pauses:
+- after: 94
+  hold: 7
+  frames:
+  - plate: ep10/120_apart_aerial
+    beat: title
+    title: A OR B?
+    label2: 'A: GET IN THE SLING'
+    label: 'B: STAY WITH THE BARGE, ASK FOR FUEL AND FOOD'
+    label_gold: false
+    camera: hold
+    transition: cut
+    dim: 0.4
+endplate:
+  plate: ep10/202_endplate_sea
+  hold: 20
+  ask: true
+  header: NEXT CLOCK · 28 DEC
+  title: The Stolpas
+  when: 29 DEC 1992 · NORTHWEST NEVADA
+  teaser: A snow cave, a five-month-old, and a long walk out
+  line: The next clock starts in the Nevada snow, in December nineteen ninety-two. If you want to be there for day one, subscribe.
+frames:
+- line: 0
+  plate: ep10/001_storm_coast
+  beat: environment
+  prompt: A low dark rocky island coast in the Kuril Islands in a January storm in 1960, huge grey Pacific waves breaking
+    on black volcanic rocks, snow on the low hills, driving spray, no people, no boats
+  label: KURIL ISLANDS · JANUARY 1960
+  setting: storm
+  camera: pan_right
+- line: 1
+  plate: ep10/002_barge_loose
+  beat: establishing
+  prompt: 'Night storm off a snowy volcanic island: a small grey steel Soviet self-propelled landing barge about 17 metres
+    long, flat open cargo well, low square steel wheelhouse at the stern, blunt bow ramp, no markings, pitching in huge breaking
+    waves, a snapped mooring line trailing from its bow, four tiny dark figures on deck far away'
+  setting: storm
+  camera: push_left
+- line: 2
+  plate: ep10/003_loaf_potatoes
+  beat: environment
+  prompt: 'On the wet steel deck of a small boat: exactly one round loaf of dark rye bread beside a dented metal bucket of
+    small potatoes, sea spray, cold grey light'
+  label: 1 LOAF · A BUCKET OF POTATOES
+  camera: push_left
+- line: 3
+  plate: ep10/004_carrier_far
+  beat: establishing
+  prompt: A calm grey-blue open Pacific under a pale sky, far away on the horizon a 1950s US Navy Essex-class aircraft carrier
+    with an angled flight deck and an enclosed hurricane bow, haze grey, no hull numbers, no flags, small in the frame
+  label: SEVEN WEEKS LATER
+  transition: time
+  camera: pull_out
+- line: 4
+  plate: ep10/005_helo_over_barge
+  beat: establishing
+  prompt: 'High aerial view over deep blue open ocean: a 1950s Sikorsky HSS-1 Seabat navy helicopter: one large main rotor,
+    bulbous rounded nose with clamshell engine doors, cockpit set high above the nose, tail wheel, plain dark sea-blue, no
+    markings hovering above a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well,
+    low square steel wheelhouse at the stern, blunt bow ramp, no markings, rotor wash rippling the water, the people on deck
+    tiny dots'
+  camera: push_right
+- line: 5
+  beat: map
+  map:
+    center:
+    - 44.5
+    - 146.0
+    zoom_km: 1400
+    pins:
+    - at:
+      - 45.25
+      - 148.0
+      label: Iturup
+      sub: 17 Jan 1960
+    - at:
+      - 43.06
+      - 141.35
+      label: Sapporo
+      kind: place
+    - at:
+      - 53.0
+      - 158.65
+      label: Petropavlovsk-Kamchatsky
+      kind: place
+    labels:
+    - at:
+      - 46.5
+      - 152.0
+      text: Pacific Ocean
+      kind: sea
+    - at:
+      - 44.0
+      - 136.0
+      text: Sea of Japan
+      kind: sea
+    - at:
+      - 48.0
+      - 142.5
+      text: Sakhalin
+      size: 16
+- line: 6
+  plate: ep10/006_garrison
+  beat: establishing
+  prompt: A small 1950s Soviet army garrison of low wooden barracks on the snowy shore of a volcanic island, chimney smoke,
+    a white volcano cone behind, grey winter sea, tiny distant figures, no flags
+  setting: snow
+  camera: push_in
+- line: 7
+  plate: ep10/007_unloading
+  beat: establishing
+  prompt: A 1950s cargo steamer anchored offshore of a snowy volcanic island, two small flat grey landing barges ferrying
+    wooden crates to a dark sand beach, winter light
+  camera: pan_left
+- line: 8
+  plate: ep10/008_barge_beach
+  beat: environment
+  prompt: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well, low square steel
+    wheelhouse at the stern, blunt bow ramp, no markings, nosed onto a dark volcanic sand beach with its ramp down, wooden
+    crates stacked in the cargo well, snow on the dunes, nobody
+  label: T-36 · ABOUT 60 FT / 17 M
+  camera: slow_push
+- line: 8
+  plate: ep10/009_wheelhouse_steel
+  beat: environment
+  prompt: 'Close view of the small low steel wheelhouse at the stern of a grey landing barge: rivets, frost, one small round
+    window, an iron ladder, nobody'
+  camera: tilt_up
+- line: 9
+  card:
+    source: Russia Beyond
+    date: 8 Aug 2018
+    title: '49 days at sea: When the U.S. Navy saved Soviet soldiers in distress'
+    kind: Magazine article
+    ref: Alexey Timofeychev · rbth.com
+  plate: ep10/009_wheelhouse_steel
+- line: 10
+  plate: ep10/010_sergeant_back
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, standing alone on
+    the deck of a small grey barge looking out to a grey winter sea, seen from directly behind
+  label: JUNIOR SERGEANT ASKHAT ZIGANSHIN, 21
+  camera: pull_out
+- line: 11
+  plate: ep10/011_three_backs
+  beat: behind
+  prompt: Three young Soviet soldiers in 1960 quilted padded winter jackets and fur ushanka hats, no insignia, sitting side
+    by side on the edge of a barge's open cargo well, backs to the viewer, the cold sea beyond
+  label: POPLAVSKY · KRYUCHKOVSKY · FEDOTOV
+  camera: pan_right
+- line: 11
+  plate: ep10/012_four_silhouettes
+  beat: silhouette
+  prompt: Four small dark figures in fur hats standing in a row on the deck of a small barge against a pale winter sunset
+    sky over the sea
+  camera: push_right
+- line: 12
+  plate: ep10/013_barges_ashore
+  beat: establishing
+  prompt: Several small flat grey steel landing barges hauled up on a snowy beach above the tide line on wooden rollers, winter,
+    empty shore, grey sea
+  setting: snow
+  camera: pan_left
+- line: 13
+  plate: ep10/014_ship_horizon
+  beat: establishing
+  prompt: A 1950s supply steamer with one funnel approaching across a grey winter sea toward a snowy island, a plume of smoke,
+    low clouds
+  camera: tilt_up
+- line: 13
+  plate: ep10/015_two_moored
+  beat: environment
+  prompt: Two small flat grey landing barges tied to a mooring buoy offshore, taut ropes, choppy dark water, snowy cliffs
+    behind, dusk
+  camera: push_right
+- line: 14
+  plate: ep10/016_rope_bollard
+  beat: hands
+  prompt: Close-up of a thick hemp rope wound round a steel bollard on a barge deck, ice crystals, spray, a gloved hand tightening
+    it
+  camera: pan_right
+- line: 15
+  plate: ep10/017_ship_to_beach
+  beat: establishing
+  prompt: 'Straight-down aerial view: the grey hull of an anchored cargo ship, a short white wake line, and a small flat barge
+    halfway to a dark beach a few hundred metres away'
+  camera: push_left
+- line: 15
+  plate: ep10/018_shore_close
+  beat: environment
+  prompt: 'View from the deck of a small barge: a dark beach and snowy hills only a few hundred metres away across choppy
+    water'
+  camera: pan_right
+- line: 15
+  plate: ep10/019_open_horizon
+  beat: environment
+  prompt: An empty open ocean horizon, no land in sight anywhere, flat grey light, long swell
+  camera: pull_out
+- line: 16
+  plate: ep10/020_storm_clouds
+  beat: environment
+  prompt: Black storm clouds rolling over a snowy volcanic island at dusk, the sea turning white, wind-bent dry grass
+  label: SUNDAY 17 JANUARY 1960
+  setting: storm
+  camera: push_right
+- line: 17
+  plate: ep10/021_waves_pier
+  beat: establishing
+  prompt: Enormous storm waves smashing over a low wooden pier on a snowy island shore, spray thrown high, night falling,
+    nobody
+  setting: storm
+  camera: push_left
+- line: 18
+  plate: ep10/022_line_snaps
+  beat: environment
+  prompt: A thick mooring rope snapping under strain at the bow of a small grey barge, frayed fibres flying, storm waves,
+    close view
+  setting: storm
+  transition: cut
+  camera: tilt_up
+- line: 19
+  plate: ep10/023_radio_hands
+  beat: hands
+  prompt: A hand gripping a 1950s military radio handset in a cramped dark steel wheelhouse, a dim lamp, rain on the window
+  setting: storm
+  camera: slow_push
+- line: 19
+  plate: ep10/024_radio_flooded
+  beat: environment
+  prompt: Seawater pouring over an old military radio set with blank dials in a dark steel wheelhouse, a spray of sparks,
+    water everywhere
+  setting: storm
+  transition: cut
+  camera: push_right
+- line: 20
+  plate: ep10/025_engine_room
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, at the controls
+    of two old diesel engines in a cramped barge engine room lit by one lamp, seen from behind
+  label: ABOUT 3 HOURS OF FUEL
+  camera: push_left
+- line: 21
+  plate: ep10/026_wheel_storm
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, at a ship's wheel
+    in a small steel wheelhouse, seen from behind; through the rain-streaked window a dark snowy shore and white surf
+  setting: storm
+  camera: pull_out
+- line: 22
+  plate: ep10/027_rock_hit
+  beat: establishing
+  prompt: 'Night storm: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well,
+    low square steel wheelhouse at the stern, blunt bow ramp, no markings, striking a black rock in heavy surf close to a
+    snowy shore, spray exploding'
+  setting: storm
+  transition: cut
+  camera: push_in
+- line: 23
+  card:
+    source: Novaya Gazeta Europe
+    date: 29 Mar 2025
+    title: A brave drift (Otvazhnyi dreif)
+    quote: They just wound the rope round the bollard
+    kind: Newspaper article (translated)
+    ref: Maksim Leonov, quoting a naval officer on the mooring · our translation from Russian
+  plate: ep10/016_rope_bollard
+- line: 24
+  plate: ep10/028_fuel_gauge
+  beat: environment
+  prompt: A dented steel fuel tank in a dark engine room with a simple round needle gauge, no numbers, the needle resting
+    on empty, oily light
+  camera: push_left
+- line: 24
+  plate: ep10/029_holding_rocks
+  beat: establishing
+  prompt: 'Night storm: a tiny barge holding off a line of black rocks in heavy surf, engine exhaust blown flat, a snowy shore
+    beyond'
+  setting: storm
+  camera: tilt_up
+- line: 25
+  plate: ep10/030_wind_out
+  beat: establishing
+  prompt: 'Night: a small barge drifting away from a snowy island''s few faint lights into darkness, wind-blown spray across
+    the water'
+  setting: storm
+  camera: pull_out
+- line: 26
+  plate: ep10/031_night_ocean
+  beat: establishing
+  prompt: 'Night: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well, low square
+    steel wheelhouse at the stern, blunt bow ramp, no markings, alone on a black heaving open ocean, no land, faint moonlight
+    through ragged clouds'
+  setting: night
+  camera: pan_right
+- line: 26
+  plate: ep10/032_dawn_empty
+  beat: environment
+  prompt: Grey dawn over an empty open Pacific, heavy swell, low cloud, no land anywhere
+  transition: time
+  camera: pan_right
+- line: 27
+  plate: ep10/033_swell_aerial
+  beat: establishing
+  prompt: High aerial view of a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo
+    well, low square steel wheelhouse at the stern, blunt bow ramp, no markings, a tiny shape on an endless dark-blue swell
+  camera: pull_out
+- line: 27
+  plate: ep10/034_sun_through
+  beat: environment
+  prompt: Low winter sun breaking through clouds over the open Pacific, shafts of light on the water
+  particles:
+  - motes
+  camera: tilt_up
+- line: 28
+  plate: ep10/035_morning_well
+  beat: environment
+  prompt: The open steel cargo well of a small barge in pale morning light, puddles, a coiled rope, nobody
+  transition: time
+  camera: push_right
+- line: 29
+  plate: ep10/036_takes_stock
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, crouching in the
+    corner of a small steel wheelhouse looking at a few supplies on the floor, seen from behind
+  camera: push_in
+- line: 30
+  plate: ep10/037_empty_locker
+  beat: environment
+  prompt: An empty grey steel locker with its door hanging open, bare shelves, in a cramped boat cabin
+  camera: push_right
+- line: 30
+  plate: ep10/038_depot_shore
+  beat: establishing
+  prompt: A wooden supply depot shed on a snowy island shore, far away, winter, nobody
+  setting: snow
+  camera: slow_push
+- line: 31
+  plate: ep10/039_loaf_hands
+  beat: hands
+  prompt: Two hands holding one round loaf of dark rye bread
+  camera: pan_right
+- line: 32
+  plate: ep10/040_bucket_oil
+  beat: environment
+  prompt: A metal bucket of small potatoes with a dark sheen of black fuel oil on them, on a steel floor
+  camera: push_left
+- line: 33
+  plate: ep10/041_fat_tin
+  beat: environment
+  prompt: A small open tin of white cooking fat and two small cloth bags of dried peas and millet on a wooden crate, warm
+    lamp light
+  camera: pull_out
+- line: 34
+  plate: ep10/042_cigarettes
+  beat: environment
+  prompt: A few plain paper cigarette packs with no labels and one small matchbox on a steel ledge
+  camera: pan_left
+- line: 35
+  plate: ep10/043_two_tins
+  beat: environment
+  prompt: Two plain unlabelled tins on a steel ledge, one in deep shadow
+  camera: push_right
+- line: 35
+  plate: ep10/044_inventory_top
+  beat: environment
+  prompt: Top-down view of a grey army blanket with one loaf of bread, a heap of small potatoes, a small tin of fat, two cloth
+    bags, a matchbox
+  camera: push_down
+- line: 36
+  plate: ep10/045_broken_tank
+  beat: environment
+  prompt: A cracked steel drinking-water tank with a split seam, empty, in a cramped dark hold
+  camera: push_right
+- line: 37
+  card:
+    source: Argumenty i Fakty
+    date: 23 Oct 2014
+    title: Solo voyage (Odinochnoe plavanie)
+    quote: Fresh water was taken from the engines' cooling system
+    kind: Newspaper article (translated)
+    ref: Andrey Sidorchik · our translation from Russian
+  plate: ep10/046_cooling_pipe
+  beat: environment
+  prompt: Rusty pipes and a small drain tap on an old diesel engine's cooling system, a tin mug catching a rusty drip
+- line: 38
+  plate: ep10/047_four_huddle
+  beat: silhouette
+  prompt: Four dark huddled figures in fur hats in the doorway of a small steel wheelhouse against grey sea light
+  camera: pan_right
+- line: 39
+  plate: ep10/048_loaf_window
+  beat: environment
+  prompt: A single loaf of bread on a ledge in front of a small window, endless sea beyond
+  camera: push_left
+- line: 40
+  plate: ep10/049_dividing
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, at a small table
+    dividing food into portions, seen from behind over his shoulder
+  camera: pull_out
+- line: 41
+  plate: ep10/050_soup_pot
+  beat: environment
+  prompt: A dented pot of thin soup on a small iron stove in a steel cabin, steam rising
+  setting: fire
+  camera: pan_left
+- line: 41
+  plate: ep10/051_spoon_fat
+  beat: hands
+  prompt: A hand with a spoon taking a little white fat from a small tin over a pot
+  camera: push_right
+- line: 42
+  plate: ep10/052_mug_pass
+  beat: hands
+  prompt: One hand passing a battered tin mug with a little water to another hand
+  camera: push_in
+- line: 43
+  plate: ep10/053_four_bowls
+  beat: environment
+  prompt: Four identical small tin bowls with equal small portions of soup on a wooden crate
+  camera: push_left
+- line: 44
+  plate: ep10/054_search_party
+  beat: establishing
+  prompt: A small search party of tiny dark figures walking along a snowy beach in wind, far away, grey sea
+  setting: snow
+  camera: slow_push
+- line: 45
+  plate: ep10/055_lifebuoy
+  beat: environment
+  prompt: A battered cork lifebuoy and broken planks washed up on dark sand among snow, no letters or numbers anywhere
+  setting: snow
+  camera: pan_right
+- line: 46
+  plate: ep10/056_village_window
+  beat: environment
+  prompt: A small wooden house in a snowy village at dusk, one lit window, nobody visible
+  setting: snow
+  camera: push_right
+- line: 47
+  plate: ep10/057_beach_dusk
+  beat: environment
+  prompt: An empty snowy beach at dusk, a line of footprints ending at the water, the dark sea
+  camera: pull_out
+- line: 48
+  plate: ep10/058_folded_paper
+  beat: environment
+  prompt: A folded newspaper lying face-down on a shelf in a cramped steel wheelhouse, only the blank grey back of the page
+    visible
+  camera: pan_left
+- line: 48
+  plate: ep10/059_wheelhouse_window
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, sitting by a small
+    wheelhouse window seen from behind, a folded paper in his lap, open sea outside
+  camera: pan_left
+- line: 49
+  card:
+    source: TechInsider
+    date: 16 Nov 2022
+    title: 'Four in a boat: T-36 (Chetvero v lodke T-36)'
+    quote: where training missile launches were carried out
+    kind: Magazine article (translated)
+    ref: Nastya Fedorovich · our translation from Russian
+  plate: ep10/060_rocket_trail
+- line: 49
+  plate: ep10/060_rocket_trail
+  beat: establishing
+  prompt: Far away over the open ocean at dusk, a thin white rocket trail arcing up into the sky, the sea empty
+  camera: tilt_up
+- line: 50
+  plate: ep10/061_empty_aerial
+  beat: establishing
+  prompt: High aerial view of a vast empty ocean, a tiny barge the only object
+  camera: pull_out
+- line: 51
+  plate: ep10/062_empty_bunk
+  beat: environment
+  prompt: An empty wooden bunk in an army barracks with a neatly folded grey blanket, winter light
+  camera: pan_right
+- line: 51
+  plate: ep10/063_ships_away
+  beat: establishing
+  prompt: Two distant merchant ships far apart on the horizon steaming away, empty sea between them
+  camera: pan_right
+- line: 52
+  plate: ep10/064_sergeant_bow
+  beat: silhouette
+  prompt: A single dark figure in a fur hat at the bow of a barge, silhouetted against a sunset over an empty horizon
+  camera: pull_out
+- line: 52
+  plate: ep10/065_fog_bank
+  beat: environment
+  prompt: A grey fog bank resting on a flat calm sea, nothing visible
+  camera: push_in
+- line: 53
+  plate: ep10/066_long_swell
+  beat: establishing
+  prompt: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well, low square steel
+    wheelhouse at the stern, blunt bow ramp, no markings, riding a long calm swell under overcast sky, steady
+  camera: push_left
+- line: 54
+  plate: ep10/067_warship_haze
+  beat: establishing
+  prompt: Far on the horizon in haze, the grey shape of a large foreign warship, no flags, the sea calm
+  camera: push_in
+- line: 54
+  plate: ep10/068_night_stars
+  beat: establishing
+  prompt: 'Night: a small barge under a sky full of stars on a calm black sea, the Milky Way overhead'
+  setting: night
+  camera: tilt_up
+- line: 55
+  plate: ep10/069_night_watch
+  beat: silhouette
+  prompt: A lone figure on watch at night, dark silhouette against moonlit clouds at the rail of a small boat
+  setting: night
+  camera: slow_push
+- line: 56
+  plate: ep10/070_helm_day
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, at a ship's wheel
+    in daylight seen from behind, through the window only empty sea
+  camera: pan_right
+- line: 57
+  plate: ep10/071_rain_tarp
+  beat: environment
+  prompt: Rain pouring onto a canvas tarpaulin stretched over a barge's cargo well, water running into a metal bucket
+  setting: storm
+  camera: push_left
+- line: 58
+  plate: ep10/072_net_wave
+  beat: establishing
+  prompt: A grey wave breaking over the side of a small barge, carrying away a small fishing net
+  camera: push_right
+- line: 58
+  plate: ep10/073_tin_lure
+  beat: hands
+  prompt: Hands holding a fishing line with a lure cut from a shiny tin can, over grey water
+  camera: pan_left
+- line: 59
+  plate: ep10/074_shark_fins
+  beat: environment
+  prompt: Two shark fins circling in grey water beside the steel side of a barge, a wooden pole with a hook held out over
+    the water
+  camera: push_right
+- line: 60
+  plate: ep10/075_sunset_deck
+  beat: environment
+  prompt: Sunset over the open ocean seen from the low deck of a barge, a dented pot on the deck in silhouette
+  transition: time
+  camera: push_in
+- line: 61
+  plate: ep10/076_february_snow
+  beat: environment
+  prompt: Snow flurries over the steel deck of a small barge on a grey February sea, ice on the rail
+  setting: snow
+  camera: pan_left
+- line: 61
+  plate: ep10/077_squall_aerial
+  beat: establishing
+  prompt: High aerial view of a tiny barge in a passing snow squall on a dark sea
+  setting: snow
+  camera: slow_push
+- line: 62
+  plate: ep10/078_last_potato
+  beat: hands
+  prompt: Two hands holding one small last potato over an empty metal bucket
+  camera: pan_right
+- line: 63
+  plate: ep10/079_light_split
+  beat: environment
+  prompt: 'An ocean surface split by light: half bright under sun, half dark under a cloud shadow'
+  camera: pan_right
+- line: 64
+  card:
+    source: TIME
+    date: 28 Mar 1960
+    title: 'The High Seas: Four Simple Soviet Lads'
+    quote: had apparently made no attempt to ration their food and had eaten it all in the first 16 days
+    kind: Magazine report, 1960
+    ref: time.com archive
+  plate: ep10/080_newsroom
+- line: 64
+  plate: ep10/080_newsroom
+  beat: environment
+  prompt: 'A 1960 American magazine newsroom in the evening: wooden desks, typewriters, desk lamps, nobody, no readable paper'
+  camera: pan_left
+- line: 65
+  plate: ep10/081_four_table
+  beat: silhouette
+  prompt: Four dark figures in silhouette seated at a long table in front of a bright window
+  camera: push_right
+- line: 65
+  plate: ep10/082_tally_wall
+  beat: environment
+  prompt: Groups of tally marks scratched into a grey painted steel wall, many groups of five
+  camera: push_left
+- line: 66
+  plate: ep10/083_typewriter_hands
+  beat: hands
+  prompt: Hands typing on a 1960 office typewriter, the sheet of paper blank
+  camera: tilt_up
+- line: 66
+  plate: ep10/084_old_man_window
+  beat: silhouette
+  prompt: An elderly man in silhouette sitting by a window, talking, a cup of tea on the table
+  camera: slow_push
+- line: 67
+  plate: ep10/085_two_wakes
+  beat: establishing
+  prompt: Two boat wakes diverging on a calm sea, seen from above
+  camera: pan_right
+- line: 68
+  plate: ep10/086_pencil_paper
+  beat: hands
+  prompt: A hand with a pencil over a blank scrap of paper beside a few small potatoes, nothing written
+  camera: push_left
+- line: 69
+  plate: ep10/087_two_potatoes
+  beat: hands
+  prompt: Exactly two small potatoes held in one open palm
+  camera: pull_out
+- line: 69
+  plate: ep10/088_half_potato
+  beat: environment
+  prompt: A small potato cut in half on a wooden board, a knife beside it
+  camera: push_right
+- line: 70
+  plate: ep10/089_bucket_top
+  beat: environment
+  prompt: Top-down view of a metal bucket full of small potatoes
+  label: 37 DAYS × 2 = ABOUT 74 POTATOES
+  camera: push_in
+- line: 70
+  plate: ep10/090_noon_shadow
+  beat: environment
+  prompt: The shadow of a small barge on clear blue-green water at noon
+  camera: pan_left
+- line: 71
+  plate: ep10/091_two_buckets
+  beat: environment
+  prompt: Two metal buckets of small potatoes side by side on a steel deck
+  label: OUR ARITHMETIC
+  camera: tilt_up
+- line: 71
+  plate: ep10/092_empty_bucket
+  beat: environment
+  prompt: An empty metal bucket rolling on its side on a wet steel deck
+  camera: push_left
+- line: 71
+  plate: ep10/093_three_weeks
+  beat: establishing
+  prompt: Long open ocean under pale winter light, a tiny barge far away
+  camera: pan_right
+- line: 72
+  plate: ep10/094_four_bow
+  beat: behind
+  prompt: Four young Soviet soldiers in 1960 quilted padded winter jackets and fur ushanka hats, no insignia, at the bow of
+    a barge seen from behind, the sea ahead
+  camera: push_left
+- line: 73
+  plate: ep10/095_belt_boots
+  beat: environment
+  prompt: A worn leather army belt with a plain brass buckle and a pair of worn leather boots on a wooden crate, lamp light,
+    nobody
+  camera: pull_out
+- line: 74
+  plate: ep10/096_belt_hands
+  beat: hands
+  prompt: Hands holding a worn leather belt with a plain brass buckle
+  camera: pan_left
+- line: 75
+  plate: ep10/097_leather_pot
+  beat: environment
+  prompt: Strips of brown leather in a pot of boiling water on a small iron stove, steam
+  setting: fire
+  camera: push_right
+- line: 76
+  card:
+    source: Argumenty i Fakty
+    date: 23 Oct 2014
+    title: Solo voyage (Odinochnoe plavanie)
+    quote: the leather from an accordion that happened to be on board
+    kind: Newspaper article (translated)
+    ref: Andrey Sidorchik · our translation from Russian
+  plate: ep10/098_accordion
+  beat: environment
+  prompt: An old accordion with leather-trimmed bellows resting on a bench in a steel cabin
+- line: 77
+  plate: ep10/099_boot_cut
+  beat: hands
+  prompt: Hands with a knife cutting a strip of leather from the top of an old boot on a wooden crate
+  camera: tilt_up
+- line: 78
+  plate: ep10/100_boot_strips
+  beat: environment
+  prompt: Top-down view of a pot with boot leather strips simmering, steam
+  setting: fire
+  camera: slow_push
+- line: 78
+  plate: ep10/101_cut_boots
+  beat: environment
+  prompt: A row of worn leather boots with their tops cut away, on a steel deck
+  camera: pan_right
+- line: 79
+  plate: ep10/102_ship_faint
+  beat: establishing
+  prompt: A merchant ship far on the horizon, barely visible in haze, open sea
+  camera: push_left
+- line: 80
+  plate: ep10/103_signal_cloth
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, waving a piece of
+    cloth on a pole, seen from behind, a ship tiny on the horizon
+  camera: pull_out
+- line: 81
+  plate: ep10/104_smoke_gone
+  beat: environment
+  prompt: An empty horizon where a faint trace of smoke drifts away
+  camera: pull_out
+- line: 82
+  plate: ep10/105_march_dawn
+  beat: environment
+  prompt: A cold blue March dawn over a flat calm open sea
+  transition: time
+  camera: push_right
+- line: 83
+  plate: ep10/106_one_boot
+  beat: environment
+  prompt: One single leather boot and a small matchbox with exactly three matches beside it on a steel deck
+  label: 1 BOOT · 3 MATCHES
+  camera: push_in
+- line: 84
+  plate: ep10/107_plane_low
+  beat: establishing
+  prompt: a 1950s twin-engine piston navy anti-submarine patrol plane with a high wing, plain grey, no markings, flying low
+    over a tiny barge on the ocean in afternoon sun
+  transition: cut
+  camera: tilt_up
+- line: 84
+  plate: ep10/108_plane_circle
+  beat: environment
+  prompt: 'Looking up from the deck of a barge: a 1950s twin-engine piston navy anti-submarine patrol plane with a high wing,
+    plain grey, no markings, circling in a pale sky'
+  camera: tilt_up
+- line: 85
+  plate: ep10/109_carrier_horizon
+  beat: establishing
+  prompt: a 1950s US Navy Essex-class aircraft carrier with an angled flight deck and an enclosed hurricane bow, haze grey,
+    no hull numbers, no flags, on the horizon in afternoon light, seen from water level
+  label: USS KEARSARGE (CVS-33)
+  camera: pan_right
+- line: 86
+  plate: ep10/110_carrier_aerial
+  beat: establishing
+  prompt: Aerial view of a 1950s US Navy Essex-class aircraft carrier with an angled flight deck and an enclosed hurricane
+    bow, haze grey, no hull numbers, no flags, under way with a long white wake, aircraft parked on deck
+  camera: pan_right
+- line: 86
+  plate: ep10/111_patrol_sea
+  beat: establishing
+  prompt: a 1950s twin-engine piston navy anti-submarine patrol plane with a high wing, plain grey, no markings, flying low
+    over a dark grey ocean on patrol
+  camera: pull_out
+- line: 87
+  plate: ep10/112_helo_sling
+  beat: establishing
+  prompt: 'a 1950s Sikorsky HSS-1 Seabat navy helicopter: one large main rotor, bulbous rounded nose with clamshell engine
+    doors, cockpit set high above the nose, tail wheel, plain dark sea-blue, no markings, hovering over a small grey barge,
+    a horse-collar rescue sling lowered on a cable to the deck, rotor wash spray'
+  camera: pan_left
+- line: 88
+  plate: ep10/113_barge_topdown
+  beat: establishing
+  prompt: A tiny barge seen straight down from high above, alone on blue sea
+  camera: push_right
+- line: 89
+  plate: ep10/114_look_up
+  beat: behind
+  prompt: Four young Soviet soldiers in 1960 quilted padded winter jackets and fur ushanka hats, no insignia, on the deck
+    of a barge seen from behind, looking up at a hovering helicopter
+  camera: push_in
+- line: 89
+  plate: ep10/115_bow_looms
+  beat: environment
+  prompt: The huge grey bow of an aircraft carrier towering over the water, seen from sea level, no numbers
+  camera: tilt_up
+- line: 90
+  plate: ep10/116_rust_barge
+  beat: establishing
+  prompt: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well, low square steel
+    wheelhouse at the stern, blunt bow ramp, no markings, low in the water with rust streaks, after weeks adrift on a calm
+    sea
+  camera: slow_push
+- line: 91
+  plate: ep10/117_rail_hand
+  beat: hands
+  prompt: A hand gripping the steel rail of a barge
+  camera: pan_right
+- line: 92
+  plate: ep10/118_sergeant_sky
+  beat: silhouette
+  prompt: A single dark figure in a fur hat silhouetted against a bright sky, a helicopter beyond
+  transition: cut
+  camera: push_left
+- line: 93
+  plate: ep10/119_sling_close
+  beat: environment
+  prompt: A rescue sling on a cable swinging just above the steel deck of a barge, rotor wash
+  camera: pull_out
+- line: 94
+  plate: ep10/120_apart_aerial
+  beat: establishing
+  prompt: 'Aerial view: a tiny barge and, far away, a 1950s US Navy Essex-class aircraft carrier with an angled flight deck
+    and an enclosed hurricane bow, haze grey, no hull numbers, no flags, on the vast ocean'
+  camera: pan_left
+- line: 95
+  plate: ep10/121_helo_wide
+  beat: establishing
+  prompt: 'a 1950s Sikorsky HSS-1 Seabat navy helicopter: one large main rotor, bulbous rounded nose with clamshell engine
+    doors, cockpit set high above the nose, tail wheel, plain dark sea-blue, no markings, hovering in a wide blue sky over
+    the ocean'
+  camera: push_right
+- line: 96
+  plate: ep10/122_ocean_vast
+  beat: establishing
+  prompt: Very high view of an enormous empty ocean under clouds
+  label: ABOUT 1,000 MILES, BY THE NAVY'S COUNT
+  camera: push_in
+- line: 97
+  plate: ep10/123_ship_to_shore
+  beat: establishing
+  prompt: 'From a ship''s deck looking down: a small barge carrying crates to a beach close by'
+  camera: tilt_up
+- line: 98
+  plate: ep10/124_cooling_tap
+  beat: hands
+  prompt: Hands holding a tin mug under a small tap on a rusty engine pipe
+  camera: slow_push
+- line: 99
+  plate: ep10/125_engines_cold
+  beat: environment
+  prompt: Two cold old diesel engines in a dark engine room, dry cooling pipes, rust
+  camera: pan_right
+- line: 99
+  plate: ep10/126_fuel_hose
+  beat: environment
+  prompt: A dry fuel hose dangling over an empty tank opening
+  camera: push_left
+- line: 100
+  plate: ep10/127_shout_up
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, on deck seen from
+    behind, one arm raised, calling up to a hovering helicopter
+  camera: pull_out
+- line: 101
+  card:
+    source: Argumenty i Fakty
+    date: 23 Oct 2014
+    title: Solo voyage (Odinochnoe plavanie)
+    quote: we need fuel and food, and we'll sail home ourselves
+    kind: Newspaper article (translated)
+    ref: Andrey Sidorchik, quoting Ziganshin · our translation from Russian
+  plate: ep10/127_shout_up
+- line: 102
+  plate: ep10/128_sling_away
+  beat: environment
+  prompt: An empty rescue sling swinging away from a barge deck
+  camera: push_right
+- line: 103
+  plate: ep10/129_helo_shadow
+  beat: environment
+  prompt: The long dark shadow of a helicopter falling across a barge's steel deck
+  camera: push_in
+- line: 103
+  plate: ep10/130_doorway
+  beat: behind
+  prompt: a young Soviet soldier in a 1960 quilted padded winter jacket and fur ushanka hat, no insignia, standing in a wheelhouse
+    doorway seen from behind, looking out
+  camera: push_right
+- line: 104
+  plate: ep10/131_signal_arms
+  beat: silhouette
+  prompt: A figure on a barge signalling with both arms raised to a helicopter
+  camera: slow_push
+- line: 105
+  plate: ep10/132_lifted
+  beat: establishing
+  prompt: 'A small figure in a rescue sling winched up toward a 1950s Sikorsky HSS-1 Seabat navy helicopter: one large main
+    rotor, bulbous rounded nose with clamshell engine doors, cockpit set high above the nose, tail wheel, plain dark sea-blue,
+    no markings, above a barge, far away'
+  camera: pan_right
+- line: 106
+  plate: ep10/133_barge_left
+  beat: establishing
+  prompt: An empty small barge alone on the ocean, seen from above as a helicopter rises
+  camera: push_left
+- line: 107
+  plate: ep10/134_carrier_sails
+  beat: establishing
+  prompt: a 1950s US Navy Essex-class aircraft carrier with an angled flight deck and an enclosed hurricane bow, haze grey,
+    no hull numbers, no flags, steaming away into the afternoon, a long wake
+  camera: pull_out
+- line: 108
+  plate: ep10/135_pentagon
+  beat: establishing
+  prompt: The Pentagon building far away at dawn in early spring
+  label: PRESS RELEASE · 8 MARCH 1960
+  camera: pan_left
+- line: 109
+  plate: ep10/136_sickbay
+  beat: environment
+  prompt: A 1950s navy ship sick bay with four bunks and white sheets, figures under blankets seen far from the doorway, faces
+    not visible
+  camera: push_right
+- line: 110
+  plate: ep10/137_porthole_light
+  beat: environment
+  prompt: A ship porthole with sea light falling on a grey blanket
+  camera: push_in
+- line: 111
+  card:
+    source: US Department of Defense
+    date: 8 Mar 1960
+    title: USS Kearsarge rescues four Soviet soldiers
+    quote: All four were exhausted and emaciated but reportedly in good spirits and coherent
+    kind: Press release No. 257-60
+    ref: as transcribed
+  plate: ep10/136_sickbay
+- line: 112
+  plate: ep10/138_corridor
+  beat: environment
+  prompt: A grey navy ship corridor with pipes, nobody, no signs
+  camera: slow_push
+- line: 112
+  plate: ep10/139_porthole_back
+  beat: behind
+  prompt: A young man seen from behind looking out of a porthole at the ocean
+  camera: push_left
+- line: 113
+  plate: ep10/140_bunk_edge
+  beat: silhouette
+  prompt: A dark figure sitting on the edge of a bunk in a dim cabin
+  camera: pull_out
+- line: 114
+  plate: ep10/141_deck_night
+  beat: environment
+  prompt: The flight deck of a 1950s aircraft carrier at night, propeller planes chained down in rows, dim red deck lights,
+    wet steel, nobody, no markings or numbers
+  setting: night
+  camera: pan_left
+- line: 114
+  plate: ep10/142_barge_night_alone
+  beat: establishing
+  prompt: 'Night: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well, low square
+    steel wheelhouse at the stern, blunt bow ramp, no markings, drifting alone and empty on a dark moonlit sea, no one aboard'
+  setting: night
+  camera: pan_left
+- line: 115
+  plate: ep10/143_spring_light
+  beat: environment
+  prompt: Soft spring sunlight breaking through clouds over a calm grey-green sea, a sense of relief, gulls far off
+  particles:
+  - motes
+  camera: push_right
+- line: 116
+  plate: ep10/144_kremlin_fog
+  beat: establishing
+  prompt: 'Moscow in March 1960: old red-brick fortress walls and towers seen across a half-frozen river in fog, the tops
+    of the towers lost in mist, tiny 1950s cars on the embankment'
+  setting: snow
+  camera: push_in
+- line: 117
+  plate: ep10/145_telegraph
+  beat: hands
+  prompt: A hand tapping a brass telegraph key on a wooden desk in a dim 1960 telegraph office, a lamp, no paper visible
+  camera: tilt_up
+- line: 117
+  plate: ep10/146_white_house
+  beat: establishing
+  prompt: The White House in Washington seen far away across a lawn in early spring 1960, bare trees, grey sky, tiny distant
+    figures
+  camera: pan_right
+- line: 118
+  plate: ep10/147_city_key
+  beat: hands
+  prompt: Two pairs of hands in 1960 suit sleeves, one presenting an ornate large gilded ceremonial key to the other, plain
+    background
+  label: SAN FRANCISCO
+  camera: push_left
+- line: 119
+  plate: ep10/148_queen_mary
+  beat: establishing
+  prompt: The 1930s ocean liner Queen Mary, black hull, white superstructure and three red and black funnels, steaming across
+    a grey Atlantic, seen from far away
+  camera: pull_out
+- line: 119
+  plate: ep10/149_moscow_street
+  beat: establishing
+  prompt: A broad Moscow avenue in the spring thaw of 1960, old trams and boxy 1950s cars, wet snow, tiny distant figures,
+    grey stone buildings, no signs, no flags
+  camera: push_left
+- line: 120
+  plate: ep10/150_press_rollers
+  beat: environment
+  prompt: Close view of the steel rollers of a 1960 newspaper printing press in motion, the paper a blur of grey, no legible
+    text
+  camera: pan_left
+- line: 121
+  plate: ep10/151_guitar
+  beat: environment
+  prompt: A Russian seven-string acoustic guitar leaning against a wooden chair in a small 1960s flat, a window with winter
+    light
+  camera: push_right
+- line: 122
+  plate: ep10/152_bunk_dim
+  beat: environment
+  prompt: A narrow ship's bunk with a rumpled grey navy blanket in a dim sick bay, a porthole of grey light, nobody
+  camera: push_in
+- line: 123
+  plate: ep10/153_ministry_hall
+  beat: environment
+  prompt: A grand Soviet-era ministry hall with marble columns, chandeliers and a long red carpet, empty, no emblems, no flags
+  camera: push_in
+- line: 124
+  plate: ep10/154_teleprinter
+  beat: environment
+  prompt: A 1960 teleprinter machine in a news agency office at night, a strip of paper feeding out, the print too small to
+    see
+  camera: slow_push
+- line: 124
+  plate: ep10/155_radio_tower
+  beat: establishing
+  prompt: A tall steel lattice radio broadcast mast on a winter hill at dusk, its red light blinking, snow
+  setting: snow
+  camera: tilt_up
+- line: 124
+  plate: ep10/156_airport_crowd
+  beat: establishing
+  prompt: A 1960 airfield apron with a four-engine propeller airliner, a crowd of tiny figures in coats waiting behind a rope,
+    seen from far away
+  camera: push_left
+- line: 125
+  plate: ep10/157_bouquet
+  beat: environment
+  prompt: A bouquet of spring flowers wrapped in paper lying on a wooden table by a window
+  camera: pull_out
+- line: 125
+  plate: ep10/158_station_crowd
+  beat: establishing
+  prompt: A Moscow railway platform in 1960 under a glass roof, a steam train arriving, a crowd far away waiting, steam and
+    winter light
+  camera: pan_left
+- line: 126
+  plate: ep10/159_river_ice
+  beat: environment
+  prompt: Spring ice breaking up on a wide river, floes drifting, low sun
+  camera: push_right
+- line: 127
+  plate: ep10/160_moscow_dusk
+  beat: establishing
+  prompt: Moscow skyline at dusk in 1960, a tall stepped stone tower and onion domes in silhouette against an orange sky
+  camera: push_in
+- line: 127
+  plate: ep10/161_capitol_dusk
+  beat: establishing
+  prompt: The Capitol dome in Washington at dusk seen from far across the water, 1960, warm lights
+  camera: tilt_up
+- line: 127
+  plate: ep10/162_helo_sunset
+  beat: establishing
+  prompt: 'a 1950s Sikorsky HSS-1 Seabat navy helicopter: one large main rotor, bulbous rounded nose with clamshell engine
+    doors, cockpit set high above the nose, tail wheel, plain dark sea-blue, no markings, flying low over the sea at sunset,
+    a calm golden sky'
+  camera: push_right
+- line: 128
+  card:
+    source: TIME
+    date: 28 Mar 1960
+    title: 'The High Seas: Four Simple Soviet Lads'
+    quote: In the Soviet telling, the U.S. came off well.
+    kind: Magazine report, 1960
+    ref: time.com archive
+  plate: ep10/161_capitol_dusk
+- line: 129
+  plate: ep10/163_four_walk_city
+  beat: behind
+  prompt: Four young men in 1960 civilian overcoats and hats walking away down a wide city street, seen from behind, far away
+  camera: push_left
+- line: 130
+  plate: ep10/164_u2_high
+  beat: establishing
+  prompt: A long-winged black high-altitude spy plane silhouetted very high in a deep blue sky above clouds
+  label: 1 MAY 1960
+  camera: pull_out
+- line: 130
+  plate: ep10/165_storm_front
+  beat: environment
+  prompt: A dark storm front sweeping across a wide plain under a bright spring sky, the light going
+  camera: pan_left
+- line: 131
+  plate: ep10/166_rocket_launch
+  beat: establishing
+  prompt: A tall rocket lifting off at dawn on a flat empty steppe, far away, a pillar of fire and white smoke
+  label: APRIL 1961
+  camera: push_right
+- line: 131
+  plate: ep10/167_empty_hall
+  beat: environment
+  prompt: An empty reception hall after a celebration, chairs stacked, wilted flowers, late light through tall windows
+  camera: push_in
+- line: 132
+  plate: ep10/168_dawn_glass
+  beat: establishing
+  prompt: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well, low square steel
+    wheelhouse at the stern, blunt bow ramp, no markings, alone on a glassy flat sea at dawn, its reflection perfect
+  transition: time
+  camera: tilt_up
+- line: 133
+  plate: ep10/169_wave_crest
+  beat: environment
+  prompt: Close detail of a grey-green ocean wave crest curling, foam, cold light
+  camera: slow_push
+- line: 134
+  plate: ep10/170_rain_bucket
+  beat: environment
+  prompt: Heavy rain falling into a metal bucket on a steel deck, ripples
+  setting: storm
+  camera: pan_right
+- line: 134
+  plate: ep10/171_engine_drip
+  beat: environment
+  prompt: Close view of water dripping from a rusty engine pipe into a tin mug
+  camera: push_right
+- line: 135
+  plate: ep10/172_four_spoons
+  beat: environment
+  prompt: Four tin spoons laid in a row beside one small pot on a wooden crate
+  camera: pull_out
+- line: 136
+  plate: ep10/173_order_crate
+  beat: environment
+  prompt: 'On a wooden crate, left to right: an empty bucket, a coiled leather belt, one leather boot'
+  camera: pan_right
+- line: 136
+  plate: ep10/174_boot_light
+  beat: environment
+  prompt: One worn leather boot alone on a steel floor in a shaft of light
+  particles:
+  - motes
+  camera: push_right
+- line: 137
+  plate: ep10/175_plane_glint
+  beat: establishing
+  prompt: a 1950s twin-engine piston navy anti-submarine patrol plane with a high wing, plain grey, no markings, glinting
+    far off in a bright sky over an endless ocean
+  camera: push_in
+- line: 138
+  plate: ep10/176_ocean_wide
+  beat: establishing
+  prompt: A wide aerial view of the open Pacific under towering clouds, sunlight patches on the water
+  camera: pull_out
+- line: 139
+  plate: ep10/177_moonrise
+  beat: environment
+  prompt: A full moon rising over a dark open ocean, a path of light on the water
+  setting: night
+  camera: slow_push
+- line: 140
+  plate: ep10/178_tally_long
+  beat: environment
+  prompt: Long rows of tally marks scratched in groups of five into a grey painted steel wall, lamp light
+  label: '17 JAN – 7 MAR 1960: 50 DAYS'
+  camera: pan_right
+- line: 140
+  plate: ep10/179_sunrise
+  beat: environment
+  prompt: The sun rising out of the open ocean, a clean horizon
+  camera: push_left
+- line: 141
+  plate: ep10/180_tally_finger
+  beat: hands
+  prompt: A finger tracing a row of scratched tally marks on a steel wall
+  label: 'COUNT BOTH ENDS: 51'
+  camera: pull_out
+- line: 141
+  plate: ep10/181_modern_newsroom
+  beat: environment
+  prompt: A modern newspaper office at night, rows of desks, dark monitors, one desk lamp on, nobody, no readable text
+  camera: pan_left
+- line: 142
+  plate: ep10/182_dusk_dawn
+  beat: environment
+  prompt: A sky over the sea that is dawn on one side and dusk on the other, the light divided
+  label: 'WHOLE DAYS BETWEEN: 49'
+  camera: push_right
+- line: 143
+  plate: ep10/183_bulkhead_clock
+  beat: environment
+  prompt: A 1950s brass ship's bulkhead clock with plain hands and no numerals on its face, grey steel wall
+  label: 6 MAR, 11 PM EASTERN
+  camera: push_in
+- line: 143
+  plate: ep10/184_afternoon_pacific
+  beat: environment
+  prompt: The open Pacific at mid-afternoon, bright sun high, small whitecaps
+  label: = 7 MAR, AFTERNOON, AT THE BARGE
+  camera: pan_right
+- line: 143
+  plate: ep10/185_washington_night
+  beat: establishing
+  prompt: Washington at night in 1960 seen from far away, city lights reflected in the river
+  setting: night
+  camera: slow_push
+- line: 144
+  plate: ep10/186_two_typewriters
+  beat: environment
+  prompt: Two 1960 typewriters side by side on a wooden desk, each with a blank sheet, lamp light
+  camera: pan_right
+- line: 145
+  card:
+    source: US Department of Defense
+    date: 8 Mar 1960
+    title: USS Kearsarge rescues four Soviet soldiers
+    quote: about 1,000 miles west-northwest of Midway Island
+    kind: Press release No. 257-60
+    ref: as transcribed
+  plate: ep10/186_two_typewriters
+- line: 145
+  card:
+    source: TIME
+    date: 28 Mar 1960
+    title: 'The High Seas: Four Simple Soviet Lads'
+    quote: rescued 1,200 miles north of Wake Island
+    kind: Magazine report, 1960
+    ref: time.com archive
+  plate: ep10/186_two_typewriters
+- line: 146
+  beat: map
+  map:
+    center:
+    - 36.0
+    - 160.0
+    zoom_km: 4200
+    pins:
+    - at:
+      - 45.25
+      - 148.0
+      label: Iturup
+      sub: DAY 0
+    - at:
+      - 32.82
+      - 166.67
+      label: US NAVY (ABOUT)
+      sub: 1,000 MI WNW OF MIDWAY
+      side: left
+    - at:
+      - 36.67
+      - 166.63
+      label: TIME (ABOUT)
+      sub: 1,200 MI N OF WAKE
+    - at:
+      - 28.21
+      - -177.38
+      label: Midway
+      kind: place
+    - at:
+      - 19.3
+      - 166.63
+      label: Wake
+      kind: place
+    route:
+    - - 32.82
+      - 166.67
+    - - 36.67
+      - 166.63
+    distance: 'SOURCES DISAGREE: ~270 MI APART'
+    labels:
+    - at:
+      - 40.0
+      - 175.0
+      text: North Pacific
+      kind: sea
+    - at:
+      - 38.0
+      - 141.0
+      text: Japan
+      size: 16
+  weight: 1.6
+- line: 146
+  plate: ep10/187_gap_sea
+  beat: environment
+  prompt: An empty stretch of open ocean under a high afternoon sky, nothing on the water
+  camera: push_right
+- line: 147
+  plate: ep10/188_afternoon_sea
+  beat: establishing
+  prompt: A tiny barge on the open ocean in afternoon light, seen from far away, a carrier's shape faint beyond
+  camera: push_in
+- line: 148
+  plate: ep10/189_four_carrier_deck
+  beat: behind
+  prompt: Four young men in borrowed navy work jackets walking along an aircraft carrier's flight deck, seen from behind,
+    far away
+  camera: tilt_up
+- line: 148
+  plate: ep10/190_train_snow
+  beat: establishing
+  prompt: A 1960 steam train arriving at a snowy station, smoke, tiny figures waiting
+  setting: snow
+  camera: pan_left
+- line: 149
+  plate: ep10/191_naval_school
+  beat: establishing
+  prompt: A classical columned naval college building on a river embankment in Leningrad, winter, tiny figures
+  setting: snow
+  camera: pan_right
+- line: 150
+  plate: ep10/192_rescue_tug
+  beat: establishing
+  prompt: A grey Soviet navy rescue tug on the grey Gulf of Finland, 1960s, no markings
+  camera: push_left
+- line: 150
+  plate: ep10/193_baltic_shore
+  beat: environment
+  prompt: A frozen Baltic shore near Leningrad, ice to the horizon, low sun
+  setting: snow
+  camera: pan_right
+- line: 151
+  plate: ep10/194_harbour
+  beat: establishing
+  prompt: A busy 1960s Soviet harbour with cargo ships and cranes, grey water, no flags
+  camera: pan_left
+- line: 152
+  plate: ep10/195_survey_ship
+  beat: establishing
+  prompt: A white ocean-going survey ship at sea on a long swell, 1960s
+  camera: push_right
+- line: 153
+  plate: ep10/196_big_engine_room
+  beat: environment
+  prompt: A big ship's engine room, polished machinery, catwalks, bright lights, nobody
+  camera: push_in
+- line: 154
+  plate: ep10/197_seiner
+  beat: establishing
+  prompt: A small fishing seiner working in a grey northern sea, gulls
+  camera: tilt_up
+- line: 154
+  plate: ep10/198_river_boat
+  beat: establishing
+  prompt: A small river boat on a wide Russian river at dusk, birch trees on the bank
+  camera: pan_left
+- line: 155
+  plate: ep10/199_loaf_boot
+  beat: environment
+  prompt: One loaf of dark bread and one worn leather boot side by side on a steel deck, soft light
+  camera: pan_right
+- line: 156
+  plate: ep10/200_final_aerial
+  beat: establishing
+  prompt: 'From very high above: a 1950s US Navy Essex-class aircraft carrier with an angled flight deck and an enclosed hurricane
+    bow, haze grey, no hull numbers, no flags, and far from it a tiny barge on a deep blue ocean'
+  camera: push_left
+- line: 157
+  plate: ep10/201_barge_sunset
+  beat: establishing
+  prompt: a small grey steel Soviet self-propelled landing barge about 17 metres long, flat open cargo well, low square steel
+    wheelhouse at the stern, blunt bow ramp, no markings, drifting alone toward a low sunset over the open Pacific, tiny in
+    the frame
+  transition: time
+  camera: pull_out
