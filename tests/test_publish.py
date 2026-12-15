@@ -39,7 +39,7 @@ def write_queue(tmp_path, items, settings=None):
 
 def test_seed_queue_parses(q):
     kinds = [i.kind for i in q.items]
-    assert kinds.count("update") == 3 and kinds.count("episode") == 7
+    assert kinds.count("update") == 3 and kinds.count("episode") == 8
     assert kinds.count("short") == 34 and kinds.count("playlist") == 2
     ep04 = q.by_id("ep04")
     assert ep04.description.startswith("In June 2018, twelve boys")
