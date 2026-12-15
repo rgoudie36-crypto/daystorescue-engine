@@ -13,11 +13,14 @@ Each run:
    now (an episode) or takes the next free daily Short slot (a Short).
 3. `playlist` items: create the playlist when missing and add the listed videos that exist.
 
-A `short` item may carry `replaces: <video id>`, the id state.json holds for it: the run re-cuts the
-Short, deletes the old video only if it is on this channel, private and scheduled more than an hour
-ahead, uploads the new cut with the same title, time and playlist, and keeps the old id under
-`replaced` in state.json. Anything else (a public video, another channel, a time too close) is
-logged as an error and the old video is left alone.
+A `short` or `episode` item may carry `replaces: <video id>`, the id state.json holds for it. The
+old video is touched only if it is on this channel, private and scheduled more than an hour ahead;
+anything else (a public video, another channel, a time too close) is logged as an error and the old
+video is left alone. A Short is re-cut, the old one deleted and the new cut uploaded. An episode is
+re-rendered and its new video uploaded FIRST; the old one is deleted after, so the slot is never empty
+(a delete that cannot happen yet is retried on later runs). Either way the new video keeps the
+title, time and playlist, gets its thumbnail, captions and playlist steps again, and the old id is
+kept under `replaced` in state.json.
 
 State lives in publish/state.json (queue id -> video id, status, steps). It is written after every
 step, so a crash never uploads the same queue id twice; before each upload the channel's recent
@@ -70,6 +73,8 @@ DEFAULTS = {
 ITEM_COST = {"update": 51, "episode": 1 + 50 + 400 + 52, "short": 1 + 52, "playlist": 2}
 REPLACE_COST = 1 + 1 + 50  # channels.list, videos.list and videos.delete before the new upload
 REPLACE_MARGIN = timedelta(hours=1)  # never replace a video that publishes sooner than this
+REPLACEABLE = ("episode", "short")  # kinds that may name `replaces: <video id>`
+NOT_FOUND = "it is not on YouTube or not visible to this account"
 FAILED_STEP_RETRIES = 3
 
 
@@ -254,8 +259,8 @@ def validate(q: Queue) -> None:
         if "source" in r and (item.kind != "short" or not isinstance(r["source"], str)
                               or not 0 < len(r["source"].strip()) <= SOURCE_MAX):
             raise QueueError(f"{qid}: source is a line of 1-{SOURCE_MAX} characters, on a short item")
-        if "replaces" in r and (item.kind != "short" or not re.fullmatch(r"[\w-]{11}", str(r["replaces"]))):
-            raise QueueError(f"{qid}: replaces takes the 11-character video id of a Short already up")
+        if "replaces" in r and (item.kind not in REPLACEABLE or not re.fullmatch(r"[\w-]{11}", str(r["replaces"]))):
+            raise QueueError(f"{qid}: replaces takes the 11-character video id of an episode or Short already up")
         if item.kind == "playlist":
             if r.get("privacy", "public") not in ("public", "unlisted", "private"):
                 raise QueueError(f"{qid}: privacy must be public, unlisted or private")
@@ -338,11 +343,11 @@ def _replaced_ids(entry: dict) -> set[str]:
 
 
 def replacement_due(item: Item, state: dict, now: datetime | None = None) -> str | None:
-    """The old video id this Short should replace now, or None: the item names it in `replaces`,
-    state.json still holds it, no earlier run refused it, and (given `now`) it publishes more than
-    REPLACE_MARGIN from now. Past that, the old video stays and the item counts as done."""
+    """The old video id this episode or Short should replace now, or None: the item names it in
+    `replaces`, state.json still holds it, no earlier run refused it, and (given `now`) it publishes
+    more than REPLACE_MARGIN from now. Past that, the old video stays and the item counts as done."""
     old = item.get("replaces")
-    if item.kind != "short" or not old:
+    if item.kind not in REPLACEABLE or not old:
         return None
     entry = state["items"].get(item.id, {})
     if entry.get("video_id") != old or (entry.get("replace_skipped") or {}).get("replaces") == old:
@@ -352,6 +357,11 @@ def replacement_due(item: Item, state: dict, now: datetime | None = None) -> str
         if when <= now + REPLACE_MARGIN:
             return None
     return old
+
+
+def pending_deletes(entry: dict) -> list[dict]:
+    """Old videos of a replaced episode whose new video is up but which are not deleted yet."""
+    return [r for r in entry.get("replaced", []) if r.get("delete_pending")]
 
 
 def video_id(q: Queue, state: dict, ref: str) -> str | None:
@@ -472,8 +482,9 @@ def plan(q: Queue, state: dict, now: datetime) -> dict:
         else:
             waiting.append(item)
     playlists = [i for i in q.items if i.kind == "playlist" and not is_done(i, state)]
+    cleanups = [i for i in q.items if i not in batch and pending_deletes(state["items"].get(i.id, {}))]
     return {"updates": updates, "followups": followups, "stem": stem, "batch": batch,
-            "waiting": waiting, "playlists": playlists, "replacing": replacing}
+            "waiting": waiting, "playlists": playlists, "replacing": replacing, "cleanups": cleanups}
 
 
 def estimate(p: dict) -> tuple[int, int]:
@@ -481,6 +492,7 @@ def estimate(p: dict) -> tuple[int, int]:
     units += sum(ITEM_COST[i.kind] for i in p["updates"] + p["batch"] + p["followups"] + p["playlists"])
     units += 1 if p["batch"] else 0  # playlists.list
     units += REPLACE_COST * sum(1 for i in p["batch"] if i.id in p.get("replacing", {}))
+    units += REPLACE_COST * len(p.get("cleanups", []))
     inserts = sum(1 for i in p["batch"])
     return units, inserts
 
@@ -492,6 +504,10 @@ def print_plan(q: Queue, state: dict, p: dict, now: datetime) -> None:
     for i in p["updates"]:
         fields = [k for k in ("title", "description", "tags", "made_for_kids") if k in i.raw]
         print(f"  {i.id}: video {i.video_id} -> {', '.join(fields)}" + (f": {i.title!r}" if "title" in i.raw else ""))
+    if p.get("cleanups"):
+        print("\nOld videos to delete, their replacements already up: "
+              + ", ".join(f"{i.id} ({', '.join(r['video_id'] for r in pending_deletes(state['items'][i.id]))})"
+                          for i in p["cleanups"]))
     if p["followups"]:
         print(f"\nFollow-up steps for videos already up: "
               + ", ".join(f"{i.id} ({', '.join(steps_left(i, state['items'][i.id]))})" for i in p["followups"]))
@@ -712,28 +728,50 @@ class Publisher:
         self.save()
         return False
 
-    def retire(self, item: Item, old: str) -> bool:
-        """Delete the old video of a Short being replaced, only if it is ours, private and scheduled
-        more than REPLACE_MARGIN ahead. Records it under `replaced` before anything else happens."""
+    def vet(self, old: str, scheduled: bool = True) -> tuple[str | None, str | None]:
+        """(why the old video must not be deleted, or None; its publishAt). It must be on this channel
+        and private, and (with `scheduled`) have a publishAt more than REPLACE_MARGIN away. Raises
+        YouTubeError when it cannot be read just now (try again next run)."""
         try:
             v = self.yt.video(old)
         except yt_api.QuotaExceeded:
             raise
         except yt_api.YouTubeError as err:
             if err.status == 404:
-                return self.refuse(item, old, "it is not on YouTube or not visible to this account")
-            print(f"::error::{item.id}: could not read {old} ({err}); trying again next run", flush=True)
-            return False
+                return NOT_FOUND, None
+            raise
         snippet, status = v.get("snippet", {}), v.get("status", {})
         publish_at = status.get("publishAt")
         if snippet.get("channelId") != self.channel_id():
-            return self.refuse(item, old, "it is not on this channel")
+            return "it is not on this channel", publish_at
         if status.get("privacyStatus") != "private":
-            return self.refuse(item, old, f"it is {status.get('privacyStatus')!r}, not private")
-        if not publish_at:
-            return self.refuse(item, old, "it has no scheduled publish time")
-        if parse_time(publish_at) <= self.clock() + REPLACE_MARGIN:
-            return self.refuse(item, old, f"it publishes at {publish_at}, within {REPLACE_MARGIN}")
+            return f"it is {status.get('privacyStatus')!r}, not private", publish_at
+        if scheduled and not publish_at:
+            return "it has no scheduled publish time", publish_at
+        if scheduled and parse_time(publish_at) <= self.clock() + REPLACE_MARGIN:
+            return f"it publishes at {publish_at}, within {REPLACE_MARGIN}", publish_at
+        return None, publish_at
+
+    def vetted(self, item: Item, old: str) -> str | None | bool:
+        """vet() for a replacement about to start: its publishAt when the old video may go, False
+        (after recording the refusal, or when it cannot be read now) when it may not."""
+        try:
+            reason, publish_at = self.vet(old)
+        except yt_api.QuotaExceeded:
+            raise
+        except yt_api.YouTubeError as err:
+            print(f"::error::{item.id}: could not read {old} ({err}); trying again next run", flush=True)
+            return False
+        if reason:
+            return self.refuse(item, old, reason)
+        return publish_at
+
+    def retire(self, item: Item, old: str) -> bool:
+        """Delete the old video of a Short being replaced, only if it is ours, private and scheduled
+        more than REPLACE_MARGIN ahead. Records it under `replaced` before anything else happens."""
+        publish_at = self.vetted(item, old)
+        if publish_at is False:
+            return False
         self.yt.delete_video(old)
         e = self.entry(item.id)
         e.setdefault("replaced", []).append({"video_id": old, "publish_at": e.get("publish_at") or publish_at,
@@ -745,10 +783,100 @@ class Publisher:
         print(f"Deleted {old} (private, scheduled {publish_at}) to replace {item.id}", flush=True)
         return True
 
+    def replace_episode(self, item: Item, old: str) -> bool:
+        """Swap a scheduled episode for a new render. The new video goes up first and the old one is
+        deleted after it (finish_replacements), so the slot is never empty. True once the new video
+        is recorded in state.json."""
+        if not replacement_due(item, self.state, self.clock()):
+            self.warn(f"{item.id}: publishes within {REPLACE_MARGIN} now; kept {old}, not replaced")
+            return False
+        e = self.entry(item.id)
+        when, note = effective_time(self.q, self.state, item, self.now)
+        gone = _replaced_ids(e) | {old}
+        # a crash between the upload and the state write: the new video is on the channel already
+        existing = next((v for v in self.recent_titles().get(item.title, []) if v not in gone), None)
+        got = None
+        if existing:
+            if self.vetted(item, old) is False:
+                return False
+            new, status = existing, "adopted"
+            self.warn(f"{item.id}: a second video titled {item.title!r} is already on the channel "
+                      f"({existing}); recorded it as the replacement of {old}")
+        else:
+            path = self.media.file_for(item)  # the long encode comes before anything on YouTube changes
+            try:
+                if self.vetted(item, old) is False:  # checked after the encode, against the clock
+                    return False
+                meta = metadata(self.q, self.state, item, when)
+                print(f"Uploading {item.id} ({path.stat().st_size / 1e6:.0f} MB) to replace {old}: "
+                      f"{item.title!r}, {meta['status']['privacyStatus']} {meta['status'].get('publishAt', '')} "
+                      f"{note}", flush=True)
+                video = self.yt.upload(path, meta)
+            finally:
+                self.media.done(item)
+            new, status, got = video["id"], "uploaded", (video.get("status", {}), meta)
+        e.setdefault("replaced", []).append({"video_id": old, "publish_at": e.get("publish_at") or iso(when or self.now),
+                                             "replaced_by": new, "delete_pending": True})
+        e.update({"video_id": new, "status": status, "at": iso(self.now), "publish_at": iso(when or self.now),
+                  "steps": {}})
+        e.pop("warning", None)
+        if got and (got[0].get("privacyStatus") != got[1]["status"]["privacyStatus"]
+                    or (when and not got[0].get("publishAt"))):
+            e["warning"] = "locked_private"
+            self.warn(f"{item.id}: YouTube kept {new} private (an unaudited API project's "
+                      "uploads stay private; see docs/publisher.md)")
+        self.save()
+        if self._recent is not None and new not in self._recent.get(item.title, []):
+            self._recent.setdefault(item.title, []).insert(0, new)
+        print(f"Uploaded {item.id}: https://youtu.be/{new} (replaces {old})", flush=True)
+        linked = [i.id for i in self.q.items if i.kind == "short" and i.raw.get("parent") == item.id
+                  and uploaded(self.state, i.id)]
+        if linked:
+            self.warn(f"{item.id}: Shorts already up link to the old episode {old} in their description: "
+                      f"{', '.join(linked)}; update them (see docs/publisher.md)")
+        self.finish_replacements(item)
+        return True
+
+    def finish_replacements(self, item: Item) -> None:
+        """Delete the old videos of a replaced episode whose new video is already up: only one on this
+        channel that is still private. One that cannot be read now is tried again on the next run; a
+        public one or another channel's is never deleted (logged as an error, both stay up)."""
+        e = self.entry(item.id)
+        for r in pending_deletes(e):
+            old = r["video_id"]
+            try:
+                reason, _ = self.vet(old, scheduled=False)
+            except yt_api.QuotaExceeded:
+                raise
+            except yt_api.YouTubeError as err:
+                print(f"::error::{item.id}: could not read the old video {old} ({err}); "
+                      "trying the delete again next run", flush=True)
+                continue
+            r.pop("delete_pending")
+            if reason == NOT_FOUND:
+                r["deleted_at"] = iso(self.clock())
+                r["note"] = "already gone"
+            elif reason:
+                r["delete_skipped"] = reason[:200]
+                print(f"::error::{item.id}: not deleting the old video {old}: {reason}. Both videos are on the "
+                      f"channel; delete one in YouTube Studio.", flush=True)
+            else:
+                self.yt.delete_video(old)
+                r["deleted_at"] = iso(self.clock())
+                for have in self._members.values():  # deleting a video takes it out of every playlist
+                    if old in have:
+                        have.remove(old)
+                print(f"Deleted {old}, replaced by {e.get('video_id')} ({item.id})", flush=True)
+            self.save()
+
     def do_upload(self, item: Item) -> None:
         e = self.entry(item.id)
         path = None
         old = replacement_due(item, self.state, self.now)
+        if old and item.kind == "episode":
+            if self.replace_episode(item, old):
+                self.follow_up(item)
+            return
         if old:
             if not replacement_due(item, self.state, self.clock()):
                 self.warn(f"{item.id}: publishes within {REPLACE_MARGIN} now; kept {old}, not replaced")
@@ -879,6 +1007,11 @@ class Publisher:
                 if not self.afford(item):
                     return 0
                 self.follow_up(item)
+            for item in p["cleanups"]:
+                if not self.yt.budget.can(REPLACE_COST, 0):
+                    print(f"::notice::Quota budget reached before {item.id}; the next run continues.")
+                    return 0
+                self.finish_replacements(item)
             if p["batch"]:
                 self.media.prepare(p["stem"])
                 for item in p["batch"]:

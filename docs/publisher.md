@@ -64,6 +64,32 @@ order, one parent episode per run like any upload; `--dry-run` marks them `[repl
 By hand afterwards, in YouTube Studio: set each new Short's **Related video** to its full episode
 again (the API cannot), and check any comment you pinned on the old one.
 
+## Replacing a scheduled episode
+
+The same `replaces: <its video id>` works on a `kind: episode` item, for a re-rendered episode that
+is uploaded but not yet public. The same safety rules apply (this channel, `private`, a `publishAt`
+more than an hour away; anything else is refused with `::error::` and `replace_skipped`), but the
+order is the other way round, because an episode has no slot to protect and losing it costs a week:
+
+1. renders and encodes the episode, checks the clock again, then reads the old video and checks it;
+2. uploads the new episode with the same title, publish time and metadata. If the upload fails, the
+   old video is untouched and the next run tries again;
+3. records the old id under `replaced` with `delete_pending: true` and the new id as the item's
+   video id, saves state.json, then runs the thumbnail, captions and playlist steps for the new
+   upload;
+4. reads the old video again and deletes it only if it is still private and ours (here any schedule
+   or none is fine: the new one already holds the slot). Then `delete_pending` becomes `deleted_at`.
+
+If that read or delete fails, the entry keeps `delete_pending` and every later run retries the delete
+alone, without a render or upload (`--dry-run` lists it under "Old videos to delete"). If the old
+video went public or unlisted meanwhile, it is never deleted: the run prints `::error::` and records
+`delete_skipped`, and the two videos must be sorted out by hand. A run that crashed after the upload
+adopts the new upload by title (never the old id) instead of uploading twice.
+
+Shorts already uploaded link to the old episode id in their description; the run warns with their
+ids. Replace those Shorts too (`replaces:` on each) or edit their descriptions in YouTube Studio,
+and set their **Related video** to the new episode.
+
 ## The end note on Shorts (off)
 
 `scripts/shorts.py --end-note` puts a gold "FULL VIDEO" badge with an arrow pointing down over a

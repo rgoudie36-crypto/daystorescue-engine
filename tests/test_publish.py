@@ -795,3 +795,198 @@ def test_delete_video_spends_fifty_units():
     yt.delete_video("abcdefghijk")
     assert calls == [("DELETE", "https://www.googleapis.com/youtube/v3/videos?id=abcdefghijk")]
     assert yt.budget.spent == 50
+
+
+# -- replacing a scheduled episode ----------------------------------------------------------------
+
+OLD_EP = "T36oldEp10x"
+
+
+def episode_queue(tmp_path, publish_at="2026-12-25T17:00:00Z", replaces=OLD_EP, short_up=False):
+    items = [{"id": "e", "kind": "episode", "yaml": "episodes/ep04-thai-cave.yaml", "title": "E",
+              "thumbnail": "episodes/ep04-thumbnail.jpg", "publish_at": publish_at,
+              "playlist": "Survival, Day by Day", **({"replaces": replaces} if replaces else {})},
+             {"id": "es", "kind": "short", "parent": "e", "segments": "1-2", "hook": "H", "title": "ES",
+              "publish_at": "2026-12-27T17:00:00Z"},
+             {"id": "pl", "kind": "playlist", "title": "Survival, Day by Day", "videos": ["abcdefghijk", "e"]}]
+    return publish.load_queue(write_queue(tmp_path, items))
+
+
+def episode_state(short_up=True):
+    state = {"items": {"pl": {"status": "complete", "playlist_id": "PL1"},
+                       "e": {"video_id": OLD_EP, "publish_at": "2026-12-25T17:00:00Z", "status": "uploaded",
+                             "steps": {"thumbnail": "done", "captions": "done", "playlist": "done"}}}}
+    if short_up:
+        state["items"]["es"] = {"video_id": "shortes0001", "publish_at": "2026-12-27T17:00:00Z",
+                                "status": "uploaded", "steps": {}}
+    return state
+
+
+class EpisodeYouTube(ReplaceYouTube):
+    def playlists(self):
+        self._spend("playlists.list")
+        return [{"id": "PLDayByDay", "snippet": {"title": "Survival, Day by Day"}}]
+
+
+def old_episode(**kw):
+    kw.setdefault("publish_at", "2026-12-25T17:00:00Z")
+    return old_video(**kw)
+
+
+def episode_run(q, state, tmp_path, old, now=LATER, yt=None, clock=None):
+    yt = yt or EpisodeYouTube(yt_api.Budget(units=5000, inserts=12), old)
+    media = FakeMedia(tmp_path)
+    publish.Publisher(q, state, yt, now, tmp_path / "state.json", media, clock=clock).run()
+    return yt, media
+
+
+def test_an_episode_may_name_replaces_and_is_planned_and_costed(tmp_path):
+    q = episode_queue(tmp_path)
+    p = publish.plan(q, episode_state(), LATER)
+    assert [i.id for i in p["batch"]] == ["e"] and p["replacing"] == {"e": OLD_EP} and p["stem"] == "ep04-thai-cave"
+    assert p["followups"] == [] and p["cleanups"] == []
+    units, inserts = publish.estimate(p)
+    assert inserts == 1 and units == 2 + publish.ITEM_COST["episode"] + 1 + publish.REPLACE_COST
+    with pytest.raises(publish.QueueError, match="replaces"):
+        publish.load_queue(write_queue(tmp_path, [{"id": "p", "kind": "playlist", "title": "P", "videos": [],
+                                                   "replaces": OLD_EP}]))
+
+
+def test_episode_replacement_uploads_the_new_video_before_deleting_the_old(tmp_path, capsys):
+    q, state = episode_queue(tmp_path), episode_state()
+    yt, media = episode_run(q, state, tmp_path, old_episode())
+    assert media.prepared == ["ep04-thai-cave"]
+    assert yt.calls.index("videos.insert") < yt.calls.index("videos.delete")
+    assert yt.deleted == [OLD_EP] and yt.calls.count("videos.insert") == 1
+    e = state["items"]["e"]
+    assert e["video_id"] == "new00000001" and e["publish_at"] == "2026-12-25T17:00:00Z"
+    r = e["replaced"][0]
+    assert r["video_id"] == OLD_EP and r["replaced_by"] == "new00000001" and r["deleted_at"]
+    assert "delete_pending" not in r and r["publish_at"] == "2026-12-25T17:00:00Z"
+    # thumbnail, captions and playlist all run again for the new upload, after the old one is gone
+    assert e["steps"] == {"thumbnail": "done", "captions": "done", "playlist": "done"}
+    for call in ("thumbnails.set", "captions.insert", "playlistItems.insert"):
+        assert yt.calls.index(call) > yt.calls.index("videos.delete")
+    assert [a[:2] for a in yt.playlist_adds] == [("PLDayByDay", "new00000001")]
+    saved = publish.load_state(tmp_path / "state.json")
+    assert saved["items"]["e"]["video_id"] == "new00000001"
+    assert publish.is_done(q.by_id("e"), state, LATER)
+    out = capsys.readouterr().out
+    assert "es" in out and "link to the old episode" in out  # the Short already up points at the old id
+
+
+@pytest.mark.parametrize("old, reason", [
+    (old_episode(privacy="public", publish_at=None), "public"),
+    (old_episode(privacy="unlisted"), "unlisted"),
+    (old_episode(publish_at=None), "no scheduled publish time"),
+    (old_episode(channel="UCsomeoneelse"), "not on this channel"),
+    (old_episode(publish_at="2026-12-08T15:10:00Z"), "within"),
+    (None, "not on YouTube"),
+])
+def test_episode_replacement_refuses_anything_but_our_private_scheduled_video(tmp_path, capsys, old, reason):
+    q, state = episode_queue(tmp_path), episode_state()
+    yt, media = episode_run(q, state, tmp_path, old)
+    assert yt.deleted == [] and "videos.insert" not in yt.calls
+    e = state["items"]["e"]
+    assert e["video_id"] == OLD_EP and "replaced" not in e
+    assert e["replace_skipped"]["replaces"] == OLD_EP and reason in e["replace_skipped"]["reason"]
+    assert "::error::" in capsys.readouterr().out
+    assert publish.is_done(q.by_id("e"), state, LATER) and publish.plan(q, state, LATER)["batch"] == []
+
+
+def test_episode_rerun_after_a_replacement_does_nothing(tmp_path):
+    q, state = episode_queue(tmp_path), episode_state()
+    episode_run(q, state, tmp_path, old_episode())
+    again = publish.load_state(tmp_path / "state.json")
+    yt, media = episode_run(q, again, tmp_path, old_episode())
+    assert yt.deleted == [] and "videos.insert" not in yt.calls and media.prepared == []
+    assert again["items"]["e"]["video_id"] == "new00000001" and len(again["items"]["e"]["replaced"]) == 1
+
+
+def test_episode_replacement_checks_the_clock_again_after_the_render(tmp_path):
+    q, state = episode_queue(tmp_path, publish_at="2026-12-09T17:00:00Z"), episode_state()
+    state["items"]["e"]["publish_at"] = "2026-12-09T17:00:00Z"
+    late = datetime(2026, 12, 9, 16, 30, tzinfo=UTC)
+    yt, _ = episode_run(q, state, tmp_path, old_episode(publish_at="2026-12-09T17:00:00Z"),
+                        now=datetime(2026, 12, 9, 14, 40, tzinfo=UTC), clock=lambda: late)
+    assert yt.deleted == [] and "videos.insert" not in yt.calls and state["items"]["e"]["video_id"] == OLD_EP
+
+
+def test_a_failed_episode_upload_leaves_the_old_video_alone(tmp_path):
+    q, state = episode_queue(tmp_path), episode_state()
+
+    class Crash(EpisodeYouTube):
+        def upload(self, path, meta):
+            raise yt_api.QuotaExceeded("videos.insert: HTTP 403 uploadLimitExceeded", 403, ("uploadLimitExceeded",))
+
+    yt, _ = episode_run(q, state, tmp_path, None, yt=Crash(yt_api.Budget(units=5000, inserts=12), old_episode()))
+    assert yt.deleted == [] and state["items"]["e"]["video_id"] == OLD_EP and "replaced" not in state["items"]["e"]
+    assert publish.plan(q, state, LATER)["replacing"] == {"e": OLD_EP}  # the next run tries again
+
+
+def test_a_delete_that_fails_after_the_upload_is_retried_next_run_without_a_render(tmp_path, capsys):
+    q, state = episode_queue(tmp_path), episode_state()
+
+    class Flaky(EpisodeYouTube):
+        def video(self, vid):
+            if "videos.insert" in self.calls:  # the old video cannot be read once the new one is up
+                self._spend("videos.list")
+                raise yt_api.YouTubeError("videos.list: HTTP 500 backendError", 500)
+            return super().video(vid)
+
+    yt, _ = episode_run(q, state, tmp_path, None, yt=Flaky(yt_api.Budget(units=5000, inserts=12), old_episode()))
+    saved = publish.load_state(tmp_path / "state.json")
+    e = saved["items"]["e"]
+    assert yt.deleted == [] and e["video_id"] == "new00000001" and e["replaced"][0]["delete_pending"] is True
+    assert "trying the delete again next run" in capsys.readouterr().out
+    p = publish.plan(q, saved, LATER)
+    assert p["batch"] == [] and [i.id for i in p["cleanups"]] == ["e"]
+    yt2, media2 = episode_run(q, saved, tmp_path, old_episode())
+    assert yt2.deleted == [OLD_EP] and "videos.insert" not in yt2.calls and media2.prepared == []
+    assert "delete_pending" not in saved["items"]["e"]["replaced"][0] and saved["items"]["e"]["replaced"][0]["deleted_at"]
+    assert publish.plan(q, saved, LATER)["cleanups"] == []
+
+
+def test_a_new_episode_upload_found_after_a_crash_is_adopted_not_uploaded_again(tmp_path):
+    q, state = episode_queue(tmp_path), episode_state()
+    yt = EpisodeYouTube(yt_api.Budget(units=5000, inserts=12), old_episode())
+    yt.existing = {"E": "crashednew1"}  # the upload went through, state.json was never written
+    episode_run(q, state, tmp_path, None, yt=yt)
+    e = state["items"]["e"]
+    assert "videos.insert" not in yt.calls and e["video_id"] == "crashednew1" and e["status"] == "adopted"
+    assert yt.deleted == [OLD_EP] and e["steps"]["captions"] == "done"
+
+
+def test_the_old_title_is_not_taken_for_the_new_upload(tmp_path):
+    q, state = episode_queue(tmp_path), episode_state()
+    yt = EpisodeYouTube(yt_api.Budget(units=5000, inserts=12), old_episode())
+    yt.existing = {"E": OLD_EP}  # the old video is on the channel under the same title
+    episode_run(q, state, tmp_path, None, yt=yt)
+    assert yt.calls.count("videos.insert") == 1 and state["items"]["e"]["video_id"] == "new00000001"
+
+
+def test_an_old_episode_that_went_public_is_never_deleted(tmp_path, capsys):
+    q, state = episode_queue(tmp_path), episode_state()
+    state["items"]["e"].update({"video_id": "new00000001", "steps": {"thumbnail": "done", "captions": "done",
+                                                                     "playlist": "done"},
+                                "replaced": [{"video_id": OLD_EP, "delete_pending": True}]})
+    yt, media = episode_run(q, state, tmp_path, old_episode(privacy="public", publish_at=None))
+    r = state["items"]["e"]["replaced"][0]
+    assert yt.deleted == [] and "public" in r["delete_skipped"] and "delete_pending" not in r
+    assert "::error::" in capsys.readouterr().out and media.prepared == []
+
+
+def test_merge_keeps_an_episode_replacement_whose_delete_is_pending():
+    theirs = {"items": {"e": {"video_id": OLD_EP, "steps": {"captions": "done"}}}}
+    ours = {"items": {"e": {"video_id": "new00000001", "steps": {},
+                            "replaced": [{"video_id": OLD_EP, "delete_pending": True}]}}}
+    merged, warnings = publish.merge_states(ours, theirs)
+    assert merged["items"]["e"]["video_id"] == "new00000001" and warnings == []
+    merged, _ = publish.merge_states(theirs, {"items": {"e": ours["items"]["e"]}})
+    assert merged["items"]["e"]["video_id"] == "new00000001"
+
+
+def test_dry_run_marks_an_episode_replacement(tmp_path, capsys):
+    q = episode_queue(tmp_path)
+    publish.print_plan(q, episode_state(), publish.plan(q, episode_state(), LATER), LATER)
+    assert f"[replaces {OLD_EP}]" in capsys.readouterr().out
