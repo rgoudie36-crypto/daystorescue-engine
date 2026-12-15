@@ -750,7 +750,7 @@ shots:
   - from: 0.0
     camera:
       move: pan_left
-    plate: ep10/059_wheelhouse_window
+    plate: ep10/058_folded_paper
     fade: 0.5
   - from: 0.5
     camera:
@@ -785,7 +785,7 @@ shots:
   - from: 0.0
     camera:
       move: pull_out
-    plate: ep10/033_swell_aerial
+    plate: ep10/061_empty_aerial
     fade: 0.5
 - line: On shore, the army believes they're dead. At sea, every ship has been told to keep away.
   day: 2
@@ -798,7 +798,7 @@ shots:
   - from: 0.5
     camera:
       move: pan_right
-    plate: ep10/102_ship_faint
+    plate: ep10/063_ships_away
     fade: 0.5
 - line: 'That''s our reading, not a source''s. But it''s what Ziganshin concluded, too: nobody would search those waters until the tests were over.'
   day: 2
@@ -827,7 +827,7 @@ shots:
   - from: 0.0
     camera:
       move: push_in
-    plate: ep10/122_ocean_vast
+    plate: ep10/067_warship_haze
     fade: 0.5
   - from: 0.5
     camera:
@@ -874,7 +874,7 @@ shots:
   - from: 0.0
     camera:
       move: push_right
-    plate: ep10/169_wave_crest
+    plate: ep10/072_net_wave
     fade: 0.5
   - from: 0.5
     camera:
@@ -914,7 +914,7 @@ shots:
   - from: 0.5
     camera:
       move: slow_push
-    plate: ep10/031_night_ocean
+    plate: ep10/077_squall_aerial
     fade: 0.5
     props:
     - type: snowfall
@@ -1211,7 +1211,7 @@ shots:
   - from: 0.0
     camera:
       move: tilt_up
-    plate: ep10/175_plane_glint
+    plate: ep10/107_plane_low
     fade: 0.0
   - from: 0.5
     camera:
@@ -1265,7 +1265,7 @@ shots:
   - from: 0.0
     camera:
       move: push_right
-    plate: ep10/005_helo_over_barge
+    plate: ep10/113_barge_topdown
     fade: 0.5
 - line: They're Soviet soldiers. It's nineteen sixty. The country hovering over them is the one their army calls the probable adversary.
   day: 50
@@ -1278,7 +1278,7 @@ shots:
   - from: 0.5
     camera:
       move: tilt_up
-    plate: ep10/thumb_barge_carrier
+    plate: ep10/115_bow_looms
     fade: 0.5
 - line: They've been drifting seven weeks, and they've eaten their boots.
   day: 50
@@ -1437,7 +1437,7 @@ shots:
   - from: 0.0
     camera:
       move: push_right
-    plate: ep10/119_sling_close
+    plate: ep10/128_sling_away
     fade: 0.5
 - line: The accounts give two reasons. They feared a trap. And the barge was their post; they were under orders.
   day: 50
@@ -1445,7 +1445,7 @@ shots:
   - from: 0.0
     camera:
       move: push_in
-    plate: ep10/118_sergeant_sky
+    plate: ep10/129_helo_shadow
     fade: 0.5
   - from: 0.5
     camera:
@@ -1458,7 +1458,7 @@ shots:
   - from: 0.0
     camera:
       move: slow_push
-    plate: ep10/112_helo_sling
+    plate: ep10/131_signal_arms
     fade: 0.5
 - line: The helicopter slings lift them off the deck of T-thirty-six.
   chapter: The Kearsarge
@@ -1467,7 +1467,7 @@ shots:
   - from: 0.0
     camera:
       move: pan_right
-    plate: ep10/121_helo_wide
+    plate: ep10/132_lifted
     fade: 0.5
 - line: The barge is left behind.
   day: 50
@@ -1475,7 +1475,7 @@ shots:
   - from: 0.0
     camera:
       move: push_left
-    plate: ep10/120_apart_aerial
+    plate: ep10/133_barge_left
     fade: 0.5
 - line: The carrier sails on, for California.
   day: 50
@@ -1750,7 +1750,7 @@ shots:
   - from: 0.0
     camera:
       move: push_left
-    plate: ep10/150_press_rollers
+    plate: ep10/163_four_walk_city
     fade: 0.5
 - line: It didn't last. On the first of May, the Soviet Union shot down an American U-two spy plane, and the thaw was over.
   frames:
@@ -2093,7 +2093,7 @@ shots:
   - from: 0.0
     camera:
       move: push_in
-    plate: ep10/116_rust_barge
+    plate: ep10/188_afternoon_sea
     fade: 0.5
 - line: What every source agrees on is the part that matters. Four went out on that barge, and four came home.
   frames:
