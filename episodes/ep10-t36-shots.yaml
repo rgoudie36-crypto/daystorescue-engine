@@ -14,6 +14,13 @@
 # Experiment 16 (ask arm): line 27 is the one reason-based subscribe line; `endplate:` is the NEXT CLOCK end plate.
 # Dashboard: strict form (every level `says` or `est`), FOOD, WATER and FUEL from DAY 1 (18 Jan 1960), as the script's
 # dashboard plan; hidden from the rescue on.
+# QA (plate_qa + eye, every sheet): 202 plates kept. Seventeen were regenerated once, two takes each, with sharper
+# prompts (episodes/ep10-prompts-regen.jsonl): trawlers with masts where the flat barge belongs (029, 068, 069), a
+# modern cargo ship and a Mediterranean cove for the Iturup unloading (017, 123), land and a tropical shore where the
+# barge is mid-ocean (090, 103, 104, 118), a Soviet-looking helicopter and a harbour behind the look-up (114, 127), a
+# half-profile (049), cartoon silhouettes (012), stencilled text on a crate (095), a red star on a locomotive (158),
+# five men for four (163), a modern carrier with jets (189). One free Pillow fix: 189's island hull number painted out.
+# Near-duplicate flags 031~082, 082~143 and 102~177 are false matches (dark sea against a tally wall, sea against moon).
 script: episodes/ep10-t36-script.md
 title: 4 Soviet Soldiers and the Enemy Carrier
 voice:
