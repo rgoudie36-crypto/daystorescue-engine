@@ -1,3 +1,5 @@
+> PARKED 2026-12-15: too crowded (18 videos over 100k, 3 faceless versions in our format in the last 2 months; docs/intel/2026-12-15.md); episode 9 is now Jan Baalsrud (episodes/ep09-baalsrud-script.md).
+
 # Episode 9 — "133 Days Alone on a Raft in the Atlantic" (working title)
 
 Status: DRAFT (script only; no voice, no plates). Painted documentary style with evidence frames (docs/style-painted.md,
