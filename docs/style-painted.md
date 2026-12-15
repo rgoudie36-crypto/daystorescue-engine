@@ -21,7 +21,7 @@ as the control.
    contact sheet per chapter to `out/qa/<ep>/`. A person or model then looks at every sheet (checklist
    below) and failed frames are regenerated.
 6. Build: `python scripts/painted.py build <shot list> --voiced --out episodes/<ep>.yaml`; it reports
-   frames outside 3-6 s, policy problems and missing plates.
+   frames outside 3-6 s, policy problems and missing plates, and copies `dashboard:` and `endplate:` (below).
 7. Render: `python -m daystorescue render episodes/<ep>.yaml [--limit 45] [--stills]`.
 8. ElevenLabs episodes: once the narration is final, run `python scripts/voice_pack.py pack
    episodes/<ep>.yaml` and commit `voice/<ep>/`. The publish workflow unpacks it into the cache, so CI
@@ -29,9 +29,17 @@ as the control.
 
 ## Generation
 
-- Model: Gemini `gemini-2.5-flash-image` through Composio `GEMINI_GENERATE_IMAGE`, `aspect_ratio: 16:9`
-  (returns 1344x768 PNG, often with black or white bars baked in: the importer removes them).
-- Cost: about $0.04 per image. Budget a retry rate of 15-25%.
+- Model (episode 10 on): `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite) through Composio `GEMINI_GENERATE_IMAGE`,
+  `aspect_ratio: 16:9`, `image_size: 1K`. It returns a 1376x768 JPEG with no bars; the importer centre-crops it to
+  16:9 (about 11 px off each side) and fits it to 1280x720. Why: Google retired `gemini-2.5-flash-image`, which made
+  episodes 6-9, and Composio now refuses it ("retired by Google"). Nano Banana 2 (`gemini-3.1-flash-image`) gives the
+  same look for more money; the Lite model was chosen as the cheapest current one (15 Dec 2026).
+- Cost: **unconfirmed** for the Lite model. The connection bills Google directly, and neither the tool response nor
+  Composio shows a price or wallet figure. Cap by call count instead of estimated dollars: episode 10 was capped at
+  300 calls, retries included (about $20 even at $0.067 a call). The old model cost about $0.04 per image.
+  Budget a retry rate of 15-25%.
+- Bulk runs: drive the calls from the Composio workbench (`run_composio_tool` in a thread pool of about 12) and save
+  each image there as it returns; a cell must finish inside its 180 s limit, so about 40 frames per cell.
 - Prompts stay under 1,000 characters. One frame per call; batch the calls in parallel.
 - The download link is a presigned URL that expires after an hour: download as soon as the batch returns.
 
@@ -121,6 +129,36 @@ scale bar and a small "Map data: Natural Earth (public domain)" credit top right
 
 Demo: `episodes/demo-cards-maps.yaml` (20 s: one card, a wide and a close map of the Niger Delta);
 `python -m daystorescue render episodes/demo-cards-maps.yaml`.
+
+## End plate: NEXT CLOCK (episode 10 on; experiment 16)
+
+The last ~20 s of an episode, after the story, built for YouTube's end screen (docs/intel/subscribers.md, section 4A).
+Drawn by the engine (`daystorescue/endplate.py`); the only generated part is one quiet painted frame.
+
+    endplate:                     # top level of the shot list; `painted.py build` copies it into the episode
+      plate: ep10/202_endplate_sea   # a calm frame with empty space; dimmed to 0.4, slow push-in
+      hold: 20                    # seconds from the plate's first frame to the end (5-25; end screens run 5-20 s)
+      header: "NEXT CLOCK · 28 DEC"
+      title: The Stolpas          # only a story that is already scheduled; otherwise an existing episode, "Watch next"
+      when: "29 DEC 1992 · NORTHWEST NEVADA"   # DAY 1 date and place from that episode's script sources
+      teaser: A snow cave, a five-month-old, and a long walk out   # 60 characters at most
+      line: "The next clock starts in ... If you want to be there for day one, subscribe."
+      ask: true                   # experiment 16 arm: true needs "subscribe" in the line, false must leave it out
+      # optional: counter/date (default: the dashboard's last DAY and date), pause (1.2 s), dim, fade
+
+- The plate dissolves in over 1.2 s after the story's last line; the narrated line starts `pause` (1.2 s) later, so it
+  never runs over the story. It is voiced like any line, appears in the .srt ("subscribe" in our captions), and
+  `voice_pack.py` packs it.
+- The clock stops: the dashboard's last counter ("DAY 49", "6 MAR 1960") comes back top left, turns from white to
+  gold over 0.8 s and gains "CLOCK STOPPED". No gauges.
+- The card (right, `CARD_BOX`) fades and rises in at 1.0 s: the header in gold, the title, the date line, the teaser.
+- At 1.8 s a thin gold leader line draws from under the counter to a faint ring at `SUBSCRIBE_BOX`, where the
+  end-screen Subscribe element goes. `VIDEO_BOX` (16:9, under the card) is the end-screen video element's slot.
+- Nothing is drawn inside either element's slot (only the ring on the circle's edge) or in the bottom 10% of the
+  frame (player controls). `tests/test_endplate.py` checks the boxes never overlap, the card text fits, the slots
+  and the controls band stay empty, and the block's rules.
+- End-screen setup in Studio (the owner, once, then "Import from video"): Subscribe element on the ring
+  (layout px 90-250 x 330-490 of 1280x720), video element over the slot (668-1212 x 322-628), from the plate's start.
 
 ## Survival dashboard (the channel's signature, December 2026 on)
 

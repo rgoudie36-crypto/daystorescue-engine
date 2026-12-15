@@ -46,7 +46,10 @@ def episode_clips(episode: Path, cache: Path = CACHE) -> list[Path]:
     opts = {k: v[k] for k in v if k not in ("engine", "voice_id", "name", "speed")}
     s = el.Settings.from_opts(v.get("voice_id") or v.get("name", ""),
                               {**opts, "speed": float(v.get("speed", 1.0))})
-    return [el.clip_path(cache, shot["line"], s) for shot in data["shots"] if shot.get("line")]
+    lines = [shot["line"] for shot in data["shots"] if shot.get("line")]
+    if (data.get("endplate") or {}).get("line"):  # the NEXT CLOCK end plate's narrated line
+        lines.append(data["endplate"]["line"])
+    return [el.clip_path(cache, line, s) for line in lines]
 
 
 def _ffmpeg(*args: str) -> None:

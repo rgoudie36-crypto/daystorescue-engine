@@ -14,6 +14,7 @@ The shot list is YAML: episode settings plus one entry per painted frame:
     title: ...                    # and voice, music, lead, gap: copied into the episode
     chapters: {0: "Six days"}     # optional chapter-name overrides, by first line index
     dashboard: {...}              # optional survival dashboard, copied into the episode as is (docs/style-painted.md)
+    endplate: {...}               # optional NEXT CLOCK end plate, copied as is (daystorescue/endplate.py)
     pauses:                       # optional silent shots after a line (the decision point's options on screen)
     - {after: 48, hold: 7, frames: [{plate: ep09/056_path, title: "A OR B?", label: "...", label2: "..."}]}
     frames:
@@ -289,6 +290,8 @@ def build(shotlist: dict, script_text: str, durations: list[float] | None = None
         doc["shots"].append(shotlist["end_card"])
     if shotlist.get("dashboard") is not None:
         doc["dashboard"] = shotlist["dashboard"]
+    if shotlist.get("endplate") is not None:  # the NEXT CLOCK end plate (daystorescue/endplate.py)
+        doc["endplate"] = shotlist["endplate"]
     return doc, warnings
 
 
@@ -380,6 +383,8 @@ def main(argv: list[str] | None = None) -> int:
     lo, hi = sl.get("lines", [0, len(lines) - 1])
     doc, _ = build(sl, script_text)
     durs = shot_durations([s["line"] for s in doc["shots"] if s.get("line")], doc["voice"], doc["lead"], doc["gap"], a.voiced)
+    if doc.get("endplate", {}).get("line"):  # voice the end plate's line too, so the cache (and the voice pack) has it
+        shot_durations([doc["endplate"]["line"]], doc["voice"], doc["lead"], doc["gap"], a.voiced)
     doc, warnings = build(sl, script_text, durs)
     for w in warnings:
         print("TIMING:", w)
@@ -388,7 +393,14 @@ def main(argv: list[str] | None = None) -> int:
         for pr in dashboard.check(sl["dashboard"], dashboard.strict_for((a.out or a.shotlist).stem)):
             print("DASHBOARD:", pr)
             problems.append(pr)
+    if sl.get("endplate") is not None:
+        from daystorescue import endplate
+        for pr in endplate.check(sl["endplate"]):
+            print("ENDPLATE:", pr)
+            problems.append(pr)
     every = sl["frames"] + [f for pz in sl.get("pauses") or [] for f in pz["frames"]]
+    if isinstance(sl.get("endplate"), dict) and sl["endplate"].get("plate"):
+        every = every + [{"plate": sl["endplate"]["plate"]}]
     missing = sorted({f["plate"] for f in every if f.get("plate") and not (ROOT / "plates" / f"{f['plate']}.jpg").exists()})
     for m in missing:
         print("MISSING PLATE:", m)

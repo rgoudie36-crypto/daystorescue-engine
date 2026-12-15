@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from . import cards, dashboard, maps, scenery
+from . import cards, dashboard, endplate, maps, scenery
 from .episode import Episode, Shot, at, last_change
 from .look import DARK, FPS, OUT_H, OUT_W, H, K, W, Boil, draw, ease
 from .mocap import pose_at
@@ -375,7 +375,10 @@ def dash_box(ep: Episode) -> tuple[float, float, float, float]:
 
 def _hud(ep: Episode, shot: Shot, out: Image.Image, lt: float, t: float) -> Image.Image:
     _props(out, draw(out), shot, lt, front="hud")
-    if ep.dashboard is not None:
+    if shot.spec.get("endplate"):  # the clock has stopped: the end plate draws its own counter, card and leader line
+        out.alpha_composite(endplate.overlay(out.size, shot.spec["endplate"], lt,
+                                             endplate.stopped_counter(shot.spec["endplate"], ep.dashboard)))
+    elif ep.dashboard is not None:
         k = out.width / W
         dashboard.draw_on(out, ep.dashboard, t, (round(DASH_XY[0] * k), round(DASH_XY[1] * k)), DASH_SCALE * out.width / OUT_W)
     elif "day" in shot.spec:

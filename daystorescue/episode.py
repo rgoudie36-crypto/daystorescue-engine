@@ -81,14 +81,25 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
         voice = Voice(engine=engine, name=v.get("name", "am_michael"), speed=float(v.get("speed", 0.95)))
     lead, gap = float(data.get("lead", 0.6)), float(data.get("gap", 0.45))
     shots = [Shot(s) for s in data["shots"]]
+    endplate = data.get("endplate")
+    if endplate is not None:  # the NEXT CLOCK end plate: one last shot after the story (daystorescue/endplate.py)
+        from . import endplate as ep_
+        problems = ep_.check(endplate)
+        if problems:
+            raise ValueError("; ".join(problems))
+        shots.append(Shot({"line": endplate["line"], "endplate": endplate, "frames": [
+            {"from": 0.0, "plate": endplate["plate"], "dim": float(endplate.get("dim", ep_.DIM)),
+             "camera": {"move": "slow_push"}, "fade": float(endplate.get("fade", 1.2))}]}))
 
     clips, t = [], lead
     for s in shots:
         s.start = t
         if s.spec.get("line"):
+            pre = float(s.spec["endplate"].get("pause", 1.2)) if s.spec.get("endplate") else 0.0
+            t += pre  # the end plate's picture comes up in silence; its line follows
             a = synth(s.spec["line"], voice, cache, models)
             s.line_start, s.line_end = t, t + len(a) / SR
-            s.start = t - LEAD_IN
+            s.start = t - LEAD_IN - pre
             clips.append((t, a))
             t = s.line_end + gap
         else:
@@ -98,6 +109,8 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
         c = chars_used()
         print(f"[elevenlabs] characters this run: {c['billed']} billed, {c['cached']} from cache")
     duration = t + float(data.get("tail", 0.0))
+    if endplate is not None:  # hold the plate for its full length, whatever the line's length
+        duration = max(duration, shots[-1].start + float(endplate.get("hold", 20.0)))
     shots[0].start = 0.0
     for a_, b_ in zip(shots, shots[1:]):
         a_.end = b_.start

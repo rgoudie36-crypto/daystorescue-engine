@@ -205,6 +205,9 @@ Top 5 ADOPTs by expected effect: 1 (end-screen Subscribe), 3 (Shorts bridge), 2 
    narrated_line, ask: true|false). The renderer adds 20 s at the end, freezes the dashboard and draws the card and
    leader line at the template coordinates. A test checks the card never overlaps the two element boxes. The
    description adds "Next: <title>" and the playlist link.
+   *Built 15 Dec 2026 for episode 10:* `daystorescue/endplate.py`, `tests/test_endplate.py`; fields and the element
+   coordinates in docs/style-painted.md, "End plate". The block's fields are `title`, `when` (date and place),
+   `teaser`, `line`, `ask`, plus `header` and `plate`.
 
 ### B. Shorts: the pointer for the Shorts player (S2 arm only)
 
