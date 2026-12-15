@@ -82,15 +82,23 @@
       "video_id": "TULV1fDDpnM"
     },
     "ep10": {
-      "at": "2026-12-15T14:06:31Z",
+      "at": "2026-12-15T15:25:15Z",
       "publish_at": "2026-12-25T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-15T16:33:14Z",
+          "publish_at": "2026-12-25T17:00:00Z",
+          "replaced_by": "6b9kjowzMe8",
+          "video_id": "wx5h_FXfvM8"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "captions": "done",
         "playlist": "done",
         "thumbnail": "done"
       },
-      "video_id": "wx5h_FXfvM8"
+      "video_id": "6b9kjowzMe8"
     },
     "playlist-shorts": {
       "at": "2026-12-05T19:29:28Z",
