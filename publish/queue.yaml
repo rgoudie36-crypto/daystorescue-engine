@@ -101,6 +101,16 @@ items:
     publish_at: 2026-12-19T17:00:00Z
     playlist: "Survival, Day by Day"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: ep09
+    kind: episode
+    yaml: episodes/ep09-baalsrud.yaml
+    title: "70 Strangers Got Him to Sweden"
+    description: {path: episodes/ep09-description.md, section: Description}
+    tags: {path: episodes/ep09-description.md, section: Tags}
+    thumbnail: episodes/ep09-thumbnail.jpg
+    publish_at: 2026-12-22T17:00:00Z
+    playlist: "Survival, Day by Day"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
 
   # -- Shorts: one a day at 17:00 UTC, in the order of docs/shorts-plan.md -------------------------
   - id: short-ep01-note

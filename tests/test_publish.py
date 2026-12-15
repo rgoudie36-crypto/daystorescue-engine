@@ -38,7 +38,7 @@ def write_queue(tmp_path, items, settings=None):
 
 def test_seed_queue_parses(q):
     kinds = [i.kind for i in q.items]
-    assert kinds.count("update") == 3 and kinds.count("episode") == 5
+    assert kinds.count("update") == 3 and kinds.count("episode") == 6
     assert kinds.count("short") == 29 and kinds.count("playlist") == 2
     ep04 = q.by_id("ep04")
     assert ep04.description.startswith("In June 2018, twelve boys")
@@ -637,6 +637,12 @@ def pre_replacement_state():
             e.update({"video_id": old, "status": "uploaded", "steps": {"playlist": "done"},
                       "publish_at": next(r["publish_at"] for r in e["replaced"] if r["video_id"] == old)})
             e.pop("replaced")
+    # episodes queued after the rollout (ep09 on) did not exist then: count them as already done
+    for item in q.items:
+        if item.kind == "episode" and item.id not in state["items"]:
+            state["items"][item.id] = {"video_id": f"later-{item.id}", "status": "uploaded",
+                                       "steps": {"playlist": "done"},
+                                       "publish_at": publish.iso(item.publish_at)}
     return q, state
 
 
