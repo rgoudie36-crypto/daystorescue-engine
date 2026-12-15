@@ -2217,7 +2217,7 @@ shots:
   - from: 0.5
     camera:
       move: pan_left
-    plate: ep09/148_snowline
+    plate: ep09/119_empty_plateau
     fade: 0.5
 - line: That's about seventeen days.
   frames:

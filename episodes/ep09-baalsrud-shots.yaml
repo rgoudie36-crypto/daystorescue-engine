@@ -16,6 +16,7 @@
 # prompts (episodes/ep09-prompts-regen.jsonl): a cruiser for R 56, pine forest and a desert canyon on bare islands,
 # green April valleys, dog teams where men haul the sled, violins in an instrument workshop, two half-profiles.
 # One free Pillow fix: 031's wall map and stove lettering blurred. Near-duplicate flag 160 ~ 196 is a false match.
+# Rejected after the render: 148_snowline (green birch in mid-May at 69.5 N); line 118 reuses 119_empty_plateau.
 script: episodes/ep09-baalsrud-script.md
 title: 70 Strangers Got Him to Sweden
 voice:
@@ -1310,9 +1311,8 @@ frames:
   label: UP 24 APR · FOUND 1 MAY · DOWN 11 MAY
   camera: pan_right
 - line: 118
-  plate: ep09/148_snowline
-  beat: establishing
-  prompt: A valley in May seen from the heights, the snow line retreating up the slopes, green birch below
+  plate: ep09/119_empty_plateau
+  beat: environment
   camera: pan_left
 - line: 119
   plate: ep09/149_plateau_sunset
