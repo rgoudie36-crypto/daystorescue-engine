@@ -27,3 +27,8 @@ Each experiment changes one thing, names a success metric and a decision date, a
 | 8 | next Shorts batch | Dashboard overlaid on Shorts, 3 pairs vs matched non-dashboard Shorts | Stayed-to-watch %, related-video clicks; each Short >= 500 views | after 3 pairs | keep if stayed % >= +3 points across pairs |
 | 9 | ep09 | Thumbnail: count plus one word ("N DAYS ALONE") vs current, Studio Test & Compare | Watch-time share (Test & Compare winner) | Test & Compare result | adopt if it wins on ep09 and ep10 |
 | 10 | Shorts | One Short ending on a real A/B choice, "answer in comments" | Comments per 1,000 views | 1,000 views | 0 comments = drop |
+| 11 | eps 9-10 | YouTube auto-dubbing on (free; Studio setting, owner) after 1-2M-view Hindi survival retellings (docs/intel/2026-12-15b.md) | Share of views from dubbed audio tracks at 28 days | 2027-02-01 | keep if >= 10% |
+| 12 | ep11 | Evidence-question title (a document or object + a question) vs the eps 6-9 title style | Impression CTR at 14 days | 14 days after ep11 | adopt if >= +20% CTR |
+| 13 | next 6 Shorts | Custom Shorts thumbnail (dashboard frame) | Views from search + channel page | 2027-01-15 | keep if >= +25% |
+| 14 | 3 chapters of an episode | 2.5D parallax (Depth-Anything-V2-Small on CPU + numpy warp) on painted plates | Retention drop-off per minute in those chapters vs the rest | 2027-01-31 | adopt if >= 15% less drop-off |
+| 15 | Shorts | "On this day" anniversary Shorts (Stolpa 29 Dec, Mawson 8 Jan, T-36 17 Jan) | Views at 48 h vs the median Short | 2027-01-20 | adopt if 2 of 3 beat the median |
