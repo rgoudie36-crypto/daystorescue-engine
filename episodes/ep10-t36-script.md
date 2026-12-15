@@ -153,6 +153,12 @@ translated title. Spend: 5 searches, 2 video lookups, $0.0025 billed (cap $1.00)
 > And the wind, which has been pushing them onto the island, now pushes them away from it. [RBTH][WIKI]
 >
 > By the end of that night, T-thirty-six is out in the open Pacific, with four men aboard, and no way to steer. [RBTH][NG]
+>
+> Every story on this channel is one clock, counted day by day from the record, so if that's what you came for, subscribe.
+
+*(Experiment 16, ask arm (docs/experiments.md; docs/intel/subscribers.md S1, part a): the one reason-based subscribe
+line, after the cold open's payoff and the storm, at the first chapter break (about 3:00). Channel framing, no claim
+of fact. Episodes 11 and 13 leave it out.)*
 
 ## 3. What they had — DAY 1 (3:06–4:36)
 
