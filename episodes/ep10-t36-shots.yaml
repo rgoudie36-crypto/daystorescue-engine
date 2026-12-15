@@ -21,6 +21,12 @@
 # half-profile (049), cartoon silhouettes (012), stencilled text on a crate (095), a red star on a locomotive (158),
 # five men for four (163), a modern carrier with jets (189). One free Pillow fix: 189's island hull number painted out.
 # Later, 120_apart_aerial (also the decision-hold plate) was replaced: the old barge carried shipping containers.
+# Review pass (full-size zoom of every plate with a hull, sign, label or paper): 16 plates dropped and their frames
+# pointed at clean plates already in the episode (each marked `# reuses`), because the image service had no credit
+# left for regeneration: container or crane barges and trawlers where T-36 belongs (061, 072, 077, 107, 113, 128,
+# 131, 132, 133, 188), modern ships, aircraft or electronics (058, 063, 067, 129), a lettered bow (115), shop signs
+# (163). Lettering painted out with Pillow (median fill): 007, 014, 028, 041, 044, 066, 083, 098, 186, 189, 190,
+# 194, 195, 197.
 # Near-duplicate flags 031~082, 082~143 and 102~177 are false matches (dark sea against a tally wall, sea against moon).
 script: episodes/ep10-t36-script.md
 title: 4 Soviet Soldiers and the Enemy Carrier
@@ -558,10 +564,9 @@ frames:
   prompt: An empty snowy beach at dusk, a line of footprints ending at the water, the dark sea
   camera: pull_out
 - line: 48
-  plate: ep10/058_folded_paper
+  # reuses 059_wheelhouse_window: plate 058_folded_paper was dropped (modern electronics on the wheelhouse console)
+  plate: ep10/059_wheelhouse_window
   beat: environment
-  prompt: A folded newspaper lying face-down on a shelf in a cramped steel wheelhouse, only the blank grey back of the page
-    visible
   camera: pan_left
 - line: 48
   plate: ep10/059_wheelhouse_window
@@ -584,9 +589,9 @@ frames:
   prompt: Far away over the open ocean at dusk, a thin white rocket trail arcing up into the sky, the sea empty
   camera: tilt_up
 - line: 50
-  plate: ep10/061_empty_aerial
+  # reuses 033_swell_aerial: plate 061_empty_aerial was dropped (barge carried shipping containers)
+  plate: ep10/033_swell_aerial
   beat: establishing
-  prompt: High aerial view of a vast empty ocean, a tiny barge the only object
   camera: pull_out
 - line: 51
   plate: ep10/062_empty_bunk
@@ -594,9 +599,9 @@ frames:
   prompt: An empty wooden bunk in an army barracks with a neatly folded grey blanket, winter light
   camera: pan_right
 - line: 51
-  plate: ep10/063_ships_away
+  # reuses 102_ship_faint: plate 063_ships_away was dropped (modern container ships, painted signature)
+  plate: ep10/102_ship_faint
   beat: establishing
-  prompt: Two distant merchant ships far apart on the horizon steaming away, empty sea between them
   camera: pan_right
 - line: 52
   plate: ep10/064_sergeant_bow
@@ -615,9 +620,9 @@ frames:
     wheelhouse at the stern, blunt bow ramp, no markings, riding a long calm swell under overcast sky, steady
   camera: push_left
 - line: 54
-  plate: ep10/067_warship_haze
+  # reuses 122_ocean_vast: plate 067_warship_haze was dropped (modern cruiser on the horizon; the line needs no warship)
+  plate: ep10/122_ocean_vast
   beat: establishing
-  prompt: Far on the horizon in haze, the grey shape of a large foreign warship, no flags, the sea calm
   camera: push_in
 - line: 54
   plate: ep10/068_night_stars
@@ -644,9 +649,9 @@ frames:
   setting: storm
   camera: push_left
 - line: 58
-  plate: ep10/072_net_wave
+  # reuses 169_wave_crest: plate 072_net_wave was dropped (modern trawler with a lettered hull)
+  plate: ep10/169_wave_crest
   beat: establishing
-  prompt: A grey wave breaking over the side of a small barge, carrying away a small fishing net
   camera: push_right
 - line: 58
   plate: ep10/073_tin_lure
@@ -672,9 +677,9 @@ frames:
   setting: snow
   camera: pan_left
 - line: 61
-  plate: ep10/077_squall_aerial
+  # reuses 031_night_ocean: plate 077_squall_aerial was dropped (container trawler with hull lettering)
+  plate: ep10/031_night_ocean
   beat: establishing
-  prompt: High aerial view of a tiny barge in a passing snow squall on a dark sea
   setting: snow
   camera: slow_push
 - line: 62
@@ -847,10 +852,9 @@ frames:
   label: 1 BOOT · 3 MATCHES
   camera: push_in
 - line: 84
-  plate: ep10/107_plane_low
+  # reuses 175_plane_glint: plate 107_plane_low was dropped (tug-like barge)
+  plate: ep10/175_plane_glint
   beat: establishing
-  prompt: a 1950s twin-engine piston navy anti-submarine patrol plane with a high wing, plain grey, no markings, flying low
-    over a tiny barge on the ocean in afternoon sun
   transition: cut
   camera: tilt_up
 - line: 84
@@ -886,9 +890,9 @@ frames:
     a horse-collar rescue sling lowered on a cable to the deck, rotor wash spray'
   camera: pan_left
 - line: 88
-  plate: ep10/113_barge_topdown
+  # reuses 005_helo_over_barge: plate 113_barge_topdown was dropped (barge carried containers and a crane)
+  plate: ep10/005_helo_over_barge
   beat: establishing
-  prompt: A tiny barge seen straight down from high above, alone on blue sea
   camera: push_right
 - line: 89
   plate: ep10/114_look_up
@@ -897,9 +901,9 @@ frames:
     of a barge seen from behind, looking up at a hovering helicopter
   camera: push_in
 - line: 89
-  plate: ep10/115_bow_looms
+  # reuses thumb_barge_carrier: plate 115_bow_looms was dropped (bulbous bow, faint hull lettering, pasted-patch artifact)
+  plate: ep10/thumb_barge_carrier
   beat: environment
-  prompt: The huge grey bow of an aircraft carrier towering over the water, seen from sea level, no numbers
   camera: tilt_up
 - line: 90
   plate: ep10/116_rust_barge
@@ -979,14 +983,14 @@ frames:
     ref: Andrey Sidorchik, quoting Ziganshin · our translation from Russian
   plate: ep10/127_shout_up
 - line: 102
-  plate: ep10/128_sling_away
+  # reuses 119_sling_close: plate 128_sling_away was dropped (crane barge with tyre fenders)
+  plate: ep10/119_sling_close
   beat: environment
-  prompt: An empty rescue sling swinging away from a barge deck
   camera: push_right
 - line: 103
-  plate: ep10/129_helo_shadow
+  # reuses 118_sergeant_sky: plate 129_helo_shadow was dropped (modern tanker deck and a modern helicopter)
+  plate: ep10/118_sergeant_sky
   beat: environment
-  prompt: The long dark shadow of a helicopter falling across a barge's steel deck
   camera: push_in
 - line: 103
   plate: ep10/130_doorway
@@ -995,21 +999,19 @@ frames:
     doorway seen from behind, looking out
   camera: push_right
 - line: 104
-  plate: ep10/131_signal_arms
+  # reuses 112_helo_sling: plate 131_signal_arms was dropped (container barge and a Sea King)
+  plate: ep10/112_helo_sling
   beat: silhouette
-  prompt: A figure on a barge signalling with both arms raised to a helicopter
   camera: slow_push
 - line: 105
-  plate: ep10/132_lifted
+  # reuses 121_helo_wide: plate 132_lifted was dropped (container and crane barge)
+  plate: ep10/121_helo_wide
   beat: establishing
-  prompt: 'A small figure in a rescue sling winched up toward a 1950s Sikorsky HSS-1 Seabat navy helicopter: one large main
-    rotor, bulbous rounded nose with clamshell engine doors, cockpit set high above the nose, tail wheel, plain dark sea-blue,
-    no markings, above a barge, far away'
   camera: pan_right
 - line: 106
-  plate: ep10/133_barge_left
+  # reuses 120_apart_aerial: plate 133_barge_left was dropped (crane pontoon and a Huey)
+  plate: ep10/120_apart_aerial
   beat: establishing
-  prompt: An empty small barge alone on the ocean, seen from above as a helicopter rises
   camera: push_left
 - line: 107
   plate: ep10/134_carrier_sails
@@ -1199,9 +1201,9 @@ frames:
     ref: time.com archive
   plate: ep10/161_capitol_dusk
 - line: 129
-  plate: ep10/163_four_walk_city
+  # reuses 150_press_rollers: plate 163_four_walk_city was dropped (shop-sign lettering)
+  plate: ep10/150_press_rollers
   beat: behind
-  prompt: Four young men in 1960 civilian overcoats and hats walking away down a wide city street, seen from behind, far away
   camera: push_left
 - line: 130
   plate: ep10/164_u2_high
@@ -1409,9 +1411,9 @@ frames:
   prompt: An empty stretch of open ocean under a high afternoon sky, nothing on the water
   camera: push_right
 - line: 147
-  plate: ep10/188_afternoon_sea
+  # reuses 116_rust_barge: plate 188_afternoon_sea was dropped (barge carried shipping containers)
+  plate: ep10/116_rust_barge
   beat: establishing
-  prompt: A tiny barge on the open ocean in afternoon light, seen from far away, a carrier's shape faint beyond
   camera: push_in
 - line: 148
   plate: ep10/189_four_carrier_deck
