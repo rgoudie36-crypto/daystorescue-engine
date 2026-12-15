@@ -44,6 +44,11 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 | ep08-hand.mp4 | The Diver Reached for a Hand in the Wreck | Harrison Okene episode |
 | ep05-river.mp4 | The Herdsman Who Found the Andes Survivors | Andes episode |
 | ep08-after.mp4 | He Swore Never to Go Back to Sea | Harrison Okene episode |
+| ep09-coldopen.mp4 | The Only One of 12 Who Got Away | Jan Baalsrud episode |
+| ep09-avalanche.mp4 | Arctic Norway, 1943: An Avalanche Took His Food | Jan Baalsrud episode |
+| ep09-choice.mp4 | Norway, 1943: Hide, or Ask Strangers for Help? | Jan Baalsrud episode |
+| ep09-snow.mp4 | After 7 Days Under Snow, They Expected a Body | Jan Baalsrud episode |
+| ep09-chain.mp4 | He Moved Alone for Only 9 of 63 Days | Jan Baalsrud episode |
 
 ## Calendar
 | Date | Long video and one-time jobs | Short of the day |

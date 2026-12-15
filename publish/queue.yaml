@@ -448,6 +448,97 @@ items:
     publish_at: 2027-01-02T17:00:00Z
     playlist: "Survival Shorts"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  # Episode 9 (public 22 Dec), one a day from 3 Jan. avalanche and snow carry the dashboard,
+  # coldopen and chain do not: the first pairs of experiment 8. choice is experiment 10 (A or B).
+  - id: short-ep09-coldopen
+    kind: short
+    parent: ep09
+    segments: "6.6-28.3"
+    hook: "ONE OF TWELVE GOT AWAY"
+    crop_x: 0.5
+    title: "The Only One of 12 Who Got Away"
+    publish_at: 2027-01-03T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Store norske leksikon; HistoryNet"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep09-avalanche
+    kind: short
+    parent: ep09
+    segments: "359.0-386.1"
+    hook: "FOG, SNOW, THEN AN AVALANCHE"
+    crop_x: 0.5
+    title: "Arctic Norway, 1943: An Avalanche Took His Food"
+    publish_at: 2027-01-04T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Store norske leksikon; HistoryNet"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+    dashboard:
+      counter: DAY
+      day1: 1943-03-31
+      gauges: [FOOD, SHELTER]
+      keys:
+      - at: 0
+        day: 5
+        about: true
+        levels:
+          FOOD: {level: 0.6, says: "fed at Lockertsen's", est: true}
+          SHELTER: {level: 0.2, says: "open mountain", est: true}
+        fact: "About DAY 5, after Bjørneskaret [SNL]; fed at Lockertsen's, then forced up into the mountains [SNL]"
+      - at: "along with his bag of food"
+        levels:
+          FOOD: {level: 0, says: "food bag lost"}
+          SHELTER: {level: 0, says: "storm, no cover"}
+        fact: "Avalanche swept away a ski and the food bag [HN]; fog and driving snow [SNL]"
+  - id: short-ep09-choice
+    kind: short
+    parent: ep09
+    segments: "206.2-211.0,219.0-234.5,241.9-243.6"
+    hook: "A: SHOW YOURSELF. B: HIDE."
+    crop_x: 0.5
+    title: "Norway, 1943: Hide, or Ask Strangers for Help?"
+    publish_at: 2027-01-05T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Store norske leksikon; HistoryNet"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep09-snow
+    kind: short
+    parent: ep09
+    segments: "504.2-508.2,514.1-529.4,533.9-538.4"
+    hook: "A WEEK UNDER THE SNOW"
+    crop_x: 0.5
+    title: "After 7 Days Under Snow, They Expected a Body"
+    publish_at: 2027-01-06T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Store norske leksikon; HistoryNet"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+    dashboard:
+      counter: DAY
+      day1: 1943-03-31
+      gauges: [FOOD, SHELTER]
+      keys:
+      - at: 0
+        day: 25
+        levels:
+          FOOD: {level: 0.4, says: "left with supplies", est: true}
+          SHELTER: {level: 0.2, says: "snow hole under a rock", est: true}
+        fact: "Night of 24 Apr, left in a snow hollow under a rock slab [HN][SNL]"
+      - at: "Day thirty-two"
+        day: 32
+        levels:
+          FOOD: {level: 0.2, says: "a week under snow", est: true}
+        fact: "A week under the snow when Grønvold went up on 1 May [SNL]"
+  - id: short-ep09-chain
+    kind: short
+    parent: ep09
+    segments: "732.5-753.5"
+    hook: "9 DAYS OUT OF 63"
+    crop_x: 0.5
+    title: "He Moved Alone for Only 9 of 63 Days"
+    publish_at: 2027-01-07T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Store norske leksikon; HistoryNet"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+
 
   # -- playlists ---------------------------------------------------------------------------------
   - id: playlist-survival
@@ -467,4 +558,7 @@ items:
              short-ep07-coldopen, short-ep06-son, short-ep07-pole, short-ep06-tapes, short-ep07-ships,
              short-ep06-utah, short-ep07-sextant,
              short-ep08-coldopen, short-ep05-crash, short-ep08-capsize, short-ep05-radio,
-             short-ep08-breath, short-ep05-avalanche, short-ep08-hand, short-ep05-river, short-ep08-after]
+             short-ep08-breath, short-ep05-avalanche, short-ep08-hand, short-ep05-river, short-ep08-after,
+             short-ep09-coldopen, short-ep09-avalanche, short-ep09-choice, short-ep09-snow,
+             short-ep09-chain]
+
