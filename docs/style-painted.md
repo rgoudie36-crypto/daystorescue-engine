@@ -128,22 +128,39 @@ rests on a sourced fact, written next to it in the data. Drawn by the engine (`d
 nothing to generate or QA.
 
     dashboard:                  # top level of the episode YAML; off when absent (the day badge stays as before)
+      strict: true              # sourced or "est." gauge values only (implied for ep09 on; see below)
       counter: DAY              # DAY or HOUR
       day1: 1972-10-13          # the date of DAY 1: each key's date is worked out (or give `date:` by hand)
       gauges: [RATIONS, SHELTER]   # at most three, capitals, eight letters or fewer, in display order
       keys:
       - at: 0                   # seconds into the episode, or words of the narration ("Day seventeen"):
         day: 11                 #   the moment the voice reaches them
-        levels: {RATIONS: 0, SHELTER: 0.6}
+        levels:
+          RATIONS: {level: 0, says: "food gone within a week"}   # a quantity or state a source gives
+          SHELTER: {level: 0.6, est: true}                        # our estimate: drawn with an "est." tag
         fact: "The radio news on the eleventh day [3][4]; food on board gone within about a week [10][3]"
       - {at: "Day seventeen", day: 17, fact: "Sunday night, 29 October, day 17 [1][3]"}
-      - {at: "pours into the plane", levels: {SHELTER: 0.2}, fact: "An avalanche pours into the plane [1]"}
+      - at: "pours into the plane"
+        levels: {SHELTER: {level: 0.2, says: "snow fills the fuselage"}}
+        fact: "An avalanche pours into the plane [1]"
 
 Rules (`dashboard.check` refuses a block that breaks them; the publisher checks Shorts the same way):
 - Every key has a `fact`: the sourced reason for what it sets, with the script's source numbers.
+- The dashboard shows only quantities or states a source gives; anything else is labelled "est." or left out;
+  never an unsourced percentage (decision of 15 Dec 2026). Each gauge value is one of:
+  - `{level: x, says: "half a cup left"}`: x stands for what the source gives, quoted short in `says`
+    (at most 40 characters and 300 px wide at panel scale 1.0: about 28 characters of ordinary text). The panel shows
+    it in gold under that gauge for 2 s when the key sets it (it eases in and out; the panel grows a line).
+  - `{level: x, est: true}`: our own reading. A small "est." sits right of the pips for as long as it shows.
+    `says` and `est` together are allowed (a sourced state turned into a level by judgement): both are drawn.
+  - `null`: hide the gauge. Leave a gauge out when the record says nothing.
+  - a bare number 0-1: the old form. Episodes 1-8, the demos and the Andes Shorts keep it and still load, but
+    it is refused in strict mode, which is on for a block with `strict: true`, for any episode file named ep09 or
+    later (`dashboard.strict_for`), and for any Short whose `parent` is ep09 or later. Set `strict: true` anyway
+    in new blocks so the rule is visible in the file.
 - Gauges are qualitative levels 0-1, clamped, shown as five pips (rounded, so nothing reads more precise than the
   record). They change only at keys and hold in between; nothing drains on its own. A gauge appears only once a key
-  gives it a level and `null` removes it; leave a gauge out when the record says nothing. One pip or none turns red.
+  gives it a level and `null` removes it. One pip or none turns red.
 - `about: true` on a key whose day is only roughly known: the date line reads "ABOUT 3 MAR 1943".
 - `hide: true` takes the panel off (cold open, aftermath); the next key with a value brings it back (0.3 s fade).
 - Each key keeps what earlier keys set. No constant motion: when the counter changes it pops once (a brief scale
@@ -153,7 +170,8 @@ Rules (`dashboard.check` refuses a block that breaks them; the publisher checks 
 
 Placement on 16:9: top left at (28, 24) layout px, where the day badge sat; with a dashboard the badge is not drawn.
 It stays clear of source cards (centred, from x 260), fact labels (y 556 and 612), burned captions and the map
-credit (top right); `tests/test_dashboard.py` checks the largest panel against all of them. Look: dark translucent
+credit (top right); `tests/test_dashboard.py` checks the largest valid panel (three "est." gauges, each with the
+widest caption allowed) against all of them, on 16:9 and on Shorts. Look: dark translucent
 panel, gold rule on the left, counter in white Inter Tight 900, date in gold, gauge labels in white.
 
 Demo: `episodes/demo-dashboard.yaml` (about 24 s, no voice, Andes plates): DAY 11, the tick to DAY 17, SHELTER

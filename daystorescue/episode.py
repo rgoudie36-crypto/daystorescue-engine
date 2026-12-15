@@ -130,7 +130,8 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
     if data.get("dashboard") is not None:  # the survival dashboard (daystorescue/dashboard.py); words time to lines
         from . import dashboard
         spans = [(s.line_start, s.line_end, s.spec["line"]) for s in shots if s.line_start is not None]
-        dash = dashboard.build(data["dashboard"], lambda a: dashboard.word_time(spans, a) if isinstance(a, str) else a)
+        dash = dashboard.build(data["dashboard"], lambda a: dashboard.word_time(spans, a) if isinstance(a, str) else a,
+                               strict=dashboard.strict_for(Path(path).stem))  # ep09 on: sourced or "est." only
     return Episode(data.get("title", Path(path).stem), shots, audio, duration, sfx, music,
                    float((data.get("music") or {}).get("gain", 0.12)), bool(data.get("burn_captions", False)), dash)
 

@@ -109,6 +109,8 @@ YouTube's mass-produced content policy). Two optional fields on a Short's queue 
   date, and up to three gauges. Its key times are seconds into the Short or words of the Short's own narration
   (looked up in its subtitles, so they follow a fresh render's timing). It sits top left of the picture, just
   under the gold line, clear of the captions (y about 1480), the end note and the bottom 420 px of player UI.
+  Gauge values follow the episode rule: `{level, says: ...}` (sourced) or `{level, est: true}`; a Short whose
+  parent is ep09 or later is held to it (bare numbers refused), as is any block with `strict: true`.
 - `source:` one line, for example "Source: AP, 9 Apr 1943" (70 characters at most), shown small at the bottom
   left of the picture for the last 4 s; captions in those seconds move up to clear it, and it sits above the
   "FULL VIDEO" end note when that is on.

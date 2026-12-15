@@ -167,10 +167,24 @@ def _boxes_overlap(a, b) -> bool:
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
+def _widest_says() -> str:
+    """The widest caption check() lets through: wide letters up to SAYS_W px."""
+    text = ""
+    while len(text) < dashboard.SAYS_MAX and dashboard.says_width(text + "W") <= dashboard.SAYS_W:
+        text += "W"
+    return text
+
+
+def _biggest():
+    """The largest panel valid data can make: HOUR 133, a date, three gauges each an estimate with a caption."""
+    v = {"level": 1, "est": True, "says": _widest_says()}
+    return dash({"strict": True, "counter": "HOUR", "gauges": ["SHELTER", "RATIONS", "WATER"],
+                 "keys": [{"at": 0, "hour": 133, "date": "29 SEP 1972",
+                           "levels": {"SHELTER": v, "RATIONS": v, "WATER": v}, "fact": "x"}]})
+
+
 def test_episode_dashboard_stays_clear_of_cards_labels_and_captions():
-    big = dash({"counter": "HOUR", "gauges": ["SHELTER", "RATIONS", "WATER"],
-                "keys": [{"at": 0, "hour": 133, "date": "29 SEP 1972",
-                          "levels": {"SHELTER": 1, "RATIONS": 1, "WATER": 1}, "fact": "x"}]})
+    big = _biggest()
 
     class Ep:
         dashboard = big
@@ -191,9 +205,7 @@ def _caption_top(bottom: int) -> int:
 
 
 def test_short_dashboard_sits_under_the_gold_line_clear_of_captions_note_and_ui():
-    big = dash({"counter": "HOUR", "gauges": ["SHELTER", "RATIONS", "WATER"],
-                "keys": [{"at": 0, "hour": 133, "date": "29 SEP 1972",
-                          "levels": {"SHELTER": 1, "RATIONS": 1, "WATER": 1}, "fact": "x"}]})
+    big = _biggest()
     x0, y0, x1, y1 = shorts.dash_box(big)
     pop = round(dashboard.Metrics(shorts.DASH_SCALE).count_size * 0.3)
     assert y0 >= shorts.PIC_Y + 16 and x0 >= 30  # inside the picture, under the gold line
@@ -370,3 +382,128 @@ def test_empty_gauge_draws_red():
     full = db.panel(db.build(spec(1), float), 5.0, 1.0)
     assert _reddish(empty) > 50
     assert _reddish(full) == 0
+
+
+# -- sourced or estimated gauge values (docs/decisions.md, 15 Dec) -----------------------------------
+
+def _one(value, strict=None, gauges=("WATER",)):
+    spec = {"counter": "DAY", "gauges": list(gauges), "keys": [{"at": 0, "day": 3, "levels": {"WATER": value},
+                                                                 "fact": "x"}]}
+    if strict is not None:
+        spec["strict"] = strict
+    return spec
+
+
+@pytest.mark.parametrize("value, why", [
+    (0.2, "bare number"),
+    (1, "bare number"),
+    ({"level": 0.2}, "needs says"),
+    ({"level": 0.2, "est": False}, "needs says"),
+    ({"says": "half a cup left"}, "needs level"),
+    ({"level": "low", "says": "half a cup left"}, "needs level"),
+    ({"level": 0.2, "est": "yes"}, "est is true or false"),
+    ({"level": 0.2, "says": "  "}, "says is"),
+    ({"level": 0.2, "says": "x" * 41}, "too long"),
+    ({"level": 0.2, "says": "W" * 30}, "too long"),  # under 40 characters but too wide to fit
+    ({"level": 0.2, "est": True, "pct": 20}, "unknown"),
+    (True, "level of WATER"),
+])
+def test_strict_mode_refuses_unsourced_values(value, why):
+    problems = dashboard.check(_one(value, strict=True))
+    assert any(why in p for p in problems), problems
+    assert any(why in p for p in dashboard.check(_one(value), strict=True))  # the same, imposed by the caller
+    with pytest.raises(ValueError):
+        dashboard.build(_one(value, strict=True), dashboard.seconds)
+
+
+@pytest.mark.parametrize("value", [{"level": 0.2, "says": "half a cup left"}, {"level": 0.2, "est": True},
+                                   {"level": 0.2, "est": True, "says": "a few mouthfuls"}, None])
+def test_strict_mode_takes_sourced_estimated_or_null(value):
+    assert dashboard.check(_one(value, strict=True)) == []
+
+
+def test_bare_numbers_still_load_outside_strict_mode():
+    assert dashboard.check(_one(0.2)) == [] and dashboard.check(_one(0.2, strict=False)) == []
+    assert "strict" in " ".join(dashboard.check(_one(0.2, strict="yes")))
+    # a mapping value still has to say where it comes from, strict or not
+    assert any("needs says" in p for p in dashboard.check(_one({"level": 0.2})))
+
+
+def test_strict_from_episode_nine():
+    assert [dashboard.strict_for(n) for n in ("ep09-poon-lim", "ep09", "ep10-x", "ep123")] == [True] * 4
+    assert [dashboard.strict_for(n) for n in ("ep08-okene", "ep05", "demo-dashboard", "short-ep09-x", None)] \
+        == [False] * 5
+
+
+def test_every_episode_dashboard_in_the_repo_passes_its_check():
+    """Old YAML (the demo, episodes 1-8, the Andes Shorts) keeps loading; ep09 on is held to strict mode."""
+    for p in sorted((ROOT / "episodes").glob("*.yaml")):
+        block = (yaml.safe_load(p.read_text()) or {}).get("dashboard")
+        if isinstance(block, dict) and "keys" in block:
+            assert dashboard.check(block, strict=dashboard.strict_for(p.stem)) == [], p.name
+
+
+def test_an_episode_from_ep09_on_refuses_bare_numbers(tmp_path):
+    spec = {"counter": "DAY", "gauges": ["SHELTER"],
+            "keys": [{"at": 0, "day": 11, "levels": {"SHELTER": 0.6}, "fact": "a"}]}
+    good = {**spec, "keys": [{**spec["keys"][0], "levels": {"SHELTER": {"level": 0.6, "est": True}}}]}
+    old = _episode(tmp_path, {"dashboard": spec}).rename(tmp_path / "ep08-old.yaml")
+    assert load(old, tmp_path, tmp_path, silent=True).dashboard is not None
+    new = _episode(tmp_path, {"dashboard": spec}).rename(tmp_path / "ep09-new.yaml")
+    with pytest.raises(ValueError, match="bare number"):
+        load(new, tmp_path, tmp_path, silent=True)
+    new.write_text(yaml.safe_dump({**yaml.safe_load(new.read_text()), "dashboard": good}))
+    assert load(new, tmp_path, tmp_path, silent=True).dashboard.keys[0].est == {"SHELTER": True}
+
+
+def test_values_carry_est_and_captions_forward():
+    d = dash({"counter": "DAY", "gauges": ["WATER", "FOOD"],
+              "keys": [{"at": 0, "day": 3, "fact": "a",
+                        "levels": {"WATER": {"level": 0.2, "says": "half a cup left"}, "FOOD": {"level": 0.6, "est": True}}},
+                       {"at": 5, "levels": {"FOOD": {"level": 0.4, "says": "two biscuits"}}, "fact": "b"},
+                       {"at": 9, "levels": {"WATER": None}, "fact": "c"}]})
+    st = dashboard.state_at(d, 1)
+    assert st.levels == {"WATER": 0.2, "FOOD": 0.6} and st.est == {"FOOD": True}
+    assert st.says == {"WATER": ("half a cup left", 0)}
+    assert dashboard.state_at(d, dashboard.SAYS_FOR + 0.01).says == {}  # the caption shows for SAYS_FOR only
+    st = dashboard.state_at(d, 6)
+    assert st.est == {} and st.says == {"FOOD": ("two biscuits", 5)}  # a sourced value ends the "est." tag
+    assert dashboard.state_at(d, 9).levels == {"FOOD": 0.4}
+
+
+def _est_panel(est: bool, t=5.0):
+    v = {"level": 0.6, "est": True} if est else {"level": 0.6, "says": "x"}
+    return dashboard.panel(dash({"counter": "DAY", "gauges": ["WATER"],
+                                 "keys": [{"at": 0, "day": 3, "levels": {"WATER": v}, "fact": "x"}]}), t, 1.0)
+
+
+def test_est_tag_draws_beside_an_estimated_gauge():
+    sourced, est = _est_panel(False), _est_panel(True)
+    m = dashboard.Metrics(1.0)
+    tag_w = dashboard._text_w(dashboard.EST, dashboard._font(m.est_size, 600))
+    assert est.width - sourced.width == round(m.est_gap + tag_w)  # the panel makes room for the tag
+    # once its caption is gone, a sourced value draws exactly as the old bare number did
+    plain = dashboard.panel(dash({"counter": "DAY", "gauges": ["WATER"],
+                                  "keys": [{"at": 0, "day": 3, "levels": {"WATER": 0.6}, "fact": "x"}]}), 5.0, 1.0)
+    assert np.array_equal(np.asarray(sourced), np.asarray(plain))
+    # the tag itself: light text in the room it made, right of the last pip on the gauge's row
+    a = np.asarray(est).astype(int)
+    rows = slice(sourced.height - m.pad - 3 * m.row, sourced.height)
+    room = a[rows, sourced.width - m.pad:est.width - m.pad + 2]
+    light = (room[..., 3] > 150) & (room[..., :3].min(axis=-1) > 200)
+    assert light.sum() > 40, light.sum()
+
+
+def test_says_caption_shows_under_its_gauge_then_goes():
+    d = dash({"counter": "DAY", "gauges": ["WATER"],
+              "keys": [{"at": 1, "day": 3, "levels": {"WATER": {"level": 0.2, "says": "half a cup left"}},
+                        "fact": "x"}]})
+    on, off = dashboard.panel(d, 2.0, 1.0), dashboard.panel(d, 1 + dashboard.SAYS_FOR + 0.05, 1.0)
+    m = dashboard.Metrics(1.0)
+    assert on.height - off.height == m.says_row
+    a = np.asarray(on)[off.height - m.pad:, ..., :].astype(int)  # the strip the caption adds
+    gold = (a[..., 3] > 150) & (a[..., 0] > 220) & (a[..., 1] > 160) & (a[..., 2] < 120)
+    assert gold.sum() > 100
+    h1 = dashboard.panel(d, 1 + dashboard.SAYS_FADE / 2, 1.0).height  # eases open, no snap
+    assert off.height < h1 < on.height
+

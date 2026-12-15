@@ -247,7 +247,8 @@ def validate(q: Queue) -> None:
         if "dashboard" in r:
             if item.kind != "short":
                 raise QueueError(f"{qid}: dashboard goes on a short item")
-            problems = dashboard.check(r["dashboard"])
+            # a Short of episode 9 or later takes only sourced or "est." gauge values, as its episode does
+            problems = dashboard.check(r["dashboard"], strict=dashboard.strict_for(r.get("parent")))
             if problems:
                 raise QueueError(f"{qid}: " + "; ".join(problems))
         if "source" in r and (item.kind != "short" or not isinstance(r["source"], str)

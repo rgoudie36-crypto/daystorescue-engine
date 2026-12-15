@@ -5,16 +5,19 @@ The same panel is drawn on 16:9 episodes (top left, where the day badge sat) and
 of the picture, just under the gold line). It is off unless a `dashboard:` block is given:
 
     dashboard:
+      strict: true              # every gauge value says where it comes from (implied for ep09 on; see below)
       counter: DAY              # DAY or HOUR
       day1: 1972-10-13          # optional: the date of DAY 1, so each key's date is worked out, not typed
       gauges: [RATIONS, SHELTER]   # the order they are shown in; at most three, labels of eight letters or fewer
       keys:
       - at: 0                   # seconds (into the episode, or into the Short) ...
         day: 17                 # the counter value (`hour:` with counter HOUR)
-        levels: {RATIONS: 0, SHELTER: 0.6}
+        levels:
+          RATIONS: {level: 0, says: "food gone within a week"}   # the quantity a source gives
+          SHELTER: {level: 0.6, est: true}                        # our reading: drawn with an "est." tag
         fact: Day 17 is 29 Oct [1]; the food on board ran out within about a week [10][3]
       - at: "pours into the plane"   # ... or words of the narration: the moment the voice reaches them
-        levels: {SHELTER: 0.15}
+        levels: {SHELTER: {level: 0.15, says: "snow fills the fuselage"}}
         fact: An avalanche pours into the plane [1]
 
 Rules the data has to keep (check() enforces them): every key carries a `fact`, the sourced reason for the
@@ -22,6 +25,17 @@ value it sets; gauges are qualitative levels 0-1 shown as five pips (rounded, so
 than the record), clamped to 0-1, and a gauge shows only once a key gives it a level (`null` hides it again);
 a key may set `date:` by hand, `about: true` for a day the record gives only roughly (the date line then reads
 "ABOUT 3 MAR 1943"), or `hide: true` to take the panel off (the cold open, the aftermath).
+
+A gauge value is one of (docs/decisions.md, 15 Dec: the dashboard shows only quantities or states a source
+gives; anything else is labelled "est." or omitted; never an unsourced percentage):
+- `{level: x, says: "half a cup left"}`: x (0-1) stands for a quantity or state the source gives, quoted short
+  in `says`. The panel shows `says` under that gauge for SAYS_FOR seconds when the key sets it.
+- `{level: x, est: true}`: our own estimate. An "est." tag sits beside the gauge for as long as it shows.
+  (`says` and `est` together: a sourced state we turned into a level by judgement; both are drawn.)
+- `null`: hide the gauge (the record says nothing).
+- a bare number 0-1: the old form, kept so episodes 1-8, the demos and the Andes Shorts still load. Refused in
+  strict mode: a block with `strict: true`, any episode file named ep09 or later (strict_for), and any Short
+  whose parent is ep09 or later.
 Each key keeps everything earlier keys set. Nothing moves between keys: when the counter changes it pops
 once (a brief scale and a gold flash), and a gauge that changes slides its pips and flashes its label.
 """
@@ -29,6 +43,7 @@ once (a brief scale and a gold flash), and a gauge that changes slides its pips 
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from functools import lru_cache
@@ -48,6 +63,18 @@ CREAM = (242, 234, 216)
 LOW = (214, 64, 52)     # pips at one in five or below turn red
 BACK = (14, 11, 10)
 MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+STRICT_FROM = 9     # episodes from ep09 on take only sourced (`says`) or labelled (`est`) gauge values
+SAYS_FOR, SAYS_FADE = 2.0, 0.25  # seconds a `says` caption shows under its gauge, and its ease in and out
+SAYS_MAX, SAYS_W = 40, 300       # a caption's length in characters, and its width in px at scale 1.0
+EST = "est."
+VALUE_KEYS = {"level", "says", "est"}
+
+
+def strict_for(name: str | None) -> bool:
+    """True for an episode stem or queue id of episode 9 or later ("ep09-poon-lim", "ep12"): those take only
+    sourced or labelled gauge values, whatever their block says."""
+    m = re.match(r"ep(\d+)", str(name or ""))
+    return bool(m) and int(m.group(1)) >= STRICT_FROM
 
 
 # -- data ------------------------------------------------------------------------------------------
@@ -60,6 +87,8 @@ class Key:
     levels: dict = field(default_factory=dict)  # name -> level (None hides the gauge)
     hide: bool = False
     about: bool = False
+    est: dict = field(default_factory=dict)     # name -> True for a level that is our estimate
+    says: dict = field(default_factory=dict)    # name -> the source's quantity, shown briefly under the gauge
 
 
 @dataclass
@@ -80,6 +109,8 @@ class State:
     count_at: float = float("-inf")             # when the counter last changed
     level_at: dict = field(default_factory=dict)  # name -> when it last changed
     prev_levels: dict = field(default_factory=dict)  # name -> level before that change
+    est: dict = field(default_factory=dict)     # name -> True while the gauge shows an estimate
+    says: dict = field(default_factory=dict)    # name -> (text, when set) for captions still on screen at t
 
 
 def clamp(v: Any) -> float:
@@ -107,11 +138,55 @@ def format_counter(unit: str, n: int, when: str | None = None) -> str:
     return counter_text(unit, n) + (f" · {when.upper()}" if when else "")
 
 
-def check(spec: Any) -> list[str]:
-    """Problems with a `dashboard:` block (empty when fine). Times given as words are checked when resolved."""
+def says_width(text: str) -> float:
+    """Width of a `says` caption at scale 1.0, in px."""
+    return _text_w(str(text), _font(Metrics(1.0).says_size, 600))
+
+
+def _value_problems(where: str, name: str, v: Any, strict: bool) -> list[str]:
+    """Problems with one gauge value (see the module docstring for the forms)."""
+    forms = "a number 0-1 (old form), {level, says: ...}, {level, est: true}, or null to hide it"
+    if v is None:
+        return []
+    if isinstance(v, bool):
+        return [f"{where}: level of {name} is {forms}"]
+    if isinstance(v, (int, float)):
+        if strict:
+            return [f"{where}: {name} is a bare number; in strict mode give {{level: {v}, says: \"what the source "
+                    f"gives\"}} or {{level: {v}, est: true}} (never an unsourced level)"]
+        return []
+    if not isinstance(v, dict):
+        return [f"{where}: level of {name} is {forms}"]
+    out = []
+    extra = set(v) - VALUE_KEYS
+    if extra:
+        out.append(f"{where}: {name} has unknown {sorted(extra)} (it takes level, says, est)")
+    lv = v.get("level")
+    if isinstance(lv, bool) or not isinstance(lv, (int, float)):
+        out.append(f"{where}: {name} needs level: a number 0-1")
+    if "est" in v and not isinstance(v["est"], bool):
+        out.append(f"{where}: {name} est is true or false")
+    says = v.get("says")
+    if says is not None:
+        if not isinstance(says, str) or not says.strip():
+            out.append(f"{where}: {name} says is the quantity or state the source gives, as text")
+        elif len(says) > SAYS_MAX or says_width(says) > SAYS_W:
+            out.append(f"{where}: {name} says is too long to show under the gauge ({SAYS_MAX} characters at most, "
+                       f"and narrower than {SAYS_W} px): {says!r}")
+    if says is None and v.get("est") is not True:
+        out.append(f"{where}: {name} needs says (the quantity a source gives) or est: true (our estimate)")
+    return out
+
+
+def check(spec: Any, strict: bool = False) -> list[str]:
+    """Problems with a `dashboard:` block (empty when fine). Times given as words are checked when resolved.
+    `strict` (or `strict: true` in the block) refuses bare-number gauge values."""
     if not isinstance(spec, dict):
         return ["dashboard is a mapping with counter, gauges and keys"]
     out = []
+    if "strict" in spec and not isinstance(spec["strict"], bool):
+        out.append(f"dashboard strict is true or false, not {spec['strict']!r}")
+    strict = strict or spec.get("strict") is True
     unit = str(spec.get("counter", "DAY")).upper()
     if unit not in UNITS:
         out.append(f"dashboard counter is one of {UNITS}, not {spec.get('counter')!r}")
@@ -156,20 +231,26 @@ def check(spec: Any) -> list[str]:
             out.append(f"{where}: {cname} is a whole number, 0 or more")
         levels = k.get("levels") or {}
         if not isinstance(levels, dict):
-            out.append(f"{where}: levels maps gauge names to 0-1")
+            out.append(f"{where}: levels maps gauge names to values")
             continue
         for name, v in levels.items():
             if name not in gauges:
                 out.append(f"{where}: gauge {name!r} is not in gauges {gauges}")
-            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))):
-                out.append(f"{where}: level of {name} is a number 0-1 (or null to hide it)")
+            out += _value_problems(where, name, v, strict)
     return out
 
 
-def build(spec: dict, resolve: Callable[[Any], float]) -> Dash:
+def gauge_value(v: Any) -> tuple[float | None, bool, str | None]:
+    """(level, est, says) of a checked gauge value; level None hides the gauge."""
+    if isinstance(v, dict):
+        return float(v["level"]), v.get("est") is True, (str(v["says"]).strip() if v.get("says") else None)
+    return (None if v is None else float(v)), False, None
+
+
+def build(spec: dict, resolve: Callable[[Any], float], strict: bool = False) -> Dash:
     """A checked `dashboard:` block with every `at` turned into seconds by `resolve` (numbers pass through;
     words are looked up in the narration by the caller). Raises ValueError on any problem."""
-    problems = check(spec)
+    problems = check(spec, strict)
     if problems:
         raise ValueError("; ".join(problems))
     unit = str(spec.get("counter", "DAY")).upper()
@@ -180,8 +261,12 @@ def build(spec: dict, resolve: Callable[[Any], float]) -> Dash:
         when = k.get("date")
         if when is None and n is not None and spec.get("day1") is not None:
             when = date_for(spec["day1"], n)
+        vals = {name: gauge_value(v) for name, v in (k.get("levels") or {}).items()}
         keys.append(Key(float(resolve(k["at"])), n, str(when).upper() if when else None,
-                        dict(k.get("levels") or {}), bool(k.get("hide", False)), bool(k.get("about", False))))
+                        {name: lv for name, (lv, _, _) in vals.items()}, bool(k.get("hide", False)),
+                        bool(k.get("about", False)),
+                        {name: e for name, (lv, e, _) in vals.items() if lv is not None and e},
+                        {name: s for name, (lv, _, s) in vals.items() if lv is not None and s}))
     keys.sort(key=lambda k: k.t)  # stable: keys at the same moment apply in the order written
     return Dash(unit, list(spec.get("gauges") or []), keys)
 
@@ -213,13 +298,20 @@ def state_at(dash: Dash, t: float) -> State:
         for name, v in k.levels.items():
             new = None if v is None else clamp(v)
             old = s.levels.get(name)
+            s.says.pop(name, None)  # a new value replaces the old caption, said or not
             if new is None:
                 s.levels.pop(name, None)
+                s.est.pop(name, None)
                 continue
             if old is not None and pips(old) != pips(new):
                 s.level_at[name], s.prev_levels[name] = k.t, old
             s.levels[name] = new
+            s.est[name] = k.est.get(name, False)
+            if name in k.says:
+                s.says[name] = (k.says[name], k.t)
     s.levels = {g: s.levels[g] for g in dash.gauges if g in s.levels}
+    s.est = {g: True for g in s.levels if s.est.get(g)}
+    s.says = {g: s.says[g] for g in s.levels if g in s.says and t < s.says[g][1] + SAYS_FOR}
     if s.count is None and not s.levels:
         s.visible = False
     return s
@@ -251,6 +343,8 @@ class Metrics:
         self.count_size, self.date_size, self.label_size = round(66 * s), round(27 * s), round(25 * s)
         self.row, self.pip_w, self.pip_h, self.pip_gap = round(38 * s), round(25 * s), round(15 * s), round(6 * s)
         self.stroke = max(1, round(2 * s))
+        self.est_size, self.est_gap = round(19 * s), round(9 * s)
+        self.says_size, self.says_row = round(21 * s), round(29 * s)
 
 
 def _text_w(text: str, f) -> float:
@@ -264,8 +358,20 @@ def date_line(st: State) -> str | None:
     return st.date
 
 
-def size(dash: Dash, st: State, scale: float) -> tuple[int, int]:
-    """(width, height) of the panel for this state, in pixels."""
+def says_open(st: State, name: str, t: float | None) -> float:
+    """How far a gauge's `says` caption is open at t (0-1): it eases in, holds, and eases out over SAYS_FOR.
+    t None means fully open (for the largest size)."""
+    if name not in st.says:
+        return 0.0
+    if t is None:
+        return 1.0
+    at = st.says[name][1]
+    return _ease(min(t - at, at + SAYS_FOR - t) / SAYS_FADE)
+
+
+def size(dash: Dash, st: State, scale: float, t: float | None = None) -> tuple[int, int]:
+    """(width, height) of the panel for this state, in pixels (at time t, while a caption eases in or out;
+    t None counts every caption in the state fully open)."""
     m = Metrics(scale)
     widths, h = [], m.pad
     if st.count is not None:
@@ -277,10 +383,19 @@ def size(dash: Dash, st: State, scale: float) -> tuple[int, int]:
     if st.levels:
         lab = _font(m.label_size, 800)
         label_w = max(_text_w(g, lab) for g in dash.gauges)
-        widths.append(label_w + round(12 * m.s) + PIPS * m.pip_w + (PIPS - 1) * m.pip_gap)
+        row_w = label_w + round(12 * m.s) + PIPS * m.pip_w + (PIPS - 1) * m.pip_gap
+        if st.est:
+            row_w += m.est_gap + _text_w(EST, _font(m.est_size, 600))
+        widths.append(row_w)
         h += round(14 * m.s) + m.row * len(st.levels)
+    inner = max(widths or [0])
+    grow = 0.0  # a caption wider than the panel widens it as it eases in, so nothing snaps
+    for name, (text, _) in st.says.items():
+        o = says_open(st, name, t)
+        grow = max(grow, (_text_w(text, _font(m.says_size, 600)) - inner) * o)
+        h += round(m.says_row * o)
     h += round(m.pad * 0.8)
-    return round(m.bar + m.pad + max(widths or [0]) + m.pad), h
+    return round(m.bar + m.pad + inner + grow + m.pad), h
 
 
 def max_size(dash: Dash, scale: float) -> tuple[int, int]:
@@ -300,7 +415,7 @@ def panel(dash: Dash, t: float, scale: float) -> Image.Image | None:
     if not st.visible:
         return None
     m = Metrics(scale)
-    w, h = size(dash, st, scale)
+    w, h = size(dash, st, scale, t)
     margin = round(m.count_size * 0.3)  # room for the counter's pop to grow past the panel edge
     img = Image.new("RGBA", (w + margin, h + margin), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -355,7 +470,19 @@ def panel(dash: Dash, t: float, scale: float) -> Image.Image | None:
                 if a > 0.01:
                     pc = LOW if after <= 1 else CREAM
                     d.rounded_rectangle(box, m.pip_h // 3, fill=(*pc, round(255 * a)))
+            if st.est.get(name):  # our estimate, not a quantity a source gives: say so for as long as it shows
+                ef = _font(m.est_size, 600)
+                ex = px0 + PIPS * m.pip_w + (PIPS - 1) * m.pip_gap + m.est_gap
+                d.text((ex, y + m.pip_h / 2 - (ef.getbbox(EST)[1] + ef.getbbox(EST)[3]) / 2), EST, font=ef,
+                       fill=(*CREAM, 210))
             y += m.row
+            o = says_open(st, name, t)
+            if o > 0:  # what the source says, under its gauge, for SAYS_FOR seconds
+                sf = _font(m.says_size, 600)
+                text = st.says[name][0]
+                d.text((x, y - round(m.row - m.pip_h) / 2 - sf.getbbox(text)[1] + round(2 * m.s)), text, font=sf,
+                       fill=(*GOLD, round(235 * o)))
+                y += round(m.says_row * o)
     alpha = 1.0
     if st.shown_at > 0 and t - st.shown_at < FADE:  # appearing after frame 0 fades in; at frame 0 it is just there
         alpha = _ease((t - st.shown_at) / FADE)
