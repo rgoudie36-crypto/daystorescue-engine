@@ -12,6 +12,10 @@
 # the route by stages). The decision point: lines 46-49 with a 7 s silent hold after line 48 (`pauses:`).
 # Dashboard: strict form (every level `says` or `est`), FOOD and SHELTER from DAY 1 (31 Mar 1943), as the script's
 # dashboard plan.
+# QA (plate_qa + eye, every sheet and every corner): 206 plates kept. Eleven were regenerated once with sharper
+# prompts (episodes/ep09-prompts-regen.jsonl): a cruiser for R 56, pine forest and a desert canyon on bare islands,
+# green April valleys, dog teams where men haul the sled, violins in an instrument workshop, two half-profiles.
+# One free Pillow fix: 031's wall map and stove lettering blurred. Near-duplicate flag 160 ~ 196 is a false match.
 script: episodes/ep09-baalsrud-script.md
 title: 70 Strangers Got Him to Sweden
 voice:
@@ -480,8 +484,9 @@ frames:
 - line: 27
   plate: ep09/037_deck_watch
   beat: behind
-  prompt: Three men on the deck of a wooden fishing boat seen from behind, watching a grey warship approach down the fjord,
-    tense, snowy hills
+  prompt: Three men on the deck of a wooden fishing boat seen strictly from behind, backs to the viewer, watching a SMALL
+    low grey motor minesweeper, barely bigger than their own boat, with one short funnel and no big guns, approaching down
+    a narrow snowy fjord, no flags, no markings
   camera: push_in
 - line: 28
   plate: ep09/038_dinghy_away
@@ -527,7 +532,7 @@ frames:
   plate: ep09/042_swim_sound
   beat: behind
   prompt: a lone young man in a dark wool jacket and knitted cap swimming across a narrow channel of black water between two
-    snowy islands, seen from behind, only his head above water, dusk
+    low treeless snowy islands, seen from directly behind, only the back of his head above water, no trees anywhere, dusk
   setting: snow
   camera: push_in
 - line: 33
@@ -572,8 +577,8 @@ frames:
 - line: 39
   plate: ep09/049_soaked_crouch
   beat: behind
-  prompt: A soaked man in a dark wool uniform wearing only one boot, crouching in snow among rocks at blue dusk, seen from
-    behind, his breath steaming, sea ice nearby
+  prompt: A soaked man in a dark wool uniform crouching among snowy rocks at blue dusk, seen from directly behind so only
+    his back and knitted cap show, his face turned fully away toward the sea, breath steaming, no feet visible
   setting: snow
   label: NO FOOD · NO DRY CLOTHES · ONE BOOT
   camera: push_up
@@ -594,7 +599,8 @@ frames:
 - line: 42
   plate: ep09/052_hide_boulder
   beat: silhouette
-  prompt: The dark silhouette of a man hiding behind a large boulder, watching a path below in the evening light
+  prompt: 'Arctic Norway in March: the dark silhouette of a man hiding behind a large snow-covered boulder on a treeless snowy
+    island, watching a snowy path below in the evening light, the sea beyond'
   setting: snow
   camera: tilt_up
 - line: 43
@@ -676,8 +682,8 @@ frames:
 - line: 53
   plate: ep09/064_two_ways
   beat: silhouette
-  prompt: A man's dark silhouette standing between black rocks on one side and a far-off warm lit farmhouse window on the
-    other, evening
+  prompt: 'Arctic island in March covered in snow: a man''s dark silhouette from behind standing between black snowy rocks
+    on one side and a far-off warm lit farmhouse window on the other, evening'
   setting: snow
   camera: tilt_up
 - line: 54
@@ -724,8 +730,8 @@ frames:
 - line: 59
   plate: ep09/070_rowing_dawn
   beat: behind
-  prompt: A teenage boy rowing a small wooden rowboat across a calm sound at dawn with a man sitting in the stern, both seen
-    from behind, a big mountainous island ahead
+  prompt: 'A small wooden rowboat crossing a calm sound at dawn, seen from far behind and above: two small figures with their
+    backs to the viewer, heading toward a big island of steep snow-covered mountains with no trees, March, pale light'
   camera: push_in
 - line: 59
   plate: ep09/071_ringvassoya
@@ -930,7 +936,8 @@ frames:
 - line: 78
   plate: ep09/093_valley_dawn
   beat: establishing
-  prompt: Grey dawn in a narrow valley beside a fjord, huge snowy mountains, a few small farmhouses far below
+  prompt: Grey dawn in early April in a narrow valley beside a fjord in Arctic Norway, everything deep in snow down to the
+    shore, huge white mountains, a few small farmhouses far below
   setting: snow
   camera: slow_push
 - line: 79
@@ -949,7 +956,8 @@ frames:
 - line: 80
   plate: ep09/096_small_farm
   beat: establishing
-  prompt: A small farm at the foot of enormous snowy mountains beside a fjord, barn and house, early morning
+  prompt: 'Early April in Arctic Norway: a small farm, house and barn deep in snow at the foot of enormous white mountains
+    beside a fjord, snow down to the water, early morning'
   setting: snow
   camera: pan_right
   label: MARIUS GRØNVOLD'S FARM
@@ -1063,7 +1071,8 @@ frames:
 - line: 93
   plate: ep09/112_manndalen
   beat: establishing
-  prompt: A long valley with a river, scattered farms and a small church under high snowy mountains, seen from above
+  prompt: A long valley in Arctic Norway in late April, still deep in snow, a frozen river, scattered farms and a small white
+    church under high white mountains, seen from above
   setting: snow
   camera: pan_right
   label: MANNDALEN
@@ -1209,7 +1218,8 @@ frames:
 - line: 109
   plate: ep09/134_storm_back
   beat: establishing
-  prompt: A small sled party driven back by a storm, tiny figures bent in swirling snow
+  prompt: Four men hauling a wooden sled by ropes, pulled by the men themselves with no animals, driven back by a storm on
+    a snowy mountain plateau, tiny figures bent in swirling snow, no dogs
   particles:
   - blizzard
   camera: pan_left
@@ -1596,7 +1606,8 @@ frames:
 - line: 150
   plate: ep09/192_workshop_1950
   beat: environment
-  prompt: A 1950s Oslo instrument workshop, workbench, tools, window light, nobody visible
+  prompt: 'A 1950s precision instrument workshop in Oslo: lathes, brass gauges, compasses and measuring instruments on a long
+    workbench, window light, no musical instruments, nobody visible'
   setting: interior
   camera: push_right
 - line: 150
