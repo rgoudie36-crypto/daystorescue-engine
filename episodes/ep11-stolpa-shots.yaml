@@ -1,0 +1,1671 @@
+# Episode 11 shot list (painted style, docs/style-painted.md). One entry per painted frame.
+# Build: python scripts/painted.py build episodes/ep11-stolpa-shots.yaml --voiced  ->  episodes/ep11-stolpa.yaml
+# Frame counts per line follow `painted.py plan --voiced` (200 frames for 146 lines, 765 s of narration).
+# References: far northwest Nevada (Washoe County, east of Vya), 29 Dec 1992 - 6 Jan 1993: high sagebrush desert under
+# deep snow, low dark basalt rimrock, junipers, gravel county roads. The truck: a dark 1980s full-size pickup with a low
+# aluminium camper shell (the sources: a Dodge pickup with an aluminium shell [LAT1]), never a badge or a plate. Clothes
+# are early 1990s: padded winter coats, hooded sweatshirts, jeans, white canvas tennis shoes. No smartphones, no modern
+# vehicles; the road worker's truck is a plain yellow 1990s grader, the ambulance a plain white 1990s box.
+# A living family: Jim and Jennifer are only ever seen from behind, in silhouette or small in a wide frame; the baby is
+# never shown (a closed garment bag, a blanket, a knitted hat). Frostbite is said once (line 117) and never painted: no
+# feet, no bandages, no beds. The hair dryer is told, not shown. Rescuers are backs and silhouettes.
+# Facts kept out of the pictures because the script cut them (single outlet): Jim's Monday night in the truck, the
+# garment bag across the cave mouth, the blue coat on a bush, the coyotes, the planes overhead, the sagebrush fire.
+# Evidence frames: twenty-two source cards (about one per chapter, plus the "sources disagree" sets in chapters 3 and 11:
+# three for the nights in the truck, two for the rescue date, two for the time in the cave, four for the mileage), each
+# on the plate of a frame of its own line or the line before (deliberate card backgrounds, the only plate reuse); two
+# Natural Earth maps (the route; the two places Jim was found, about 30 mi apart).
+# Card quotes were re-read against each source page on 15 Dec 2026 (fetched text) and are verbatim; see the script.
+# The decision point: lines 49-51 with a 7 s silent hold after line 51 (`pauses:`).
+# Experiment 16 (no-ask arm): no subscribe line in the narration; `endplate:` names the Karluk with `ask: false`.
+# Dashboard: the script's strict block as written (FOOD, WATER, SHELTER from DAY 1, 30 Dec 1992), hidden from the cave.
+# Plates: gemini-3.1-flash-lite-image (16:9, 1K) via Composio, every prompt ending "no text, no letters, no numbers,
+# no licence plates, no markings, no logos, no flags, no insignia". 248 calls, retakes and the thumbnail plate included
+# (181 first pass, one of which came back empty: 068). Retakes, in episodes/ep11-prompts-regen.jsonl: a partial profile
+# of the mother (032) and of Jim (081) made backs; a stray figure in the blizzard (024); traffic ahead of the wheel (025);
+# 2000s pickups (048, 063) and a modern badged F-150 (031) made the 1980s truck; and about fifty plates that came back
+# alpine or pine forest instead of the sagebrush and basalt rimrock of far northwest Nevada, re-prompted with that land.
+# Pillow fixes, recorded: an exit sign in 144's corridor (interpolated fill), a walker on 073's empty road (road cloned
+# from below). Near-duplicate flag 116~176 is a false match (a blue night snowfield against a golden spring basin).
+script: episodes/ep11-stolpa-script.md
+title: Why Did a Family of 3 Leave Their Truck?
+voice:
+  engine: elevenlabs
+  voice_id: VMCgCMbBs53ElBxVD4VB
+  model: eleven_multilingual_v2
+  stability: 0.5
+  similarity: 0.75
+  style: 0.0
+  speed: 1.0
+music:
+  generate: ambient
+  gain: 0.1
+lead: 0.6
+gap: 0.6
+dashboard:
+  strict: true
+  counter: DAY
+  day1: 1992-12-30
+  gauges:
+  - FOOD
+  - WATER
+  - SHELTER
+  keys:
+  - at: 0
+    hide: true
+    fact: Cold open; DAY 0 is the night of 29 Dec 1992, when the truck stuck [LAT2][AP1]
+  - at: Day one. Wednesday
+    day: 1
+    levels:
+      FOOD:
+        level: 0.3
+        says: cookies, chips, vitamins
+        est: true
+      WATER:
+        level: 0.3
+        says: snow only
+        est: true
+      SHELTER:
+        level: 0.6
+        says: a pickup stuck in drifts
+        est: true
+    fact: Cookies, chips, prenatal vitamins [LAT2][AP1][UPI]; snow for water [LAT1][UPI]; truck stuck in drifts [LAT2][AP1]
+  - at: Day two is New Year's Eve
+    day: 2
+    fact: 31 Dec 1992 [CALC]
+  - at: Day four. Saturday
+    day: 4
+    fact: 2 Jan 1993 [CALC]
+  - at: By the next morning, the food
+    day: 5
+    levels:
+      FOOD:
+        level: 0.1
+        says: nearly gone
+        est: true
+    fact: Food nearly gone by Sunday [LAT2][AP1]
+  - at: Day five. Sunday
+    fact: 3 Jan 1993 [CALC]; they walked on Sunday [LAT1][LAT2][AP1]
+  - at: a small cave, under a rock ledge
+    levels:
+      SHELTER:
+        level: 0.3
+        says: a small cave under a ledge
+        est: true
+    fact: Small cave [LAT2][UPI]; under a ledge [AP1]
+  - at: Day six. Monday
+    day: 6
+    levels:
+      FOOD:
+        level: 0
+        says: no food
+    fact: 4 Jan 1993 [CALC]; Jim leaves the next morning [LAT2][UPI]; no food in the cave [LAT1][UPI]
+  - at: Day seven. Tuesday
+    day: 7
+    fact: 5 Jan 1993 [CALC]; walking all Tuesday and that night [LAT2], 22 hours [AP1]
+  - at: Day eight. Wednesday
+    day: 8
+    fact: 6 Jan 1993 [CALC]; found on Wednesday [LAT1][AP1]
+  - at: Jennifer and Clayton are there
+    hide: true
+    fact: Found at the cave, 6 Jan 1993 [LAT1][AP1]
+pauses:
+- after: 51
+  hold: 7
+  frames:
+  - plate: ep11/180_decision_split
+    beat: title
+    title: A OR B?
+    label2: 'A: STAY WITH THE TRUCK, WAIT TO BE FOUND'
+    label: 'B: WALK FOR HELP, WITH THE BABY'
+    label_gold: false
+    camera: hold
+    transition: cut
+    dim: 0.4
+endplate:
+  plate: ep11/181_endplate_snow
+  hold: 20
+  ask: false
+  header: NEXT CLOCK · 31 DEC
+  title: The Karluk
+  when: 11 JAN 1914 · CHUKCHI SEA
+  teaser: A ship crushed in the ice, and 25 people left on it
+  line: The next clock starts on the Arctic ice, in January nineteen fourteen.
+frames:
+- line: 0
+  plate: ep11/001_truck_dusk
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate stuck in deep snowdrifts on a buried gravel road in the high sagebrush desert of far northwest Nevada
+    under deep snow, low dark basalt rimrock, dusk, snow falling, cab dark, nobody, no text, no letters, no numbers, no licence
+    plates, no markings, no logos, no flags, no insignia
+  label: STAY IN THE VEHICLE
+  setting: snow
+  camera: push_left
+- line: 1
+  plate: ep11/002_nevada_aerial
+  beat: establishing
+  prompt: High aerial view over the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt rimrock
+    in winter 1992, a white empty basin under grey storm cloud, a faint buried road line, no buildings, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: NORTHWEST NEVADA · JANUARY 1993
+  camera: pan_right
+- line: 1
+  plate: ep11/003_cab_backseat
+  beat: behind
+  prompt: 'Inside the cab of a 1980s pickup truck seen from the back: two dark figures in the front seats, backs to the viewer,
+    a frosted windscreen glowing white with snow beyond, a blanket over the seat, no text, no letters, no numbers, no licence
+    plates, no markings, no logos, no flags, no insignia'
+  setting: interior
+  camera: pull_out
+- line: 2
+  plate: ep11/004_empty_packet
+  beat: hands
+  prompt: Close-up of one hand holding a crumpled near-empty clear plastic cookie bag with a few crumbs, plain unprinted bag,
+    inside a cold truck cab, pale light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags,
+    no insignia
+  camera: tilt_up
+- line: 3
+  plate: ep11/005_two_leave
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes and a young woman in a 1990s
+    hooded sweatshirt under a winter coat, jeans and white canvas tennis shoes, seen from behind, stepping away from a snowbound
+    pickup truck into knee-deep snow, the man pulling a dark bag on a rope, morning, open snowy desert ahead, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_right
+- line: 4
+  plate: ep11/006_figure_haze
+  beat: establishing
+  prompt: A snow-covered rural county road in a white high-desert valley, far in the distance a single tiny dark figure walking
+    out of a haze of blowing snow, a yellow 1990s road maintenance truck parked in the foreground with no lettering, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: pan_left
+- line: 5
+  plate: ep11/007_footprints_far
+  beat: environment
+  prompt: One line of deep footprints crossing a vast untouched snowfield toward low rimrock on the horizon, grey winter light,
+    long shadows, nobody in sight, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no
+    insignia
+  camera: push_in
+- line: 5
+  plate: ep11/008_plain_figure
+  beat: establishing
+  prompt: A vast white snowy plain in the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt rimrock,
+    one tiny dark human figure far away near the horizon under a heavy grey sky, no text, no letters, no numbers, no licence
+    plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 6
+  plate: ep11/009_sierra_storm
+  beat: establishing
+  prompt: Heavy winter storm clouds pouring over forested Sierra Nevada ridges in December 1992, snow sweeping down the mountainsides,
+    dusk, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: DECEMBER 1992
+  setting: snow
+  camera: push_left
+- line: 7
+  plate: ep11/010_army_back
+  beat: behind
+  prompt: A young man in a 1990s US Army olive green field jacket with no patches and no name tape and a plain cap, seen from
+    directly behind, standing on a road between low tan army buildings among California oak hills, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: JIM STOLPA, 21 · ARMY PRIVATE FIRST CLASS
+  camera: pan_right
+- line: 7
+  plate: ep11/011_oak_hills
+  beat: environment
+  prompt: Rolling green-brown California oak hills in winter around a small army post of low 1950s buildings, soft winter
+    sun, no vehicles, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: CAMP ROBERTS, CALIFORNIA
+  camera: pull_out
+- line: 8
+  plate: ep11/012_woman_window
+  beat: behind
+  prompt: A young woman with long brown hair in a 1990s knit sweater seen from behind, standing at an apartment window looking
+    out at grey winter rain, her face not visible, no text, no letters, no numbers, no licence plates, no markings, no logos,
+    no flags, no insignia
+  label: JENNIFER STOLPA, 20
+  camera: tilt_up
+- line: 9
+  plate: ep11/013_booties
+  beat: environment
+  prompt: A tiny pair of knitted white baby booties and a folded soft yellow baby blanket on a bed in soft morning light,
+    1990s bedroom, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: CLAYTON, 5 MONTHS
+  camera: push_right
+- line: 10
+  plate: ep11/014_lilies_pew
+  beat: environment
+  prompt: A spray of white lilies resting on a dark wooden church pew, winter light through a plain window with snow outside,
+    empty church, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: FUNERAL · POCATELLO, IDAHO
+  camera: pan_left
+- line: 11
+  plate: ep11/015_driveway
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate parked in the driveway of a small 1990s California suburban house before dawn, wet street, porch light
+    on, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: TUESDAY 29 DECEMBER 1992
+  camera: push_in
+- line: 11
+  plate: ep11/016_loading_hands
+  beat: hands
+  prompt: Hands sliding a soft duffel bag and a folded sleeping bag into the back of a pickup truck camper shell, early morning,
+    porch light, 1990s, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 12
+  plate: ep11/017_highway_closed
+  beat: environment
+  prompt: A snow-buried four-lane mountain highway through dark pine forest in a blizzard, empty of cars, blocked by a row
+    of plain orange-and-white striped barrier gates, no signs, no text, no letters, no numbers, no licence plates, no markings,
+    no logos, no flags, no insignia
+  label: INTERSTATE 80 CLOSED BY SNOW
+  setting: snow
+  camera: push_left
+- line: 12
+  plate: ep11/018_sierra_whiteout
+  beat: establishing
+  prompt: Aerial view of steep Sierra Nevada peaks buried in a howling snowstorm, white cloud streaming over the passes, no
+    roads visible, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: blizzard
+  camera: pan_right
+- line: 13
+  plate: ep11/019_two_lane_north
+  beat: establishing
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate driving with headlights on along an empty two-lane highway across a snowy volcanic plateau at dusk, juniper,
+    grey sky, seen from far behind, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no
+    insignia
+  camera: pull_out
+- line: 13
+  beat: map
+  map:
+    center:
+    - 40.6
+    - -117.6
+    zoom_km: 1300
+    pins:
+    - at:
+      - 37.69
+      - -122.09
+      label: Bay Area
+      sub: 29 Dec 1992
+      kind: place
+    - at:
+      - 42.86
+      - -112.45
+      label: Pocatello
+      sub: the funeral
+      kind: place
+    - at:
+      - 41.59
+      - -119.86
+      label: Vya
+      sub: truck stuck to the east
+    labels:
+    - at:
+      - 39.0
+      - -120.4
+      text: Sierra Nevada
+      size: 16
+    - at:
+      - 39.6
+      - -116.6
+      text: Nevada
+      size: 16
+- line: 14
+  plate: ep11/020_gravel_road
+  beat: establishing
+  prompt: A narrow gravel county road with a thin dusting of snow winding across an empty sagebrush plateau toward low rimrock,
+    no tyre tracks, no fences, grey sky, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags,
+    no insignia
+  label: GRAVEL · LITTLE USED
+  camera: tilt_up
+- line: 14
+  card:
+    source: Associated Press
+    date: 20 Jan 1993
+    title: Snow survivor loses parts of both feet
+    quote: when they tried to take a shortcut
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/020_gravel_road
+- line: 15
+  plate: ep11/021_road_white
+  beat: environment
+  prompt: A gravel road vanishing into a flat white horizon under falling snow, sagebrush humps on both sides, no tracks,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_right
+- line: 15
+  plate: ep11/022_basin_aerial
+  beat: establishing
+  prompt: Straight-down aerial view of one thin road line crossing a vast empty snowy basin, no buildings, no vehicles, no
+    text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 15
+  plate: ep11/023_tracks_fade
+  beat: environment
+  prompt: A single pair of fresh tyre tracks in new snow on a gravel road, filling in with falling snow, fading out ahead,
+    dusk light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_in
+- line: 16
+  plate: ep11/024_headlights_drift
+  beat: establishing
+  prompt: 'Night in a blizzard: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell
+    over the bed, no badges, no licence plate nose-deep in a huge snowdrift on a buried road, headlights glaring into the
+    snow, wheels buried, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  label: EAST OF VYA, NEVADA
+  setting: blizzard
+  camera: tilt_down
+- line: 16
+  plate: ep11/025_wheel_hands
+  beat: hands
+  prompt: Two hands gripping the steering wheel of a 1980s pickup truck in a dark cab at night, snow plastered on the windscreen,
+    the dashboard dim, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: interior
+  camera: push_left
+- line: 17
+  plate: ep11/026_whiteout_night
+  beat: environment
+  prompt: Whiteout blizzard at night over the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt
+    rimrock, sagebrush disappearing under drifting snow, no lights, no text, no letters, no numbers, no licence plates, no
+    markings, no logos, no flags, no insignia
+  label: UP TO 9 FT OF SNOW
+  setting: blizzard
+  camera: pan_right
+- line: 18
+  plate: ep11/027_frost_glass
+  beat: environment
+  prompt: Thick feathered frost crystals on the inside of a truck side window, pale blue dawn light behind, extreme cold,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: LOW -4°F · HIGH 42°F
+  camera: pull_out
+- line: 18
+  card:
+    source: Los Angeles Times
+    date: 7 Jan 1993
+    title: Stranded Family Found Alive -- Couple, Infant In Cave; Man Hiked 40 Miles
+    quote: dumping up to nine feet of snow on their intended route
+    kind: Newspaper report
+    ref: Jenifer Warren and Dean E. Murphy · via The Seattle Times
+  plate: ep11/027_frost_glass
+- line: 19
+  plate: ep11/028_cab_light_night
+  beat: establishing
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate half buried in snow at night, a faint warm glow inside the cab, stars through breaking cloud, vast dark
+    snowy desert, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  title: DAY 0
+  camera: tilt_up
+- line: 20
+  plate: ep11/029_bench_seat
+  beat: environment
+  prompt: 'The bench seat of a 1980s pickup truck cab: a rumpled blanket, two coats, a small cooler, frost on the windows,
+    nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  setting: interior
+  camera: push_right
+- line: 21
+  plate: ep11/030_food_dash
+  beat: hands
+  prompt: Hands holding a small pile of plain round coconut cookies and a few tortilla chips, a small unlabelled brown vitamin
+    bottle on the dashboard of a pickup truck, no text, no letters, no numbers, no licence plates, no markings, no logos,
+    no flags, no insignia
+  label: COOKIES · CHIPS · PRENATAL VITAMINS
+  camera: pan_left
+- line: 22
+  plate: ep11/031_snow_scoop
+  beat: hands
+  prompt: Bare cupped hands scooping clean snow from the snowy bonnet of a dark blue pickup truck, cold blue morning light,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 23
+  plate: ep11/032_mother_cab
+  beat: silhouette
+  prompt: Inside a dark truck cab at night, a young woman's dark silhouette in the passenger seat seen from behind, a thick
+    blanket wrapped round a small bundle held to her chest, the frosted window glowing, no text, no letters, no numbers, no
+    licence plates, no markings, no logos, no flags, no insignia
+  setting: interior
+  camera: tilt_down
+- line: 24
+  plate: ep11/033_window_dawn
+  beat: environment
+  prompt: Soft pink dawn light through a frost-covered truck windscreen, snow piled on the wipers, quiet, nobody, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 24
+  plate: ep11/034_truck_blue_morning
+  beat: establishing
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate alone in deep snow in blue early morning light, the high sagebrush desert of far northwest Nevada under
+    deep snow, low dark basalt rimrock beyond, no footprints, no text, no letters, no numbers, no licence plates, no markings,
+    no logos, no flags, no insignia
+  setting: snow
+  camera: pan_right
+- line: 25
+  plate: ep11/035_dawn_wide
+  beat: establishing
+  prompt: Clear cold dawn over the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt rimrock,
+    a tiny dark pickup truck in the middle distance on a buried road, the low sun on the snow, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  day_sub: WEDNESDAY 30 DECEMBER 1992
+  camera: pull_out
+- line: 26
+  plate: ep11/036_man_by_truck
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes standing beside a snowbound
+    pickup truck, seen from directly behind, looking down an empty white road toward the horizon, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: tilt_up
+- line: 27
+  plate: ep11/037_truck_stars
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate under a deep starry winter night sky, snow glowing faintly blue, the Milky Way above, cold and still,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: NEW YEAR'S EVE · NEW YEAR'S DAY
+  camera: push_right
+- line: 28
+  plate: ep11/038_ice_hands
+  beat: hands
+  prompt: A woman's cold hands holding a small chunk of clear ice inside a truck cab, frost on the window behind, pale light,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 29
+  plate: ep11/039_baby_hat
+  beat: environment
+  prompt: A tiny knitted baby hat and a soft blanket on the bench seat of a pickup truck cab, pale snow-light through frosted
+    windows, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: interior
+  camera: push_in
+- line: 30
+  plate: ep11/040_truck_overhead
+  beat: establishing
+  prompt: Straight-down aerial view of a dark blue 1980s American full-size pickup truck with a low white aluminium camper
+    shell over the bed, no badges, no licence plate alone in a white snowfield, drifts around its wheels, no tracks anywhere,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 31
+  plate: ep11/041_windscreen_out
+  beat: environment
+  prompt: A pickup truck's windscreen seen from outside, glazed with ice and snow, the dark empty cab behind it, grey light,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 31
+  card:
+    source: Associated Press
+    date: 11 Jan 1993
+    title: Courage, prayer save stranded young family
+    quote: After five nights in the snowbound truck
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/041_windscreen_out
+- line: 31
+  card:
+    source: Los Angeles Times
+    date: 8 Jan 1993
+    title: Snowbound Parents Survived 'For Our Baby' -- Couple Recount Terrors Of Cold, Cave, Coyotes
+    quote: They waited four days, and no one came by
+    kind: Newspaper report
+    ref: Jenifer Warren · via The Seattle Times
+  plate: ep11/041_windscreen_out
+- line: 31
+  card:
+    source: Associated Press
+    date: 4 Jan 1994
+    title: Family hopes to get on with lives after showing of their Nevada ordeal
+    quote: After a night in their truck, the two set out for help
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/041_windscreen_out
+- line: 32
+  plate: ep11/042_sun_rimrock
+  beat: environment
+  prompt: A low winter sun setting behind snowy basalt rimrock, long blue shadows across the snow, sagebrush, nobody, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: STUCK TUESDAY NIGHT · ON FOOT SUNDAY
+  camera: pan_right
+- line: 33
+  plate: ep11/043_moon_truck
+  beat: environment
+  prompt: 'Moonlit night: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the
+    bed, no badges, no licence plate in a deep drift, long moon shadow on the snow, frost glittering, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  label: 5 NIGHTS · 4 FULL DAYS
+  camera: pull_out
+- line: 33
+  plate: ep11/044_grey_noon
+  beat: environment
+  prompt: 'Flat grey overcast noon: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell
+    over the bed, no badges, no licence plate buried to the doors in snow, the camper shell heaped with snow, nobody outside,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  setting: snow
+  camera: tilt_up
+- line: 34
+  plate: ep11/045_drifts_higher
+  beat: establishing
+  prompt: Grey overcast day, snow drifting in long waves over the high sagebrush desert of far northwest Nevada under deep
+    snow, low dark basalt rimrock, a pickup truck buried higher in drifts in the middle distance, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  day_sub: SATURDAY 2 JANUARY 1993
+  camera: push_right
+- line: 35
+  plate: ep11/046_cab_fogged
+  beat: environment
+  prompt: 'Inside a cold pickup truck cab: fogged and frosted windows on every side, blankets heaped on the bench seat, dim
+    white light, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  setting: interior
+  camera: pan_left
+- line: 36
+  plate: ep11/047_through_windscreen
+  beat: environment
+  prompt: 'View from inside a truck cab through the windscreen: nothing but blank white snow and grey sky, the wipers buried,
+    frost creeping in from the corners, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags,
+    no insignia'
+  setting: interior
+  camera: push_in
+- line: 37
+  plate: ep11/048_road_behind
+  beat: environment
+  prompt: Looking back along an empty snow-covered gravel road from beside a parked pickup's tailgate, no tracks, no cars,
+    the road disappearing into grey haze, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags,
+    no insignia
+  setting: snow
+  camera: tilt_down
+- line: 37
+  plate: ep11/049_empty_road_far
+  beat: establishing
+  prompt: A long straight empty road buried under snow running to the horizon across the high sagebrush desert of far northwest
+    Nevada under deep snow, low dark basalt rimrock, no vehicles, no tracks, flat grey light, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 38
+  plate: ep11/050_empty_wrappers
+  beat: environment
+  prompt: An empty crumpled plain clear cookie bag and an empty unprinted chip bag on the bench seat of a cold truck cab,
+    pale light, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 39
+  plate: ep11/051_sunday_dawn
+  beat: establishing
+  prompt: 'A clear cold Sunday dawn: the first sun striking the high sagebrush desert of far northwest Nevada under deep snow,
+    low dark basalt rimrock, a pickup truck small in deep snow, long shadows, no text, no letters, no numbers, no licence
+    plates, no markings, no logos, no flags, no insignia'
+  day_sub: SUNDAY 3 JANUARY 1993
+  camera: pull_out
+- line: 40
+  plate: ep11/052_overhead_tiny
+  beat: establishing
+  prompt: 'Extremely high straight-down aerial view: a vast white snowy desert, a tiny dark speck of a pickup truck on a faint
+    buried road line, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  camera: tilt_up
+- line: 41
+  plate: ep11/053_truck_ground
+  beat: environment
+  prompt: Ground-level view of a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over
+    the bed, no badges, no licence plate sunk in deep snow on a gravel road, sagebrush humps poking through the snow, a far
+    rimrock ridge, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_right
+- line: 42
+  plate: ep11/054_cab_blankets
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate at morning, blankets pressed against the inside of the cab windows, snow to the door handles, nobody
+    outside, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 43
+  plate: ep11/055_waist_drift
+  beat: environment
+  prompt: A deep wind-carved snowdrift beside a pickup truck door, the snow as high as a person's waist, close view, morning
+    light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 44
+  plate: ep11/056_tennis_shoes
+  beat: environment
+  prompt: A pair of worn white canvas tennis shoes standing in deep snow, the snow around them crusted, cold morning light,
+    nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: LIGHT SHOES
+  camera: tilt_down
+- line: 45
+  plate: ep11/057_blue_blanket
+  beat: environment
+  prompt: A small pale-blue baby sleeping bag folded on the seat of a pickup truck cab, morning snow-light through the window,
+    nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 5 MONTHS OLD
+  camera: push_left
+- line: 46
+  plate: ep11/058_truck_wind
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate in wind-driven snow, snow streaming sideways past the cab, the truck a dark shape in the white, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: blizzard
+  camera: pan_right
+- line: 46
+  card:
+    source: Nevada Office of Emergency Management
+    date: read 15 Dec 2026
+    title: Winter Weather
+    quote: Stay in the vehicle!
+    kind: State guidance (present day)
+    ref: oem.nv.gov
+  plate: ep11/058_truck_wind
+- line: 47
+  plate: ep11/059_wind_snow
+  beat: environment
+  prompt: Wind-driven snow sweeping low across the high sagebrush desert of far northwest Nevada under deep snow, low dark
+    basalt rimrock, the horizon gone, sagebrush bent, disorienting white, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  label: DISORIENTED QUICKLY
+  setting: blizzard
+  camera: pull_out
+- line: 48
+  plate: ep11/060_plow_far
+  beat: establishing
+  prompt: A 1990s sedan stranded on the shoulder of a snowy two-lane highway at dusk, and far down the road the amber lights
+    of an approaching snowplough, no lettering, no text, no letters, no numbers, no licence plates, no markings, no logos,
+    no flags, no insignia
+  setting: snow
+  camera: tilt_up
+- line: 48
+  card:
+    source: Los Angeles Times
+    date: 8 Jan 1993
+    title: Tips for trips (box beside the story)
+    quote: Generally, safety experts say to stay with your car if there is any chance of help passing through the area.
+    kind: Newspaper sidebar
+    ref: via The Seattle Times
+  plate: ep11/060_plow_far
+- line: 49
+  plate: ep11/061_two_silhouettes
+  beat: silhouette
+  prompt: Two adult dark silhouettes standing beside a snowbound pickup truck against a bright pale morning sky, small in
+    the frame, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 50
+  plate: ep11/062_truck_shelter
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate sheltered in the snow with its doors shut, snow banked around it, calm grey morning, nobody, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 'A: STAY WITH THE TRUCK'
+  camera: pan_left
+- line: 51
+  plate: ep11/063_prints_away
+  beat: environment
+  prompt: Fresh footprints and a sled drag mark leading away from a snowbound pickup truck across open snow toward distant
+    rimrock, morning, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 'B: WALK FOR HELP'
+  camera: push_in
+- line: 52
+  plate: ep11/064_roof_snow
+  beat: environment
+  prompt: Close view of heavy snow piled on the roof of a pickup truck cab, fresh flakes falling, soft grey light, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: tilt_down
+- line: 53
+  plate: ep11/065_gear_hands
+  beat: hands
+  prompt: 'Gloved hands packing a few things into a small backpack on a truck seat: a folded blanket, an empty water bottle,
+    a flashlight, pale light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  camera: push_left
+- line: 54
+  plate: ep11/066_wind_lee
+  beat: environment
+  prompt: Snow streaming past the side of a pickup truck while the snow in its lee is calm, wind-carved drifts, grey day,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 54
+  plate: ep11/067_open_wind
+  beat: environment
+  prompt: An open windswept snowfield in the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt
+    rimrock with no shelter anywhere, wind tearing snow off the crust, bleak grey sky, no text, no letters, no numbers, no
+    licence plates, no markings, no logos, no flags, no insignia
+  setting: blizzard
+  camera: pull_out
+- line: 55
+  plate: ep11/068_truck_from_air
+  beat: establishing
+  prompt: Low aerial view from an angle of a dark blue 1980s American full-size pickup truck with a low white aluminium camper
+    shell over the bed, no badges, no licence plate as a single dark shape against a blank white snowfield, clearly visible,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_up
+- line: 55
+  plate: ep11/069_truck_from_road
+  beat: environment
+  prompt: A dark pickup truck seen from far down a snowy road, the only dark shape in a white landscape, low winter sun, no
+    text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 55
+  plate: ep11/070_truck_hillside
+  beat: environment
+  prompt: A dark pickup truck on white snow seen from a distant hillside across a wide valley, the truck easy to pick out,
+    grey light, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 56
+  plate: ep11/071_road_nobody
+  beat: environment
+  prompt: A snow-buried gravel road curving away between sagebrush humps, untouched snow, no tracks, dusk, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_in
+- line: 56
+  plate: ep11/072_road_ground
+  beat: environment
+  prompt: Ground-level view down a remote snowed-in county road, drifts across it, fence-free open desert, nobody coming,
+    cold dusk light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 57
+  plate: ep11/073_shortcut_aerial
+  beat: establishing
+  prompt: High aerial view of a thin snow-covered road crossing a huge empty white basin between rimrock ridges, no buildings
+    for miles, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 5 NIGHTS · A SHORTCUT
+  camera: push_left
+- line: 58
+  plate: ep11/074_last_cookie
+  beat: hands
+  prompt: One hand holding a single plain round cookie, the last one, over an empty plastic bag, inside a cold truck cab,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 59
+  plate: ep11/075_door_open
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes and a young woman in a 1990s
+    hooded sweatshirt under a winter coat, jeans and white canvas tennis shoes, seen from behind, standing at the open door
+    of a snowbound pickup truck in morning light, looking out at the snow, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 60
+  plate: ep11/076_walk_away
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes pulling a dark navy zippered
+    garment bag, closed, padded and plump on a rope over the snow and a young woman in a 1990s hooded sweatshirt under a winter
+    coat, jeans and white canvas tennis shoes beside him, both seen from behind, walking away from a snowbound pickup truck
+    across open snow, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: tilt_up
+- line: 61
+  card:
+    source: Los Angeles Times
+    date: 8 Jan 1993
+    title: Snowbound Parents Survived 'For Our Baby' -- Couple Recount Terrors Of Cold, Cave, Coyotes
+    quote: We had to decide whether to stay put and die or do something and die.
+    kind: Newspaper report
+    ref: Jenifer Warren, quoting James Stolpa · via The Seattle Times
+  plate: ep11/076_walk_away
+- line: 62
+  plate: ep11/077_truck_left
+  beat: environment
+  prompt: A snowbound pickup truck left behind, small in the distance, a trail of footprints and a sled mark leading from
+    it toward the viewer, morning light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags,
+    no insignia
+  camera: push_right
+- line: 62
+  plate: ep11/078_usual_road
+  beat: establishing
+  prompt: A ploughed two-lane highway in snowy country with a few 1990s cars driving with headlights on, dusk, seen from far
+    away, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 62
+  plate: ep11/079_two_ridge
+  beat: establishing
+  prompt: Two tiny figures walking along a snowy ridge in the high sagebrush desert of far northwest Nevada under deep snow,
+    low dark basalt rimrock, one dragging a small dark sled shape, seen from far away, no text, no letters, no numbers, no
+    licence plates, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 63
+  plate: ep11/080_zip_hands
+  beat: hands
+  prompt: Hands pulling the zip closed on a dark navy zippered garment bag, closed, padded and plump, laid on the snow beside
+    a pickup truck, a soft blanket tucked inside, nothing else visible, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 64
+  plate: ep11/081_sled_pull
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes seen from behind pulling a dark
+    navy zippered garment bag, closed, padded and plump like a sled on a short rope tied at his belt, across deep snow, sagebrush,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_left
+- line: 65
+  plate: ep11/082_bag_glide
+  beat: environment
+  prompt: Low ground-level view of a dark navy zippered garment bag, closed, padded and plump sliding smoothly over snow on
+    a taut rope, a smooth track behind it, soft light, no text, no letters, no numbers, no licence plates, no markings, no
+    logos, no flags, no insignia
+  camera: pan_right
+- line: 66
+  plate: ep11/083_wade_snow
+  beat: behind
+  prompt: a young woman in a 1990s hooded sweatshirt under a winter coat, jeans and white canvas tennis shoes seen from behind
+    wading through waist-high snow, arms out for balance, sagebrush and grey sky ahead, no text, no letters, no numbers, no
+    licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: pull_out
+- line: 67
+  plate: ep11/084_long_trek
+  beat: establishing
+  prompt: Two tiny figures and a sled crossing a vast snowy basin in the high sagebrush desert of far northwest Nevada under
+    deep snow, low dark basalt rimrock, seen from far above and behind, long trail behind them, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  label: 12 MI · 16 MI · 17 MI
+  camera: tilt_up
+- line: 68
+  plate: ep11/085_trek_wide
+  beat: establishing
+  prompt: A wide snowy valley with low rimrock, two tiny walking figures far away, low afternoon sun, long trail across the
+    snow, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 68
+  card:
+    source: UPI
+    date: 24 Dec 1993
+    title: The holiday season is a time for love, family...
+    quote: placed in a zippered garment bag, which became a makeshift sled
+    kind: Wire report
+    ref: Vernon Scott · upi.com archives
+  plate: ep11/085_trek_wide
+- line: 68
+  plate: ep11/086_two_shadows
+  beat: environment
+  prompt: Long blue afternoon shadows of two walkers and a small sled stretched across rippled snow, only the shadows in frame,
+    golden low sun, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: ABOUT HALF A MARATHON
+  camera: pan_left
+- line: 69
+  plate: ep11/087_woman_low_sun
+  beat: behind
+  prompt: a young woman in a 1990s hooded sweatshirt under a winter coat, jeans and white canvas tennis shoes seen from behind
+    walking in deep snow, low winter sun ahead, her breath visible, sagebrush, no text, no letters, no numbers, no licence
+    plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_in
+- line: 70
+  plate: ep11/088_cave_ledge
+  beat: establishing
+  prompt: A small shallow cave hollow under a dark basalt rock ledge on a snowy hillside, sagebrush, dusk light, nobody, no
+    text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: A SMALL CAVE UNDER A LEDGE
+  camera: tilt_down
+- line: 71
+  plate: ep11/089_cave_out
+  beat: environment
+  prompt: View from inside a small shallow rock hollow looking out through its low mouth at falling snow and sagebrush in
+    dusk light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_left
+- line: 72
+  plate: ep11/090_cave_night
+  beat: environment
+  prompt: A small dark cave mouth under a rock ledge at night in falling snow, faint blue snow-light, nobody, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: pan_right
+- line: 72
+  plate: ep11/091_ledge_far
+  beat: establishing
+  prompt: A tiny dark rock ledge on a white hillside seen from across a snowfield in the high sagebrush desert of far northwest
+    Nevada under deep snow, low dark basalt rimrock, dusk, no text, no letters, no numbers, no licence plates, no markings,
+    no logos, no flags, no insignia
+  camera: pull_out
+- line: 73
+  plate: ep11/092_huddle_silhouette
+  beat: silhouette
+  prompt: Two adult dark silhouettes sitting huddled together inside a small low cave mouth, seen from outside against a faint
+    snowy dusk, no faces, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_up
+- line: 74
+  plate: ep11/093_ledge_dawn
+  beat: establishing
+  prompt: Grey dawn light on a snowy basalt ledge and its small cave, frost, sagebrush, still air, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  day_sub: MONDAY 4 JANUARY 1993
+  camera: push_right
+- line: 75
+  plate: ep11/094_man_leaves
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes seen from behind walking away
+    alone from a rock ledge across deep snow in grey morning light, no text, no letters, no numbers, no licence plates, no
+    markings, no logos, no flags, no insignia
+  label: JIM SETS OUT ALONE
+  setting: snow
+  camera: pan_left
+- line: 76
+  plate: ep11/095_cave_inside
+  beat: silhouette
+  prompt: Inside a small low rock cave, a young woman's dark silhouette sitting wrapped in a sleeping bag holding a bundle,
+    seen against the bright snowy cave mouth, no face, no text, no letters, no numbers, no licence plates, no markings, no
+    logos, no flags, no insignia
+  camera: push_in
+- line: 77
+  plate: ep11/096_snow_cave_hands
+  beat: hands
+  prompt: A hand scooping a handful of snow from the edge of a rock ledge at a cave mouth, cold grey light, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: NO FOOD · SNOW FOR WATER
+  camera: tilt_down
+- line: 78
+  plate: ep11/097_ledge_snowfall
+  beat: environment
+  prompt: A dark rock ledge on a hillside seen from a distance through steady falling snow, sagebrush, nobody, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_left
+- line: 79
+  plate: ep11/098_prints_split
+  beat: environment
+  prompt: One line of footprints leading away from a rock ledge across a snowy hillside and over a rise, grey light, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 79
+  plate: ep11/099_cave_mouth_day
+  beat: environment
+  prompt: The low mouth of a small cave under a basalt ledge in daylight, snow all around, nobody, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: pull_out
+- line: 79
+  plate: ep11/100_truck_buried_far
+  beat: establishing
+  prompt: A distant snowbound pickup truck almost buried, seen across miles of empty snowy desert, flat grey light, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_up
+- line: 79
+  plate: ep11/101_lone_ridge
+  beat: silhouette
+  prompt: One small dark figure walking along the crest of a snowy ridge against a pale sky, far away, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 80
+  plate: ep11/102_together_truck
+  beat: silhouette
+  prompt: Two adult silhouettes side by side beside a snowbound pickup truck at dawn, seen from far away, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 'DAY 5: STAY OR GO, TOGETHER'
+  camera: pan_left
+- line: 80
+  plate: ep11/103_one_goes
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes seen from behind walking away
+    from a rock ledge, the small cave behind him in the distance, snow, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  label: 'DAY 6: ONE GOES, TWO STAY'
+  camera: push_in
+- line: 81
+  plate: ep11/104_cave_dim
+  beat: environment
+  prompt: The inside of a small rock cave lit only by pale snow-light from its mouth, a rumpled sleeping bag on the rock floor,
+    frost on the stone, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 81
+  card:
+    source: Los Angeles Times
+    date: 8 Jan 1993
+    title: Snowbound Parents Survived 'For Our Baby' -- Couple Recount Terrors Of Cold, Cave, Coyotes
+    quote: Jim kept telling me, 'We're not doing this for me, we're not doing this for you, we're doing it for our baby.'
+    kind: Newspaper report
+    ref: Jenifer Warren, quoting Jennifer Stolpa · via The Seattle Times
+  plate: ep11/104_cave_dim
+- line: 82
+  plate: ep11/105_ledge_quiet
+  beat: environment
+  prompt: A snowy rock ledge in still air at midday, a single raven on the rock, nothing else, quiet, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 83
+  plate: ep11/106_cave_dusk
+  beat: environment
+  prompt: A small cave under a ledge at dusk, faint snow falling, the hillside empty, no text, no letters, no numbers, no
+    licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: pan_right
+- line: 83
+  plate: ep11/107_walker_grey
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes seen from behind trudging across
+    a grey open snowfield, alone, head down, no text, no letters, no numbers, no licence plates, no markings, no logos, no
+    flags, no insignia
+  setting: snow
+  camera: pull_out
+- line: 84
+  plate: ep11/108_prints_rise
+  beat: environment
+  prompt: A single line of footprints running across rippled snow and over a low rise, nobody in sight, flat grey light, no
+    text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_up
+- line: 85
+  plate: ep11/109_trudge_close
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes seen from directly behind trudging
+    through deep snow in tennis shoes, snow to the knees, wind, sagebrush, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_right
+- line: 85
+  plate: ep11/110_trudge_far
+  beat: behind
+  prompt: A lone man seen from far behind crossing a vast white snowy plain toward low hills, tiny, wind blowing snow, no
+    text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: blizzard
+  camera: pan_left
+- line: 86
+  plate: ep11/111_tuesday_plateau
+  beat: establishing
+  prompt: A grey Tuesday over an endless white plateau in the high sagebrush desert of far northwest Nevada under deep snow,
+    low dark basalt rimrock, one tiny dark figure far away, no text, no letters, no numbers, no licence plates, no markings,
+    no logos, no flags, no insignia
+  day_sub: TUESDAY 5 JANUARY 1993
+  camera: push_in
+- line: 87
+  plate: ep11/112_long_shadow
+  beat: environment
+  prompt: The long shadow of a single walking man stretched across rippled snow by a low sun, only the shadow and his footprints
+    in frame, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 88
+  plate: ep11/113_moon_walker
+  beat: silhouette
+  prompt: A lone man's dark silhouette walking across moonlit snow at night, sagebrush, stars, far from anything, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: ALL DAY TUESDAY AND THE NIGHT
+  camera: push_left
+- line: 88
+  card:
+    source: Associated Press
+    date: 11 Jan 1993
+    title: Courage, prayer save stranded young family
+    quote: After 22 hours of wandering through waist-high drifts, Stolpa spotted a highway worker Wednesday
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/113_moon_walker
+- line: 89
+  plate: ep11/114_dusk_plateau
+  beat: environment
+  prompt: Dusk turning to night over the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt rimrock,
+    the last orange light on the rimrock, the snow going blue, nobody, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 90
+  plate: ep11/115_night_sage
+  beat: environment
+  prompt: Snow falling at night on sagebrush in a dark empty desert, faint starlight, nobody, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: pull_out
+- line: 90
+  plate: ep11/116_predawn
+  beat: environment
+  prompt: Pre-dawn blue light over a snowy basin, a single line of footprints crossing it, the eastern sky paling, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: '22 HOURS BACK: ABOUT MIDDAY TUESDAY'
+  camera: tilt_up
+- line: 91
+  plate: ep11/117_frost_sage
+  beat: environment
+  prompt: 'Extreme cold at night: thick frost crystals coating sagebrush branches, starry sky, snow glittering, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  label: DOWN TO -4°F
+  camera: push_right
+- line: 92
+  plate: ep11/118_ridge_dawn
+  beat: silhouette
+  prompt: A man's dark silhouette standing on a snowy ridge at dawn looking back over the way he came, pale orange sky, no
+    text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 92
+  plate: ep11/119_pushing_on
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes seen from behind pushing on
+    through deep snow into a grey morning, alone, no text, no letters, no numbers, no licence plates, no markings, no logos,
+    no flags, no insignia
+  setting: snow
+  camera: push_in
+- line: 93
+  plate: ep11/120_ledge_blowing
+  beat: environment
+  prompt: A tiny rock ledge far away on a hillside, snow blowing across the empty slope, grey light, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: blizzard
+  camera: tilt_down
+- line: 94
+  plate: ep11/121_cave_night_glow
+  beat: silhouette
+  prompt: A woman's dark silhouette sitting inside a small cave mouth at night, faint blue snow-glow outside, a bundle in
+    her arms, no face, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 95
+  plate: ep11/122_wed_morning
+  beat: establishing
+  prompt: A cold grey Wednesday morning on a remote snowy county road in a wide valley, a ploughed lane, sagebrush, low hills,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  day_sub: WEDNESDAY 6 JANUARY 1993
+  camera: pan_right
+- line: 96
+  plate: ep11/123_worker_sees
+  beat: establishing
+  prompt: A yellow 1990s county road grader with no lettering stopped on a snowy valley road, a tiny staggering figure coming
+    out of the white haze toward it far away, no text, no letters, no numbers, no licence plates, no markings, no logos, no
+    flags, no insignia
+  setting: snow
+  camera: pull_out
+- line: 97
+  plate: ep11/124_helped
+  beat: behind
+  prompt: Two men seen from behind in the snow beside a road, one in a heavy 1990s work coat holding up the other, who staggers,
+    far away, grey light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: tilt_up
+- line: 98
+  plate: ep11/125_ranch_house
+  beat: establishing
+  prompt: A small isolated ranch house in a snowy high-desert valley, smoke from the chimney, a pickup by the door, grey light,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 98
+  plate: ep11/126_kitchen_stove
+  beat: environment
+  prompt: A warm 1990s ranch kitchen with a wood stove, a wooden table and chairs, a kettle, frosted window, nobody, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: interior
+  camera: pan_left
+- line: 99
+  plate: ep11/127_pointing
+  beat: hands
+  prompt: A man's hand pointing through a frosted kitchen window toward distant snowy hills, warm room light, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 100
+  plate: ep11/128_sketch_hands
+  beat: hands
+  prompt: A man's hands resting on a wooden kitchen table, one finger tracing a wandering line across the bare wood, warm
+    lamp light, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 101
+  plate: ep11/129_valley_buildings
+  beat: establishing
+  prompt: A few scattered ranch buildings far away in a wide snowy valley under a heavy sky, sagebrush plains all round, no
+    text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 102
+  plate: ep11/130_vya_hamlet
+  beat: establishing
+  prompt: A tiny high-desert hamlet of a few weathered wooden buildings and a corral half buried in snow, empty, grey sky,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: VYA, NEVADA
+  camera: pan_right
+- line: 103
+  card:
+    source: Associated Press
+    date: 11 Jan 1993
+    title: Courage, prayer save stranded young family
+    quote: somewhat incoherent when he was found
+    kind: Wire report
+    ref: quoting Dave Reider, Lassen National Forest · via Deseret News
+  plate: ep11/130_vya_hamlet
+- line: 104
+  beat: map
+  map:
+    center:
+    - 41.78
+    - -120.0
+    zoom_km: 220
+    pins:
+    - at:
+      - 41.59
+      - -119.86
+      label: Vya
+      sub: 'LA TIMES: FOUND HERE'
+    - at:
+      - 41.53
+      - -120.17
+      label: Cedarville
+      sub: hospital
+      kind: place
+      side: left
+    labels:
+    - at:
+      - 42.03
+      - -119.86
+      text: 'AP: ABOUT 30 MI NORTH'
+      size: 14
+    route:
+    - - 41.59
+      - -119.86
+    - - 42.03
+      - -119.86
+    distance: 'SOURCES DISAGREE: ABOUT 30 MI'
+  weight: 1.3
+- line: 104
+  plate: ep11/131_wilderness_north
+  beat: environment
+  prompt: An empty snowy wilderness of rimrock and sagebrush in the high sagebrush desert of far northwest Nevada under deep
+    snow, low dark basalt rimrock, no road, no buildings, grey light, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 105
+  plate: ep11/132_three_trucks
+  beat: establishing
+  prompt: Three 1990s four-wheel-drive pickups parked on a snowy road with engines running, exhaust in the cold air, no markings,
+    no light bars, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_up
+- line: 106
+  plate: ep11/133_searchers_tiny
+  beat: establishing
+  prompt: Three tiny figures crossing a huge white landscape of rimrock in the high sagebrush desert of far northwest Nevada
+    under deep snow, low dark basalt rimrock, searching, flat grey light, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  label: ABOUT 5 HOURS
+  camera: push_right
+- line: 107
+  plate: ep11/134_ledges_alike
+  beat: environment
+  prompt: Row after row of near-identical snowy basalt ledges and gullies, every ledge looking the same, flat light, nobody,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 107
+  plate: ep11/135_maze_aerial
+  beat: establishing
+  prompt: Aerial view of a maze of snowy rimrock ledges and draws in high desert, no roads, no landmarks, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 108
+  plate: ep11/136_three_men
+  beat: behind
+  prompt: Three men in heavy 1990s work coats and caps seen from behind wading through deep snow toward a rock ledge, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: DUSTY FERGUSON · COUNTY ROADS
+  setting: snow
+  camera: tilt_down
+- line: 109
+  plate: ep11/137_golden_ledge
+  beat: establishing
+  prompt: Late afternoon golden light on a basalt ledge with a small cave, three tiny figures approaching across the snow,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 110
+  plate: ep11/138_found_silhouettes
+  beat: silhouette
+  prompt: Dark silhouettes of men kneeling at a small cave mouth against an orange dusk sky, snow, from a distance, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 111
+  plate: ep11/139_bag_lifted
+  beat: hands
+  prompt: Gloved hands reaching down into a small low cave mouth in the snow, dusk light, nothing visible inside, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 112
+  plate: ep11/140_dusk_vehicles
+  beat: environment
+  prompt: Blankets and a steel thermos on the snow beside a parked 4x4 truck at dusk, headlights on, nobody in frame, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_up
+- line: 113
+  card:
+    source: Associated Press
+    date: 11 Jan 1993
+    title: Courage, prayer save stranded young family
+    quote: They never lost their heads and that's what saved their lives.
+    kind: Wire report
+    ref: quoting Modoc County Sheriff Bruce Mix · via Deseret News
+  plate: ep11/140_dusk_vehicles
+- line: 114
+  plate: ep11/141_leaving_lights
+  beat: establishing
+  prompt: A line of vehicle headlights moving away across a snowy valley at dusk, faint snow falling, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: push_right
+- line: 115
+  plate: ep11/142_small_hospital
+  beat: establishing
+  prompt: A small one-storey rural hospital building in a snowy valley town at night, warm windows, snow on the roof, no signs,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: CEDARVILLE, CALIFORNIA
+  setting: snow
+  camera: pan_left
+- line: 115
+  plate: ep11/143_ambulance_night
+  beat: establishing
+  prompt: A plain white boxy 1990s ambulance with red lights on, no lettering, no stripes, driving a ploughed highway at night
+    in falling snow, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: THEN RENO
+  setting: snow
+  camera: push_in
+- line: 116
+  plate: ep11/144_corridor_dim
+  beat: environment
+  prompt: An empty dim 1990s hospital corridor at night, pale floor, a single window with snow outside, nobody, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: interior
+  camera: tilt_down
+- line: 117
+  plate: ep11/145_window_snow
+  beat: environment
+  prompt: A hospital window at night with snow falling outside, an empty chair beside it, dim light, nobody, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: interior
+  camera: push_left
+- line: 118
+  plate: ep11/146_ledge_snow_window
+  beat: environment
+  prompt: Snow piling on a window ledge at night, the glass dark, a faint lamp glow inside, nobody, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 119
+  plate: ep11/147_or_lamps
+  beat: environment
+  prompt: An empty 1990s operating theatre with its big round lamps switched off, clean and quiet, dim blue light, nobody,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: interior
+  camera: pull_out
+- line: 120
+  plate: ep11/148_baby_hat_sun
+  beat: environment
+  prompt: A tiny knitted baby hat on a sunny windowsill, morning light, snow melting outside, nobody, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 'CLAYTON: UNHARMED'
+  camera: tilt_up
+- line: 121
+  plate: ep11/149_crt_tv
+  beat: environment
+  prompt: A 1990s living room at night lit by a boxy CRT television whose screen shows only a snowy landscape, an empty sofa,
+    nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: CBS TV FILM · JANUARY 1994
+  setting: interior
+  camera: push_right
+- line: 122
+  plate: ep11/150_spring_desert
+  beat: establishing
+  prompt: 'Spring in the northwest Nevada high desert: snow melting off sagebrush and rimrock, green shoots, a gravel road
+    under blue sky, nobody, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia'
+  camera: pan_left
+- line: 122
+  plate: ep11/151_summer_road
+  beat: environment
+  prompt: An empty gravel road through dry summer sagebrush under a big blue sky, a rimrock ridge, no vehicles, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 123
+  plate: ep11/152_snowfield_title
+  beat: environment
+  prompt: A smooth empty snowfield under a grey sky, quiet, nobody, no text, no letters, no numbers, no licence plates, no
+    markings, no logos, no flags, no insignia
+  title: 8 DAYS, OR 9?
+  camera: tilt_down
+- line: 123
+  plate: ep11/153_truck_far_again
+  beat: establishing
+  prompt: A dark pickup truck small and alone in snow seen from a low hill, grey light, no tracks, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: STUCK 29 DEC · FOUND 6 JAN
+  camera: push_left
+- line: 124
+  plate: ep11/154_truck_sidelong
+  beat: environment
+  prompt: Side view of a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the
+    bed, no badges, no licence plate with snow drifted up to its windows, late afternoon light, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  label: 'MOST REPORTS: 8 DAYS'
+  camera: pan_right
+- line: 125
+  plate: ep11/155_dark_sky_count
+  beat: environment
+  prompt: A night sky over a snowy desert with stars, a faint line of the horizon, nobody, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  label: '29 DEC TO 6 JAN, BOTH ENDS: 9'
+  camera: pull_out
+- line: 125
+  card:
+    source: Associated Press
+    date: 20 Jan 1993
+    title: Snow survivor loses parts of both feet
+    quote: spent nine days huddled in deep snow
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/155_dark_sky_count
+- line: 126
+  plate: ep11/156_night_stuck
+  beat: environment
+  prompt: Headlight beams fading into falling snow at night, a dark truck shape, the moment it stops, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  setting: snow
+  camera: tilt_up
+- line: 126
+  plate: ep11/157_afternoon_ledge
+  beat: environment
+  prompt: Afternoon light on a rock ledge in the snow, quiet, nobody, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  label: 'OUR COUNT: 8 WHOLE DAYS'
+  camera: push_right
+- line: 127
+  card:
+    source: Associated Press
+    date: 2 Feb 1993
+    title: Snowy ordeal strengthened couple's love
+    quote: after their Jan. 7 rescue
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/157_afternoon_ledge
+- line: 127
+  card:
+    source: Los Angeles Times
+    date: 7 Jan 1993
+    title: Stranded Family Found Alive -- Couple, Infant In Cave; Man Hiked 40 Miles
+    quote: were found alive yesterday
+    kind: Newspaper report
+    ref: Jenifer Warren and Dean E. Murphy · via The Seattle Times
+  plate: ep11/157_afternoon_ledge
+- line: 128
+  plate: ep11/158_cave_snowlight
+  beat: environment
+  prompt: The low mouth of a small rock cave half covered by snow, seen from outside in soft grey daylight, frost on the rock,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 128
+  card:
+    source: Los Angeles Times
+    date: 8 Jan 1993
+    title: Snowbound Parents Survived 'For Our Baby' -- Couple Recount Terrors Of Cold, Cave, Coyotes
+    quote: listened through three days and nights for the rescuers
+    kind: Newspaper report
+    ref: Jenifer Warren · via The Seattle Times
+  plate: ep11/158_cave_snowlight
+- line: 128
+  card:
+    source: UPI
+    date: 24 Dec 1993
+    title: The holiday season is a time for love, family...
+    quote: lie in the cave with Clayton in her arms for six days
+    kind: Wire report
+    ref: Vernon Scott · upi.com archives
+  plate: ep11/158_cave_snowlight
+- line: 129
+  plate: ep11/159_ledge_sun
+  beat: environment
+  prompt: Weak winter sun on a snowy basalt ledge, the cave beneath it in shadow, no text, no letters, no numbers, no licence
+    plates, no markings, no logos, no flags, no insignia
+  label: 'SUNDAY TO WEDNESDAY: 3'
+  camera: push_in
+- line: 130
+  plate: ep11/160_trail_horizon
+  beat: environment
+  prompt: A winding line of footprints across endless snow toward a low grey horizon, seen from above, nobody, no text, no
+    letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 131
+  card:
+    source: Los Angeles Times
+    date: 7 Jan 1993
+    title: Stranded Family Found Alive -- Couple, Infant In Cave; Man Hiked 40 Miles
+    quote: Stolpa had hiked 40 miles to reach the outpost
+    kind: Newspaper report
+    ref: Jenifer Warren and Dean E. Murphy · via The Seattle Times
+  plate: ep11/160_trail_horizon
+- line: 132
+  card:
+    source: Associated Press
+    date: 20 Jan 1993
+    title: Snow survivor loses parts of both feet
+    quote: James Stolpa trudged nearly 60 miles for help
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/160_trail_horizon
+- line: 133
+  card:
+    source: UPI
+    date: 24 Dec 1993
+    title: The holiday season is a time for love, family...
+    quote: from the cave to near where I was picked up was 54 miles
+    kind: Wire report
+    ref: Vernon Scott, quoting Jim Stolpa · upi.com archives
+  plate: ep11/160_trail_horizon
+- line: 133
+  card:
+    source: Associated Press
+    date: 4 Jan 1994
+    title: Family hopes to get on with lives after showing of their Nevada ordeal
+    quote: He walked more than 50 miles before finding a highway worker.
+    kind: Wire report
+    ref: via Deseret News
+  plate: ep11/160_trail_horizon
+- line: 134
+  plate: ep11/161_prints_vanish
+  beat: environment
+  prompt: A line of footprints vanishing into a white plain under a pale sky, the end of it lost in haze, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 40 · NEARLY 60 · 54 · MORE THAN 50 MILES
+  camera: push_left
+- line: 135
+  plate: ep11/162_no_road
+  beat: environment
+  prompt: Untouched snow over open sagebrush with no road or path anywhere, gentle hills, grey light, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: NOBODY MEASURED IT
+  camera: pan_right
+- line: 135
+  plate: ep11/163_basin_haze
+  beat: establishing
+  prompt: A vast snowy basin fading into haze, no landmarks, low sun, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 135
+  plate: ep11/164_drift_erasing
+  beat: environment
+  prompt: Wind drifting fresh snow over old footprints, half erasing them, close ground view, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  setting: blizzard
+  camera: tilt_up
+- line: 136
+  plate: ep11/165_truck_evening
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate in snow at evening, a faint pink sky, quiet, nobody, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 136
+  plate: ep11/166_bag_on_snow
+  beat: environment
+  prompt: a dark navy zippered garment bag, closed, padded and plump lying alone on clean snow beside a short rope, soft light,
+    no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 137
+  plate: ep11/167_dusk_rimrock
+  beat: environment
+  prompt: Purple-grey dusk over the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt rimrock,
+    a thin moon rising over the rimrock, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags,
+    no insignia
+  camera: push_in
+- line: 138
+  plate: ep11/168_storm_shelter
+  beat: environment
+  prompt: a dark blue 1980s American full-size pickup truck with a low white aluminium camper shell over the bed, no badges,
+    no licence plate at night in a raging blizzard, snow streaming past, the cab dark and closed, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 1. THE TRUCK
+  setting: blizzard
+  camera: tilt_down
+- line: 138
+  plate: ep11/169_sky_clears
+  beat: environment
+  prompt: The storm clearing over the high sagebrush desert of far northwest Nevada under deep snow, low dark basalt rimrock,
+    blue sky breaking through grey cloud, sun on fresh snow, no text, no letters, no numbers, no licence plates, no markings,
+    no logos, no flags, no insignia
+  camera: push_left
+- line: 139
+  plate: ep11/170_cab_glow
+  beat: environment
+  prompt: A pickup truck cab window glowing faintly warm from inside at night, frost round the glass, seen from outside, no
+    faces, no text, no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 2. THE BABY'S FOOD
+  camera: pan_right
+- line: 139
+  plate: ep11/171_knit_blanket
+  beat: environment
+  prompt: A soft knitted baby blanket folded on a rock in pale morning sun, snow around, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 140
+  plate: ep11/172_ledge_moon
+  beat: environment
+  prompt: A rock ledge and small cave in moonlight, snow glittering, nobody, no text, no letters, no numbers, no licence plates,
+    no markings, no logos, no flags, no insignia
+  label: 3. THE CAVE
+  camera: tilt_up
+- line: 141
+  plate: ep11/173_man_valley
+  beat: behind
+  prompt: a young man in a dark 1990s padded winter coat, jeans and white canvas tennis shoes seen from far behind walking
+    down into a wide snowy valley toward a distant road, morning, no text, no letters, no numbers, no licence plates, no markings,
+    no logos, no flags, no insignia
+  label: 4. THE DIRECTIONS
+  camera: push_right
+- line: 141
+  plate: ep11/174_grader_road
+  beat: environment
+  prompt: A yellow 1990s road grader with no lettering parked on a snowy valley road, its lights on, morning, nobody, no text,
+    no letters, no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 142
+  plate: ep11/175_highway_sunset
+  beat: establishing
+  prompt: A ploughed highway through snowy high desert at sunset, vehicle lights heading away, golden sky, no text, no letters,
+    no numbers, no licence plates, no markings, no logos, no flags, no insignia
+  label: 3 STUCK · 3 HOME
+  camera: push_in
+- line: 142
+  plate: ep11/176_spring_basin
+  beat: establishing
+  prompt: A wide high-desert basin in spring, snow patches melting, sagebrush, a clear evening sky, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 143
+  plate: ep11/177_truck_last
+  beat: environment
+  prompt: A lone pickup truck in snow at dusk, seen from far away up the road, no text, no letters, no numbers, no licence
+    plates, no markings, no logos, no flags, no insignia
+  label: 5 NIGHTS · 1 CHOICE
+  camera: push_left
+- line: 144
+  plate: ep11/178_prints_sunset
+  beat: environment
+  prompt: Footprints winding across snow toward a low sunset on the horizon, long shadows, nobody, no text, no letters, no
+    numbers, no licence plates, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 145
+  plate: ep11/179_final_dusk
+  beat: environment
+  prompt: Deep blue dusk over a vast snowfield, the last light on the horizon, still and quiet, no text, no letters, no numbers,
+    no licence plates, no markings, no logos, no flags, no insignia
+  title: DAY 8
+  transition: time
+  camera: pull_out

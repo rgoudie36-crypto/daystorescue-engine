@@ -1,6 +1,6 @@
 # Episode 11 — "Why Did a Family of 3 Leave Their Truck?" (working title)
 
-Status: DRAFT (script only; no voice, no plates, no episode YAML yet). Painted documentary style with evidence frames
+Status: PRODUCED 15 Dec 2026 (voice, plates and episodes/ep11-stolpa.yaml; narration unchanged). Painted documentary style with evidence frames
 (docs/style-painted.md, "Evidence frames") and the strict survival dashboard. Target publish 2026-12-28T17:00Z, the
 eve of the anniversary (decision of 15 Dec 2026). Word count and timings at the foot of this header.
 Logline: Northwest Nevada, the last week of 1992. A young Army private, his wife and their five-month-old son are
@@ -77,7 +77,7 @@ Editorial lines (decision of 15 Dec 2026 for a living family):
 - "Sources disagree" is voiced where the record really splits: nights in the truck (ch 3), where Jim was found (ch
   8), and in chapter 11 the total days, the rescue date, the time in the cave and the miles walked.
 - Experiment 16: episode 11 is in the NO-ASK arm. No subscribe line anywhere in the narration. The end plate is kept
-  with `ask: false` and its narrated line names the next story only (TODO below).
+  with `ask: false` and its narrated line names the next story only (the Karluk, below).
 - Narration word count (lines starting `> `, citation tags removed): 2,087 words; about 13:55 at 150 wpm, 14:02 with the
   7 s decision pause. The cold open runs about 37 s and states the stakes (the rule, the baby, "they walk") by 0:20.
   The decision question is at ~4:45.
@@ -439,21 +439,18 @@ audience. Spend: 7 searches, 3 video lookups, 1 page scrape ([LVS], paywalled to
 frame dims; 20 s hold. `ask: false`: the narrated line names the next story and says nothing else. No subscribe
 line; the end-screen Subscribe element and leader line stay, as on every episode.)*
 
-**TODO(ep12 next clock) — NOT DECIDED.** The one narrated line (under 8 s) takes the form "The next clock starts
-in <place>, in <month> <year>." Ask the orchestrator for episode 12's story and its DAY 1 date and place (from the
-ep12 script's sources). If ep12 is not scheduled when this renders, the card names an existing episode and the line
-says "Watch next" instead (docs/intel/subscribers.md, section 4A). Nothing about subscribing.
+Decided 15 Dec 2026: episode 12 is the Karluk (DAY 1 11 Jan 1914, Chukchi Sea), published 31 Dec.
 
 ```yaml
-endplate:                 # for episodes/ep11-stolpa.yaml when it is built; values marked TODO are not decided
-  plate: ep11/<TODO>_endplate_snow
+endplate:
+  plate: ep11/181_endplate_snow
   hold: 20
   ask: false              # experiment 16: ep11 is the no-ask arm
-  header: "NEXT CLOCK · <TODO ep12 publish date>"
-  title: "<TODO ep12 title>"
-  when: "<TODO DAY 1 date · place, from the ep12 script>"
-  teaser: "<TODO one line, from the ep12 script>"
-  line: "<TODO: The next clock starts in <place>, in <month> <year>.>"   # no subscribe ask
+  header: "NEXT CLOCK · 31 DEC"
+  title: "The Karluk"
+  when: "11 JAN 1914 · CHUKCHI SEA"
+  teaser: "A ship crushed in the ice, and 25 people left on it"
+  line: "The next clock starts on the Arctic ice, in January nineteen fourteen."   # no subscribe ask
 ```
 
 ---
@@ -526,6 +523,15 @@ page before render** (the fetch tool paraphrases unless asked for exact text). A
 | 9 | "The local sheriff gave his verdict..." | Associated Press | 11 Jan 1993 | Courage, prayer save stranded young family | "They never lost their heads and that's what saved their lives." | Wire report | Modoc County Sheriff Bruce Mix |
 | 10 | "...so that both of them could walk again." | Associated Press | 2 Feb 1993 | Snowy ordeal strengthened couple's love | — (no quote; the date card shows "RESCUED JAN. 7" for ch 11's disagreement) | Wire report | Deseret News |
 | 11 | "That's four numbers for one walk." | (four sources) | 1993-94 | — | — (four-row card: 40 MI [LAT1, 7 Jan 1993] / NEARLY 60 [AP2, 20 Jan 1993] / 54 FROM THE CAVE [UPI, 24 Dec 1993] / MORE THAN 50 [AP4, 4 Jan 1994]) | Reports compared | — |
+
+As built (15 Dec 2026): every card carries a verbatim quote, re-read against the fetched page text: 22 cards in
+episodes/ep11-stolpa-shots.yaml. Changes from the plan above: the route, snow and nights cards quote the line from
+their source; the stay-in-the-vehicle advice is quoted from Nevada OEM and from the LA Times box beside the story
+("Generally, safety experts say to stay with your car if there is any chance of help passing through the area.");
+Jennifer's card is the full sentence as printed ("Jim kept telling me, 'We're not doing this for me, we're not doing
+this for you, we're doing it for our baby.'"); each "sources disagree" figure has its own quote card (nights, rescue
+date, days in the cave, miles walked). UPI's figure is "six days" in the cave (the narration's "about six" stands).
+Vya is pinned at 41.592, -119.861 (the plan had -119.92). Jim's Monday night in the truck stays cut.
 
 Card notes: no card shows a quote about injuries. Card 9 is an adult public official on the record. Jim's UPI quote
 ("I convinced myself if I didn't get help, my family would die." [UPI]) is a spare for card 7 if the 22-hours card
