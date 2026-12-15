@@ -360,8 +360,8 @@ def test_a_rough_day_says_about_on_the_date_line():
     assert dashboard.check({"counter": "DAY", "keys": [{"at": 0, "about": True, "fact": "x"}]})
 
 
-def test_episode_nine_plan_dates_match_its_fact_check():
-    text = (ROOT / "episodes" / "ep09-poon-lim-script.md").read_text()
+def test_parked_poon_lim_plan_dates_match_its_fact_check():
+    text = (ROOT / "episodes" / "parked-poon-lim-script.md").read_text()
     plan = text[text.index("## Dashboard plan"):text.index("## Fact check")]
     for n, when in re.findall(r"DAY (\d+)(?: ·| \(about\) ·) (\d+ [A-Z]{3} \d{4})", plan):
         assert dashboard.date_for("1942-11-24", int(n)) == when, (n, when)

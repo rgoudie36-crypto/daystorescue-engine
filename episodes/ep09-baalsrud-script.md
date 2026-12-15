@@ -438,8 +438,6 @@ billed (cap $0.25). No YOUTUBE_* tools used.
 >
 > His ashes were buried, as he asked, in the churchyard in Manndalen. [SNL]
 >
-> He shares a grave with Aslak Fossvoll, one of the men of Manndalen who helped him. [WIKI]
->
 > Every summer, people walk his route, over eight days and two hundred kilometres. [SNL]
 >
 > In Toftefjorden, the wreck of the Brattholm is still on the bottom. [SNL]
@@ -714,14 +712,14 @@ Every number, date and name in the narration, with its source. "Conflict" rows s
 | Wreck still in Toftefjorden | [SNL] "I Toftefjorden ligger fortsatt restene etter skøyta" | |
 | Died 1988 at seventy-one | [SNL][WIKI] 30 Dec 1988 | |
 | Ashes in Manndalen churchyard, as he asked | [SNL] "Urnen ble etter eget ønske satt ned på kirkegården i Manndalen" | |
-| Shares a grave with Aslak Fossvoll, a Manndalen helper | [WIKI] "Aslak Aslaksen Fossvoll (1900–1943)" | [WIKI] only; consider a second source before voicing. |
+| Shares a grave with Aslak Fossvoll, a Manndalen helper | [WIKI] "Aslak Aslaksen Fossvoll (1900–1943)" | CUT 15 Dec: single source (Wikipedia) only. |
 | Annual march: eight days, 200 km | [SNL] "går over åtte dager og er på 200 kilometer" | Conflict: [WIKI] "nine days", [HN] "125-mile" (201 km). [SNL] used. |
 | Explosives aboard | — | Not voiced. [WIKI] "around 100 kilograms" (Jan Baalsrud) vs "8 tonnes" (Operation Martin); unresolved. |
 | Length of the escape | [SNL][HN] 63 days | Not voiced: [WIKI] "approximately two months", Kolker "nine weeks", Operation Martin "three-month escape". |
 
 ## Notes
 
-- Before recording: the shared grave (ch 10) rests on [WIKI] alone; confirm it or cut the line. Reading Haug and
+- Shared-grave line cut 15 Dec (single source). Reading Haug and
   Karlsen Scott would strengthen ch 3-9 and is the first source to add.
 - Quote check, 2026-12-15: [HN] quotes and [SNL] Norwegian quotes in the card table were compared with the
   downloaded text. Narration translations of [SNL] are ours and paraphrase; nothing in quotation marks is translated
