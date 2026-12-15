@@ -22,7 +22,7 @@ settings:
   max_uploads: 12        # per run, of the 100-a-day videos.insert bucket
   lookahead_days: 21     # upload an item at most this long before its publish time
   slot_hour_utc: 17      # a late Short moves to the next free day at this hour
-  shorts_end_note: false # a "FULL VIDEO" badge pointing at the Related video link for a Short's last 3 s;
+  shorts_end_note: true # a "FULL VIDEO" badge pointing at the Related video link for a Short's last 3 s;
                          # turn on once Related video can be set for new Shorts (an item's end_note wins)
 
 defaults:                # for episode and short items
