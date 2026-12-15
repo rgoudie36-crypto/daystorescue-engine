@@ -20,6 +20,7 @@
 # barge is mid-ocean (090, 103, 104, 118), a Soviet-looking helicopter and a harbour behind the look-up (114, 127), a
 # half-profile (049), cartoon silhouettes (012), stencilled text on a crate (095), a red star on a locomotive (158),
 # five men for four (163), a modern carrier with jets (189). One free Pillow fix: 189's island hull number painted out.
+# Later, 120_apart_aerial (also the decision-hold plate) was replaced: the old barge carried shipping containers.
 # Near-duplicate flags 031~082, 082~143 and 102~177 are false matches (dark sea against a tally wall, sea against moon).
 script: episodes/ep10-t36-script.md
 title: 4 Soviet Soldiers and the Enemy Carrier
