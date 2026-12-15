@@ -13,6 +13,9 @@ The shot list is YAML: episode settings plus one entry per painted frame:
     lines: [0, 6]                 # optional inclusive range of narration lines to build
     title: ...                    # and voice, music, lead, gap: copied into the episode
     chapters: {0: "Six days"}     # optional chapter-name overrides, by first line index
+    dashboard: {...}              # optional survival dashboard, copied into the episode as is (docs/style-painted.md)
+    pauses:                       # optional silent shots after a line (the decision point's options on screen)
+    - {after: 48, hold: 7, frames: [{plate: ep09/056_path, title: "A OR B?", label: "...", label2: "..."}]}
     frames:
     - line: 0                     # narration line index (0-based, in script order)
       plate: ep06/01_aerial       # plates/<plate>.jpg
@@ -240,6 +243,11 @@ def build(shotlist: dict, script_text: str, durations: list[float] | None = None
     for fr in shotlist["frames"]:
         by_line.setdefault(int(fr["line"]), []).append(fr)
     names = {int(k): v for k, v in (shotlist.get("chapters") or {}).items()}
+    pauses: dict[int, list[dict]] = {}
+    for pz in shotlist.get("pauses") or []:
+        if not lo <= int(pz["after"]) <= hi or not pz.get("frames") or float(pz.get("hold", 0)) <= 0:
+            raise ValueError(f"pause after line {pz.get('after')}: needs a line in range, hold > 0 and frames")
+        pauses.setdefault(int(pz["after"]), []).append(pz)
     warnings: list[str] = []
     shots = []
     for k, i in enumerate(range(lo, hi + 1)):
@@ -269,12 +277,18 @@ def build(shotlist: dict, script_text: str, durations: list[float] | None = None
                     warnings.append(f"line {i} frame {n + 1}: {fd:.1f} s (aim for {FRAME_MIN:.0f}-{FRAME_MAX:.0f} s; "
                                     f"{frames_for(d)} frames fit this line)")
         shots.append(shot)
+        for pz in pauses.get(i, []):  # a silent hold after the line: no narration, frames shown in turn
+            pfrs = pz["frames"]
+            pstarts = split(1.0, len(pfrs), [float(f.get("weight", 1.0)) for f in pfrs])
+            shots.append({"hold": float(pz["hold"]), "frames": [frame_spec(f, s) for f, s in zip(pfrs, pstarts)]})
     doc = {"title": shotlist.get("title", "Untitled"), "style": "painted",
            "voice": shotlist.get("voice", NARRATOR),
            "music": shotlist.get("music", {"generate": "ambient", "gain": 0.1}),
            "lead": shotlist.get("lead", 0.6), "gap": shotlist.get("gap", 0.6), "shots": shots}
     if shotlist.get("end_card"):
         doc["shots"].append(shotlist["end_card"])
+    if shotlist.get("dashboard") is not None:
+        doc["dashboard"] = shotlist["dashboard"]
     return doc, warnings
 
 
@@ -283,7 +297,8 @@ def check_policy(shotlist: dict) -> list[str]:
     problems = []
     from daystorescue import cards
 
-    for n, fr in enumerate(shotlist["frames"], 1):
+    pause_frames = [f for pz in shotlist.get("pauses") or [] for f in pz.get("frames") or []]
+    for n, fr in enumerate(shotlist["frames"] + pause_frames, 1):
         if not (fr.get("plate") or fr.get("map") or fr.get("card")):
             problems.append(f"frame {n}: needs a plate, a map or a card")
         if fr.get("card"):
@@ -368,7 +383,13 @@ def main(argv: list[str] | None = None) -> int:
     doc, warnings = build(sl, script_text, durs)
     for w in warnings:
         print("TIMING:", w)
-    missing = sorted({f["plate"] for f in sl["frames"] if f.get("plate") and not (ROOT / "plates" / f"{f['plate']}.jpg").exists()})
+    if sl.get("dashboard") is not None:
+        from daystorescue import dashboard
+        for pr in dashboard.check(sl["dashboard"], dashboard.strict_for((a.out or a.shotlist).stem)):
+            print("DASHBOARD:", pr)
+            problems.append(pr)
+    every = sl["frames"] + [f for pz in sl.get("pauses") or [] for f in pz["frames"]]
+    missing = sorted({f["plate"] for f in every if f.get("plate") and not (ROOT / "plates" / f"{f['plate']}.jpg").exists()})
     for m in missing:
         print("MISSING PLATE:", m)
     out = a.out or ROOT / "episodes" / f"{a.shotlist.stem.replace('-shots', '')}.yaml"

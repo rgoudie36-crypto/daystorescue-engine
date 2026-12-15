@@ -11,7 +11,9 @@ as the control.
 2. Plan: `python scripts/painted.py plan <script> [--lines a-b] [--voiced]` prints each line's shot
    length and how many frames it needs (3-6 s each), with the image count and cost.
 3. Shot list: `episodes/<ep>-shots.yaml`, one entry per frame (format in the `scripts/painted.py`
-   docstring; example: `episodes/ep06-shots.yaml`).
+   docstring; example: `episodes/ep06-shots.yaml`). The episode's `dashboard:` block goes in the shot list and
+   is copied into the build; `pauses:` adds a silent hold after a line (the decision point's options on screen,
+   example: `episodes/ep09-baalsrud-shots.yaml`).
 4. Prompts: `python scripts/painted.py prompts <shot list>` prints each full prompt (scene + beat policy
    line + style suffix). Generate them (below), download each image within the hour.
 5. Import and QA: `python scripts/plate_qa.py <downloads> --episode <ep> --shotlist <shot list>` trims

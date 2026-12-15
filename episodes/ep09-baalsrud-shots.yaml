@@ -1,0 +1,1747 @@
+# Episode 9 shot list (painted style, docs/style-painted.md). One entry per painted frame.
+# Build: python scripts/painted.py build episodes/ep09-baalsrud-shots.yaml --voiced  ->  episodes/ep09-baalsrud.yaml
+# Generated from a frame table (one entry per frame); frame counts per line follow `painted.py plan --voiced`.
+# References: Arctic Norway, March-June 1943: low snowy islands (Rebbenesøya, Hersøy, Ringvassøya), steep white
+# mountains over dark fjords (Lyngen, Ullsfjord), the high plateau toward Kilpisjärvi. The Brattholm: a small old
+# wooden Norwegian fishing cutter, wheelhouse aft, one short mast. R 56: a small grey motor minesweeper, seen far off.
+# Germans are distant figures in plain grey greatcoats and helmets: no insignia, no emblems, no flags, ever.
+# Jan Baalsrud is never shown with a face: from behind, in silhouette, far away, or as a bundled shape in a sled.
+# Helpers are figures at a distance or hands. The eleven men who did not survive are never shown. Frostbite and the
+# toes are told once and never pictured: no feet, no wounds, no blood; the knife is not shown either.
+# Evidence frames: ten source cards (about one per chapter) and three Natural Earth maps (the voyage, the problem,
+# the route by stages). The decision point: lines 46-49 with a 7 s silent hold after line 48 (`pauses:`).
+# Dashboard: strict form (every level `says` or `est`), FOOD and SHELTER from DAY 1 (31 Mar 1943), as the script's
+# dashboard plan.
+script: episodes/ep09-baalsrud-script.md
+title: 70 Strangers Got Him to Sweden
+voice:
+  engine: elevenlabs
+  voice_id: VMCgCMbBs53ElBxVD4VB
+  model: eleven_multilingual_v2
+  stability: 0.5
+  similarity: 0.75
+  style: 0.0
+  speed: 1.0
+music:
+  generate: ambient
+  gain: 0.1
+lead: 0.6
+gap: 0.6
+chapters:
+  40: Two girls on a path
+  115: Seventeen days or twenty-seven?
+dashboard:
+  strict: true
+  counter: DAY
+  day1: '1943-03-31'
+  gauges:
+  - FOOD
+  - SHELTER
+  keys:
+  - at: 0
+    hide: true
+    fact: Cold open and the attack day; DAY 0 is 30 Mar 1943, said, not shown [SNL]
+  - at: Day one. Wednesday
+    day: 1
+    levels:
+      FOOD:
+        level: 0.6
+        says: fed on Hersøy
+        est: true
+      SHELTER:
+        level: 0.6
+        says: a house on Hersøy
+        est: true
+    fact: Food, dry clothes and boots [HN]; the only lived-in house on Hersøy [SNL]
+  - at: shelters by day
+    levels:
+      SHELTER:
+        level: 0.4
+        says: hidden by day
+        est: true
+    fact: Travelling at night, sheltering by day with helpers [HN]
+  - at: Four days after he starts out
+    day: 5
+    about: true
+    fact: Four days later he reached Bjørneskaret [SNL]; start day not exact, so about
+  - at: He sleeps. He eats.
+    levels:
+      FOOD:
+        level: 0.6
+        says: fed at Lockertsen's
+        est: true
+      SHELTER:
+        level: 0.6
+        says: Lockertsen's farm
+        est: true
+    fact: Alfred Lockertsen took him in; he slept and ate [SNL]
+  - at: The only way left is up
+    levels:
+      SHELTER:
+        level: 0.2
+        says: open mountain
+        est: true
+    fact: Forced up into the mountains by the checkpoint [SNL]
+  - at: along with his bag of food
+    levels:
+      FOOD:
+        level: 0
+        says: food bag lost
+      SHELTER:
+        level: 0
+        says: storm, no cover
+    fact: Avalanche swept away a ski and the food bag [HN]; fog and driving snow [SNL]
+  - at: Day nine, or close to it
+    day: 9
+    about: true
+    fact: Three days after Lyngseidet; half a week before the night to 12 Apr [SNL]
+  - at: small farm of Marius
+    levels:
+      FOOD:
+        level: 0.6
+        says: Grønvold's farm
+        est: true
+      SHELTER:
+        level: 0.8
+        says: Grønvold's farm
+        est: true
+    fact: Taken in at Marius Grønvold's farm, Furuflaten [SNL]
+  - at: Day thirteen
+    day: 13
+    levels:
+      SHELTER:
+        level: 0.4
+        says: outhouse, Revdalen
+        est: true
+    fact: 'Night to 12 Apr: a small outbuilding on an abandoned farm in Revdalen [SNL]'
+  - at: Day twenty-five
+    day: 25
+    fact: Night of 24 Apr, hauled up the mountain [HN]
+  - at: leave him in a hollow
+    levels:
+      FOOD:
+        level: 0.4
+        says: left with supplies
+        est: true
+      SHELTER:
+        level: 0.2
+        says: snow hole under a rock
+        est: true
+    fact: Left in a snow hollow under a rock slab [SNL]
+  - at: Day thirty-two
+    day: 32
+    levels:
+      FOOD:
+        level: 0.2
+        says: a week under snow
+        est: true
+    fact: A week under the snow when Grønvold went up on 1 May [SNL]
+  - at: what supplies they can carry
+    levels:
+      FOOD:
+        level: 0.4
+        says: fresh supplies
+        est: true
+    fact: Some fresh supplies left with him [SNL]
+  - at: build him a better shelter
+    day: 33
+    about: true
+    levels:
+      SHELTER:
+        level: 0.4
+        says: shelter by a marker stone
+        est: true
+    fact: A day later four Manndalen men found him; a better place by a marker stone [SNL]
+  - at: Day forty.
+    day: 40
+    fact: 'Night to 9 May: six men, thick fog, turned back [SNL]'
+  - at: Day forty-two
+    day: 42
+    levels:
+      SHELTER:
+        level: 0.6
+        says: cave, out of the wind
+        est: true
+    fact: 11 May, carried to a cave [HN]; out of the wind [SNL]
+  - at: Day sixty-three. Tuesday
+    day: 63
+    levels:
+      FOOD: null
+      SHELTER: null
+    fact: 63 days after Toftefjord, 1 Jun 1943 [SNL]; the gauges come off in Sweden
+  - at: So why did he live
+    hide: true
+    fact: 'Analysis and aftermath: panel off'
+pauses:
+- after: 48
+  hold: 7
+  frames:
+  - plate: ep09/055_over_rocks
+    beat: title
+    title: A OR B?
+    label2: 'A: SHOW YOURSELF, ASK FOR HELP'
+    label: 'B: STAY HIDDEN, KEEP MOVING ALONE'
+    label_gold: false
+    camera: hold
+    transition: cut
+    dim: 0.4
+frames:
+- line: 0
+  plate: ep09/001_fjord_wide
+  beat: establishing
+  setting: snow
+  camera: pan_right
+  label: ARCTIC NORWAY · 30 MARCH 1943
+  prompt: A narrow fjord on a low, treeless snow-covered island in Arctic Norway in late March 1943, grey afternoon light,
+    dark still water between low white hills, a small wooden fishing boat at anchor far away, no people
+- line: 0
+  plate: ep09/002_cutter_anchor
+  beat: environment
+  prompt: a small old wooden Norwegian fishing cutter with a wheelhouse aft and one short mast at anchor close to a snowy
+    rocky shore in a narrow Arctic fjord, grey afternoon light, still dark water, nobody on deck
+  setting: snow
+  camera: push_left
+- line: 1
+  plate: ep09/003_blast_far
+  beat: establishing
+  prompt: 'Seen from a snowy hillside far away: a small wooden fishing boat in a narrow Arctic fjord bursting apart in a bright
+    orange fireball and a tall column of black smoke, debris in the air, white hills around, no people visible'
+  transition: cut
+  camera: push_in
+- line: 2
+  plate: ep09/004_kitbags_deck
+  beat: environment
+  prompt: 'The worn wooden deck of an old fishing cutter at sea: exactly twelve canvas kitbags and wool coats lined up along
+    the rail, coiled ropes, grey North Sea light, nobody on deck'
+  camera: pan_left
+  label: 12 MEN ON BOARD
+- line: 3
+  plate: ep09/005_swim_shore
+  beat: behind
+  prompt: a lone young man in a dark wool jacket and knitted cap swimming in black icy fjord water toward a snowy rocky shore,
+    seen from behind and above, only his dark head and shoulders, slush ice on the water, grey dusk
+  setting: snow
+  camera: push_in
+- line: 4
+  plate: ep09/006_ridge_alone
+  beat: silhouette
+  prompt: A single tiny dark figure standing on a bare snowy ridge against a pale grey Arctic sky, far away, empty white land
+    all around
+  setting: snow
+  camera: tilt_up
+- line: 5
+  plate: ep09/007_pulk_lake_far
+  beat: establishing
+  prompt: A vast frozen white lake under pale light, low rounded mountains, far away a reindeer pulling a small boat-shaped
+    wooden pulk sled with no runners with a bundled shape lying in it and one herder walking beside, all tiny
+  setting: snow
+  camera: pan_right
+  label: '63 DAYS LATER: SWEDEN'
+- line: 6
+  plate: ep09/008_empty_pulk
+  beat: environment
+  prompt: a small boat-shaped wooden pulk sled with no runners resting empty on hard snow, folded grey wool blankets and a
+    reindeer skin inside, a leather harness trailing away, soft overcast light
+  camera: push_in
+- line: 7
+  plate: ep09/009_lit_farms
+  beat: title
+  prompt: Dusk over a long Arctic fjord, scattered small farmhouses along the dark shore each with one warm lit window, snowy
+    mountains above, deep blue light
+  title: 63 DAYS
+  subtitle: JAN BAALSRUD, 1943
+  transition: time
+- line: 8
+  plate: ep09/010_oslo_street
+  beat: behind
+  prompt: A young man in a 1940s dark overcoat and cap walking away down a cobbled Oslo street in winter, tram rails, stone
+    and brick buildings, seen from behind at a distance
+  camera: push_up
+- line: 9
+  plate: ep09/011_instrument_bench
+  beat: hands
+  prompt: Hands at a 1930s instrument maker's workbench assembling a brass precision instrument, fine screwdrivers, calipers,
+    small gears, warm lamp light
+  camera: slow_push
+- line: 10
+  plate: ep09/012_april_1940
+  beat: establishing
+  prompt: 'Spring 1940 in a Norwegian valley: snow among dark pine forest, smoke rising on the far horizon, a line of tiny
+    soldiers in long greatcoats far away, no flags, no emblems'
+  camera: pan_left
+- line: 10
+  plate: ep09/013_border_forest
+  beat: behind
+  prompt: A lone soldier in a long grey-green Norwegian army greatcoat walking away through a snowy pine forest toward a bright
+    clearing, seen from behind, rifle slung, late afternoon
+  camera: push_up
+- line: 11
+  plate: ep09/014_cell
+  beat: environment
+  prompt: 'A bare 1940s prison cell: whitewashed stone walls, an iron bed with a grey blanket, a small barred window high
+    up throwing a square of pale light, nobody inside'
+  camera: pull_out
+- line: 12
+  plate: ep09/015_airfield_snow
+  beat: establishing
+  prompt: A 1940s twin-engine propeller airliner standing on a snowy airfield under a heavy grey sky, far away, a few tiny
+    figures walking to it, no markings, no lettering
+  camera: pan_right
+- line: 12
+  plate: ep09/016_ship_ocean
+  beat: establishing
+  prompt: A 1940s cargo ship alone on a vast ocean at sunset, long swell, warm golden light, seen from far away, no markings
+  camera: slow_push
+- line: 13
+  plate: ep09/017_training_hill
+  beat: behind
+  prompt: Men in 1940s khaki battledress and wool caps training on a misty Scottish highland hillside, seen from behind at
+    a distance, heather and grey rock
+  camera: push_right
+- line: 13
+  plate: ep09/018_rucksack_kit
+  beat: hands
+  prompt: 'Hands packing a canvas rucksack on a wooden table: wool socks, a coil of rope, a tin mug, a compass, a folded oilskin,
+    plain items, no lettering'
+  camera: slow_push
+- line: 14
+  plate: ep09/019_scalloway_dusk
+  beat: establishing
+  prompt: A small Shetland harbour at dusk, low treeless green hills, a few grey stone houses, a small old wooden Norwegian
+    fishing cutter with a wheelhouse aft and one short mast motoring out of the harbour toward open sea, calm grey water
+  camera: slow_push
+  label: SCALLOWAY, SHETLAND · 24 MARCH 1943
+- line: 14
+  beat: map
+  map:
+    center:
+    - 65.5
+    - 9.0
+    zoom_km: 2200
+    pins:
+    - at:
+      - 60.137
+      - -1.281
+      label: Scalloway
+      sub: 24 Mar 1943
+      kind: place
+    - at:
+      - 70.068
+      - 18.87
+      label: Toftefjorden (ABOUT)
+      sub: 29 Mar 1943
+    route:
+    - - 60.137
+      - -1.281
+    - - 70.068
+      - 18.87
+    labels:
+    - at:
+      - 66.0
+      - 2.0
+      text: Norwegian Sea
+      kind: sea
+    - at:
+      - 64.0
+      - 13.5
+      text: Norway
+    - at:
+      - 64.5
+      - 17.5
+      text: Sweden
+- line: 15
+  plate: ep09/020_men_on_deck
+  beat: behind
+  prompt: A group of men in oilskins and wool sweaters standing on the deck of a wooden fishing cutter at sea, all seen from
+    behind looking at a grey horizon, cold North Sea spray
+  camera: push_in
+  label: 8 CREW · 4 LINGE MEN
+- line: 15
+  plate: ep09/021_wheel
+  beat: hands
+  prompt: Hands on the worn wooden spoked wheel inside a small fishing boat's wheelhouse, rain on the window, grey sea beyond
+  camera: slow_push
+- line: 16
+  plate: ep09/022_hold_crates
+  beat: environment
+  prompt: The dark cargo hold of a wooden fishing boat, plain unmarked wooden crates stacked and lashed under a tarpaulin,
+    one hanging oil lantern, no lettering
+  setting: interior
+  label: OPERATION MARTIN RED
+  camera: push_left
+- line: 17
+  plate: ep09/023_airfield_valley
+  beat: establishing
+  prompt: 'Seen from a high snowy ridge: a military airfield in a wide snowy valley in northern Norway far below, tiny rows
+    of 1940s aircraft and hangars, no markings, no flags'
+  setting: snow
+  label: 'TARGET: BARDUFOSS AIRFIELD'
+  camera: pan_right
+- line: 17
+  plate: ep09/024_two_watch
+  beat: behind
+  prompt: Two men in white winter smocks lying behind a snowy rock on a ridge, seen from behind, looking down into a wide
+    valley, cold blue light
+  setting: snow
+  camera: push_right
+- line: 18
+  plate: ep09/025_patrol_boat
+  beat: establishing
+  prompt: A small grey naval patrol boat far off on a choppy grey sea along a snowy mountainous Norwegian coast, low cloud,
+    plain grey greatcoats and steel helmets, no insignia, no emblems, no flags
+  camera: pan_left
+- line: 18
+  plate: ep09/026_bow_north
+  beat: environment
+  prompt: The bow of an old wooden fishing boat cutting north through grey swell, snow squalls, a coast of white mountains
+    on the horizon
+  setting: snow
+  camera: push_in
+- line: 19
+  plate: ep09/027_toftefjord_anchor
+  beat: establishing
+  prompt: 'Seen from a low snowy hill: a small old wooden Norwegian fishing cutter with a wheelhouse aft and one short mast
+    anchored deep inside a narrow sheltered fjord on a low treeless island, white rocky shores, evening light'
+  setting: snow
+  camera: pan_right
+  label: TOFTEFJORDEN, REBBENESØYA
+- line: 20
+  plate: ep09/028_shore_path
+  beat: behind
+  prompt: A man in a dark coat walking along a snowy shore path toward a small red wooden house and boathouse by the water,
+    seen from behind, overcast
+  setting: snow
+  camera: push_in
+- line: 20
+  plate: ep09/029_store
+  beat: environment
+  prompt: 'Inside a small 1940s rural Norwegian general store: a worn wooden counter, shelves of plain unlabelled tins and
+    sacks, a scale, a window onto snow, nobody inside'
+  setting: interior
+  camera: pull_out
+- line: 21
+  card:
+    source: Store norske leksikon
+    date: 25 Mar 2025
+    title: Jan Baalsrud
+    kind: Encyclopedia biography
+    quote: Vedkommende var imidlertid død, og etterfølgeren ville ikke hjelpe.
+    ref: 'Our translation: That man, however, was dead, and his successor would not help.'
+  plate: ep09/029_store
+- line: 22
+  plate: ep09/030_crank_phone
+  beat: hands
+  prompt: A hand lifting the receiver of an old wooden wall-mounted crank telephone in a dim 1940s room
+  setting: interior
+  camera: slow_push
+- line: 22
+  plate: ep09/031_police_office
+  beat: environment
+  prompt: 'A small rural police office at dusk in 1940s Norway: a wooden desk with a black telephone, a coat on a hook, a
+    window onto snow, nobody inside, no lettering'
+  setting: interior
+  camera: push_right
+- line: 23
+  plate: ep09/032_phone_wires
+  beat: environment
+  prompt: Telephone wires on wooden poles running across a snowy island toward distant mountains at dusk, the line disappearing
+    into the grey
+  setting: snow
+  camera: pan_left
+- line: 24
+  plate: ep09/033_dark_desk
+  beat: environment
+  prompt: 'A dark wartime office: a heavy desk with a single blank sheet of paper, a fountain pen and a green desk lamp, deep
+    shadows, no writing, no emblems, no flags'
+  setting: interior
+  label: THE COMMANDO ORDER · AUTUMN 1942
+  camera: pull_out
+- line: 25
+  plate: ep09/034_wire_dusk
+  beat: environment
+  prompt: Barbed wire on wooden posts in deep snow at dusk, a dark empty field beyond, cold blue light
+  setting: snow
+  camera: push_left
+- line: 26
+  plate: ep09/035_cutter_from_hill
+  beat: establishing
+  prompt: High above a narrow fjord at dusk, looking down at a small old wooden Norwegian fishing cutter with a wheelhouse
+    aft and one short mast tiny and alone at anchor, snowy island slopes all around, heavy grey sky
+  setting: snow
+  camera: pull_out
+- line: 27
+  plate: ep09/036_warship_enters
+  beat: establishing
+  prompt: A small grey 1940s motor minesweeper entering a narrow snowy fjord in the afternoon, bow wave, plain grey greatcoats
+    and steel helmets, no insignia, no emblems, no flags, seen from the shore far away
+  setting: snow
+  label: 30 MARCH 1943 · R 56
+  camera: pan_left
+- line: 27
+  plate: ep09/037_deck_watch
+  beat: behind
+  prompt: Three men on the deck of a wooden fishing boat seen from behind, watching a grey warship approach down the fjord,
+    tense, snowy hills
+  camera: push_in
+- line: 28
+  plate: ep09/038_dinghy_away
+  beat: behind
+  prompt: Dark figures in a small dinghy rowing hard away from an anchored wooden fishing boat toward a snowy shore, seen
+    from behind, grey afternoon
+  setting: snow
+  camera: push_up
+- line: 29
+  plate: ep09/039_blast_near
+  beat: environment
+  prompt: An old wooden fishing boat erupting in a huge orange fireball and black smoke in a narrow fjord, timbers flying,
+    water spraying, snowy rocks in the foreground, no people
+  transition: cut
+  camera:
+    push: 0.14
+    shake: 3
+- line: 30
+  card:
+    source: Military History / HistoryNet
+    date: 5 Sep 2022
+    title: 'Sole Survivor: This Commando Evaded the Nazis in the Arctic for 63 Days'
+    kind: Magazine article
+    ref: David Saunders · historynet.com
+    quote: The detonation completely destroyed Brattholm
+  plate: ep09/039_blast_near
+- line: 31
+  plate: ep09/040_one_boot
+  beat: environment
+  prompt: A single wet leather boot lying on dark snowy rocks at the edge of icy water, nothing else
+  setting: snow
+  camera: push_in
+- line: 32
+  plate: ep09/041_patrol_shore
+  beat: establishing
+  prompt: 'Dusk on a snowy rocky shore: far off, tiny dark figures of a patrol in plain grey greatcoats and steel helmets,
+    no insignia, no emblems, no flags among the rocks, and in the foreground a lone figure running away up the shore, seen
+    from behind'
+  setting: snow
+  transition: cut
+  camera: pan_right
+- line: 33
+  plate: ep09/042_swim_sound
+  beat: behind
+  prompt: a lone young man in a dark wool jacket and knitted cap swimming across a narrow channel of black water between two
+    snowy islands, seen from behind, only his head above water, dusk
+  setting: snow
+  camera: push_in
+- line: 33
+  plate: ep09/043_hersoy
+  beat: establishing
+  prompt: A small low rocky island covered in snow across a narrow sound at dusk, one red farmhouse far away, deep blue light
+  setting: snow
+  label: HERSØY
+  camera: slow_push
+- line: 34
+  plate: ep09/044_smoke_fjord
+  beat: environment
+  prompt: Black smoke drifting low over an empty Arctic fjord at dusk, small pieces of burning wreckage floating on dark water,
+    no people
+  camera: pull_out
+- line: 35
+  plate: ep09/045_crouch_rocks
+  beat: silhouette
+  prompt: A lone man crouching among snowy boulders at dusk as a dark silhouette, looking back at a distant column of smoke
+    over the water
+  setting: snow
+  label: 1 OF 12 GOT AWAY
+  camera: tilt_up
+- line: 36
+  plate: ep09/046_gull_grey
+  beat: environment
+  prompt: A heavy grey sky over a snowy fjord, a single gull gliding low over dark water, sombre and quiet
+  setting: snow
+  camera: pan_left
+- line: 37
+  plate: ep09/047_memorial
+  beat: environment
+  prompt: A simple rough granite memorial stone standing on a grassy rocky point above a calm fjord in summer evening light,
+    the stone plain and blank, no carving, no lettering
+  camera: push_in
+- line: 38
+  plate: ep09/048_hersoy_evening
+  beat: establishing
+  prompt: A small snowy island in evening blue light, a tiny lone figure walking along the shore, calm sea, first stars
+  setting: snow
+  camera: pan_right
+- line: 39
+  plate: ep09/049_soaked_crouch
+  beat: behind
+  prompt: A soaked man in a dark wool uniform wearing only one boot, crouching in snow among rocks at blue dusk, seen from
+    behind, his breath steaming, sea ice nearby
+  setting: snow
+  label: NO FOOD · NO DRY CLOTHES · ONE BOOT
+  camera: push_up
+- line: 40
+  plate: ep09/050_one_house
+  beat: establishing
+  prompt: A single red wooden farmhouse with one lit window on a small snowy island at evening, a thin line of chimney smoke,
+    the sea all around
+  setting: snow
+  camera: pan_right
+- line: 41
+  plate: ep09/051_girls_path
+  beat: establishing
+  prompt: Two teenage girls in 1940s wool coats and headscarves walking side by side on a snowy island path at evening, seen
+    from behind at a distance, small in the frame
+  setting: snow
+  camera: push_right
+- line: 42
+  plate: ep09/052_hide_boulder
+  beat: silhouette
+  prompt: The dark silhouette of a man hiding behind a large boulder, watching a path below in the evening light
+  setting: snow
+  camera: tilt_up
+- line: 43
+  plate: ep09/053_curtained_window
+  beat: environment
+  prompt: A small farmhouse window at night with a drawn curtain, warm light glowing through, snow on the sill, darkness around
+  setting: night
+  camera: push_in
+- line: 44
+  plate: ep09/054_door_lantern
+  beat: environment
+  prompt: A closed wooden farmhouse door at night with an oil lantern hanging beside it, snow drifted on the step, no people
+  setting: night
+  camera: pull_out
+- line: 45
+  plate: ep09/055_over_rocks
+  beat: behind
+  prompt: 'From behind a hiding man''s dark shoulder in the foreground among rocks: two small girls in wool coats walking
+    on a snowy path far below, evening, he is seen only from behind'
+  setting: snow
+  camera: push_in
+- line: 46
+  plate: ep09/056_pale_sky
+  beat: silhouette
+  prompt: A man's dark silhouette standing between rocks against a pale evening sky over the sea, still, undecided
+  setting: snow
+  camera: tilt_up
+- line: 47
+  plate: ep09/057_step_out
+  beat: behind
+  prompt: A man stepping out from behind snowy rocks onto a path toward two small figures far ahead, all seen from behind,
+    evening light
+  setting: snow
+  label: 'A: SHOW YOURSELF, ASK FOR HELP'
+  label_gold: false
+  transition: cut
+  camera: push_up
+- line: 48
+  plate: ep09/058_tracks_away
+  beat: environment
+  prompt: Empty snowy rocks at evening, a dark gap of shadow where someone could hide, a line of lonely footprints leading
+    away into the dusk
+  setting: snow
+  label: 'B: STAY HIDDEN, KEEP MOVING ALONE'
+  label_gold: false
+  transition: cut
+  camera: push_left
+- line: 49
+  plate: ep09/059_dusk_sea
+  beat: environment
+  prompt: The Arctic sea at blue dusk, ice coating the shore rocks, low snowy islands on the horizon, very cold and still
+  setting: snow
+  camera: push_right
+- line: 50
+  plate: ep09/060_slush_sea
+  beat: environment
+  prompt: Dark Arctic sea water in March with floating slush ice and small floes against a snowy rocky shore, grey light
+  setting: snow
+  camera: push_left
+- line: 51
+  plate: ep09/061_wet_sleeve
+  beat: hands
+  prompt: Wet, shaking hands gripping a soaked dark wool sleeve, water dripping, cold blue light
+  label: WATER DRAWS HEAT ~23x FASTER THAN AIR
+  camera: slow_push
+- line: 52
+  plate: ep09/062_frozen_jacket
+  beat: environment
+  prompt: A soaked dark wool jacket lying on a rock, frost forming along its folds, water dripping into the snow, grey wind
+  setting: snow
+  camera: push_in
+- line: 52
+  plate: ep09/063_huddled
+  beat: behind
+  prompt: A man huddled with his arms wrapped around himself in blowing snow at dusk, seen from behind, rocks and sea beyond
+  particles:
+  - blizzard
+  camera: push_in
+- line: 53
+  plate: ep09/064_two_ways
+  beat: silhouette
+  prompt: A man's dark silhouette standing between black rocks on one side and a far-off warm lit farmhouse window on the
+    other, evening
+  setting: snow
+  camera: tilt_up
+- line: 54
+  plate: ep09/065_hand_raised
+  beat: behind
+  prompt: A man walking out of the rocks toward two girls on a snowy path, one hand raised, seen from behind and from a distance,
+    evening
+  setting: snow
+  transition: cut
+  camera: push_up
+- line: 55
+  plate: ep09/066_kitchen
+  beat: environment
+  prompt: 'A 1940s Norwegian farmhouse kitchen at night: a black wood stove glowing, a bowl of soup and bread on a scrubbed
+    wooden table, a pair of boots by the stove, nobody visible'
+  setting: fire
+  card:
+    source: Military History / HistoryNet
+    date: 5 Sep 2022
+    title: 'Sole Survivor: This Commando Evaded the Nazis in the Arctic for 63 Days'
+    kind: Magazine article
+    ref: David Saunders · historynet.com
+    quote: The girls took him home, where relatives provided food, dry clothes and replacement boots.
+- line: 56
+  plate: ep09/067_uniform_drying
+  beat: environment
+  prompt: A wet dark wool uniform hanging on a line to dry beside a glowing wood stove, steam rising, a pair of boots below,
+    warm low light, nobody visible
+  setting: fire
+  camera: pull_out
+- line: 57
+  plate: ep09/068_farm_night
+  beat: establishing
+  prompt: A red farmhouse on a small island at night, smoke from the chimney, stars over the snow, one window lit
+  setting: night
+  camera: pan_left
+- line: 58
+  plate: ep09/069_dawn_islands
+  beat: establishing
+  prompt: Dawn over the sea and snowy islands of northern Norway, pale pink light, calm water, a large mountainous island
+    on the horizon
+  setting: snow
+  camera: pan_left
+- line: 59
+  plate: ep09/070_rowing_dawn
+  beat: behind
+  prompt: A teenage boy rowing a small wooden rowboat across a calm sound at dawn with a man sitting in the stern, both seen
+    from behind, a big mountainous island ahead
+  camera: push_in
+- line: 59
+  plate: ep09/071_ringvassoya
+  beat: establishing
+  prompt: A big island with steep snow mountains rising straight from the sea, seen from the water, morning light
+  setting: snow
+  camera: pan_right
+  label: RINGVASSØYA
+- line: 60
+  plate: ep09/072_empty_jetty
+  beat: environment
+  prompt: A small empty boat landing and a wooden house by the shore, door shut, a line of footprints leading away in the
+    snow
+  setting: snow
+  camera: push_left
+- line: 61
+  plate: ep09/073_hay_barn
+  beat: environment
+  prompt: 'Inside a dim hay barn: straw, a folded grey blanket, thin light through plank walls, nobody visible'
+  setting: interior
+  camera: push_right
+- line: 62
+  plate: ep09/074_plateau_walk
+  beat: behind
+  prompt: a lone young man in a dark wool jacket and knitted cap walking alone across a vast snowy upland of a big island
+    under a pale sky, seen from behind, small in the frame
+  setting: snow
+  label: MORE THAN 40 KM ON FOOT
+  camera: push_up
+- line: 62
+  plate: ep09/075_rough_country
+  beat: establishing
+  prompt: 'Rough snowbound country: ravines, frozen streams, rocks and birch scrub, a tiny figure crossing far away'
+  setting: snow
+  camera: pan_left
+- line: 63
+  plate: ep09/076_night_walk
+  beat: behind
+  prompt: A lone man walking at night under moonlight across snow, seen from behind, small, dark mountains and stars
+  setting: night
+  camera: push_in
+- line: 64
+  beat: map
+  map:
+    center:
+    - 69.55
+    - 19.9
+    zoom_km: 260
+    pins:
+    - at:
+      - 70.068
+      - 18.87
+      label: Toftefjorden (ABOUT)
+      sub: 30 Mar 1943
+    - at:
+      - 69.887
+      - 19.173
+      label: Ringvassøya
+      kind: place
+    - at:
+      - 69.652
+      - 18.956
+      label: Tromsø
+      kind: place
+    - at:
+      - 69.047
+      - 20.797
+      label: Kilpisjärvi
+      kind: place
+    route:
+    - - 69.887
+      - 19.173
+    - - 69.047
+      - 20.797
+    distance: both
+    labels:
+    - at:
+      - 69.2
+      - 18.6
+      text: Norway
+    - at:
+      - 68.85
+      - 21.3
+      text: Sweden / Finland
+      size: 18
+- line: 65
+  plate: ep09/077_fjords_inland
+  beat: establishing
+  prompt: 'From a high ridge: steep white mountains rising straight from dark fjords, birch scrub, low snowy islands stretching
+    away inland, fjord after fjord, range after range, cold clear light'
+  setting: snow
+  card:
+    source: Store norske leksikon
+    date: 25 Mar 2025
+    title: Jan Baalsrud
+    kind: Encyclopedia biography
+    quote: en distanse på omkring 120 kilometer i luftlinje
+    ref: 'Our translation: a distance of about 120 kilometres in a straight line'
+- line: 65
+  plate: ep09/078_checkpoint
+  beat: establishing
+  prompt: A coastal road along a fjord far below with a wooden barrier and a small hut, tiny soldiers in plain grey greatcoats
+    and steel helmets, no insignia, no emblems, no flags, snowy mountains above
+  setting: snow
+  camera: pan_right
+- line: 66
+  plate: ep09/079_narrows_farm
+  beat: establishing
+  prompt: A small cluster of farm buildings at the narrows of a sound at evening, snowy slopes, a rowboat drawn up on the
+    shore
+  setting: snow
+  label: BJØRNESKARET
+  camera: slow_push
+- line: 67
+  plate: ep09/080_sound_night
+  beat: behind
+  prompt: Two men rowing a boat across a wide dark sound at night with a passenger in the bow, all seen from behind, mainland
+    mountains ahead
+  setting: night
+  camera: push_up
+- line: 67
+  plate: ep09/081_oars
+  beat: hands
+  prompt: Hands gripping wooden oars, the blades dipping into black water at night, cold breath
+  camera: slow_push
+- line: 68
+  plate: ep09/082_farm_bed
+  beat: environment
+  prompt: 'A plain mainland farmhouse bedroom: a wooden bed with wool blankets, a bowl of porridge and a cup on a stool, a
+    small window onto snow, nobody visible'
+  setting: interior
+  camera: push_right
+- line: 69
+  plate: ep09/083_ullsfjord_boat
+  beat: establishing
+  prompt: A small motorboat travelling up a long narrow fjord between huge white mountains, tiny on the water
+  setting: snow
+  camera: pan_left
+  label: UP THE ULLSFJORD
+- line: 69
+  plate: ep09/084_skis
+  beat: hands
+  prompt: Hands taking a pair of old wooden skis and bamboo ski poles leaning against a barn wall in the snow
+  camera: slow_push
+- line: 70
+  plate: ep09/085_village_barrier
+  beat: establishing
+  prompt: 'From a snowy slope: a village by a fjord below with a road barrier and tiny soldiers in plain grey greatcoats and
+    steel helmets, no insignia, no emblems, no flags, and a skier in the foreground seen from behind, stopping'
+  setting: snow
+  transition: cut
+  camera: pan_right
+- line: 71
+  plate: ep09/086_turn_uphill
+  beat: behind
+  prompt: A skier turning uphill into steep white mountains, seen from behind, a vast slope ahead
+  setting: snow
+  camera: push_up
+- line: 72
+  plate: ep09/087_lyngen_heights
+  beat: establishing
+  prompt: A high mountain plateau below jagged white peaks of the Lyngen Alps, dark weather rolling in, a tiny figure on skis
+  setting: snow
+  camera: pan_left
+- line: 73
+  plate: ep09/088_whiteout
+  beat: environment
+  prompt: 'Whiteout: thick fog and driving snow on a mountain, faint dark rocks barely visible, no horizon'
+  particles:
+  - blizzard
+  camera: push_left
+- line: 74
+  plate: ep09/089_avalanche
+  beat: establishing
+  prompt: An avalanche pouring down a steep mountain slope in a great cloud of snow, grey storm light, no people
+  setting: snow
+  transition: cut
+  camera:
+    push: 0.12
+    shake: 4
+- line: 75
+  plate: ep09/090_broken_ski
+  beat: environment
+  prompt: A broken wooden ski half buried in rough avalanche debris, snow blowing across it, nothing else
+  particles:
+  - blizzard
+  camera: push_in
+- line: 76
+  plate: ep09/091_rising
+  beat: silhouette
+  prompt: A dark figure struggling up out of deep snow debris in swirling snow, pure silhouette
+  particles:
+  - blizzard
+  camera: tilt_up
+- line: 77
+  plate: ep09/092_trudge
+  beat: behind
+  prompt: A man trudging on foot without skis through deep snow in a storm, seen from behind, bent into the wind
+  particles:
+  - blizzard
+  camera: push_right
+- line: 78
+  plate: ep09/093_valley_dawn
+  beat: establishing
+  prompt: Grey dawn in a narrow valley beside a fjord, huge snowy mountains, a few small farmhouses far below
+  setting: snow
+  camera: slow_push
+- line: 79
+  plate: ep09/094_stumble_door
+  beat: behind
+  prompt: An exhausted man stumbling toward the door of a small farmhouse in a snowy valley, seen from behind
+  setting: snow
+  label: FURUFLATEN
+  camera: push_in
+- line: 79
+  plate: ep09/095_door_light
+  beat: environment
+  prompt: A farmhouse door half open at dawn, warm light spilling onto trampled snow, nobody visible
+  setting: snow
+  camera: pull_out
+- line: 80
+  plate: ep09/096_small_farm
+  beat: establishing
+  prompt: A small farm at the foot of enormous snowy mountains beside a fjord, barn and house, early morning
+  setting: snow
+  camera: pan_right
+  label: MARIUS GRØNVOLD'S FARM
+- line: 81
+  plate: ep09/097_dim_room
+  beat: environment
+  prompt: A dim farmhouse room with drawn curtains, an oil lamp turned low on a chest, a bed with heaped wool blankets, nobody
+    visible
+  setting: interior
+  card:
+    source: Store norske leksikon
+    date: 25 Mar 2025
+    title: Jan Baalsrud
+    kind: Encyclopedia biography
+    quote: Baalsrud var da snøblind, totalt utmattet og hadde pådratt seg alvorlige frostskader.
+    ref: 'Our translation: Baalsrud was then snow-blind, totally exhausted and had serious frostbite.'
+- line: 82
+  plate: ep09/098_stretcher
+  beat: environment
+  prompt: A wooden stretcher leaning against a barn wall in the snow, blankets folded on it
+  setting: snow
+  camera: pull_out
+- line: 83
+  plate: ep09/099_hay_loft
+  beat: environment
+  prompt: A barn hayloft hiding place in dim light, hay, a wool blanket, a ladder, thin light through cracks
+  setting: interior
+  camera: push_left
+- line: 84
+  plate: ep09/100_school_garrison
+  beat: establishing
+  prompt: A small wooden village school by a fjord at dusk with soldiers in plain grey greatcoats and steel helmets, no insignia,
+    no emblems, no flags standing outside, tiny, lights in the windows
+  setting: snow
+  camera: pan_right
+- line: 84
+  plate: ep09/101_stretcher_night
+  beat: behind
+  prompt: Four men carrying a stretcher through a dark village at night past wooden buildings, seen from behind and far away
+  setting: night
+  camera: push_left
+- line: 85
+  plate: ep09/102_boat_moon
+  beat: environment
+  prompt: A rowboat drawn up on a fjord shore at night under moonlight, snow, still black water
+  setting: night
+  label: NIGHT TO 12 APRIL
+  camera: push_right
+- line: 86
+  plate: ep09/103_row_stretcher
+  beat: behind
+  prompt: Men rowing a boat with a stretcher laid across it over a dark fjord at night, seen from behind, mountains on the
+    far shore
+  setting: night
+  camera: push_up
+- line: 87
+  plate: ep09/104_revdalen_hut
+  beat: establishing
+  prompt: A tiny abandoned wooden outbuilding alone in a remote snowy valley, no smoke, no tracks, steep slopes
+  setting: snow
+  camera: pan_left
+  label: REVDALEN
+- line: 88
+  plate: ep09/105_hut_inside
+  beat: environment
+  prompt: 'Inside a tiny crude wooden hut: light through gaps in the planks, a bed of hay and blankets, frost on the walls,
+    nobody visible'
+  setting: interior
+  card:
+    source: Military History / HistoryNet
+    date: 5 Sep 2022
+    title: 'Sole Survivor: This Commando Evaded the Nazis in the Arctic for 63 Days'
+    kind: Magazine article
+    ref: David Saunders · historynet.com
+    quote: a crude, remote hut the grateful commando nicknamed the “Hotel Savoy.”
+- line: 89
+  plate: ep09/106_hut_snowing
+  beat: environment
+  prompt: The same kind of tiny wooden hut seen from outside under steadily falling snow, dim light, deep drifts
+  setting: snow
+  camera: pull_out
+- line: 90
+  plate: ep09/107_frost_planks
+  beat: environment
+  prompt: Thick frost and small icicles on the inside of rough wooden planks, cold blue light
+  setting: interior
+  camera: push_in
+- line: 91
+  plate: ep09/108_knock_school
+  beat: behind
+  prompt: An older man in a long coat and hat knocking at a schoolhouse door at night, seen from behind, snow
+  setting: night
+  camera: push_in
+- line: 91
+  plate: ep09/109_parcel
+  beat: hands
+  prompt: Hands passing a small paper parcel tied with string across a wooden kitchen table, an oil lamp, 1940s, no lettering
+  camera: slow_push
+- line: 92
+  plate: ep09/110_sled_build
+  beat: hands
+  prompt: Hands in a workshop fitting a pair of skis under a light wooden sled frame, a hand saw, wood shavings, lamp light
+  label: A LIGHT SLED ON SKIS
+  camera: slow_push
+- line: 93
+  plate: ep09/111_haul_slope
+  beat: establishing
+  prompt: Men hauling a sled up a steep snowy slope by ropes, tiny figures seen from behind, huge mountain
+  setting: snow
+  camera: pan_left
+- line: 93
+  plate: ep09/112_manndalen
+  beat: establishing
+  prompt: A long valley with a river, scattered farms and a small church under high snowy mountains, seen from above
+  setting: snow
+  camera: pan_right
+  label: MANNDALEN
+- line: 93
+  plate: ep09/113_herders_far
+  beat: establishing
+  prompt: Sami reindeer herders in dark blue wool tunics with red trim and caps with a herd of reindeer on a vast high snowy
+    plateau, far away and seen from behind
+  setting: snow
+  camera: pan_left
+- line: 93
+  plate: ep09/114_border_plateau
+  beat: establishing
+  prompt: A white border plateau with frozen lakes and low rounded hills stretching into the distance, pale light
+  setting: snow
+  camera: slow_push
+- line: 94
+  plate: ep09/115_lanterns_up
+  beat: establishing
+  prompt: A snowy valley at night, a few tiny lanterns moving slowly uphill on a dark mountainside
+  setting: night
+  label: 24 APRIL
+  camera: pan_right
+- line: 95
+  plate: ep09/116_rope_haul
+  beat: behind
+  prompt: Four men hauling a loaded sled up a steep mountain slope by ropes, seen from behind, deep snow
+  setting: snow
+  camera: push_up
+- line: 95
+  plate: ep09/117_rope_hands
+  beat: hands
+  prompt: Gloved hands gripping a taut rope, pulling hard, snow blowing
+  camera: slow_push
+- line: 96
+  plate: ep09/118_meeting_boulders
+  beat: establishing
+  prompt: A desolate snowy plateau with big boulders, tiny men and a sled arriving, grey sky
+  setting: snow
+  camera: pan_left
+- line: 97
+  plate: ep09/119_empty_plateau
+  beat: environment
+  prompt: An empty snow plateau, no tracks, wind lifting snow off the crust, grey and lonely
+  particles:
+  - blizzard
+  camera: pan_right
+- line: 98
+  plate: ep09/120_steep_drop
+  beat: environment
+  prompt: A very steep snow slope falling away into a cloud-filled valley far below
+  setting: snow
+  camera: tilt_down
+- line: 99
+  plate: ep09/121_snow_hollow
+  beat: environment
+  prompt: A hollow in deep snow beneath a large slab of grey rock, a sled covered with blankets tucked into it, nobody visible
+  setting: snow
+  camera: pull_out
+- line: 100
+  plate: ep09/122_house_search
+  beat: establishing
+  prompt: Village houses in a snowy valley with tiny soldiers in plain grey greatcoats and steel helmets, no insignia, no
+    emblems, no flags going from door to door, seen from far away
+  setting: snow
+  camera: slow_push
+- line: 101
+  plate: ep09/123_search_skis
+  beat: behind
+  prompt: Two men on skis searching across a white plateau in drifting snow, seen from behind
+  particles:
+  - blizzard
+  camera: push_up
+- line: 101
+  plate: ep09/124_drift_over
+  beat: environment
+  prompt: Drifting snow smoothing over boulders until everything is white and featureless
+  particles:
+  - blizzard
+  camera: push_left
+- line: 102
+  plate: ep09/125_clear_may
+  beat: environment
+  prompt: A high snow plateau on a clear cold day, low sun, long blue shadows
+  setting: snow
+  label: 1 MAY · A WEEK UNDER THE SNOW
+  camera: push_left
+- line: 103
+  plate: ep09/126_pair_climb
+  beat: behind
+  prompt: A man and a woman climbing a snowy slope together carrying rucksacks, seen from behind
+  setting: snow
+  camera: push_in
+- line: 103
+  plate: ep09/127_slab_drift
+  beat: environment
+  prompt: A rock slab half buried in drift with only a faint hollow below it
+  setting: snow
+  camera: push_right
+- line: 104
+  plate: ep09/128_kneel_edge
+  beat: silhouette
+  prompt: A man kneeling at the edge of a snow hollow under a rock, dark silhouette against a bright sky
+  setting: snow
+  camera: tilt_up
+- line: 105
+  plate: ep09/129_brush_snow
+  beat: hands
+  prompt: A gloved hand brushing snow away from a grey wool blanket
+  transition: cut
+  camera: slow_push
+- line: 106
+  plate: ep09/130_leave_food
+  beat: hands
+  prompt: Hands setting down a small cloth food sack and a metal flask on the snow beside a blanket
+  camera: slow_push
+- line: 106
+  plate: ep09/131_descend
+  beat: behind
+  prompt: Two small figures descending a long snowy slope far away, seen from behind
+  setting: snow
+  camera: pan_left
+- line: 107
+  plate: ep09/132_four_skiers
+  beat: establishing
+  prompt: Four tiny figures on skis arriving at big boulders on a snowy plateau
+  setting: snow
+  camera: pan_right
+- line: 108
+  plate: ep09/133_valley_lamp
+  beat: environment
+  prompt: A valley farmhouse at dusk with a lamp in the window, snowy mountains above
+  setting: snow
+  camera: push_right
+- line: 108
+  card:
+    source: Military History / HistoryNet
+    date: 5 Sep 2022
+    title: 'Sole Survivor: This Commando Evaded the Nazis in the Arctic for 63 Days'
+    kind: Magazine article
+    ref: the helpers' coded message, as quoted by David Saunders
+    quote: The fish yarn is completed and ready to be picked up.
+- line: 109
+  plate: ep09/134_storm_back
+  beat: establishing
+  prompt: A small sled party driven back by a storm, tiny figures bent in swirling snow
+  particles:
+  - blizzard
+  camera: pan_left
+- line: 110
+  plate: ep09/135_marker_shelter
+  beat: environment
+  prompt: A low shelter wall of snow and stones beside a tall upright stone marker on a bare plateau, plain stone with no
+    carving
+  setting: snow
+  label: BY A MARKER STONE
+  camera: push_in
+- line: 111
+  plate: ep09/136_shelter_stars
+  beat: environment
+  prompt: A small stone and snow shelter on a mountain plateau under a dark sky full of stars
+  setting: night
+  label2: NINE TOES, REMOVED BY HIMSELF
+  camera: pull_out
+- line: 111
+  plate: ep09/137_candle_stub
+  beat: environment
+  prompt: The dim inside of a snow shelter, a single candle stub burning on a flat stone, nothing else
+  setting: fire
+  camera: pull_out
+- line: 112
+  plate: ep09/138_fog_party
+  beat: establishing
+  prompt: Six tiny men with a sled in thick fog on a plateau at night, barely visible
+  setting: night
+  label: NIGHT TO 9 MAY
+  camera: slow_push
+- line: 112
+  plate: ep09/139_tracks_back
+  beat: environment
+  prompt: Thick fog over snow, a faint line of sled tracks curving back the way it came
+  setting: snow
+  camera: push_left
+- line: 113
+  plate: ep09/140_tin_cup
+  beat: hands
+  prompt: Mittened hands holding a steaming tin cup, snow around, grey light
+  camera: slow_push
+- line: 114
+  plate: ep09/141_carry_down
+  beat: behind
+  prompt: Men carrying a sled down into a valley, seen from behind, spring snow
+  setting: snow
+  label: 11 MAY
+  camera: push_up
+- line: 114
+  plate: ep09/142_cave_mouth
+  beat: environment
+  prompt: A rock cave mouth at the head of a valley, snow around it, sheltered from the wind
+  setting: snow
+  camera: push_in
+- line: 115
+  plate: ep09/143_plateau_sky
+  beat: environment
+  prompt: A mountain plateau under a vast cold blue sky, snow, utterly empty
+  setting: snow
+  camera: pan_right
+- line: 116
+  plate: ep09/144_carved_drifts
+  beat: environment
+  prompt: Wind-carved snow drifts on a plateau at dusk, long shadows
+  setting: snow
+  camera: push_left
+- line: 117
+  plate: ep09/145_boulder_dim
+  beat: environment
+  prompt: A snowy boulder slope in dim grey light, drift heaped against the rocks
+  setting: snow
+  label: 'ONE ACCOUNT: 27 DAYS'
+  camera: push_right
+- line: 117
+  plate: ep09/146_open_sky
+  beat: environment
+  prompt: A snow hollow open to the night sky full of stars, no roof
+  setting: night
+  label: 'ANOTHER: 4 BURIED + 5 UNDER OPEN SKY'
+  camera: pull_out
+- line: 118
+  plate: ep09/147_spring_route
+  beat: establishing
+  prompt: A snowy mountain in spring sun, a faint sled route traced up its slope
+  setting: snow
+  label: UP 24 APR · FOUND 1 MAY · DOWN 11 MAY
+  camera: pan_right
+- line: 118
+  plate: ep09/148_snowline
+  beat: establishing
+  prompt: A valley in May seen from the heights, the snow line retreating up the slopes, green birch below
+  camera: pan_left
+- line: 119
+  plate: ep09/149_plateau_sunset
+  beat: environment
+  prompt: Sun setting over a snowy plateau, golden light on the drifts
+  setting: snow
+  label: ABOUT 17 DAYS
+  camera: push_in
+- line: 120
+  plate: ep09/150_drift_slab
+  beat: environment
+  prompt: Deep drift snow lying over a rock slab and the hollow beneath it, smooth and white
+  setting: snow
+  camera: pull_out
+- line: 120
+  plate: ep09/151_crystals
+  beat: environment
+  prompt: Close view of snow crystals glittering in low light
+  camera: push_in
+- line: 121
+  plate: ep09/152_packed_snow
+  beat: environment
+  prompt: Close view of a cut face of packed snow showing tiny air pockets, blue light
+  camera: push_left
+- line: 121
+  card:
+    source: The Engineering ToolBox
+    title: Thermal Conductivity of Selected Materials and Gases
+    kind: Reference data
+    ref: Snow (temp < 0 oC) 0.05 - 0.25 · Ice (0 oC, 32 oF) 2.18 · W/(m K)
+- line: 122
+  plate: ep09/153_hollow_out
+  beat: environment
+  prompt: From inside a hollow under a rock roofed with snow, looking out at a blizzard raging across a plateau
+  particles:
+  - blizzard
+  camera: push_right
+- line: 122
+  plate: ep09/154_wind_outside
+  beat: environment
+  prompt: Wind blasting snow across an open plateau, streamers of spindrift
+  particles:
+  - blizzard
+  camera: pan_left
+- line: 123
+  plate: ep09/155_calm_hollow
+  beat: environment
+  prompt: A calm morning, a snow hollow under a rock slab in soft light
+  setting: snow
+  camera: push_in
+- line: 123
+  plate: ep09/156_sun_break
+  beat: environment
+  prompt: Sun breaking through clouds over a snowy plateau, light spreading across the snow
+  setting: snow
+  camera: pull_out
+- line: 124
+  plate: ep09/157_cave_inside
+  beat: environment
+  prompt: Inside a rock cave, dim, a bed of blankets and a small fire glow, nobody visible
+  setting: fire
+  label: 17 MORE DAYS
+  camera: pull_out
+- line: 125
+  plate: ep09/158_sami_brothers
+  beat: behind
+  prompt: Two Sami reindeer herders in dark blue wool tunics with red trim and caps standing with reindeer on the snow, seen
+    from behind
+  setting: snow
+  label: ASLAK AND PER THOMAS BAAL
+  camera: push_in
+- line: 126
+  plate: ep09/159_haul_plateau
+  beat: behind
+  prompt: Men hauling a sled up onto a high bare plateau, seen from behind
+  setting: snow
+  camera: push_up
+- line: 127
+  plate: ep09/160_pulk_reindeer
+  beat: establishing
+  prompt: A reindeer pulling a small boat-shaped wooden pulk sled with no runners with a figure wrapped in blankets lying
+    in it, a herder walking beside, all seen from behind on a white plateau
+  setting: snow
+  label: A PULK, NO RUNNERS
+  camera: pan_left
+- line: 128
+  plate: ep09/161_caravan_dusk
+  beat: establishing
+  prompt: A small reindeer caravan crossing a vast plateau at dusk, tiny
+  setting: snow
+  camera: pan_right
+  label: 2 DAYS TO THE BORDER
+- line: 129
+  plate: ep09/162_ridge_figures
+  beat: establishing
+  prompt: Tiny dark figures far off on a snowy ridge, a reindeer caravan moving away fast across the plain below, puffs of
+    snow
+  setting: snow
+  camera: slow_push
+- line: 130
+  plate: ep09/163_frozen_lake
+  beat: establishing
+  prompt: A huge frozen lake among low rounded mountains under pale June light, still covered in ice
+  setting: snow
+  camera: pan_right
+- line: 131
+  plate: ep09/164_lake_cross
+  beat: establishing
+  prompt: Reindeer and a small boat-shaped wooden pulk sled with no runners crossing a frozen lake far away, tiny, pale light
+  setting: snow
+  label: KILPISJÄRVI · 1 JUNE 1943
+  camera: pan_left
+- line: 131
+  plate: ep09/165_border_cairn
+  beat: environment
+  prompt: A plain stone cairn by a frozen lake in a border wilderness, pale light, no lettering
+  setting: snow
+  camera: push_in
+- line: 132
+  card:
+    source: Store norske leksikon
+    date: 25 Mar 2025
+    title: Jan Baalsrud
+    kind: Encyclopedia biography
+    quote: var det gått 63 dager siden trefningen i Toftefjord og kalenderen viste 1. juni 1943
+    ref: 'Our translation: 63 days had passed since the fight in Toftefjord, and the calendar showed 1 June 1943'
+  plate: ep09/163_frozen_lake
+- line: 133
+  plate: ep09/166_ward
+  beat: environment
+  prompt: A 1940s Swedish hospital ward, white iron beds, tall windows with light, nobody visible
+  camera: pan_left
+- line: 134
+  plate: ep09/167_window_birch
+  beat: environment
+  prompt: A hospital window with spring birch trees outside, an empty bed with white blankets
+  camera: pull_out
+- line: 135
+  plate: ep09/168_british_harbour
+  beat: establishing
+  prompt: Autumn rain over a grey British harbour, grey ships, low cloud, 1940s
+  label: BACK TO BRITAIN · AUTUMN 1943
+  camera: slow_push
+- line: 136
+  plate: ep09/169_highland_range
+  beat: establishing
+  prompt: A Scottish highland training ground in autumn, tiny men, heather and mist
+  camera: pan_right
+- line: 136
+  plate: ep09/170_rifle_clean
+  beat: hands
+  prompt: Hands cleaning a rifle bolt on a wooden table, 1940s, lamp light
+  label: WEAPONS INSTRUCTOR, SCOTLAND
+  camera: slow_push
+- line: 137
+  plate: ep09/171_bergen_1945
+  beat: establishing
+  prompt: 'Bergen harbour in May 1945: colourful wooden wharf houses, steep green hills, ships, tiny crowds, spring light'
+  camera: pan_right
+  label: BERGEN · MAY 1945
+- line: 137
+  plate: ep09/172_step_ashore
+  beat: behind
+  prompt: Men in uniform stepping ashore onto a wooden quay, seen from behind, spring
+  camera: push_in
+- line: 137
+  plate: ep09/173_stacked_rifles
+  beat: establishing
+  prompt: Rows of surrendered rifles stacked in a field, distant soldiers in plain grey greatcoats and steel helmets, no insignia,
+    no emblems, no flags waiting, spring 1945
+  camera: pan_left
+- line: 138
+  plate: ep09/174_dusk_ridge
+  beat: silhouette
+  prompt: A man's silhouette on a ridge at dusk looking out over snowy mountains and a fjord
+  setting: snow
+  camera: tilt_up
+- line: 139
+  plate: ep09/175_pebbles
+  beat: hands
+  prompt: Hands placing small pebbles in rows on a wooden table, lamp light
+  label: 63 DAYS
+  transition: cut
+  camera: slow_push
+- line: 140
+  plate: ep09/176_ski_alone
+  beat: behind
+  prompt: A lone skier crossing a snowy slope, seen from behind, small
+  setting: snow
+  label: ABOUT 9 DAYS ON HIS OWN
+  camera: push_up
+- line: 140
+  plate: ep09/177_dawn_door
+  beat: environment
+  prompt: A farmhouse door at dawn in a snowy valley, the door shut, footprints up to it
+  setting: snow
+  camera: push_left
+- line: 141
+  plate: ep09/178_helpers_haul
+  beat: behind
+  prompt: Helpers hauling a sled across snow, tiny, seen from behind
+  setting: snow
+  label: ABOUT 54 DAYS CARRIED
+  camera: push_in
+- line: 142
+  plate: ep09/179_fjord_windows
+  beat: establishing
+  prompt: Scattered farmhouses with lit windows along a fjord at night, snowy mountains
+  setting: night
+  label: MORE THAN 70 HELPERS
+  camera: pan_left
+- line: 142
+  plate: ep09/180_many_hands
+  beat: hands
+  prompt: Several pairs of gloved hands in a line pulling together on one rope in the snow
+  camera: slow_push
+- line: 143
+  plate: ep09/181_plain_book
+  beat: hands
+  prompt: Hands holding a closed 1950s hardback book with a plain cloth cover, no title, no lettering
+  label: WE DIE ALONE · 1955
+  camera: slow_push
+- line: 143
+  plate: ep09/182_typewriter
+  beat: environment
+  prompt: A 1950s writer's desk with a typewriter, a blank sheet, a lamp, a window onto rain
+  setting: interior
+  camera: pull_out
+- line: 144
+  plate: ep09/183_converging_tracks
+  beat: environment
+  prompt: A snowy plateau crossed by many sets of footprints and sled tracks converging
+  setting: snow
+  camera: push_left
+- line: 145
+  plate: ep09/184_two_paths
+  beat: environment
+  prompt: Two paths diverging in the snow at dusk, one into darkness, one toward a lit window
+  setting: snow
+  camera: push_right
+- line: 146
+  plate: ep09/185_phone_down
+  beat: hands
+  prompt: A hand hanging up the receiver of an old black 1940s desk telephone
+  transition: cut
+  label: 1 PHONE CALL
+  camera: slow_push
+- line: 147
+  plate: ep09/186_row_night2
+  beat: behind
+  prompt: People rowing a small boat at night across a fjord, seen from behind
+  setting: night
+  camera: push_up
+- line: 147
+  plate: ep09/187_haul_storm
+  beat: behind
+  prompt: Four men hauling a sled up a slope in a snowstorm, seen from behind
+  particles:
+  - blizzard
+  camera: push_up
+- line: 147
+  plate: ep09/188_climb_slab
+  beat: behind
+  prompt: A man and a woman climbing toward a rock slab on a snowy mountain, seen from behind
+  setting: snow
+  camera: push_in
+- line: 148
+  plate: ep09/189_chain_figures
+  beat: establishing
+  prompt: A long chain of tiny figures strung out across a vast snowfield, linked by a rope
+  setting: snow
+  camera: slow_push
+- line: 148
+  plate: ep09/190_lantern_line
+  beat: environment
+  prompt: A line of lanterns along a dark fjord shore at night
+  setting: night
+  camera: pan_left
+- line: 149
+  plate: ep09/191_old_man_fjord
+  beat: silhouette
+  prompt: The silhouette of an older man standing by a fjord at sunset, still
+  camera: tilt_up
+- line: 149
+  card:
+    source: Military History / HistoryNet
+    date: 5 Sep 2022
+    title: 'Sole Survivor: This Commando Evaded the Nazis in the Arctic for 63 Days'
+    kind: Magazine article
+    ref: David Saunders, quoting Jan Baalsrud · historynet.com
+    quote: I am not the hero,” ... “The people in [the region of] Troms are.
+- line: 150
+  plate: ep09/192_workshop_1950
+  beat: environment
+  prompt: A 1950s Oslo instrument workshop, workbench, tools, window light, nobody visible
+  setting: interior
+  camera: push_right
+- line: 150
+  plate: ep09/193_meeting_room
+  beat: environment
+  prompt: A plain meeting room with rows of wooden chairs and a long table, coffee cups, nobody visible
+  setting: interior
+  camera: push_left
+- line: 151
+  plate: ep09/194_film_camera
+  beat: environment
+  prompt: A 1950s film camera on a tripod on a snowy mountain, nobody visible
+  setting: snow
+  label: NI LIV · 1957
+  camera: push_in
+- line: 152
+  plate: ep09/195_tenerife
+  beat: establishing
+  prompt: Terraced banana plantations on volcanic slopes above a blue sea in Tenerife, bright sun
+  label: TENERIFE · 1962
+  camera: pan_right
+- line: 152
+  plate: ep09/196_bananas
+  beat: behind
+  prompt: A man walking among banana plants in bright sun, seen from behind
+  camera: push_in
+- line: 153
+  plate: ep09/197_summer_fjord
+  beat: establishing
+  prompt: A Norwegian fjord in summer evening light, green slopes, calm water
+  camera: pan_right
+- line: 154
+  plate: ep09/198_medal_hand
+  beat: hands
+  prompt: Hands holding a small plain silver medal on a ribbon, no lettering, no emblem
+  camera: slow_push
+- line: 154
+  plate: ep09/199_medal_box
+  beat: environment
+  prompt: A small wooden box lined with dark velvet holding two plain medals, no lettering
+  camera: push_right
+- line: 155
+  plate: ep09/200_clubroom
+  beat: environment
+  prompt: A 1940s clubroom with wooden chairs, a long table, coffee cups and pipes, nobody visible
+  setting: interior
+  camera: pull_out
+- line: 155
+  plate: ep09/201_veterans
+  beat: behind
+  prompt: Several men in coats standing together at a gathering, seen from behind
+  label: LINGEKLUBBEN · 1946
+  camera: pull_out
+- line: 156
+  plate: ep09/202_candle_window
+  beat: environment
+  prompt: A single candle burning in a window at winter dusk, snow outside
+  setting: interior
+  label: 1917 – 1988
+  camera: push_left
+- line: 157
+  plate: ep09/203_manndalen_church
+  beat: establishing
+  prompt: A small white wooden church with a churchyard in a valley under snowy mountains
+  setting: snow
+  label: MANNDALEN CHURCHYARD
+  camera: pan_left
+- line: 158
+  plate: ep09/204_hikers
+  beat: establishing
+  prompt: Summer hikers tiny on a mountain trail across a high plateau, seen from behind
+  label: 8 DAYS · 200 KM
+  camera: pan_left
+- line: 159
+  plate: ep09/205_wreck
+  beat: environment
+  prompt: Underwater, the remains of an old wooden boat on a dark seabed, light rays from above
+  label: THE BRATTHOLM, TOFTEFJORDEN
+  camera: push_right
+- line: 160
+  beat: map
+  map:
+    center:
+    - 69.55
+    - 19.9
+    zoom_km: 260
+    pins:
+    - at:
+      - 70.068
+      - 18.87
+      label: Toftefjorden (ABOUT)
+      sub: DAY 0
+    - at:
+      - 69.887
+      - 19.173
+      label: Ringvassøya
+      sub: DAY 1
+    - at:
+      - 69.576
+      - 20.219
+      label: Lyngseidet
+      kind: place
+    - at:
+      - 69.441
+      - 20.154
+      label: Furuflaten
+      sub: ABOUT DAY 9
+    - at:
+      - 69.523
+      - 20.539
+      label: Manndalen
+      sub: DAYS 25-61
+    - at:
+      - 69.047
+      - 20.797
+      label: Kilpisjärvi
+      sub: DAY 63
+    route:
+    - - 70.068
+      - 18.87
+    - - 69.887
+      - 19.173
+    - - 69.576
+      - 20.219
+    - - 69.441
+      - 20.154
+    - - 69.523
+      - 20.539
+    - - 69.047
+      - 20.797
+    distance: 136 KM / 84 MI AS THE CROW FLIES
+    labels:
+    - at:
+      - 69.2
+      - 18.6
+      text: Norway
+    - at:
+      - 68.85
+      - 21.3
+      text: Sweden / Finland
+      size: 18
+- line: 161
+  plate: ep09/206_tracks_horizon
+  beat: establishing
+  prompt: A frozen lake plateau at dusk, sled tracks vanishing toward the horizon
+  setting: snow
+  transition: time
+  camera: slow_push

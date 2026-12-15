@@ -325,3 +325,27 @@ def test_plate_qa_cli_imports_flags_and_writes_sheets(tmp_path, capsys):
     assert list((tmp_path / "qa").glob("*.jpg"))
     (tmp_path / "plates" / "epx" / "one_again.jpg").unlink()
     assert plate_qa.main(["--episode", "epx", "--plates-root", str(tmp_path / "plates"), "--sheets", str(tmp_path / "qa")]) == 0
+
+
+def test_build_inserts_a_silent_pause_after_its_line():
+    pause = {"after": 1, "hold": 7, "frames": [{"plate": "t/b", "beat": "title", "title": "A OR B?", "label": "B: HIDE",
+                                                "label2": "A: ASK"}]}
+    doc, warnings = painted.build(_shotlist(pauses=[pause]), SCRIPT, durations=[4.5, 9.0, 4.5, 4.5])
+    shots = doc["shots"]
+    assert len(shots) == 5 and "line" not in shots[2] and shots[2]["hold"] == 7.0
+    assert "line" in shots[3] and shots[3].get("chapter") == "The plan"  # lines keep their order
+    texts = {p["text"] for p in shots[2]["frames"][0]["props"]}
+    assert texts == {"A OR B?", "B: HIDE", "A: ASK"}
+    assert not warnings  # the timing check still lines up with the narrated shots
+
+
+def test_build_rejects_a_pause_outside_the_lines():
+    with pytest.raises(ValueError, match="pause after line 9"):
+        painted.build(_shotlist(pauses=[{"after": 9, "hold": 7, "frames": [{"plate": "t/a"}]}]), SCRIPT)
+
+
+def test_build_copies_the_dashboard_block():
+    dash = {"strict": True, "counter": "DAY", "gauges": ["FOOD"],
+            "keys": [{"at": 0, "day": 1, "levels": {"FOOD": {"level": 0, "says": "none"}}, "fact": "x [1]"}]}
+    assert painted.build(_shotlist(dashboard=dash), SCRIPT)[0]["dashboard"] == dash
+    assert "dashboard" not in painted.build(_shotlist(), SCRIPT)[0]
