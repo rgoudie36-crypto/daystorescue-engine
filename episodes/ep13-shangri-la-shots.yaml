@@ -28,6 +28,15 @@
 # Experiment 16 (no-ask arm): no subscribe line anywhere; `endplate:` with `ask: false` naming episode 14 (Death
 # Valley, 6 Jan) with the orchestrator's values.
 # Dashboard: the script's strict block as written (SUPPLIES, CARE, SEEN from DAY 1, 14 May 1945).
+# Plates: 238 image calls (gemini-3.1-flash-lite-image), no failed calls: 181 first-pass prompts (episodes/ep13-
+# prompts.jsonl, the end plate sent once more as a test) and 57 retakes after contact-sheet QA (episodes/ep13-prompts-
+# regen.jsonl, 55 prompts; 007 was drawn twice, 155 twice). The first pass drew every CG-4A glider as an engined
+# high-wing light plane, put the three survivors in helmets with packs and rifles (and as three men), grew moss and
+# vines over the 1945 tail, painted pines, snow and bare alpine rock behind New Guinea frames, and set the valley
+# people's homeward walk and the pig among European stone cottages; those were re-prompted with fixed reference
+# phrases for the glider, the survivors, the tail, the valley floor and the Dani. Letterbox bars were trimmed from 35
+# plates (015, 070, 093, 137 and 172 kept for their content). Near-duplicate flags are valley and jungle plates on
+# different lines and were kept.
 script: episodes/ep13-shangri-la-script.md
 title: Why Did 3 Survivors Leave the Wreck?
 voice:
@@ -172,9 +181,13 @@ frames:
 - line: 1
   plate: ep13/003_three_by_tail
   beat: behind
-  prompt: Three small figures in 1940s US Army khaki clothes sitting together on a steep jungle slope beside the broken-off
-    tail section of a plane among trees, seen from behind, mist, no text, no letters, no numbers, no markings, no logos, no
-    flags, no insignia
+  prompt: 'three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, sitting together on a steep
+    mountainside in central New Guinea covered in dense wet tropical moss forest, tree ferns, broad-leaved trees, no pine
+    trees, no snow, no bare rock, beside the freshly broken-off tail section of a 1940s Douglas C-47 transport plane: tall
+    rounded vertical fin, horizontal tailplanes, torn-open front end of the rear fuselage, bare scorched olive-drab metal,
+    no moss, no vines, no plants growing on it, mist, no text, no letters, no numbers, no markings, no logos, no flags, no
+    insignia'
   label: 3 ALIVE
 - line: 2
   plate: ep13/004_valley_no_strip
@@ -200,10 +213,14 @@ frames:
 - line: 4
   plate: ep13/007_glider_liftoff
   beat: establishing
-  prompt: Seen from above and behind, a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage,
-    high straight wings and fixed wheels, no markings lifting off a green valley floor at the end of a taut tow line toward
-    a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings climbing away, mountain walls on both
-    sides, low cloud, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'Seen from above and behind, a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and
+    NO propeller anywhere: a square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window
+    panes, long straight wings mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the
+    belly, plain olive drab, no markings, lifting off the wide flat Baliem Valley floor in highland New Guinea: green grassland
+    and swampy patches, small garden plots and round thatched houses far off, steep forested tropical mountains around, no
+    snow, no bare rocky peaks, at the end of a taut tow line toward a plain olive-drab 1940s Douglas C-47 twin-engined transport
+    plane with no markings climbing away ahead of it, low cloud, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia'
   label: 46 DAYS LATER
   camera: push_up
 - line: 4
@@ -306,21 +323,23 @@ frames:
 - line: 9
   plate: ep13/018_cabin_windows
   beat: behind
-  prompt: Inside a 1940s military transport plane cabin, passengers in 1940s US Army khaki clothes on bench seats seen from
-    behind, turned to look out the small round windows at green mountains, no text, no letters, no numbers, no markings, no
-    logos, no flags, no insignia
+  prompt: Inside a 1940s Douglas C-47 transport plane cabin, passengers in 1940s US Army khaki uniforms sitting on long side
+    bench seats, seen strictly from behind, only the backs of their heads, turned to look out the small square windows at
+    green tropical mountains, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   label: LOGGED AS NAVIGATIONAL TRAINING
 - line: 10
   plate: ep13/019_diary_hands
   beat: hands
-  prompt: A woman's hands in khaki sleeves writing with a pencil in a small pocket diary on her knee, the pages blank and
-    pale, soft window light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: A young woman's smooth hands in khaki shirt sleeves writing with a pencil in a small pocket diary resting on her
+    knee, no rings, the pages blank and pale, soft window light, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia
   label: CPL. MARGARET HASTINGS, WAC
 - line: 11
   plate: ep13/020_two_men_window
   beat: behind
-  prompt: Two servicemen in 1940s US Army khaki clothes seen from behind, sitting side by side at the small round windows
-    of a transport plane cabin, mountains outside, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: Two servicemen in 1940s US Army khaki uniforms seen strictly from behind, only the backs of their heads and shoulders,
+    sitting side by side at the small square windows of a transport plane cabin, green tropical mountains and cloud outside,
+    no snow, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   label: LT. JOHN McCOLLOM · SGT. KENNETH DECKER
 - line: 12
   plate: ep13/021_c47_narrow_valley
@@ -347,15 +366,21 @@ frames:
 - line: 15
   plate: ep13/024_tail_broken_trees
   beat: environment
-  prompt: The broken-off tail section of a plain olive-drab 1940s transport plane lying apart among snapped trees on a steep
-    jungle slope, grey smoke drifting through the trees beyond it, no text, no letters, no numbers, no markings, no logos,
-    no flags, no insignia
+  prompt: 'the freshly broken-off tail section of a 1940s Douglas C-47 transport plane: tall rounded vertical fin, horizontal
+    tailplanes, torn-open front end of the rear fuselage, bare scorched olive-drab metal, no moss, no vines, no plants growing
+    on it, lying apart among snapped broad-leaved trees on a steep mountainside in central New Guinea covered in dense wet
+    tropical moss forest, tree ferns, broad-leaved trees, no pine trees, no snow, no bare rock, grey smoke drifting through
+    the trees beyond it, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   camera: push_right
 - line: 15
   plate: ep13/025_out_through_tail
   beat: behind
-  prompt: Two figures in 1940s US Army khaki clothes seen from behind, climbing out through the open broken rear end of a
-    plane's tail section into the jungle, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'Two of three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki
+    shirts and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, climbing out through
+    the torn-open front end of the freshly broken-off tail section of a 1940s Douglas C-47 transport plane: tall rounded vertical
+    fin, horizontal tailplanes, torn-open front end of the rear fuselage, bare scorched olive-drab metal, no moss, no vines,
+    no plants growing on it, into dense wet tropical jungle, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia'
   camera: push_in
 - line: 16
   plate: ep13/026_back_toward_smoke
@@ -458,8 +483,11 @@ frames:
 - line: 27
   plate: ep13/040_tail_from_above
   beat: title
-  prompt: Seen from above, the broken tail section of a plain olive-drab 1940s transport plane among trees on a steep jungle
-    mountainside, mist, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'Seen from above, the freshly broken-off tail section of a 1940s Douglas C-47 transport plane: tall rounded vertical
+    fin, horizontal tailplanes, torn-open front end of the rear fuselage, bare scorched olive-drab metal, no moss, no vines,
+    no plants growing on it, lying among broken trees on a steep mountainside in central New Guinea covered in dense wet tropical
+    moss forest, tree ferns, broad-leaved trees, no pine trees, no snow, no bare rock, mist, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia'
   title: STAY OR GO
 - line: 28
   plate: ep13/041_burned_wreck
@@ -486,8 +514,12 @@ frames:
 - line: 32
   plate: ep13/045_man_at_tail_looking
   beat: behind
-  prompt: A man in 1940s US Army khaki clothes seen from behind, standing at the broken open end of a plane's tail section
-    on a jungle slope, looking down the mountain, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a young man in a torn, dirty 1940s khaki shirt and trousers, bareheaded, no helmet, no backpack, no rifle, seen
+    from behind, standing at the torn-open end of the freshly broken-off tail section of a 1940s Douglas C-47 transport plane:
+    tall rounded vertical fin, horizontal tailplanes, torn-open front end of the rear fuselage, bare scorched olive-drab metal,
+    no moss, no vines, no plants growing on it, on a steep mountainside in central New Guinea covered in dense wet tropical
+    moss forest, tree ferns, broad-leaved trees, no pine trees, no snow, no bare rock, looking down the mountain, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia'
 - line: 32
   plate: ep13/046_clearing_glimpse
   beat: establishing
@@ -523,13 +555,17 @@ frames:
 - line: 35
   plate: ep13/049_man_silhouette_tail
   beat: silhouette
-  prompt: A man standing beside the broken tail of a plane on a mountain slope, a pure dark silhouette against a pale sky,
-    looking down the valley, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: A man standing beside the tall fin of a broken plane tail on a steep jungle mountainside, tropical tree ferns and
+    broad-leaved trees around him, a pure dark silhouette against a pale misty sky, looking down into a green valley, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
 - line: 36
   plate: ep13/050_option_a_wreck
   beat: environment
-  prompt: The broken tail section of a plain olive-drab 1940s transport plane among jungle trees on a steep slope, afternoon
-    light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'the freshly broken-off tail section of a 1940s Douglas C-47 transport plane: tall rounded vertical fin, horizontal
+    tailplanes, torn-open front end of the rear fuselage, bare scorched olive-drab metal, no moss, no vines, no plants growing
+    on it, among jungle trees on a steep mountainside in central New Guinea covered in dense wet tropical moss forest, tree
+    ferns, broad-leaved trees, no pine trees, no snow, no bare rock, afternoon light, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia'
   label: 'A: STAY WITH THE WRECK'
   camera: push_in
 - line: 37
@@ -576,8 +612,10 @@ frames:
 - line: 42
   plate: ep13/059_starting_down
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind, one supporting another, starting down a steep wet
-    jungle slope, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, one man supporting the woman,
+    starting down a steep mountainside in central New Guinea covered in dense wet tropical moss forest, tree ferns, broad-leaved
+    trees, no pine trees, no snow, no bare rock, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
 - line: 43
   plate: ep13/060_gully_into_mist
   beat: environment
@@ -587,19 +625,26 @@ frames:
 - line: 43
   plate: ep13/061_clearing_in_fog
   beat: environment
-  prompt: The edge of a small open clearing half hidden in fog far below the trees, no text, no letters, no numbers, no markings,
-    no logos, no flags, no insignia
+  prompt: Looking down through dense wet tropical moss forest and tree ferns on a New Guinea mountainside, the edge of a small
+    open grassy clearing half hidden in fog far below, broad-leaved trees, no pine trees, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
   camera: pan_left
 - line: 44
   plate: ep13/062_three_at_dawn_ready
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind at dawn, standing at the top of a steep jungle slope,
-    ready to go down, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind at dawn, standing at the top
+    of a steep mountainside in central New Guinea covered in dense wet tropical moss forest, tree ferns, broad-leaved trees,
+    no pine trees, no snow, no bare rock, ready to go down, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
 - line: 45
   plate: ep13/063_slope_morning_empty
   beat: environment
-  prompt: A jungle slope in clear morning light, the broken tail of a plane left behind up among the trees, nobody, no text,
-    no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a steep mountainside in central New Guinea covered in dense wet tropical moss forest, tree ferns, broad-leaved
+    trees, no pine trees, no snow, no bare rock in clear morning light, the freshly broken-off tail section of a 1940s Douglas
+    C-47 transport plane: tall rounded vertical fin, horizontal tailplanes, torn-open front end of the rear fuselage, bare
+    scorched olive-drab metal, no moss, no vines, no plants growing on it left behind up among the trees, nobody, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia'
   label: 'TUESDAY MORNING: THEY GO DOWN'
 - line: 46
   plate: ep13/046_clearing_glimpse
@@ -645,8 +690,10 @@ frames:
 - line: 49
   plate: ep13/069_wading_stream
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind, wading down a rocky stream under a closed jungle
-    canopy, knee-deep water, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, wading down a rocky stream
+    under a closed tropical jungle canopy, knee-deep water, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
 - line: 50
   plate: ep13/070_roof_of_leaves
   beat: environment
@@ -665,8 +712,9 @@ frames:
 - line: 51
   plate: ep13/071_waterfall_descent
   beat: behind
-  prompt: Small distant figures in 1940s US Army khaki clothes climbing down beside a waterfall in a jungle gully, seen from
-    behind, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: Three small distant figures, two men and a woman in torn khaki, bareheaded, no packs, climbing down beside a waterfall
+    in a tropical jungle gully, seen from behind, tree ferns, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
 - line: 51
   plate: ep13/072_gully_shadow
   beat: environment
@@ -684,9 +732,10 @@ frames:
 - line: 53
   plate: ep13/074_into_the_open
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind, stepping out of dark jungle into a bright sunlit
-    open clearing on a knoll with old garden terraces, no text, no letters, no numbers, no markings, no logos, no flags, no
-    insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, stepping out of dark tropical
+    jungle into a bright sunlit open clearing on a knoll with old garden terraces, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
 - line: 53
   plate: ep13/075_clearing_knoll_wide
   beat: establishing
@@ -711,9 +760,11 @@ frames:
 - line: 56
   plate: ep13/077_waving_up
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind, arms raised, waving up at a plain olive-drab 1940s
-    Douglas C-47 twin-engined transport plane with no markings passing low overhead with its wings tilted, no text, no letters,
-    no numbers, no markings, no logos, no flags, no insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, arms raised, waving up at
+    a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings, passing low overhead with its wings
+    tilted, open grassy clearing, tropical jungle around, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
   transition: cut
 - line: 57
   plate: ep13/078_clearing_tarp_aerial
@@ -737,14 +788,18 @@ frames:
 - line: 59
   plate: ep13/081_two_groups_apart
   beat: behind
-  prompt: Three people in 1940s US Army khaki clothes seen from behind, standing in a grassy clearing, a group of highland
-    men of the valley across the clearing in the distance, seen from far away and from behind, calm and dignified, no faces
-    visible, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: In the foreground, three crash survivors, two men and one young woman with short brown hair, all in torn, dirty
+    1940s khaki shirts and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, standing
+    in a grassy clearing on a tropical mountain knoll; across the clearing in the distance a loose relaxed group of Dani people
+    of the Baliem Valley in highland New Guinea, seen from far away and from behind, calm and dignified, no faces visible,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
 - line: 60
   plate: ep13/082_open_hand_out
   beat: behind
-  prompt: A man in 1940s US Army khaki clothes seen from behind, standing in a clearing, holding out his open hand, no text,
-    no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: a young man in a torn, dirty 1940s khaki shirt and trousers, bareheaded, no helmet, no backpack, no rifle, seen
+    strictly from behind, back of his head only, standing in a grassy clearing on a tropical mountain knoll, holding out his
+    open empty hand to the side in greeting, tropical jungle around, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
 - line: 60
   plate: ep13/083_candy_jackknife
   beat: hands
@@ -812,9 +867,10 @@ frames:
 - line: 65
   plate: ep13/092_pig_on_pole
   beat: establishing
-  prompt: Far away on a garden path, two highland men carrying a pig slung from a pole between them toward a clearing, seen
-    from far away and from behind, calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no
-    logos, no flags, no insignia
+  prompt: Far away on a garden path between sweet-potato gardens in a tropical highland valley in New Guinea, two men of the
+    valley carrying a pig slung from a pole between them toward a hilltop clearing, round thatched houses, banana plants,
+    Dani people of the Baliem Valley in highland New Guinea, seen from far away and from behind, calm and dignified, no faces
+    visible, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
 - line: 66
   plate: ep13/093_bundle_returned
   beat: hands
@@ -823,8 +879,9 @@ frames:
 - line: 66
   plate: ep13/094_morning_path
   beat: environment
-  prompt: Early morning on a path leading down from a hilltop clearing to a highland valley, dew on the grass, no text, no
-    letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: Early morning on a narrow path leading down from a hilltop clearing through tropical grass and banana plants to
+    a green highland valley in New Guinea, dew on the grass, forested mountains, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
   camera: push_down
 - line: 67
   plate: ep13/095_valley_evening
@@ -849,8 +906,9 @@ frames:
 - line: 70
   plate: ep13/098_radio_to_ear
   beat: behind
-  prompt: A man in 1940s US Army khaki clothes seen from behind, holding a 1940s handheld radio to his ear, a plane small
-    in the sky above the clearing, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: a young man in a torn, dirty 1940s khaki shirt and trousers, bareheaded, no helmet, no backpack, no rifle, seen
+    from behind, holding a 1940s handheld army radio to his ear, a plane small in the sky above a grassy clearing on a tropical
+    mountain, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
 - line: 70
   plate: ep13/098_radio_to_ear
   card:
@@ -900,8 +958,8 @@ frames:
 - line: 76
   plate: ep13/105_clearing_mist_morning
   beat: environment
-  prompt: Mist over a hilltop clearing with tarp shelters in early morning, no text, no letters, no numbers, no markings,
-    no logos, no flags, no insignia
+  prompt: Mist over a hilltop clearing with army tarp shelters in early morning on a New Guinea mountain, tropical broad-leaved
+    trees and tree ferns around, no pine trees, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   label: 19 MAY (HASTINGS) · 18 MAY (UP)
 - line: 76
   plate: ep13/106_clearing_rain_grey
@@ -992,14 +1050,16 @@ frames:
 - line: 84
   plate: ep13/116_arrive_clearing
   beat: establishing
-  prompt: Small figures of soldiers with packs walking out of the jungle into a hilltop clearing with tarp shelters, seen
-    from far away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: Small figures of soldiers with packs walking out of tropical jungle into a hilltop clearing with army tarp shelters
+    on a New Guinea mountain, seen from far away, evening light, full-bleed image with no border, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
   label: FRIDAY 25 MAY · DAY 12
 - line: 85
   plate: ep13/117_clearing_strip
   beat: establishing
-  prompt: Three small figures cutting tall grass on a wide flat highland valley floor, seen from far away, mountains all round,
-    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'Three small figures cutting tall grass on the wide flat Baliem Valley floor in highland New Guinea: green grassland
+    and swampy patches, small garden plots and round thatched houses far off, steep forested tropical mountains around, no
+    snow, no bare rocky peaks, seen from far away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   label: CLEARING GROUND FOR A STRIP
 - line: 86
   plate: ep13/118_valley_far_below
@@ -1016,8 +1076,8 @@ frames:
 - line: 87
   plate: ep13/120_steep_trail
   beat: environment
-  prompt: A steep muddy trail winding down through moss forest on a mountainside, no text, no letters, no numbers, no markings,
-    no logos, no flags, no insignia
+  prompt: A steep muddy trail winding down through wet tropical moss forest with tree ferns and broad-leaved trees on a New
+    Guinea mountainside, no pine trees, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   camera: push_down
 - line: 88
   plate: ep13/121_swampy_floor
@@ -1028,15 +1088,20 @@ frames:
 - line: 89
   plate: ep13/122_glider_coast_field
   beat: environment
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings parked on a coastal tropical airfield, palms and sea behind, nobody, no text, no letters, no numbers,
-    no markings, no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, parked on a 1940s tropical coastal airfield in New Guinea with palm trees and a calm sea beyond, nobody, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia'
 - line: 89
   plate: ep13/123_glider_tow_coast
   beat: establishing
-  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a plain olive-drab 1940s
-    Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings on a long
-    line over a tropical coast, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a large 1940s Waco CG-4A
+    military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a square slab-sided box-shaped fabric
+    fuselage, a short blunt glazed nose of many small window panes, long straight wings mounted on top of the box fuselage,
+    a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no markings, on a long tow line, both
+    flying over a tropical New Guinea coast, full-bleed image, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia'
   label: A GLIDER ON WHEELS · A TOW PLANE THAT NEVER LANDS
   camera: pan_right
 - line: 90
@@ -1048,8 +1113,9 @@ frames:
 - line: 91
   plate: ep13/125_line_down_trail
   beat: behind
-  prompt: A line of people with packs walking down a mountain trail through moss forest, seen from behind, no text, no letters,
-    no numbers, no markings, no logos, no flags, no insignia
+  prompt: A line of 1940s soldiers and three bareheaded survivors in torn khaki walking down a muddy trail through wet tropical
+    moss forest with tree ferns, seen from behind, olive-drab packs only, no bright colours, no trekking poles, no pine trees,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   day_sub: FRIDAY 15 JUNE 1945
 - line: 92
   plate: ep13/125_line_down_trail
@@ -1083,13 +1149,17 @@ frames:
 - line: 94
   plate: ep13/129_valley_camp
   beat: establishing
-  prompt: A small camp of army tents on a wide flat highland valley floor, mountains all round, seen from far away, no text,
-    no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'A small camp of olive-drab 1940s army tents on the wide flat Baliem Valley floor in highland New Guinea: green
+    grassland and swampy patches, small garden plots and round thatched houses far off, steep forested tropical mountains
+    around, no snow, no bare rocky peaks, seen from far away, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia'
 - line: 94
   plate: ep13/130_arriving_camp
   beat: behind
-  prompt: Tired walkers with packs arriving at a camp of tents on a valley floor, seen from behind, no text, no letters, no
-    numbers, no markings, no logos, no flags, no insignia
+  prompt: 'Tired 1940s soldiers and survivors in khaki walking into a camp of olive-drab army tents on the wide flat Baliem
+    Valley floor in highland New Guinea: green grassland and swampy patches, small garden plots and round thatched houses
+    far off, steep forested tropical mountains around, no snow, no bare rocky peaks, seen from behind, no trekking poles,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   label: 18 JUNE (UP) · ABOUT DAY 36
 - line: 95
   plate: ep13/131_cowrie_palm
@@ -1111,41 +1181,58 @@ frames:
 - line: 98
   plate: ep13/134_people_walk_home
   beat: establishing
-  prompt: Highland people of the valley walking home along a garden path in evening light, seen from far away and from behind,
-    calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: Dani people of the Baliem Valley in highland New Guinea, seen from far away and from behind, calm and dignified,
+    no faces visible, walking home along a path between sweet-potato gardens toward round thatched houses in evening light,
+    banana plants, forested tropical mountains, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   camera: pan_right
 - line: 99
   plate: ep13/135_glider_dawn_floor
   beat: title
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings standing alone on a highland valley floor at dawn, mist, mountains behind, no text, no letters, no
-    numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, standing alone on the wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy patches,
+    small garden plots and round thatched houses far off, steep forested tropical mountains around, no snow, no bare rocky
+    peaks, at dawn, mist, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   title: THE HOOK
 - line: 100
   plate: ep13/136_glider_poles
   beat: environment
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings on grass, its tow rope looped up between two tall poles standing in front of it, mountains behind,
-    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, resting on grass on the wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy patches,
+    small garden plots and round thatched houses far off, steep forested tropical mountains around, no snow, no bare rocky
+    peaks; a little in front of its nose two tall wooden poles stand apart with a nylon tow rope looped up between them, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia'
 - line: 101
   plate: ep13/137_c47_hook_approach
   beat: establishing
-  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings coming in very low over a grassy
-    valley floor, a long steel cable with a hook trailing below it toward two poles with a loop between them, no text, no
-    letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings, coming in very low over the
+    wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy patches, small garden plots and round
+    thatched houses far off, steep forested tropical mountains around, no snow, no bare rocky peaks, a long steel cable with
+    a hook trailing below it toward two tall poles with a rope loop between them, full-bleed image, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia'
 - line: 101
   plate: ep13/138_glider_jerked_up
   beat: establishing
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings jerked up off the grass into the air behind a plain olive-drab 1940s Douglas C-47 twin-engined transport
-    plane with no markings, the tow line taut, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, jerked up off the grass into the air behind a plain olive-drab 1940s Douglas C-47 twin-engined transport plane
+    with no markings, the tow line taut, the wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy
+    patches, small garden plots and round thatched houses far off, steep forested tropical mountains around, no snow, no bare
+    rocky peaks, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   transition: cut
 - line: 102
   plate: ep13/139_practice_coast
   beat: establishing
-  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings swooping low over a tropical
-    coastal airfield toward two poles, palms and sea, a glider waiting, no text, no letters, no numbers, no markings, no logos,
-    no flags, no insignia
+  prompt: 'a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings swooping low over a 1940s tropical
+    coastal airfield in New Guinea with palm trees and a calm sea beyond, toward two tall poles; a large 1940s Waco CG-4A
+    military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a square slab-sided box-shaped fabric
+    fuselage, a short blunt glazed nose of many small window panes, long straight wings mounted on top of the box fuselage,
+    a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no markings, waiting on the grass, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   label: PRACTICE AT THE COAST
 - line: 103
   plate: ep13/140_valley_mist_dawn
@@ -1157,9 +1244,12 @@ frames:
 - line: 104
   plate: ep13/141_glider_landing
   beat: establishing
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings gliding down to land on a grassy highland valley floor, mountains behind, morning light, no text,
-    no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, gliding down to land on the wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy
+    patches, small garden plots and round thatched houses far off, steep forested tropical mountains around, no snow, no bare
+    rocky peaks, morning light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
 - line: 105
   plate: ep13/142_c47_side
   beat: establishing
@@ -1176,9 +1266,13 @@ frames:
 - line: 106
   plate: ep13/144_walk_to_glider
   beat: behind
-  prompt: Five figures in 1940s US Army khaki clothes walking toward a plain olive-drab 1940s Waco CG-4A troop glider with
-    a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings on a valley floor, seen from behind,
-    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'Five figures in 1940s khaki, two of them bareheaded survivors and one a young woman with short hair, walking toward
+    a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a square
+    slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings mounted
+    on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no markings,
+    parked on the wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy patches, small garden plots
+    and round thatched houses far off, steep forested tropical mountains around, no snow, no bare rocky peaks, seen from behind,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
 - line: 106
   plate: ep13/145_glider_cabin
   beat: environment
@@ -1210,57 +1304,74 @@ frames:
 - line: 109
   plate: ep13/148_glider_over_trees
   beat: establishing
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings climbing off a valley floor behind a plain olive-drab 1940s Douglas C-47 twin-engined transport plane
-    with no markings, its tow line dragging through the treetops, no text, no letters, no numbers, no markings, no logos,
-    no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, climbing off the wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy patches, small
+    garden plots and round thatched houses far off, steep forested tropical mountains around, no snow, no bare rocky peaks,
+    behind a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings, its tow line dragging through
+    the treetops, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   camera: push_up
 - line: 110
   plate: ep13/149_fabric_torn
   beat: environment
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings in flight against the sky, strips of fabric torn and flapping on its side, no text, no letters, no
-    numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, in flight against a cloudy sky over a green tropical valley, strips of its fabric skin torn and flapping on
+    the side of the fuselage, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   camera: pan_right
 - line: 111
   plate: ep13/150_watchers_field_edge
   beat: establishing
-  prompt: Highland people of the valley standing at the edge of a field watching a glider climb away in the distance, seen
-    from far away and from behind, calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no
-    logos, no flags, no insignia
+  prompt: 'A group of Dani people of the Baliem Valley in highland New Guinea, seen from far away and from behind, calm and
+    dignified, no faces visible, standing at the edge of a sweet-potato garden on the wide flat Baliem Valley floor in highland
+    New Guinea: green grassland and swampy patches, small garden plots and round thatched houses far off, steep forested tropical
+    mountains around, no snow, no bare rocky peaks, watching a plane towing a glider climb away in the distance, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia'
   label: 'AP: THEY WEPT'
 - line: 111
   plate: ep13/151_empty_poles
   beat: environment
-  prompt: Two tall poles standing on an empty grassy valley floor after the glider has gone, mountains behind, no text, no
-    letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'Two tall wooden poles standing on an empty grassy valley floor after the glider has gone, the wide flat Baliem
+    Valley floor in highland New Guinea: green grassland and swampy patches, small garden plots and round thatched houses
+    far off, steep forested tropical mountains around, no snow, no bare rocky peaks, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia'
   camera: pull_out
 - line: 112
   plate: ep13/152_tow_over_clouds
   beat: establishing
-  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a plain olive-drab 1940s
-    Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings on a long
-    line over cloud and jungle ridges toward the coast, no text, no letters, no numbers, no markings, no logos, no flags,
-    no insignia
+  prompt: 'a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a large 1940s Waco CG-4A
+    military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a square slab-sided box-shaped fabric
+    fuselage, a short blunt glazed nose of many small window panes, long straight wings mounted on top of the box fuselage,
+    a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no markings, on a long line over cloud
+    and green tropical jungle ridges toward the coast, no text, no letters, no numbers, no markings, no logos, no flags, no
+    insignia'
 - line: 112
   plate: ep13/153_glider_coast_landing
   beat: establishing
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings landing on a tropical coastal airfield, palms, sea, no text, no letters, no numbers, no markings,
-    no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, landing on a 1940s tropical coastal airfield in New Guinea with palm trees and a calm sea beyond, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia'
   label: ABOUT 1 H 30, OR 1 H 20, TO HOLLANDIA
 - line: 113
   plate: ep13/154_second_glider
   beat: environment
-  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
-    wheels, no markings waiting between two tall poles on a highland valley floor under grey cloud, no text, no letters, no
-    numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a large 1940s Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a
+    square slab-sided box-shaped fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings
+    mounted on top of the box fuselage, a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no
+    markings, waiting between two tall wooden poles on the wide flat Baliem Valley floor in highland New Guinea: green grassland
+    and swampy patches, small garden plots and round thatched houses far off, steep forested tropical mountains around, no
+    snow, no bare rocky peaks, under grey cloud, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   label: TWO MORE LIFTS
 - line: 113
   plate: ep13/155_last_lift_sunset
   beat: silhouette
-  prompt: A plane towing a glider over a mountain ridge at sunset, both dark silhouettes, no text, no letters, no numbers,
-    no markings, no logos, no flags, no insignia
+  prompt: A Douglas C-47 transport plane (low wings, two engines, rounded tail fin) towing a big boxy long-winged engineless
+    Waco CG-4A glider on a long line over a forested mountain ridge at sunset, both dark silhouettes against an orange sky,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   label: 'THE LAST: 1 JULY'
 - line: 114
   plate: ep13/156_valley_aerial_late
@@ -1333,8 +1444,9 @@ frames:
 - line: 120
   plate: ep13/167_three_walking
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind, walking down a mountain trail, no text, no letters,
-    no numbers, no markings, no logos, no flags, no insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, walking down a mountain trail
+    through tropical grassland and jungle, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   camera: push_in
 - line: 121
   plate: ep13/168_clearing_quiet
@@ -1345,8 +1457,10 @@ frames:
 - line: 122
   plate: ep13/169_open_light
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind, standing in bright sunlight in an open grassy clearing,
-    jungle behind them, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, standing in bright sunlight
+    in an open grassy clearing, tropical jungle behind them, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
 - line: 122
   plate: ep13/170_wings_dipped
   beat: establishing
@@ -1378,10 +1492,13 @@ frames:
 - line: 125
   plate: ep13/175_c47_glider_low
   beat: establishing
-  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings only twenty feet above a valley
-    floor, pulling a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings
-    and fixed wheels, no markings into the air behind it, mountains around, no text, no letters, no numbers, no markings,
-    no logos, no flags, no insignia
+  prompt: 'a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings, only twenty feet above the
+    wide flat Baliem Valley floor in highland New Guinea: green grassland and swampy patches, small garden plots and round
+    thatched houses far off, steep forested tropical mountains around, no snow, no bare rocky peaks, pulling a large 1940s
+    Waco CG-4A military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a square slab-sided box-shaped
+    fabric fuselage, a short blunt glazed nose of many small window panes, long straight wings mounted on top of the box fuselage,
+    a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no markings, into the air behind it on
+    a long tow line, full-bleed image, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   camera: pan_right
 - line: 126
   plate: ep13/176_valley_golden
@@ -1403,14 +1520,17 @@ frames:
 - line: 127
   plate: ep13/177_trail_toward_light
   beat: behind
-  prompt: Three figures in 1940s US Army khaki clothes seen from behind, walking down a mountain trail toward bright light,
-    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: three crash survivors, two men and one young woman with short brown hair, all in torn, dirty 1940s khaki shirts
+    and trousers, bareheaded, no helmets, no backpacks, no rifles, no weapons, seen from behind, walking down a mountain trail
+    through tropical jungle toward bright light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
 - line: 127
   plate: ep13/178_glider_above_clouds
   beat: establishing
-  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a plain olive-drab 1940s
-    Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings high above
-    white clouds in clear sky, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  prompt: 'a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a large 1940s Waco CG-4A
+    military cargo glider, the size of a bus, with NO engine and NO propeller anywhere: a square slab-sided box-shaped fabric
+    fuselage, a short blunt glazed nose of many small window panes, long straight wings mounted on top of the box fuselage,
+    a tall square tail fin, fixed landing wheels under the belly, plain olive drab, no markings, on a long tow line, high
+    above white clouds in clear sky, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
   camera: push_right
 - line: 128
   plate: ep13/179_valley_dusk_end
