@@ -418,11 +418,11 @@ endplate:
   plate: ep13/END_endplate_valley   # PLACEHOLDER: plate not drawn yet
   hold: 20
   ask: false                        # experiment 16: ep13 is the no-ask arm
-  header: "NEXT CLOCK · 6 JAN"      # PLACEHOLDER
-  title: "TBD"                      # PLACEHOLDER: ep14 not chosen
-  when: "TBD"                       # PLACEHOLDER
-  teaser: "TBD"                     # PLACEHOLDER
-  line: "The next clock starts on the sixth of January."   # PLACEHOLDER; no subscribe ask
+  header: "NEXT CLOCK · 6 JAN"
+  title: "Death Valley"             # ep14: the Lost '49ers (docs/decisions.md, 2026-12-16)
+  when: "24 DEC 1849 · DEATH VALLEY"
+  teaser: "Two men walk out. Everyone else waits."
+  line: "The next clock starts in Death Valley, on Christmas Eve, eighteen forty-nine."   # no subscribe ask
 ```
 
 ---
