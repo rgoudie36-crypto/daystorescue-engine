@@ -101,15 +101,23 @@
       "video_id": "6b9kjowzMe8"
     },
     "ep11": {
-      "at": "2026-12-15T16:46:06Z",
+      "at": "2026-12-16T12:41:45Z",
       "publish_at": "2026-12-28T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-16T13:43:48Z",
+          "publish_at": "2026-12-28T17:00:00Z",
+          "replaced_by": "lAMlrUxavj4",
+          "video_id": "0v-pzfd6vts"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "captions": "done",
         "playlist": "done",
         "thumbnail": "done"
       },
-      "video_id": "0v-pzfd6vts"
+      "video_id": "lAMlrUxavj4"
     },
     "playlist-shorts": {
       "at": "2026-12-05T19:29:28Z",
@@ -548,6 +556,15 @@
         "playlist": "done"
       },
       "video_id": "FS5mfWG938s"
+    },
+    "short-ep11-anniversary": {
+      "at": "2026-12-16T12:41:45Z",
+      "publish_at": "2026-12-29T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "b59cIjriJJE"
     }
   }
 }
