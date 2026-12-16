@@ -507,6 +507,33 @@
         "playlist": "done"
       },
       "video_id": "Y2jaDLCS8R4"
+    },
+    "short-ep09-avalanche": {
+      "at": "2026-12-16T01:32:15Z",
+      "publish_at": "2027-01-04T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "cWmUEXDH1CM"
+    },
+    "short-ep09-choice": {
+      "at": "2026-12-16T01:32:15Z",
+      "publish_at": "2027-01-05T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "MnBa_DZ7F-g"
+    },
+    "short-ep09-coldopen": {
+      "at": "2026-12-16T01:32:15Z",
+      "publish_at": "2027-01-03T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "FS5mfWG938s"
     }
   }
 }
