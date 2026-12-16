@@ -137,12 +137,18 @@ script's day numbers and sources; a Short cut from an episode with a dashboard c
 Shorts bring most of our views and almost no subscribers (docs/intel/subscribers.md, S2). From 30 Dec, alternate
 Shorts end on a subscribe pointer instead of the "FULL VIDEO" note: `end_pointer: true` on the queue item
 (scripts/shorts.py `--end-pointer`; exclusive with `end_note: true`, and it wins over `shorts_end_note`). For the last
-3 s a gold leader line in the end plate's style (a dot, the line drawn in, a chevron that lands with a small push and
-nudges once a second) points straight down at the player's channel row (avatar, @handle, Subscribe pill), with
-"MORE TRUE STORIES" in a dashboard-style panel beside it. It is a label, not an ask: no "subscribe", no urgency.
-The target is `POINTER_TARGET` in scripts/shorts.py, an estimate of where phones put the avatar, so the arrow stops
-just above the player's bottom band; it never draws in the right-hand action column (`ACTION_X`). The source line
-and captions move up above it, as they do for the note. QA stills: out/qa/exp17/ (not in git).
+3 s the clock hands off to the Subscribe button: the DAY card's gold accent bar grows out of the card (on a Short with
+no dashboard, the hook band's gold rule does) and runs down the left margin as a thin gold line, eases through one
+soft elbow and closes a gold ring, clockwise like a hand completing a lap, round the player's channel avatar; the ring
+then breathes very slowly. "MORE TRUE STORIES" fades in beside the line in the dashboard's panel style. Line and ring
+are the episode end plate's leader line and ring at the same weight (3 px on its 1280 layout, 4 px here), so Shorts
+and episodes share one mark. No arrowhead, bounce or glow (the owner turned down an arrow version on 16 Dec), and the
+label is not an ask: no "subscribe", no urgency. A bezel of faint ticks round the ring exists as `POINTER_TICKS`
+(variant B) but is off: at phone size it reads as a sunburst. The ring's centre is `POINTER_TARGET` in
+scripts/shorts.py, an estimate of where phones put the avatar; the ring is a little wider than the avatar and open in
+the middle so the player's own avatar shows through. Nothing draws in the right-hand action column (`ACTION_X`) or
+over the title lines under the channel row. The source line moves right of the line's lane and, with the captions,
+above the label, as they do for the note. QA stills: out/qa/exp17/ (not in git).
 
 | Short | Date | How |
 |---|---|---|

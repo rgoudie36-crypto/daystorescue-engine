@@ -162,21 +162,25 @@ def test_rendered_captions_and_end_note_do_not_collide(tmp_path):
 # -- the subscribe pointer (experiment 17) ---------------------------------------------------------
 
 
-@pytest.mark.parametrize("lt", [i / 24 for i in range(0, 73, 3)])
-def test_pointer_stays_left_of_the_action_column_and_clear_of_the_title_lines(lt):
-    alpha = np.asarray(shorts.pointer_layer(lt))[:, :, 3]
+DASH_ORIGIN = (40.5, 868, 9)  # where short-ep05-avalanche's DAY card bar ends (shorts.dash_origin)
+
+
+@pytest.mark.parametrize("origin", [None, DASH_ORIGIN])
+@pytest.mark.parametrize("ticks", [0, 12])
+@pytest.mark.parametrize("lt", [i / 24 for i in range(0, 73, 6)])
+def test_pointer_stays_left_of_the_action_column_and_clear_of_the_title_lines(lt, ticks, origin):
+    alpha = np.asarray(shorts.pointer_layer(lt, origin, ticks))[:, :, 3]
     ys, xs = np.where(alpha > 0)
     if lt == 0:
-        assert len(xs) == 0  # nothing on the first frame: it animates in
+        assert len(xs) == 0  # nothing on the first frame: it grows out of the card
         return
     assert xs.max() < shorts.ACTION_X  # the like / comment / share column on the right
     cx, cy = shorts.POINTER_TARGET
+    reach = shorts.POINTER_RING + 3 + shorts.POINTER_LINE + (shorts.TICK_OUT if ticks else 0)
     # the only thing below the player's band edge is the ring round the avatar, never the title lines under it
-    assert ys.max() <= cy + shorts.POINTER_RING + 4 + shorts.POINTER_LINE
+    assert ys.max() <= cy + reach
     low = xs[ys > shorts.SH - shorts.UI_BOTTOM]
-    assert len(low) == 0 or low.max() <= cx + shorts.POINTER_RING + 4 + shorts.POINTER_LINE
-    x0, y0, x1, y1 = shorts.pointer_box()
-    assert x0 <= xs.min() and xs.max() <= x1 and y0 <= ys.min() and ys.max() <= y1
+    assert len(low) == 0 or low.max() <= cx + reach
 
 
 def ring_alpha(img, r_off=0):
@@ -188,33 +192,59 @@ def ring_alpha(img, r_off=0):
     return np.array(pts), a[cy, cx]
 
 
-def test_pointer_rings_the_avatar_and_leads_from_the_label():
-    g = shorts.pointer_geometry()
+@pytest.mark.parametrize("origin", [None, DASH_ORIGIN])
+def test_the_clock_bar_runs_down_the_margin_into_the_ring(origin):
+    g = shorts.pointer_geometry(origin)
+    ox, oy, _ = g["origin"]
     cx, cy, r = g["ring"]
-    assert (cx, cy) == shorts.POINTER_TARGET
-    assert cy > shorts.SH - shorts.UI_BOTTOM  # the target is the player's channel row
-    assert g["label"][2] < shorts.ACTION_X
-    sx, sy = g["start"]
-    assert abs(sx - g["label"][0]) <= 6 and g["label"][1] < sy < g["label"][3]  # from the label's left edge
-    end = g["path"][-1]
-    assert end == (cx, cy - r)  # the line meets the ring at 12 o'clock
+    assert (cx, cy) == shorts.POINTER_TARGET and cy > shorts.SH - shorts.UI_BOTTOM  # the player's channel row
+    assert g["path"][0] == (ox, oy) and g["path"][-1] == (cx, cy - r)  # from the card's bar into 12 o'clock
+    if origin is None:
+        assert (ox, oy) == (shorts.HOOK_RULE[0], shorts.HOOK_RULE[1])  # no dashboard: the hook band's rule
+    xs = [x for x, _ in g["path"]]
+    assert min(xs) >= ox - 0.01 and max(xs) <= cx + 0.01  # down the left margin, one elbow right
+    assert all(b[1] >= a[1] for a, b in zip(g["path"], g["path"][1:]))  # always downward: no loops, no bounce
+    lx0, ly0, lx1, ly1 = g["label"]
+    assert ox + shorts.POINTER_LINE < lx0 and lx1 < shorts.ACTION_X  # the label sits beside the line
+    late = np.asarray(shorts.pointer_layer(shorts.POINTER_SECONDS - 0.05, origin))[:, :, 3]
+    col = late[round(oy) + 100:ly1, round(ox)]
+    assert col.min() > 0  # one continuous line down past the label
+
+
+def test_pointer_ring_sweeps_clockwise_then_breathes():
     early, _ = ring_alpha(shorts.pointer_layer(shorts.PT_RING - 0.05))
-    assert early.max() == 0  # the ring has not started drawing
+    assert np.delete(early, 18).max() == 0  # the ring starts once the line arrives (18: where it enters)
     half, _ = ring_alpha(shorts.pointer_layer(shorts.PT_RING + shorts.PT_RING_DRAW / 2))
-    assert 0.2 < (half > 0).mean() < 0.8  # sweeping round
+    # angles from 3 o'clock, going clockwise in image space: half-way round, the right side (from 12 down to
+    # 6) is drawn and the left side is not yet
+    assert half[1:6].min() > 0 and half[13:17].max() == 0  # (index 18 is 12 o'clock, where the line enters)
     done, centre = ring_alpha(shorts.pointer_layer(shorts.POINTER_SECONDS - 0.05))
     assert (done > 0).all() and centre == 0  # a closed ring, open in the middle so the avatar shows
-
-
-def test_pointer_ring_breathes_without_bouncing():
-    """After the sweep the ring only pulses (a few px, some alpha); the label and line hold still."""
     t0 = shorts.PT_RING + shorts.PT_RING_DRAW + 0.01
     frames = [np.asarray(shorts.pointer_layer(t0 + k / 24)) for k in range(0, 48, 4)]
     x0, y0, x1, y1 = shorts.pointer_geometry()["label"]
     for f in frames[1:]:
-        assert np.array_equal(f[y0:y1, x0:x1], frames[0][y0:y1, x0:x1])
+        assert np.array_equal(f[y0:y1, x0:x1], frames[0][y0:y1, x0:x1])  # nothing else moves
     alphas = [ring_alpha(Image.fromarray(f))[0].mean() for f in frames]
     assert max(alphas) - min(alphas) > 5  # it breathes
+
+
+def test_bezel_ticks_are_faint_and_follow_the_hand():
+    cx, cy, r = shorts.pointer_geometry()["ring"]
+    mid = r + (shorts.TICK_IN + shorts.TICK_OUT) / 2
+
+    def tick_alpha(lt, n):
+        a = np.asarray(shorts.pointer_layer(lt, None, 12))[:, :, 3]
+        th = -math.pi / 2 + 2 * math.pi * n / 12
+        y, x = round(cy + mid * math.sin(th)), round(cx + mid * math.cos(th))
+        return a[y - 1:y + 2, x - 1:x + 2].max()  # a 2 px tick: look in the 3x3 round the point
+
+    half = shorts.PT_RING + shorts.PT_RING_DRAW / 2
+    assert tick_alpha(half, 2) > 0 and tick_alpha(half, 9) == 0  # 2 o'clock passed, 9 not yet
+    done = [tick_alpha(shorts.POINTER_SECONDS - 0.05, n) for n in range(12)]
+    assert min(done) > 0 and max(done[1:]) <= shorts.TICK_ALPHA  # all twelve, low alpha (12 o'clock: the line)
+    plain = np.asarray(shorts.pointer_layer(shorts.POINTER_SECONDS - 0.05))[:, :, 3]
+    assert plain[cy - 1:cy + 2, round(cx + mid) - 1:round(cx + mid) + 2].max() == 0  # variant A: no bezel at 3
 
 
 def test_pointer_label_keeps_the_brand_voice():
@@ -227,10 +257,13 @@ def test_captions_and_source_line_move_above_the_pointer(tmp_path):
     src = srt(tmp_path, [(0, 2, "early words here"), (20, 23, "late words here")])
     shorts.captions(src, [(0, 23)], tmp_path / "cap.ass", note_from=20.0, source_from=19.0, pointer=True)
     ev = events(tmp_path / "cap.ass")
-    top = shorts.pointer_box()[1]
+    top = shorts.pointer_clear_top()
+    assert top <= shorts.pointer_geometry()["label"][1]
     assert shorts.SH - ev[0][2] == shorts.CAP_BOTTOM
     src_box = shorts.source_line("Sources: Viven; Irish Examiner, 2024", tmp_path / "s.png", pointer=True)
     assert src_box[3] <= top - shorts.SRC_GAP + 1
+    # the source pill moves right of the line's lane down the left margin
+    assert src_box[0] == shorts.SRC_X_POINTER > shorts.HOOK_RULE[0] + shorts.HOOK_RULE[2] / 2 + 12
     assert shorts.SH - ev[-1][2] <= src_box[1] - shorts.SRC_GAP
 
 
@@ -266,8 +299,8 @@ def test_rendered_short_shows_the_pointer_only_when_asked(tmp_path, monkeypatch,
         frames[t] = np.asarray(Image.open(png).convert("RGB"))
     w, h = shorts.note_size()
     note = (shorts.NOTE_X, shorts.NOTE_BOTTOM - h, shorts.NOTE_X + w, shorts.NOTE_BOTTOM)
-    cx, cy, r = shorts.pointer_geometry()["ring"]
-    line = (cx - 2, cy - r - 120, cx + 3, cy - r - 30)  # a strip of the leader line, above the ring
+    ox = shorts.HOOK_RULE[0]  # no dashboard here: the line leaves the hook band's gold rule
+    line = (ox - 1, 1000, ox + 2, 1200)  # a strip of the line down the left margin
     early, late = frames[1.0], frames[5.8]
     assert gold_share(early, note) < 0.02 and gold_share(early, line) < 0.02  # nothing in the opening
     assert (gold_share(late, note) > 0.4) == (flag == "--end-note")  # FULL VIDEO badge only when asked

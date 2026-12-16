@@ -29,10 +29,13 @@ seconds move up to clear it (and it sits above the end note when both show). Bot
 (publish/queue.yaml: per-item `dashboard:` and `source:`).
 
 --end-pointer (experiment 17, docs/intel/subscribers.md S2) replaces the end note: for the last
-POINTER_SECONDS a "MORE TRUE STORIES" label in a dashboard-style panel appears, and the end plate's mark
-(daystorescue/endplate.py: a thin gold leader line drawn in from a dot, ending in a ring) runs from the label's
-left edge, elbows down, and draws a gold ring round POINTER_TARGET, where the phone Shorts player shows the
-channel avatar beside the @handle and Subscribe pill. The ring then breathes slowly; no arrowhead. It never draws
+POINTER_SECONDS the clock hands off to the Subscribe button: the DAY card's gold accent bar (or, with no
+dashboard, the hook band's gold rule) grows out and runs down the left margin as a thin gold line, eases
+through one soft elbow and closes a gold ring, clockwise like a hand completing a lap, round POINTER_TARGET,
+where the phone Shorts player shows the channel avatar beside the @handle and Subscribe pill. "MORE TRUE
+STORIES" sits beside the line in the dashboard's panel style. The ring then breathes very slowly. Line and ring
+match the episode end plate's leader line and ring (daystorescue/endplate.py), so Shorts and episodes share
+one mark. It never draws
 in the player's right-hand action column (x >= ACTION_X) or in the bottom UI band; the source line and
 captions move up above it, as they do for the end note. Exclusive with --end-note.
 """
@@ -97,17 +100,25 @@ POINTER_TARGET = (84, SH - 300)
 # from the middle of the frame to the bottom: nothing of the pointer may draw at or right of ACTION_X.
 ACTION_X = SW - 170
 POINTER_SECONDS = END_NOTE_SECONDS  # the end note's slot: the last 3 s
-POINTER_LABEL_Y = SH - UI_BOTTOM - 170  # top of the label panel (the same place as the first design's label)
+POINTER_LABEL_Y = SH - UI_BOTTOM - 170  # top of the label panel
 POINTER_TEXT, POINTER_TEXT_SIZE, POINTER_H = "MORE TRUE STORIES", 44, 76  # the label
 POINTER_LABEL_GAP = 34  # from the avatar's column to the label panel's left edge
-# The end plate's mark at Short scale: a thin gold line (with a dark edge so it reads on snow), a start dot at
-# the label's left edge, an elbow of radius POINTER_BEND, and a ring of radius POINTER_RING round the target.
-POINTER_LINE, POINTER_EDGE, POINTER_DOT, POINTER_BEND, POINTER_RING = 6, 2, 7, 26, 60
+# The mark, at the end plate's weight: its leader line and ring are 3 px on the 1280-wide layout, 4.5 px on
+# its 1920-wide render, so 4 px here. The line leaves the DAY card's bar at the bar's width and tapers to
+# POINTER_LINE over POINTER_TAPER px; it drops down the left margin at the bar's x, then one soft S-elbow
+# (POINTER_ELBOW px tall) carries it right into the ring's 12 o'clock. A faint keyline under the gold keeps it
+# readable on snow (no glow, no shadow).
+POINTER_LINE, POINTER_TAPER, POINTER_RING, POINTER_ELBOW = 4, 70, 52, 150
+POINTER_KEYLINE = 90  # alpha of the 1 px dark keyline either side of the gold
+# Variant B: a watch bezel, POINTER_TICKS short ticks round the ring at low alpha (0 = none, variant A).
+POINTER_TICKS, TICK_IN, TICK_OUT, TICK_W, TICK_ALPHA = 0, 9, 17, 2, 110
+# With the pointer on, the source line moves right of the line's lane down the left margin.
+SRC_X_POINTER = 66
 POINTER_SS = 3  # the line and ring are drawn this many times larger, then scaled down, for clean curves
-# timeline, seconds into the pointer: the label fades in and rises; the line draws in from the dot; the ring
-# sweeps round from 12 o'clock; then the ring breathes (alpha and a few px of radius) every PT_PULSE seconds
-PT_LABEL, PT_LINE, PT_RING = 0.0, 0.3, 0.85
-PT_LABEL_FADE, PT_LINE_DRAW, PT_RING_DRAW, PT_PULSE = 0.35, 0.55, 0.6, 1.6
+# timeline, seconds into the pointer: the line runs down (an ease in and out, like a hand-drawn stroke); the
+# label fades in as the line passes it; the ring sweeps a full lap; then it breathes once every PT_BREATHE s
+PT_LINE, PT_LINE_DRAW, PT_LABEL, PT_LABEL_FADE = 0.0, 1.15, 0.6, 0.4
+PT_RING, PT_RING_DRAW, PT_BREATHE = 1.15, 0.8, 2.6
 
 
 def ts(s: str) -> float:
@@ -176,8 +187,9 @@ def caption_bottom(start: float, end: float, note_from: float | None, source_fro
 
 
 def end_slot_top(pointer: bool = False) -> int:
-    """Top (px) of what the Short shows in its end slot: the end-note badge, or the subscribe pointer."""
-    return pointer_box()[1] if pointer else NOTE_BOTTOM - note_size()[1]
+    """Top (px) of what the Short shows in its end slot: the end-note badge, or the subscribe pointer's
+    label (its line runs down the left margin, outside the captions' margins)."""
+    return pointer_clear_top() if pointer else NOTE_BOTTOM - note_size()[1]
 
 
 def captions(src: Path, segments, dst: Path, note_from: float | None = None, words: int = 3,
@@ -325,7 +337,7 @@ def source_box_top(note_on: bool = False, pointer: bool = False) -> int:
     """Top of the source line's panel (px): just above the player's UI, or above the end note or the
     subscribe pointer when one is on."""
     if pointer:
-        bottom = pointer_box()[1] - SRC_GAP
+        bottom = pointer_clear_top() - SRC_GAP
     else:
         bottom = NOTE_BOTTOM - NOTE_H - SRC_GAP if note_on else SRC_BOTTOM
     return bottom - SRC_H
@@ -336,7 +348,7 @@ def source_font(text: str) -> ImageFont.FreeTypeFont:
     d = ImageDraw.Draw(Image.new("L", (1, 1)))
     for size in range(SRC_SIZE, 21, -1):
         f = _font("InterTight-Variable.ttf", size, 650)
-        if d.textlength(text, font=f) + 2 * SRC_PAD <= SW - 2 * SRC_X:
+        if d.textlength(text, font=f) + 2 * SRC_PAD <= SW - 2 * SRC_X_POINTER:
             return f
     return f
 
@@ -348,7 +360,7 @@ def source_line(text: str, dst: Path, note_on: bool = False, pointer: bool = Fal
     img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     w = d.textlength(text, font=f)
-    x0, y0 = SRC_X, source_box_top(note_on, pointer)
+    x0, y0 = (SRC_X_POINTER if pointer else SRC_X), source_box_top(note_on, pointer)
     x1, y1 = round(x0 + SRC_PAD + w + SRC_PAD), y0 + SRC_H
     d.rounded_rectangle([x0, y0, x1, y1], radius=SRC_H // 2, fill=(*INK, 190))
     bx = d.textbbox((0, 0), text, font=f)
@@ -368,39 +380,66 @@ def _ease(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
-def pointer_geometry() -> dict:
-    """The pointer's fixed layout in frame px: the label panel's box, the leader line's path (from a dot at
-    the label's left edge, left and round an elbow, then straight down to the top of the ring) and the ring
-    (centre and radius) round POINTER_TARGET."""
+HOOK_RULE = (40, PIC_Y - 8, 8)  # where the line leaves the hook band's gold rule: x, y (top of the rule), width
+
+
+def dash_origin(dash, t: float) -> tuple[float, float, float]:
+    """Where the line leaves the DAY card at `t` seconds into the Short: the middle of the card's gold accent
+    bar, a corner radius above the bar's bottom (so the line grows out of it), and the bar's width."""
+    m = dashboard.Metrics(DASH_SCALE)
+    p = dashboard.panel(dash, t, DASH_SCALE)
+    if p is None:
+        return HOOK_RULE
+    col = np.asarray(p)[:, m.bar // 2, 3]
+    ys = np.where(col > 0)[0]
+    bottom = DASH_Y + (int(ys.max()) if len(ys) else 0)
+    return DASH_X + m.bar / 2, bottom - m.radius, m.bar
+
+
+def _bezier(p0, p1, p2, p3, n: int = 40):
+    return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d
+                  for a, b, c, d in zip(p0, p1, p2, p3)) for t in (k / n for k in range(1, n + 1))]
+
+
+def pointer_geometry(origin=None) -> dict:
+    """The pointer's fixed layout in frame px: the label panel's box; the line's path from `origin` (x, y,
+    width: the DAY card's bar from dash_origin(), or the hook band's rule by default) straight down the left
+    margin, then one soft S-elbow into the ring's 12 o'clock; and the ring (centre, radius) round POINTER_TARGET."""
+    ox, oy, ow = origin or HOOK_RULE
     cx, cy = POINTER_TARGET
+    r = POINTER_RING
     f = _font("InterTight-Variable.ttf", POINTER_TEXT_SIZE, 900)
     w = ImageDraw.Draw(Image.new("L", (1, 1))).textlength(POINTER_TEXT, font=f)
     bar, pad = 9, 24
     lx0, ly0 = cx + POINTER_LABEL_GAP, POINTER_LABEL_Y
     label = (lx0, ly0, round(lx0 + bar + pad * 2 + w), ly0 + POINTER_H)
-    sx, sy = lx0 - 4, ly0 + POINTER_H / 2  # the dot sits on the label's left edge, at its middle
-    r = POINTER_BEND
-    path = [(sx, sy), (cx + r, sy)]
-    path += [(cx + r - r * math.sin(a), sy + r - r * math.cos(a))
-             for a in (k * math.pi / 2 / 12 for k in range(1, 13))]
-    path.append((cx, cy - POINTER_RING))
-    return dict(label=label, font=f, bar=bar, pad=pad, start=(sx, sy), path=path, ring=(cx, cy, POINTER_RING))
+    top = (cx, cy - r)
+    ye = top[1] - POINTER_ELBOW
+    path = [(ox, oy), (ox, ye)] + _bezier((ox, ye), (ox, ye + POINTER_ELBOW * 0.55),
+                                          (cx, top[1] - POINTER_ELBOW * 0.45), top)
+    return dict(label=label, font=f, bar=bar, pad=pad, origin=(ox, oy, ow), path=path, ring=(cx, cy, r))
 
 
-def pointer_box() -> tuple[int, int, int, int]:
+def pointer_clear_top() -> int:
+    """What captions and the source line keep clear of: the top of the label panel."""
+    return POINTER_LABEL_Y - 2
+
+
+def pointer_box(origin=None) -> tuple[int, int, int, int]:
     """The largest box the pointer covers (left, top, right, bottom), in frame px, over its whole animation."""
-    g = pointer_geometry()
+    g = pointer_geometry(origin)
     cx, cy, r = g["ring"]
-    r += 4 + POINTER_LINE / 2 + POINTER_EDGE  # the ring's breath and its stroke
+    r += 3 + POINTER_LINE + TICK_OUT  # room for the bezel ticks, whichever variant draws
+    ox, oy, ow = g["origin"]
     lx0, ly0, lx1, ly1 = g["label"]
-    return (round(min(cx - r, g["start"][0] - POINTER_DOT - POINTER_EDGE)), round(ly0 - 2),
-            round(max(lx1 + 2, cx + r)), round(max(ly1 + 16, cy + r)))
+    return (math.floor(min(cx - r, ox - ow / 2 - 2)), math.floor(min(oy, ly0) - 2),
+            math.ceil(max(lx1 + 2, cx + r)), math.ceil(max(ly1 + 16, cy + r)))
 
 
 def _partial(path, u: float):
-    """The first fraction `u` of a polyline, by length."""
+    """The first fraction `u` of a polyline, by length, and the length drawn."""
     seg = [math.dist(a, b) for a, b in zip(path, path[1:])]
-    left = sum(seg) * max(0.0, min(1.0, u))
+    left = total = sum(seg) * max(0.0, min(1.0, u))
     out = [path[0]]
     for (a, b), n in zip(zip(path, path[1:]), seg):
         if left >= n:
@@ -410,22 +449,29 @@ def _partial(path, u: float):
             k = left / n if n else 0
             out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
             break
-    return out
+    return out, total
 
 
-def pointer_layer(lt: float) -> Image.Image:
-    """The subscribe pointer `lt` seconds after it starts, as a transparent full-frame RGBA layer: the label
-    panel (the dashboard's dark panel with its gold bar, white heavy letters) fading in as it rises, then the
-    end plate's mark: a thin gold leader line drawn in from a dot on the label's left edge, elbowing down to
-    a gold ring that sweeps round the channel avatar and then breathes slowly."""
+def _ease_in_out(x: float) -> float:
+    """A hand's stroke: slow off the mark, quick through the middle, settling at the end (smootherstep)."""
+    x = max(0.0, min(1.0, x))
+    return x * x * x * (x * (6 * x - 15) + 10)
+
+
+def pointer_layer(lt: float, origin=None, ticks: int | None = None) -> Image.Image:
+    """The subscribe pointer `lt` seconds after it starts, as a transparent full-frame RGBA layer. The line
+    grows out of `origin` (the DAY card's gold bar) down the left margin and closes a ring round the channel
+    avatar, clockwise from 12 like a clock hand's lap, with `ticks` faint bezel ticks (POINTER_TICKS when
+    None); the "MORE TRUE STORIES" panel fades in beside the line as it passes; then the ring breathes."""
+    ticks = POINTER_TICKS if ticks is None else ticks
     img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
-    g = pointer_geometry()
+    g = pointer_geometry(origin)
     # the label
     a = _ease((lt - PT_LABEL) / PT_LABEL_FADE)
     if a > 0:
         layer = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
-        rise = round(14 * (1 - a))
+        rise = round(10 * (1 - a))
         x0, y0, x1, y1 = g["label"]
         y0, y1 = y0 + rise, y1 + rise
         r, bar = 14, g["bar"]
@@ -439,11 +485,11 @@ def pointer_layer(lt: float) -> Image.Image:
         if a < 1:
             layer.putalpha(layer.getchannel("A").point(lambda v: round(v * a)))
         img.alpha_composite(layer)
-    # the leader line and the ring, drawn POINTER_SS times larger in the pointer's box, then scaled down
-    u = _ease((lt - PT_LINE) / PT_LINE_DRAW)
+    # the line and the ring, drawn POINTER_SS times larger in the pointer's box, then scaled down
+    u = _ease_in_out((lt - PT_LINE) / PT_LINE_DRAW)
     if u <= 0:
         return img
-    bx0, by0, bx1, by1 = pointer_box()
+    bx0, by0, bx1, by1 = pointer_box(origin)
     k = POINTER_SS
     big = Image.new("RGBA", ((bx1 - bx0) * k, (by1 - by0) * k), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
@@ -451,40 +497,60 @@ def pointer_layer(lt: float) -> Image.Image:
     def P(pt):
         return ((pt[0] - bx0) * k, (pt[1] - by0) * k)
 
-    lw, e = POINTER_LINE * k, POINTER_EDGE * k
-    pts = [P(q) for q in _partial(g["path"], u)]
-    sx, sy = P(g["start"])
+    ox, oy, ow = g["origin"]
+    pts, drawn = _partial(g["path"], u)
     cx, cy, r = g["ring"]
-    sweep = _ease((lt - PT_RING) / PT_RING_DRAW)
+    sweep = _ease_in_out((lt - PT_RING) / PT_RING_DRAW)
     breath = 0.0
-    if lt > PT_RING + PT_RING_DRAW:  # a slow, small breath: from rest, out and back once per PT_PULSE
-        breath = 0.5 - 0.5 * math.cos(2 * math.pi * (lt - PT_RING - PT_RING_DRAW) / PT_PULSE)
-    rr = (r + 4 * breath) * k
-    ring_a = round(255 * (1 - 0.3 * breath))
-    rbox = [(cx - bx0) * k - rr, (cy - by0) * k - rr, (cx - bx0) * k + rr, (cy - by0) * k + rr]
-    for colour, width, dot in (((0, 0, 0, 150), lw + 2 * e, POINTER_DOT * k + e), ((*GOLD, 255), lw, POINTER_DOT * k)):
-        d.line(pts, fill=colour, width=round(width), joint="curve")
-        d.ellipse([sx - dot, sy - dot, sx + dot, sy + dot], fill=colour)
+    if lt > PT_RING + PT_RING_DRAW:  # very slow: out and back once per PT_BREATHE
+        breath = 0.5 - 0.5 * math.cos(2 * math.pi * (lt - PT_RING - PT_RING_DRAW) / PT_BREATHE)
+    rr, ring_a = r + 2 * breath, 1 - 0.22 * breath
+    lw = POINTER_LINE * k
+    taper_to = min(drawn, POINTER_TAPER)
+    for keyline in (True, False):
+        grow = 2 * k if keyline else 0
+        colour = (0, 0, 0, POINTER_KEYLINE) if keyline else (*GOLD, 255)
+        # the taper out of the card's bar, then the line at the end plate's weight
+        if taper_to > 0:
+            w0, w1 = ow * k + grow, (ow + (POINTER_LINE - ow) * taper_to / POINTER_TAPER) * k + grow
+            (x, y0), y1 = P((ox, oy)), P((ox, oy + taper_to))[1]
+            d.polygon([(x - w0 / 2, y0), (x + w0 / 2, y0), (x + w1 / 2, y1), (x - w1 / 2, y1)], fill=colour)
+        if drawn > POINTER_TAPER:
+            tail, _ = _partial(g["path"], POINTER_TAPER / max(drawn, 1) * u)
+            rest = [tail[-1]] + [q for q in pts if q[1] > tail[-1][1] + 0.01 or q[0] != tail[-1][0]]
+            d.line([P(q) for q in rest], fill=colour, width=round(lw + grow), joint="curve")
+            end = P(pts[-1])
+            half = (lw + grow) / 2
+            d.ellipse([end[0] - half, end[1] - half, end[0] + half, end[1] + half], fill=colour)  # a round tip
         if sweep > 0:
-            ring_colour = colour[:3] + (round(colour[3] * ring_a / 255),)
-            ebox = [rbox[0] - (width - lw) / 2, rbox[1] - (width - lw) / 2, rbox[2] + (width - lw) / 2,
-                    rbox[3] + (width - lw) / 2]
-            d.arc(ebox, -90, -90 + 360 * sweep, fill=ring_colour, width=round(width))
+            c = colour[:3] + (round(colour[3] * ring_a),)
+            R, wd = rr * k, lw + grow
+            box = [P((cx, cy))[0] - R - wd / 2, P((cx, cy))[1] - R - wd / 2,
+                   P((cx, cy))[0] + R + wd / 2, P((cx, cy))[1] + R + wd / 2]
+            d.arc(box, -90, -90 + 360 * sweep, fill=c, width=round(wd))
+            for n in range(ticks):  # the bezel: each tick shows once the hand has passed it
+                ang = n / ticks
+                if ang > sweep or keyline:
+                    continue
+                th = -math.pi / 2 + 2 * math.pi * ang
+                p0 = P((cx + (rr + TICK_IN) * math.cos(th), cy + (rr + TICK_IN) * math.sin(th)))
+                p1 = P((cx + (rr + TICK_OUT) * math.cos(th), cy + (rr + TICK_OUT) * math.sin(th)))
+                d.line([p0, p1], fill=(*GOLD, round(TICK_ALPHA * ring_a)), width=TICK_W * k)
     small = big.resize((bx1 - bx0, by1 - by0), Image.LANCZOS)
     img.alpha_composite(small, (bx0, by0))
     return img
 
 
-def pointer_frames(seconds: float, folder: Path) -> tuple[Path, tuple[int, int, int, int]]:
+def pointer_frames(seconds: float, folder: Path, origin=None) -> tuple[Path, tuple[int, int, int, int]]:
     """One PNG per frame of the pointer's `seconds`, cropped to a fixed box around it (identical frames are
     hard links of one file). Returns the ffmpeg image-sequence pattern and the box (left, top, right, bottom)."""
     import os
     folder.mkdir(parents=True, exist_ok=True)
-    x0, y0, x1, y1 = pointer_box()
+    x0, y0, x1, y1 = pointer_box(origin)
     box = (max(0, x0 - 20) // 2 * 2, max(0, y0 - 30) // 2 * 2, min(SW, x1 + 20), min(SH, y1 + 20))
     prev_key, prev_path = None, None
     for i in range(int(math.ceil(seconds * FPS)) + 1):
-        img = pointer_layer(i / FPS).crop(box)
+        img = pointer_layer(i / FPS, origin).crop(box)
         raw = img.tobytes()
         path = folder / f"{i:05d}.png"
         if raw == prev_key:
@@ -702,7 +768,8 @@ def main() -> None:
                    f"[{v3}][note]overlay=0:0:enable='gte(t,{note_from:.3f})'[v]")
             note_in = ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(tmp / "note.png")]
         elif with_pointer:  # the pointer's frames start at pointer_from, cropped to its box
-            pattern, box = pointer_frames(dur - pointer_from, tmp / "pointer")
+            origin = dash_origin(dash, pointer_from) if dash is not None else None  # the DAY card's bar
+            pattern, box = pointer_frames(dur - pointer_from, tmp / "pointer", origin)
             extra_in += ["-framerate", str(FPS), "-i", str(pattern)]
             vf += (f"[{nxt}:v]format=rgba,setpts=PTS+{pointer_from:.3f}/TB[ptr];"
                    f"[{v3}][ptr]overlay={box[0]}:{box[1]}:eof_action=pass[v]")
