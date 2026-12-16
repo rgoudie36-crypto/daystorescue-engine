@@ -130,6 +130,17 @@
       },
       "video_id": "_qwVvlVusUo"
     },
+    "ep13": {
+      "at": "2026-12-16T20:26:34Z",
+      "publish_at": "2027-01-03T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "captions": "done",
+        "playlist": "done",
+        "thumbnail": "done"
+      },
+      "video_id": "v7NWEd2K8yQ"
+    },
     "playlist-shorts": {
       "at": "2026-12-05T19:29:28Z",
       "playlist_id": "PLYoPZMgQlRKc",
