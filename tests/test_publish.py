@@ -687,7 +687,9 @@ def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
         for i in p["batch"]:
             if i.id in p["replacing"]:
                 replaced[i.id] = now
-    want = {i.id for i in q.items if i.get("replaces") and not state0["items"][i.id].get("replaced")}
+    # every `replaces` not swapped out yet (a Short can be swapped twice: experiment 17 re-cut two Andes Shorts)
+    want = {i.id for i in q.items if i.get("replaces")
+            and i.get("replaces") not in publish._replaced_ids(state0["items"][i.id])}
     assert set(replaced) == want  # every replacement is made
     for qid, at in replaced.items():  # each one days before it publishes, never near the hour
         assert q.by_id(qid).publish_at - at >= timedelta(days=1), qid

@@ -422,7 +422,7 @@ items:
     title: "An Avalanche Buried Their Plane on Day 17"
     publish_at: 2026-12-30T17:00:00Z
     end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
-    replaces: 31yrgqfXA-0  # re-cut with the end pointer
+    replaces: cg7e_wli4kY  # re-cut with the end pointer (the 16 Dec cut had the arrow)
     playlist: "Survival Shorts"
     source: "Sources: Viven (survivors' site); Irish Examiner, 2024"
     dashboard:
@@ -456,7 +456,7 @@ items:
     title: "The Herdsman Who Found the Andes Survivors"
     publish_at: 2027-01-01T17:00:00Z
     end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
-    replaces: Hxk-qqWng6I  # re-cut with the end pointer
+    replaces: a_9ucj3lnF8  # re-cut with the end pointer (the 16 Dec cut had the arrow)
     playlist: "Survival Shorts"
     source: "Sources: Viven (survivors' site); Infobae, 2022"
     dashboard:
