@@ -49,6 +49,17 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 | ep09-choice.mp4 | Norway, 1943: Hide, or Ask Strangers for Help? | Jan Baalsrud episode |
 | ep09-snow.mp4 | After 7 Days Under Snow, They Expected a Body | Jan Baalsrud episode |
 | ep09-chain.mp4 | He Moved Alone for Only 9 of 63 Days | Jan Baalsrud episode |
+| ep11-anniversary.mp4 | 29 Dec 1992: Snowbound in Nevada | Stolpa family episode |
+| ep10-coldopen.mp4 | 4 Soldiers, a Barge, and No Fuel in 1960 | T-36 episode |
+| ep11-coldopen.mp4 | 5 Nights in the Snow, Then a Long Walk | Stolpa family episode |
+| ep10-ration.mp4 | One Pot of Soup a Day for 4 Men | T-36 episode |
+| ep11-days.mp4 | New Year's 1993, Snowbound in a Pickup | Stolpa family episode |
+| ep10-choice.mp4 | 1960: Would You Board the US Warship? | T-36 episode |
+| ep11-advice.mp4 | The 4-Word Rule for Drivers in Snow | Stolpa family episode |
+| ep10-missiles.mp4 | 4 Men Adrift in Waters Closed to Ships | T-36 episode |
+| ep11-sled.mp4 | Day 5: A Garment Bag Became Their Sled | Stolpa family episode |
+| ep10-carrier.mp4 | 1960: Rescued by a Sub-Hunting Carrier | T-36 episode |
+| ep11-walk.mp4 | Day 6: He Walked Out Alone for Help | Stolpa family episode |
 
 ## Calendar
 | Date | Long video and one-time jobs | Short of the day |
@@ -157,10 +168,48 @@ above the label, as they do for the note. QA stills: out/qa/exp17/ (not in git).
 | short-ep09-coldopen | 3 Jan | re-cut, `replaces: FS5mfWG938s` (the run after ep05's) |
 | short-ep09-snow | 6 Jan | first cut |
 | short-ep09-chain | 7 Jan | first cut |
+| short-ep11-anniversary | 29 Dec | first cut |
+| short-ep11-coldopen | 9 Jan | first cut |
+| short-ep11-days | 14 Jan | first cut |
+| short-ep10-missiles | 23 Jan | first cut |
+| short-ep10-carrier | 28 Jan | first cut |
 
 short-ep09-choice (5 Jan) keeps the note: it is experiment 10's A/B Short, and a subscribe pointer over "Comment A
-or B" would be a second ask over the one that experiment measures. After each swap, set the new Short's Related
+or B" would be a second ask over the one that experiment measures. From episodes 10 and 11 on the pointer goes on every other
+Short in date order, the A/B Short (short-ep10-choice, 18 Jan) left out of the count, so each episode has Shorts
+with and without it. After each swap, set the new Short's Related
 video to its episode again in Studio. Read and decide by 31 Jan (docs/experiments.md, row 17).
+
+## Episodes 10 and 11 (queued 16 Dec)
+
+**Owner rule, 16 Dec: no two Shorts from the same episode within 4 days of each other.** Shorts from one episode
+are at least 5 days apart; when there are not enough episodes to fill every day, the day stays empty rather than
+the rule bending (tests/test_publish.py checks it for episode 10 on). Episodes 10 (public 25 Dec) and 11 (public
+28 Dec) alternate from 8 Jan, each every 5 days, so 10-12, 15-17, 20-22 and 25-27 Jan have no Short.
+
+| Date | Short | Hook | Dashboard | Ends on |
+|---|---|---|---|---|
+| 29 Dec | short-ep11-anniversary | 34 YEARS AGO TODAY | | pointer |
+| 8 Jan | short-ep10-coldopen | A STORM CUT THEM LOOSE | | note |
+| 9 Jan | short-ep11-coldopen | STAY IN THE VEHICLE. THEY LEFT. | | pointer |
+| 13 Jan | short-ep10-ration | HOW LONG MUST IT LAST? | DAY 1 | note |
+| 14 Jan | short-ep11-days | HOW LONG DO YOU WAIT? | DAY 1-5 | pointer |
+| 18 Jan | short-ep10-choice | A: THE SLING. B: THE BARGE. | | note (A/B) |
+| 19 Jan | short-ep11-advice | IS STAYING PUT ALWAYS RIGHT? | | note |
+| 23 Jan | short-ep10-missiles | WHO SEARCHES A MISSILE ZONE? | DAY 2 | pointer |
+| 24 Jan | short-ep11-sled | WAIST-HIGH SNOW, LIGHT SHOES | DAY 5, cave | note |
+| 28 Jan | short-ep10-carrier | AFTER 49 DAYS, AN AIRCRAFT | | pointer |
+| 29 Jan | short-ep11-walk | WHO KNEW WHERE THE CAVE WAS? | | note |
+
+- Experiment 15: short-ep11-anniversary publishes on 29 Dec, 34 years to the day after the Stolpas set out and
+  the truck stuck. It shares the day with short-ep08-breath; two Shorts that day are allowed for this one test. It
+  is cut from the opening chapters' 29 Dec lines, not the cold open, which is set on day five in January.
+- Experiment 8: two Shorts per episode carry the dashboard, with keys and facts copied from the episode's own
+  dashboard block for the same lines; dashboard and pointer are crossed (one of each per episode).
+- Experiment 10: short-ep10-choice is the only A/B Short of the batch; episode 11's A/B scene stays in the episode.
+- Hooks mix questions and statements; titles stay inside the 40-character mobile cut (title.py).
+- Episode 10: no hook or title mentions the leather or the boots. Episode 11 is a living family: no Short shows or
+  names the injuries, and nothing about Clayton's health beyond the record.
 
 ## Standing rules from the council
 - New long episodes are 8-12 minutes until a retention curve exists.

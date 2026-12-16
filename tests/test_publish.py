@@ -40,7 +40,7 @@ def write_queue(tmp_path, items, settings=None):
 def test_seed_queue_parses(q):
     kinds = [i.kind for i in q.items]
     assert kinds.count("update") == 3 and kinds.count("episode") == 8
-    assert kinds.count("short") == 34 and kinds.count("playlist") == 2
+    assert kinds.count("short") == 45 and kinds.count("playlist") == 2
     ep04 = q.by_id("ep04")
     assert ep04.description.startswith("In June 2018, twelve boys")
     assert "pinned comment" not in ep04.description.splitlines()[0]
@@ -94,9 +94,13 @@ def test_no_short_before_its_parent(q):
                 assert item.publish_at > parent.publish_at, item.id
 
 
+# experiment 15's anniversary Shorts publish on their date even when it already has a Short
+ANNIVERSARY = {"short-ep11-anniversary"}
+
+
 def test_one_short_a_day_at_17_utc(q):
     shorts = [i for i in q.items if i.kind == "short"]
-    days = [i.publish_at.date() for i in shorts]
+    days = [i.publish_at.date() for i in shorts if i.id not in ANNIVERSARY]
     assert len(set(days)) == len(days)
     assert all(i.publish_at.hour == 17 for i in shorts)
     assert min(days).isoformat() == "2026-12-05"
@@ -162,8 +166,9 @@ def test_late_short_takes_the_next_free_slot_after_its_parent(q):
     late = datetime(2026, 12, 8, 6, tzinfo=UTC)  # ep04 went up late, public now
     state = {"items": {"ep04": {"video_id": "v0000000004", "publish_at": "2026-12-08T06:00:00Z"}}}
     when, note = publish.effective_time(q, state, q.by_id("short-ep04-found"), late)
-    # 8 Dec is ep02-coldopen's day, 9 Dec ep04-plan's...: every day to 7 Jan is taken
-    assert when == datetime(2027, 1, 8, 17, tzinfo=UTC)
+    # 8 Dec is ep02-coldopen's day, 9 Dec ep04-plan's...: every day to 9 Jan is taken, 10 Jan is free
+    # (episodes 10 and 11 leave gaps: their Shorts are 5 days apart)
+    assert when == datetime(2027, 1, 10, 17, tzinfo=UTC)
     assert note.startswith("late")
 
 
@@ -669,7 +674,9 @@ def simulate_runs(q, state, times):
 def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
     q, state = pre_replacement_state()
     state0 = copy.deepcopy(state)
-    times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 17)]
+    # one more run than replacements alone need: short-ep11-anniversary (29 Dec) is a first upload that
+    # takes its date-order turn ahead of the 30 Dec - 3 Jan re-cuts
+    times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 18)]
     runs = simulate_runs(q, state, times)
     stems = [p["stem"] for _, p in runs]
     assert stems[:7] == ["ep04-thai-cave", "ep03-amazon", "ep01-chile-mine", "ep02-adrift",
@@ -1040,7 +1047,8 @@ def test_experiment_17_shorts_carry_the_pointer_and_swap_the_upload():
     q, state = publish.load_queue(), publish.load_state()
     on = [i.id for i in q.items if i.kind == "short" and publish.wants_end_pointer(i)]
     assert on == ["short-ep05-avalanche", "short-ep05-river", "short-ep09-coldopen", "short-ep09-snow",
-                  "short-ep09-chain"]
+                  "short-ep09-chain", "short-ep11-anniversary", "short-ep11-coldopen", "short-ep11-days",
+                  "short-ep10-missiles", "short-ep10-carrier"]
     for qid in on:
         entry, item = state["items"].get(qid, {}), q.by_id(qid)
         done = [r.get("video_id") for r in entry.get("replaced") or []]
@@ -1050,3 +1058,78 @@ def test_experiment_17_shorts_carry_the_pointer_and_swap_the_upload():
             # not up when the pointer was added (16 Dec), so its first upload is cut with it
             assert "video_id" not in entry or entry.get("at", "") >= "2026-12-16T12:00:00Z", qid
     assert not publish.wants_end_pointer(q.by_id("short-ep09-choice"))  # experiment 10's A/B ending
+    assert not publish.wants_end_pointer(q.by_id("short-ep10-choice"))
+    # from episodes 10 and 11 on, every other Short in date order, the A/B Short left out of the count
+    new = sorted((i for i in q.items if i.kind == "short" and i.raw["parent"] in ("ep10", "ep11")
+                  and not i.id.endswith("-choice")), key=lambda i: i.publish_at)
+    assert [publish.wants_end_pointer(i) for i in new] == [k % 2 == 0 for k in range(len(new))]
+
+
+# -- episodes 10 and 11 (queued 16 Dec) -------------------------------------------------------------
+
+EP10_11 = ["short-ep11-anniversary", "short-ep10-coldopen", "short-ep11-coldopen", "short-ep10-ration",
+           "short-ep11-days", "short-ep10-choice", "short-ep11-advice", "short-ep10-missiles",
+           "short-ep11-sled", "short-ep10-carrier", "short-ep11-walk"]
+
+
+def parent_number(item):
+    return int(item.raw["parent"][2:])
+
+
+def test_no_two_shorts_from_one_episode_within_4_days():
+    """Owner rule, 16 Dec, for Shorts from episode 10 on: same-episode Shorts are at least 5 days apart."""
+    q = publish.load_queue()
+    by_parent = {}
+    for item in q.items:
+        if item.kind == "short" and parent_number(item) >= 10:
+            by_parent.setdefault(item.raw["parent"], []).append(item.publish_at)
+    assert set(by_parent) >= {"ep10", "ep11"}
+    for parent, times in by_parent.items():
+        times.sort()
+        for a, b in zip(times, times[1:]):
+            assert (b - a).days > 4, (parent, a, b)
+
+
+def test_ep10_and_ep11_shorts_are_planned_as_agreed():
+    q = publish.load_queue()
+    items = [q.by_id(qid) for qid in EP10_11]
+    assert [i.publish_at for i in items] == sorted(i.publish_at for i in items)
+    for parent in ("ep10", "ep11"):
+        mine = [i for i in items if i.raw["parent"] == parent and i.id not in ANNIVERSARY]
+        assert len(mine) == 5
+        assert sum(1 for i in mine if i.get("dashboard")) == 2, parent  # experiment 8 pairs
+    assert [i.id for i in items if i.id.endswith("-choice")] == ["short-ep10-choice"]  # experiment 10
+    anniv = q.by_id("short-ep11-anniversary")
+    assert anniv.publish_at == datetime(2026, 12, 29, 17, tzinfo=UTC) and "YEARS AGO TODAY" in anniv.hook
+    assert 1992 + int(anniv.hook.split()[0]) == anniv.publish_at.year
+
+
+@pytest.mark.parametrize("qid", EP10_11)
+def test_ep10_and_ep11_cuts_are_whole_lines(qid):
+    q = publish.load_queue()
+    item = q.by_id(qid)
+    cues = publish.read_cues(publish.REF_SRT / f"{q.stem_of(item)}.srt")
+    assert 15 <= sum(b - a for a, b in item.segments) <= 35
+    for a, b in item.segments:
+        assert boundaries_ok(cues, a, b), (qid, a, b)
+        k = next(k for k, c in enumerate(cues) if abs(c[0] - a) < 0.02)
+        assert k == 0 or cues[k][0] - cues[k - 1][1] >= 0.3, (qid, a)
+    hook = item.hook.upper()
+    assert 3 <= len(hook.split()) <= 6
+    assert hook.rstrip(".?") != item.title.upper().rstrip(".?")
+    assert len(item.title) <= 40  # inside the mobile cut
+
+
+def test_ep10_and_ep11_hooks_and_titles_keep_their_restrictions():
+    q = publish.load_queue()
+    for item in q.items:
+        if item.kind != "short":
+            continue
+        text = f" {item.hook} {item.title} ".lower()
+        if item.raw["parent"] == "ep10":  # nothing about the leather or the boots
+            for word in ("leather", "boot", "belt", "accordion", " ate ", " eat", "chew"):
+                assert word not in text, item.id
+        if item.raw["parent"] == "ep11":  # a living family: no injuries, nothing on the baby's health
+            for word in ("frostbite", "toe", "feet", "foot", "injur", "hypotherm", "amputat", "surg",
+                         "hospital", "unharmed", "health", "condition", "lost all"):
+                assert word not in text, item.id

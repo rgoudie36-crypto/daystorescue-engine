@@ -569,6 +569,202 @@ items:
     playlist: "Survival Shorts"
     source: "Sources: Store norske leksikon; HistoryNet"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  # Episodes 10 (public 25 Dec) and 11 (public 28 Dec). Owner rule, 16 Dec: no two Shorts from the same
+  # episode within 4 days of each other, so the two alternate and each episode's Shorts are 5 days apart,
+  # with empty days between rather than a broken rule. anniversary is experiment 15 (the Stolpas were
+  # stranded on 29 Dec 1992) and shares 29 Dec with short-ep08-breath on purpose. ep10-ration, ep10-missiles,
+  # ep11-days and ep11-sled carry the dashboard, the others not (experiment 8). ep10-choice is the only
+  # A/B Short (experiment 10). end_pointer alternates in date order, skipping the A/B Short (experiment 17).
+  # No ep10 hook or title mentions the leather or the boots; no ep11 Short touches the injuries.
+  - id: short-ep11-anniversary
+    kind: short
+    parent: ep11
+    segments: "32.575-34.539,52.247-67.304,93.467-100.865,112.542-115.993"
+    hook: "34 YEARS AGO TODAY"
+    crop_x: 0.5
+    title: "29 Dec 1992: Snowbound in Nevada"
+    publish_at: 2026-12-29T17:00:00Z
+    end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
+    playlist: "Survival Shorts"
+    source: "Sources: Los Angeles Times; AP, Jan 1993"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep10-coldopen
+    kind: short
+    parent: ep10
+    segments: "0.6-21.59"
+    hook: "A STORM CUT THEM LOOSE"
+    crop_x: 0.5
+    title: "4 Soldiers, a Barge, and No Fuel in 1960"
+    publish_at: 2027-01-08T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Novaya Gazeta Europe; Russia Beyond; TIME, 1960"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep11-coldopen
+    kind: short
+    parent: ep11
+    segments: "0.6-24.98"
+    hook: "STAY IN THE VEHICLE. THEY LEFT."
+    crop_x: 0.5
+    title: "5 Nights in the Snow, Then a Long Walk"
+    publish_at: 2027-01-09T17:00:00Z
+    end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
+    playlist: "Survival Shorts"
+    source: "Sources: Los Angeles Times; AP, Jan 1993"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep10-ration
+    kind: short
+    parent: ep10
+    segments: "156.673-159.427,200.8-225.363"
+    hook: "HOW LONG MUST IT LAST?"
+    crop_x: 0.5
+    title: "One Pot of Soup a Day for 4 Men"
+    publish_at: 2027-01-13T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Novaya Gazeta Europe; Russia Beyond; AiF, 2014"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+    dashboard:           # keys copied from episodes/ep10-t36.yaml for the same lines
+      counter: DAY
+      day1: 1960-01-18
+      gauges: [FOOD, WATER, FUEL]
+      keys:
+      - at: 0
+        day: 1
+        levels:
+          FOOD: {level: 0.4, says: "a loaf, potatoes, fat, peas, millet", est: true}
+          WATER: {level: 0.4, says: "tank broken; engine water", est: true}
+          FUEL: {level: 0, says: "tanks dry since the storm"}
+        fact: "Inventory [NG][RBTH][AIF]; water tank broken [NG]; engine cooling water [RBTH][AIF][TI]; fuel ran out [NG][RBTH]"
+      - at: "One pot of soup a day"
+        levels:
+          FOOD: {level: 0.4, says: "one soup a day", est: true}
+        fact: "One soup a day: two potatoes, a spoon of fat [NG][RBTH]"
+  - id: short-ep11-days
+    kind: short
+    parent: ep11
+    segments: "138.573-156.451,187.441-190.334,207.859-213.071"
+    hook: "HOW LONG DO YOU WAIT?"
+    crop_x: 0.5
+    title: "New Year's 1993, Snowbound in a Pickup"
+    publish_at: 2027-01-14T17:00:00Z
+    end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
+    playlist: "Survival Shorts"
+    source: "Sources: Los Angeles Times; AP, Jan 1993"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+    dashboard:           # keys copied from episodes/ep11-stolpa.yaml for the same lines
+      counter: DAY
+      day1: 1992-12-30
+      gauges: [FOOD, WATER, SHELTER]
+      keys:
+      - at: 0
+        day: 1
+        levels:
+          FOOD: {level: 0.3, says: "cookies, chips, vitamins", est: true}
+          WATER: {level: 0.3, says: "snow only", est: true}
+          SHELTER: {level: 0.6, says: "a pickup stuck in drifts", est: true}
+        fact: "Cookies, chips, prenatal vitamins [LAT2][AP1][UPI]; snow for water [LAT1][UPI]; truck stuck in drifts [LAT2][AP1]"
+      - {at: "Day two is New Year's Eve", day: 2, fact: "31 Dec 1992 [CALC]"}
+      - {at: "Day four. Saturday", day: 4, fact: "2 Jan 1993 [CALC]"}
+      - at: "the food is nearly gone"
+        day: 5
+        levels:
+          FOOD: {level: 0.1, says: "nearly gone", est: true}
+        fact: "Food nearly gone by Sunday [LAT2][AP1]"
+      - {at: "Day five. Sunday", fact: "3 Jan 1993 [CALC]; they walked on Sunday [LAT1][LAT2][AP1]"}
+  - id: short-ep10-choice
+    kind: short
+    parent: ep10
+    segments: "461.007-476.339,480.404-493.271,500.671-502.357"
+    hook: "A: THE SLING. B: THE BARGE."
+    crop_x: 0.5
+    title: "1960: Would You Board the US Warship?"
+    publish_at: 2027-01-18T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Novaya Gazeta Europe; Russia Beyond; TIME, 1960"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep11-advice
+    kind: short
+    parent: ep11
+    segments: "230.539-237.426,295.133-308.333,310.865-314.591"
+    hook: "IS STAYING PUT ALWAYS RIGHT?"
+    crop_x: 0.5
+    title: "The 4-Word Rule for Drivers in Snow"
+    publish_at: 2027-01-19T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Nevada OEM; Los Angeles Times, Jan 1993"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep10-missiles
+    kind: short
+    parent: ep10
+    segments: "244.742-277.714"
+    hook: "WHO SEARCHES A MISSILE ZONE?"
+    crop_x: 0.5
+    title: "4 Men Adrift in Waters Closed to Ships"
+    publish_at: 2027-01-23T17:00:00Z
+    end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
+    playlist: "Survival Shorts"
+    source: "Sources: Novaya Gazeta Europe; Russia Beyond"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+    dashboard:           # the episode's panel as it stands at these lines (DAY 2, the day-one levels)
+      counter: DAY
+      day1: 1960-01-18
+      gauges: [FOOD, WATER, FUEL]
+      keys:
+      - at: 0
+        day: 2
+        levels:
+          FOOD: {level: 0.4, says: "one soup a day", est: true}
+          WATER: {level: 0.4, says: "tank broken; engine water", est: true}
+          FUEL: {level: 0, says: "tanks dry since the storm"}
+        fact: "Debris found on the second day [NG][TI]; one soup a day [NG][RBTH]; water tank broken [NG]; engine cooling water [RBTH][AIF][TI]; fuel ran out [NG][RBTH]"
+  - id: short-ep11-sled
+    kind: short
+    parent: ep11
+    segments: "333.652-351.299,365.813-377.197"
+    hook: "WAIST-HIGH SNOW, LIGHT SHOES"
+    crop_x: 0.5
+    title: "Day 5: A Garment Bag Became Their Sled"
+    publish_at: 2027-01-24T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Los Angeles Times; AP, Jan 1993; UPI, 1993"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+    dashboard:           # keys from episodes/ep11-stolpa.yaml; no SHELTER until the cave (they have left the truck)
+      counter: DAY
+      day1: 1992-12-30
+      gauges: [FOOD, WATER, SHELTER]
+      keys:
+      - at: 0
+        day: 5
+        levels:
+          FOOD: {level: 0.1, says: "nearly gone", est: true}
+          WATER: {level: 0.3, says: "snow only", est: true}
+        fact: "3 Jan 1993 [CALC]; they walked on Sunday [LAT1][LAT2][AP1]; food nearly gone by Sunday [LAT2][AP1]; snow for water [LAT1][UPI]"
+      - at: "they find a small cave"
+        levels:
+          SHELTER: {level: 0.3, says: "a small cave under a ledge", est: true}
+        fact: "Small cave [LAT2][UPI]; under a ledge [AP1]"
+  - id: short-ep10-carrier
+    kind: short
+    parent: ep10
+    segments: "435.669-460.607"
+    hook: "AFTER 49 DAYS, AN AIRCRAFT"
+    crop_x: 0.5
+    title: "1960: Rescued by a Sub-Hunting Carrier"
+    publish_at: 2027-01-28T17:00:00Z
+    end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
+    playlist: "Survival Shorts"
+    source: "Sources: Novaya Gazeta Europe; Russia Beyond; US DoD, 1960"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+  - id: short-ep11-walk
+    kind: short
+    parent: ep11
+    segments: "388.828-399.698,488.886-501.853,507.265-513.591"
+    hook: "WHO KNEW WHERE THE CAVE WAS?"
+    crop_x: 0.5
+    title: "Day 6: He Walked Out Alone for Help"
+    publish_at: 2027-01-29T17:00:00Z
+    playlist: "Survival Shorts"
+    source: "Sources: Los Angeles Times; AP, Jan 1993"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
 
 
   # -- playlists ---------------------------------------------------------------------------------
@@ -589,7 +785,11 @@ items:
              short-ep07-coldopen, short-ep06-son, short-ep07-pole, short-ep06-tapes, short-ep07-ships,
              short-ep06-utah, short-ep07-sextant,
              short-ep08-coldopen, short-ep05-crash, short-ep08-capsize, short-ep05-radio,
-             short-ep08-breath, short-ep05-avalanche, short-ep08-hand, short-ep05-river, short-ep08-after,
+             short-ep08-breath, short-ep11-anniversary, short-ep05-avalanche, short-ep08-hand,
+             short-ep05-river, short-ep08-after,
              short-ep09-coldopen, short-ep09-avalanche, short-ep09-choice, short-ep09-snow,
-             short-ep09-chain]
+             short-ep09-chain,
+             short-ep10-coldopen, short-ep11-coldopen, short-ep10-ration, short-ep11-days,
+             short-ep10-choice, short-ep11-advice, short-ep10-missiles, short-ep11-sled,
+             short-ep10-carrier, short-ep11-walk]
 
