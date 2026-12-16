@@ -1,0 +1,1421 @@
+# Episode 13 shot list (painted style, docs/style-painted.md). One entry per painted frame.
+# Build: python scripts/painted.py build episodes/ep13-shangri-la-shots.yaml --voiced  ->  episodes/ep13-shangri-la.yaml
+# Frame counts per line follow `painted.py plan --voiced` (190 frames for 129 lines, 764 s of narration).
+# References: central Dutch New Guinea, 13 May - 28 June 1945: steep mountainsides under wet tropical moss forest and
+# tree ferns (never pines, snow or bare alpine rock); the Baliem Valley floor of grassland, swamp, sweet-potato
+# gardens and round thatched houses, forested mountains round it; Hollandia and the north coast with palms and sea.
+# The aircraft: a plain olive-drab C-47 (the Gremlin Special and the tow plane), never a serial, nose art, insignia or
+# flag; the broken-off tail section is fresh scorched metal in 1945 (overgrown only in the present-day frame, line
+# 116); the glider is a Waco CG-4A: no engine, boxy fabric fuselage, glazed nose, high straight wings. Clothes: 1940s
+# Army khaki; the three survivors bareheaded, in torn shirts and trousers, no helmets, packs or rifles; paratroopers in
+# jungle fatigues with helmets and packs.
+# Real people, all dead: never a recognisable face. Backs, silhouettes, hands and wide frames only. Hastings is shown
+# as one of three figures from behind or by her hands.
+# The people of the valley (the Dani) are real and so are their descendants: always small, wide, from behind or at a
+# distance, calm and dignified, never threatening, never "primitive", no close study of dress or bodies; the trade,
+# the pig and the returned gifts are shown as their terms. The 1945 slurs in the sources are never shown.
+# The dead (21 of 24 aboard) are smoke and the wreck, never bodies. Burns and gangrene are told, never painted: the
+# medics' frames are supplies, tents and lantern light.
+# Evidence frames: ten source cards (eight from Hastings's "Shangri-La Diary" as serialized by INS in the Detroit
+# Evening Times, one from the United Press story of 2 July 1945 on the snatch at 20 feet, one from the FAA's present-day
+# Aeronautical Information Manual on signalling to aircraft), each on the plate of a frame of its own line; two Natural
+# Earth maps (Hollandia to the crash site, "ABOUT HERE" because Pacific Wrecks and the site's own record disagree; the
+# planned ten miles against the actual forty-five).
+# Card quotes were re-read on 16 Dec 2026 against the Library of Congress OCR of each page and are verbatim (OCR errors
+# corrected only). The AP's first headline ("Crash Kills 20") is not carded: it conflicts with the 21 dead the
+# narration gives once (chapter 12 voices only the number aboard, 23 or 24).
+# The decision point: lines 35-37 with a 7 s silent hold after line 37 (`pauses:`).
+# Experiment 16 (no-ask arm): no subscribe line anywhere; `endplate:` with `ask: false` naming episode 14 (Death
+# Valley, 6 Jan) with the orchestrator's values.
+# Dashboard: the script's strict block as written (SUPPLIES, CARE, SEEN from DAY 1, 14 May 1945).
+script: episodes/ep13-shangri-la-script.md
+title: Why Did 3 Survivors Leave the Wreck?
+voice:
+  engine: elevenlabs
+  voice_id: VMCgCMbBs53ElBxVD4VB
+  model: eleven_multilingual_v2
+  stability: 0.5
+  similarity: 0.75
+  style: 0.0
+  speed: 1.0
+music:
+  generate: ambient
+  gain: 0.1
+lead: 0.6
+gap: 0.6
+dashboard:
+  strict: true
+  counter: DAY
+  day1: 1945-05-14
+  gauges:
+  - SUPPLIES
+  - CARE
+  - SEEN
+  keys:
+  - at: 0
+    hide: true
+    fact: Cold open; DAY 0 is Sunday 13 May 1945, the crash [HAS][AP1][PW]
+  - at: Day one. Monday
+    day: 1
+    levels:
+      SUPPLIES:
+        level: 0.15
+        says: candy, ~17 cups of water
+        est: true
+      CARE:
+        level: 0.1
+        says: first-aid kits only
+        est: true
+      SEEN:
+        level: 0
+        says: mirror not seen
+    fact: 14 May [CALC]; hard candy [HAS][MUS]; 17 cans of water, a cup each [HAS]; first-aid kits [HAS]; plane passed, mirror
+      not seen [HAS]
+  - at: Day two. Tuesday
+    day: 2
+    levels:
+      SEEN:
+        level: 0
+        says: under the trees
+    fact: 15 May [CALC]; down the stream under jungle cover, planes could not see them [HAS]
+  - at: Day three. Wednesday
+    day: 3
+    fact: 16 May [CALC]; reach the clearing [HAS][MUS]
+  - at: They've been seen.
+    levels:
+      SEEN:
+        level: 1
+        says: wings dipped
+    fact: 'Seen 16 May: plane cut motors and dipped wings [HAS]; spotted 16 May [AP1]; 15 May [UP2] and 17 May [PW] disagree'
+  - at: Day four. Thursday
+    day: 4
+    levels:
+      SUPPLIES:
+        level: 0.6
+        says: 'drop: supplies, a radio'
+        est: true
+    fact: 17 May [CALC]; first drop with a radio [HAS][PW]
+  - at: Then two medics jump
+    day: 6
+    about: true
+    levels:
+      SUPPLIES:
+        level: 0.7
+        says: daily drops
+        est: true
+      CARE:
+        level: 0.8
+        says: two medics
+        est: true
+    fact: 'Medics Bulatao and Ramirez [HAS][MUS][AP8]; date 19 May [HAS], 18 May [UP2], 26 May [HN][WIKI]: about'
+  - at: Day seven. Sunday
+    day: 7
+    fact: 20 May [CALC]; Walter's team jumps [HAS][BRAD]
+  - at: Walter walks into the clearing
+    day: 12
+    fact: 25 May [CALC]; five days after the jump [HAS][BRAD]
+  - at: Day thirty-three. Friday
+    day: 33
+    fact: 15 June [CALC]; set out [HAS]; trip to begin 15 June [AP5]
+  - at: Day thirty-six.
+    day: 36
+    about: true
+    fact: '18 June at the valley camp [UP2]; 1 June [BRAD] does not fit [HAS][AP5]: about'
+  - at: Day forty-six. Thursday
+    day: 46
+    fact: 28 June [CALC]; glider snatch 28 June [HAS][GELL][PW]
+  - at: they're on the ground at Hollandia
+    hide: true
+    fact: Landed at Hollandia [HAS][UP1][HN]
+pauses:
+- after: 37
+  hold: 7
+  frames:
+  - plate: ep13/052_decision_split
+    beat: title
+    prompt: 'A jungle mountainside in New Guinea: on the left, high up, the broken tail of a plain olive-drab plane among
+      trees; on the right, far down the slope, a small sunlit open clearing, mist between them, no text, no letters, no numbers,
+      no markings, no logos, no flags, no insignia'
+    title: A OR B?
+    label2: 'A: STAY WITH THE WRECK'
+    label: 'B: GO DOWN TO THE CLEARING'
+    label_gold: false
+    camera: hold
+    transition: cut
+    dim: 0.4
+endplate:
+  plate: ep13/180_endplate_valley
+  hold: 20
+  ask: false
+  header: NEXT CLOCK · 6 JAN
+  title: Death Valley
+  when: 24 DEC 1849 · DEATH VALLEY
+  teaser: Two men walk out. Everyone else waits.
+  line: The next clock starts in Death Valley, on Christmas Eve, eighteen forty-nine.
+frames:
+- line: 0
+  plate: ep13/001_valley_aerial
+  beat: establishing
+  prompt: High aerial view of a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden
+    plots and grass, a winding brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains,
+    low cloud; far below, a tiny plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings flying
+    up the valley between the mountain walls, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: DUTCH NEW GUINEA · MAY 1945
+  camera: pan_right
+- line: 0
+  plate: ep13/002_smoke_ridge
+  beat: environment
+  prompt: a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees, tree ferns, drifting mist,
+    high up near a cloud-wrapped ridge; a thin grey column of smoke rising out of the forest canopy, late afternoon, no aircraft
+    visible, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 1
+  plate: ep13/003_three_by_tail
+  beat: behind
+  prompt: Three small figures in 1940s US Army khaki clothes sitting together on a steep jungle slope beside the broken-off
+    tail section of a plane among trees, seen from behind, mist, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia
+  label: 3 ALIVE
+- line: 2
+  plate: ep13/004_valley_no_strip
+  beat: establishing
+  prompt: A swampy highland valley floor in New Guinea with reeds, pools and tall grass, no buildings, no roads, no airstrip,
+    steep jungle mountains on every side, grey cloud, no text, no letters, no numbers, no markings, no logos, no flags, no
+    insignia
+  label: NO AIRSTRIP
+  camera: pan_left
+- line: 3
+  plate: ep13/005_tail_in_jungle
+  beat: environment
+  prompt: The broken-off tail section of a plain olive-drab 1940s C-47 transport plane resting among broken trees on a steep
+    jungle mountainside, mist, nobody, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 3
+  plate: ep13/006_clearing_far_below
+  beat: establishing
+  prompt: Looking down from high on a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees,
+    tree ferns, drifting mist, through a gap in the trees, to a small pale open clearing far below on a knoll, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 4
+  plate: ep13/007_glider_liftoff
+  beat: establishing
+  prompt: Seen from above and behind, a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage,
+    high straight wings and fixed wheels, no markings lifting off a green valley floor at the end of a taut tow line toward
+    a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings climbing away, mountain walls on both
+    sides, low cloud, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 46 DAYS LATER
+  camera: push_up
+- line: 4
+  plate: ep13/008_c47_trailing_hook
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings flying very low over a green
+    highland valley floor, a long steel cable trailing down from its belly, mountains behind, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 5
+  plate: ep13/009_three_ridge_silhouette
+  beat: silhouette
+  prompt: Three small human figures standing on a jungle ridge, pure dark silhouettes against a bright misty sky, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 5
+  plate: ep13/010_valley_dawn
+  beat: establishing
+  prompt: a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden plots and grass, a winding
+    brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains, low cloud at dawn,
+    seen from high on the mountainside, mist lying in the hollows, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  camera: pan_left
+- line: 6
+  map:
+    center:
+    - -3.4
+    - 139.4
+    zoom_km: 450
+    pins:
+    - at:
+      - -2.57
+      - 140.52
+      label: Hollandia
+      sub: 13 May 1945
+      kind: place
+    - at:
+      - -4.08
+      - 138.47
+      label: ABOUT HERE
+      sub: the crash
+    labels:
+    - at:
+      - -4.18
+      - 138.95
+      text: Baliem Valley
+      size: 16
+    - at:
+      - -3.0
+      - 139.5
+      text: ABOUT 150 MI
+      size: 14
+- line: 6
+  plate: ep13/011_hollandia_base
+  beat: establishing
+  prompt: 'A huge 1945 American wartime base on a tropical bay in New Guinea: rows of tents and Quonset huts on hillsides,
+    a busy airfield with parked plain olive-drab transport planes, a lake and green hills behind, tiny figures, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia'
+  label: HOLLANDIA · MAY 1945
+- line: 7
+  plate: ep13/012_ranges_from_air
+  beat: establishing
+  prompt: Aerial view over range after range of steep jungle mountains in central New Guinea, clouds piled on the peaks, bright
+    tropical light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 7
+  plate: ep13/013_valley_gardens_aerial
+  beat: establishing
+  prompt: Low aerial view of a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden plots
+    and grass, a winding brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains,
+    low cloud, neat garden plots and drainage ditches in sunlight, smoke from cooking fires, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  label: THEY CALL IT SHANGRI-LA
+- line: 7
+  plate: ep13/014_wing_over_valley
+  beat: environment
+  prompt: 'View from inside a 1940s transport plane cabin through a small round window: the plain olive-drab wing and engine,
+    and below it a green valley floor between mountains, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia'
+  camera: pan_left
+- line: 8
+  plate: ep13/015_c47_sentani
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings parked on a tropical airfield
+    on a sunny afternoon, hills and palms behind, a few tiny figures walking toward it seen from behind, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 8
+  plate: ep13/016_wacs_boarding
+  beat: behind
+  prompt: Several women in 1940s khaki Women's Army Corps uniforms with skirts and caps, seen from behind, climbing the short
+    steps into the door of a plain olive-drab 1940s transport plane, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: 24 ABOARD · 8 WACs
+- line: 8
+  plate: ep13/017_c47_takeoff
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings lifting off a tropical runway,
+    green mountains beyond, afternoon light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 9
+  plate: ep13/018_cabin_windows
+  beat: behind
+  prompt: Inside a 1940s military transport plane cabin, passengers in 1940s US Army khaki clothes on bench seats seen from
+    behind, turned to look out the small round windows at green mountains, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  label: LOGGED AS NAVIGATIONAL TRAINING
+- line: 10
+  plate: ep13/019_diary_hands
+  beat: hands
+  prompt: A woman's hands in khaki sleeves writing with a pencil in a small pocket diary on her knee, the pages blank and
+    pale, soft window light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CPL. MARGARET HASTINGS, WAC
+- line: 11
+  plate: ep13/020_two_men_window
+  beat: behind
+  prompt: Two servicemen in 1940s US Army khaki clothes seen from behind, sitting side by side at the small round windows
+    of a transport plane cabin, mountains outside, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: LT. JOHN McCOLLOM · SGT. KENNETH DECKER
+- line: 12
+  plate: ep13/021_c47_narrow_valley
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings flying low up a narrow green
+    valley between steep jungle mountain walls, cloud close above, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: ABOUT AN HOUR OUT
+  camera: push_left
+- line: 13
+  plate: ep13/022_mountain_in_cloud
+  beat: environment
+  prompt: A dark jungle mountainside wrapped in grey cloud, the ridge vanishing into the mist, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  transition: cut
+  camera: push_in
+- line: 14
+  plate: ep13/023_ridge_dusk
+  beat: title
+  prompt: A dark cloud-wrapped jungle ridge at dusk in New Guinea, nobody, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  title: DAY 0
+  subtitle: SUNDAY 13 MAY 1945
+- line: 15
+  plate: ep13/024_tail_broken_trees
+  beat: environment
+  prompt: The broken-off tail section of a plain olive-drab 1940s transport plane lying apart among snapped trees on a steep
+    jungle slope, grey smoke drifting through the trees beyond it, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  camera: push_right
+- line: 15
+  plate: ep13/025_out_through_tail
+  beat: behind
+  prompt: Two figures in 1940s US Army khaki clothes seen from behind, climbing out through the open broken rear end of a
+    plane's tail section into the jungle, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 16
+  plate: ep13/026_back_toward_smoke
+  beat: behind
+  prompt: One man in 1940s US Army khaki clothes seen from behind, hurrying back uphill through jungle undergrowth toward
+    smoke among the trees, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 16
+  plate: ep13/027_smoke_canopy
+  beat: environment
+  prompt: Grey smoke drifting through a wet jungle canopy on a mountainside, late afternoon light in shafts, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  particles:
+  - motes
+  - flicker
+- line: 17
+  plate: ep13/028_slope_dusk
+  beat: environment
+  prompt: a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees, tree ferns, drifting mist
+    at dusk, the light failing, mist thickening between the trees, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  transition: time
+- line: 18
+  plate: ep13/029_ridge_night_cloud
+  beat: environment
+  prompt: A high jungle mountain ridge in heavy cloud at night, faint moonlight on the mist, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 19
+  plate: ep13/030_three_dawn_silhouette
+  beat: silhouette
+  prompt: Three figures sitting close together under a big tree on a steep jungle slope at dawn, pure dark silhouettes against
+    pale mist, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 19
+  plate: ep13/031_first_aid_tin
+  beat: hands
+  prompt: Hands opening a small plain olive 1940s military first-aid tin, rolled bandages inside, on moss, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  label: BURNS · DECKER'S ARM BADLY HURT
+- line: 20
+  plate: ep13/032_yellow_tarp
+  beat: hands
+  prompt: Hands unfolding a large bright yellow tarp on wet jungle moss, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  label: 2 YELLOW TARPS · FIRST-AID KITS
+- line: 20
+  plate: ep13/033_mirror_candy
+  beat: hands
+  prompt: A small round metal signal mirror and a few wrapped hard candies lying on a folded khaki cloth, hands beside them,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: A SIGNAL MIRROR · HARD CANDY
+  camera: push_left
+- line: 21
+  plate: ep13/033_mirror_candy
+  card:
+    source: International News Service
+    date: 28 Jul 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. V · via Detroit Evening Times
+    quote: 17 small cans of water, holding about a cup each
+  label: BY HASTINGS'S COUNT
+- line: 22
+  plate: ep13/034_tiny_on_mountain
+  beat: establishing
+  prompt: Extremely wide view of a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees,
+    tree ferns, drifting mist, a huge wall of jungle, and three tiny figures on a small ledge, almost lost in it, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 23
+  plate: ep13/035_dawn_moss_forest
+  beat: environment
+  prompt: a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees, tree ferns, drifting mist
+    at sunrise, gold light through the mist and moss-hung branches, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  day_sub: MONDAY 14 MAY 1945
+  transition: time
+- line: 24
+  plate: ep13/036_down_to_valley
+  beat: establishing
+  prompt: From high on a jungle mountainside, looking down past tree trunks to a far green valley floor thousands of feet
+    below, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 25
+  plate: ep13/037_plane_through_canopy
+  beat: environment
+  prompt: Looking straight up through a dense jungle canopy, a small gap of sky, and a plain olive-drab 1940s Douglas C-47
+    twin-engined transport plane with no markings far overhead, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia
+- line: 25
+  plate: ep13/038_mirror_flash
+  beat: hands
+  prompt: One hand angling a small round signal mirror up toward the sky, a bright glint of sun on it, jungle leaves around,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 26
+  plate: ep13/039_man_on_log
+  beat: behind
+  prompt: One man in 1940s US Army khaki clothes seen from behind, sitting on a fallen log on a steep jungle slope, looking
+    out at a sea of cloud, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 27
+  plate: ep13/040_tail_from_above
+  beat: title
+  prompt: Seen from above, the broken tail section of a plain olive-drab 1940s transport plane among trees on a steep jungle
+    mountainside, mist, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  title: STAY OR GO
+- line: 28
+  plate: ep13/041_burned_wreck
+  beat: environment
+  prompt: Blackened, broken metal shapes of a burned 1940s plane among broken trees on a steep jungle slope, wisps of old
+    smoke, nobody, nothing graphic, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 29
+  plate: ep13/042_helping_silhouette
+  beat: silhouette
+  prompt: One figure helping another to sit down on a slope, both pure dark silhouettes against a pale misty sky, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 30
+  plate: ep13/043_palm_cans_candy
+  beat: hands
+  prompt: An open palm holding two small plain tin cans of water and a few wrapped hard candies, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 31
+  plate: ep13/044_canopy_plane_far
+  beat: environment
+  prompt: Looking up through a thick jungle canopy, only a few specks of sky, a faint distant plane shape beyond the leaves,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 32
+  plate: ep13/045_man_at_tail_looking
+  beat: behind
+  prompt: A man in 1940s US Army khaki clothes seen from behind, standing at the broken open end of a plane's tail section
+    on a jungle slope, looking down the mountain, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 32
+  plate: ep13/046_clearing_glimpse
+  beat: establishing
+  prompt: From high on a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees, tree ferns,
+    drifting mist, far down the slope, a small pale open clearing on a knoll, glimpsed between trees, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  label: A CLEARING, DOWN THE MOUNTAIN
+  camera: push_in
+- line: 33
+  plate: ep13/047_open_knoll
+  beat: environment
+  prompt: A wide open grassy knoll in sunlight on a New Guinea mountainside, jungle around its edges, big sky, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 33
+  plate: ep13/047_open_knoll
+  card:
+    source: Federal Aviation Administration
+    date: Current edition
+    title: Aeronautical Information Manual, chapter 6, section 2
+    kind: Present-day guidance
+    ref: faa.gov
+    quote: Stand in the open when you make the signals.
+  label: PRESENT-DAY GUIDANCE
+- line: 34
+  plate: ep13/048_slope_darkening
+  beat: environment
+  prompt: a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees, tree ferns, drifting mist
+    late in the day, the light going cold and blue, mist thickening, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: 'PRESENT-DAY GUIDANCE: THE FIRST 24 HOURS'
+  camera: pull_out
+- line: 35
+  plate: ep13/049_man_silhouette_tail
+  beat: silhouette
+  prompt: A man standing beside the broken tail of a plane on a mountain slope, a pure dark silhouette against a pale sky,
+    looking down the valley, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 36
+  plate: ep13/050_option_a_wreck
+  beat: environment
+  prompt: The broken tail section of a plain olive-drab 1940s transport plane among jungle trees on a steep slope, afternoon
+    light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'A: STAY WITH THE WRECK'
+  camera: push_in
+- line: 37
+  plate: ep13/051_option_b_stream
+  beat: environment
+  prompt: A rocky stream disappearing down a steep mountainside in central New Guinea covered in dense wet moss forest, tall
+    trees, tree ferns, drifting mist into deep green jungle, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  label: 'B: GO DOWN TO THE CLEARING'
+  camera: push_down
+- line: 38
+  plate: ep13/053_canopy_mist_above
+  beat: environment
+  prompt: Dense jungle canopy seen from just above the treetops, thin mist drifting over it, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 39
+  plate: ep13/054_tarp_spread
+  beat: hands
+  prompt: Hands spreading a bright yellow tarp flat on the ground among roots and moss, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+- line: 40
+  plate: ep13/055_vast_jungle_aerial
+  beat: establishing
+  prompt: Aerial view of a vast jungle mountain range in central New Guinea from a plane, no wreck visible, endless green
+    ridges, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 40
+  plate: ep13/056_c47_searching
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings flying along a jungle mountain
+    ridge, low cloud, seen from far away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 41
+  plate: ep13/057_canopy_hides_all
+  beat: environment
+  prompt: Seen from above, a steep slope of unbroken jungle canopy, nothing visible beneath the trees, mist, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 41
+  plate: ep13/058_mirror_dull_light
+  beat: hands
+  prompt: A hand holding a small round signal mirror in dim green light under thick jungle trees, no sunlight reaching it,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 42
+  plate: ep13/059_starting_down
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind, one supporting another, starting down a steep wet
+    jungle slope, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 43
+  plate: ep13/060_gully_into_mist
+  beat: environment
+  prompt: Looking down a steep unknown forested gully that disappears into white mist, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 43
+  plate: ep13/061_clearing_in_fog
+  beat: environment
+  prompt: The edge of a small open clearing half hidden in fog far below the trees, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  camera: pan_left
+- line: 44
+  plate: ep13/062_three_at_dawn_ready
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind at dawn, standing at the top of a steep jungle slope,
+    ready to go down, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 45
+  plate: ep13/063_slope_morning_empty
+  beat: environment
+  prompt: A jungle slope in clear morning light, the broken tail of a plane left behind up among the trees, nobody, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'TUESDAY MORNING: THEY GO DOWN'
+- line: 46
+  plate: ep13/046_clearing_glimpse
+  card:
+    source: International News Service
+    date: 28 Jul 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. V · via Detroit Evening Times
+    quote: McCollom, from the tail of the plane, had sighted a clearing or small valley, down the mountain side.
+- line: 47
+  plate: ep13/064_c47_past_mountain
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings flying past a cloud-wrapped
+    jungle mountainside, seen from far away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 47
+  plate: ep13/065_wreck_from_air
+  beat: establishing
+  prompt: High aerial view of a steep jungle mountainside with a small dark scar of a burned wreck among the trees, nothing
+    graphic, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'AP, 8 JUN: SEEN NEAR THE BURNED FUSELAGE'
+- line: 47
+  plate: ep13/066_clearing_from_air
+  beat: establishing
+  prompt: High aerial view of a small open clearing on a knoll in the jungle, old garden terraces, mountains around, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'HASTINGS: SEEN AT THE CLEARING'
+  camera: push_left
+- line: 47
+  plate: ep13/067_mist_between_ridges
+  beat: environment
+  prompt: Mist filling the gap between two jungle ridges, soft grey light, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  label: THE SOURCES DISAGREE
+- line: 48
+  plate: ep13/068_stream_dawn
+  beat: environment
+  prompt: A small rocky jungle stream under tall trees at dawn, ferns, mist on the water, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  day_sub: TUESDAY 15 MAY 1945
+  transition: time
+- line: 49
+  plate: ep13/069_wading_stream
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind, wading down a rocky stream under a closed jungle
+    canopy, knee-deep water, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 50
+  plate: ep13/070_roof_of_leaves
+  beat: environment
+  prompt: Looking up from a jungle stream at a closed dark-green roof of leaves, only a sliver of sky, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  camera: tilt_up
+- line: 50
+  plate: ep13/070_roof_of_leaves
+  card:
+    source: International News Service
+    date: 30 Jul 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. VI · via Detroit Evening Times
+    quote: they would never see us in the stream, roofed over by jungle.
+- line: 51
+  plate: ep13/071_waterfall_descent
+  beat: behind
+  prompt: Small distant figures in 1940s US Army khaki clothes climbing down beside a waterfall in a jungle gully, seen from
+    behind, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 51
+  plate: ep13/072_gully_shadow
+  beat: environment
+  prompt: A deep jungle stream gully in shadow, wet black rocks, falling water, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  label: 2 DAYS UNDER THE TREES
+  camera: push_down
+- line: 52
+  plate: ep13/073_gully_mist_lifting
+  beat: environment
+  prompt: Morning mist lifting off a jungle stream gully, first sunlight on the leaves, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+  day_sub: WEDNESDAY 16 MAY 1945
+  transition: time
+- line: 53
+  plate: ep13/074_into_the_open
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind, stepping out of dark jungle into a bright sunlit
+    open clearing on a knoll with old garden terraces, no text, no letters, no numbers, no markings, no logos, no flags, no
+    insignia
+- line: 53
+  plate: ep13/075_clearing_knoll_wide
+  beat: establishing
+  prompt: A clearing on a knoll in the New Guinea highlands, terraced garden plots and grass, jungle around, three tiny figures
+    in the middle, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 54
+  plate: ep13/076_c47_circling
+  beat: establishing
+  prompt: Seen from the ground, a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings circling
+    low over an open clearing in the jungle, bright noon sky, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+- line: 55
+  plate: ep13/076_c47_circling
+  card:
+    source: International News Service
+    date: 31 Jul 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. VII · via Detroit Evening Times
+    quote: within five minutes the pilot cut the motors. Then he dipped the wings.
+- line: 56
+  plate: ep13/077_waving_up
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind, arms raised, waving up at a plain olive-drab 1940s
+    Douglas C-47 twin-engined transport plane with no markings passing low overhead with its wings tilted, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  transition: cut
+- line: 57
+  plate: ep13/078_clearing_tarp_aerial
+  beat: establishing
+  prompt: Aerial view of a small clearing on a jungle knoll with a bright yellow tarp spread on the grass and three tiny figures
+    beside it, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: SEEN AT NOON, THE DAY THEY REACH THE OPEN
+- line: 57
+  plate: ep13/079_slope_above
+  beat: environment
+  prompt: a steep mountainside in central New Guinea covered in dense wet moss forest, tall trees, tree ferns, drifting mist
+    rising steeply above a clearing, the way they came down, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  camera: tilt_up
+- line: 58
+  plate: ep13/080_men_climbing_path
+  beat: establishing
+  prompt: A line of highland men of the valley walking up a path through garden terraces toward a hilltop clearing, seen from
+    far away and from behind, calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+- line: 59
+  plate: ep13/081_two_groups_apart
+  beat: behind
+  prompt: Three people in 1940s US Army khaki clothes seen from behind, standing in a grassy clearing, a group of highland
+    men of the valley across the clearing in the distance, seen from far away and from behind, calm and dignified, no faces
+    visible, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 60
+  plate: ep13/082_open_hand_out
+  beat: behind
+  prompt: A man in 1940s US Army khaki clothes seen from behind, standing in a clearing, holding out his open hand, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 60
+  plate: ep13/083_candy_jackknife
+  beat: hands
+  prompt: An open palm holding a few wrapped hard candies and a small closed folding jackknife, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  label: HARD CANDY · A JACKKNIFE
+- line: 61
+  plate: ep13/084_handshake
+  beat: hands
+  prompt: Two hands meeting in a handshake, one with a khaki sleeve, the other a bare brown hand, grass behind, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  transition: cut
+- line: 62
+  plate: ep13/085_elder_silhouette
+  beat: silhouette
+  prompt: An older highland man standing on a hilltop, a pure dark silhouette against a bright cloudy sky, no facial features,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: '''PETE'': HIS OWN NAME IS NOT IN OUR SOURCES'
+- line: 63
+  plate: ep13/086_valley_villages
+  beat: establishing
+  prompt: a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden plots and grass, a winding
+    brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains, low cloud, several
+    small villages of round thatched houses among the gardens, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia
+  camera: pan_left
+- line: 63
+  plate: ep13/087_houses_no_people
+  beat: environment
+  prompt: A small New Guinea highland village of round thatched houses inside a low wooden fence, gardens beyond, nobody,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 63
+  plate: ep13/088_ridges_region
+  beat: establishing
+  prompt: Ridge after ridge of the central New Guinea highlands under afternoon cloud, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+  label: YALI AND DANI LANDS · WHICH GROUP, NOT SETTLED
+- line: 64
+  plate: ep13/089_garden_terrace
+  beat: environment
+  prompt: Neat terraced sweet-potato gardens on a highland hillside in late afternoon light, nobody, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 64
+  plate: ep13/089_garden_terrace
+  card:
+    source: International News Service
+    date: 9 Aug 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. XV · via Detroit Evening Times
+    quote: We could never understand each other's language. But we could always understand each other's hearts and intentions.
+- line: 64
+  plate: ep13/090_fire_dusk_together
+  beat: silhouette
+  prompt: At dusk on a hilltop clearing, a small group of people sitting together around a small fire, all dark silhouettes,
+    far away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 65
+  plate: ep13/091_sweet_potatoes
+  beat: hands
+  prompt: Two brown hands holding out freshly dug sweet potatoes, earth still on them, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+  label: SWEET POTATOES · A PIG
+- line: 65
+  plate: ep13/092_pig_on_pole
+  beat: establishing
+  prompt: Far away on a garden path, two highland men carrying a pig slung from a pole between them toward a clearing, seen
+    from far away and from behind, calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+- line: 66
+  plate: ep13/093_bundle_returned
+  beat: hands
+  prompt: A brown hand holding out a small bundle wrapped in a leaf toward a hand in a khaki sleeve, morning light, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 66
+  plate: ep13/094_morning_path
+  beat: environment
+  prompt: Early morning on a path leading down from a hilltop clearing to a highland valley, dew on the grass, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_down
+- line: 67
+  plate: ep13/095_valley_evening
+  beat: establishing
+  prompt: a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden plots and grass, a winding
+    brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains, low cloud in warm evening
+    light, thin smoke rising from the houses, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 68
+  plate: ep13/096_supply_drop
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings flying low over a hilltop clearing
+    in the jungle, cargo parachutes opening below it, no text, no letters, no numbers, no markings, no logos, no flags, no
+    insignia
+  day_sub: THURSDAY 17 MAY 1945
+  label: SUPPLIES · A RADIO
+- line: 69
+  plate: ep13/097_radio_hands
+  beat: hands
+  prompt: Hands holding a 1940s olive-drab handheld military radio with a short antenna, no markings, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 70
+  plate: ep13/098_radio_to_ear
+  beat: behind
+  prompt: A man in 1940s US Army khaki clothes seen from behind, holding a 1940s handheld radio to his ear, a plane small
+    in the sky above the clearing, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 70
+  plate: ep13/098_radio_to_ear
+  card:
+    source: International News Service
+    date: 2 Aug 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. IX · via Detroit Evening Times
+    quote: Tell 'em we're fine!
+- line: 71
+  plate: ep13/099_tarp_shelter_dusk
+  beat: environment
+  prompt: A low shelter made of yellow tarps in a jungle clearing at dusk, nobody visible, quiet, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 72
+  plate: ep13/100_rain_clearing
+  beat: environment
+  prompt: Rain falling over a small jungle clearing and its tarp shelter, grey light, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+  setting: storm
+  label: WITHOUT MEDICAL HELP, TWO WOULD HAVE DIED (AP)
+- line: 73
+  plate: ep13/101_cargo_chutes
+  beat: establishing
+  prompt: Cargo parachutes with supply bundles floating down over green jungle ridges, bright sky, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 74
+  plate: ep13/102_two_jump
+  beat: establishing
+  prompt: Two paratroopers jumping from the side door of a plain olive-drab 1940s Douglas C-47 twin-engined transport plane
+    with no markings high over jungle mountains, seen from far away, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: S/SGT. BEN BULATAO · CPL. CAMILO RAMIREZ
+- line: 74
+  plate: ep13/103_two_chutes_down
+  beat: establishing
+  prompt: Two parachutes drifting down toward a green highland valley, mountains behind, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  label: FILIPINO-AMERICAN · VOLUNTEERS
+- line: 75
+  plate: ep13/104_medics_uphill
+  beat: behind
+  prompt: Two 1940s paratroopers in jungle fatigues with packs, seen from behind, walking quickly up a garden path toward
+    a hilltop clearing, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 76
+  plate: ep13/105_clearing_mist_morning
+  beat: environment
+  prompt: Mist over a hilltop clearing with tarp shelters in early morning, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  label: 19 MAY (HASTINGS) · 18 MAY (UP)
+- line: 76
+  plate: ep13/106_clearing_rain_grey
+  beat: environment
+  prompt: A hilltop jungle clearing in grey drizzle, tarp shelters, nobody, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  label: 26 MAY (TWO LATER HISTORIES)
+  camera: push_left
+- line: 77
+  plate: ep13/107_medical_kit
+  beat: hands
+  prompt: 'Hands laying out 1940s army medical supplies on a cloth: rolled bandages, a metal basin, small glass bottles, no
+    wounds, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
+- line: 77
+  plate: ep13/108_lantern_shelter
+  beat: environment
+  prompt: Inside a tarp shelter at night, a lantern glowing, a 1940s medical kit open on the ground, nobody visible, no wounds,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: fire
+- line: 78
+  plate: ep13/109_tent_morning
+  beat: environment
+  prompt: A small canvas army tent with a medical kit beside it in a sunny hilltop clearing, jungle mountains behind, nobody,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CARE ON THE MOUNTAIN
+- line: 79
+  plate: ep13/110_many_chutes
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings over jungle ridges with a string
+    of parachutes opening behind it, seen from far away, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  day_sub: SUNDAY 20 MAY 1945
+- line: 80
+  plate: ep13/111_officer_ridge
+  beat: behind
+  prompt: A 1940s US Army paratroop officer in jungle fatigues and helmet with a pack, seen from behind, standing on a jungle
+    ridge, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: C. EARL WALTER JR.
+- line: 80
+  plate: ep13/112_ridge_cloud_walter
+  beat: environment
+  prompt: A jungle ridge in rolling cloud, late morning, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  label: 'MOST 1945 PAPERS: CAPT. WALTERS'
+  camera: pan_right
+- line: 81
+  plate: ep13/113_paratroopers_grass
+  beat: behind
+  prompt: A line of 1940s paratroopers in jungle fatigues with packs and helmets, seen from behind, walking through tall grass
+    toward jungle mountains, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 8 FILIPINO-AMERICAN PARATROOPERS · ALL VOLUNTEERS
+- line: 82
+  plate: ep13/114_endless_ridges
+  beat: establishing
+  prompt: Aerial view of endless steep jungle ridges and deep valleys in central New Guinea, cloud in the gorges, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'PLANNED: ABOUT 10 MILES AWAY'
+  camera: push_right
+- line: 83
+  map:
+    center:
+    - -4.0
+    - 138.6
+    zoom_km: 160
+    pins:
+    - at:
+      - -4.08
+      - 138.47
+      label: ABOUT HERE
+      sub: the clearing
+    labels:
+    - at:
+      - -3.93
+      - 138.62
+      text: 'PLANNED: ~10 MI'
+      size: 14
+    - at:
+      - -4.32
+      - 138.95
+      text: 'ACTUAL: ~45 MI'
+      size: 14
+  label: 'SOURCES: ~10 MI PLANNED, ~45 ACTUAL'
+- line: 84
+  plate: ep13/115_jungle_push
+  beat: behind
+  prompt: 1940s paratroopers seen from behind, pushing through dense wet jungle on a steep ridge, packs and rifles slung,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 84
+  plate: ep13/116_arrive_clearing
+  beat: establishing
+  prompt: Small figures of soldiers with packs walking out of the jungle into a hilltop clearing with tarp shelters, seen
+    from far away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: FRIDAY 25 MAY · DAY 12
+- line: 85
+  plate: ep13/117_clearing_strip
+  beat: establishing
+  prompt: Three small figures cutting tall grass on a wide flat highland valley floor, seen from far away, mountains all round,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CLEARING GROUND FOR A STRIP
+- line: 86
+  plate: ep13/118_valley_far_below
+  beat: environment
+  prompt: The vast highland valley floor seen from a mountainside far above, rivers and gardens tiny below, cloud shadows,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 87
+  plate: ep13/119_clearing_high_up
+  beat: establishing
+  prompt: A small clearing high on a jungle mountainside, and far below it a wide valley floor, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 87
+  plate: ep13/120_steep_trail
+  beat: environment
+  prompt: A steep muddy trail winding down through moss forest on a mountainside, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  camera: push_down
+- line: 88
+  plate: ep13/121_swampy_floor
+  beat: establishing
+  prompt: A swampy highland valley floor with reeds, pools and wet grass, ringed by high jungle mountains, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  label: RINGED BY MOUNTAINS · SWAMPY
+- line: 89
+  plate: ep13/122_glider_coast_field
+  beat: environment
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings parked on a coastal tropical airfield, palms and sea behind, nobody, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 89
+  plate: ep13/123_glider_tow_coast
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a plain olive-drab 1940s
+    Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings on a long
+    line over a tropical coast, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: A GLIDER ON WHEELS · A TOW PLANE THAT NEVER LANDS
+  camera: pan_right
+- line: 90
+  plate: ep13/124_clearing_camp_weeks
+  beat: environment
+  prompt: A hilltop camp of tarps and a canvas tent in a clearing in bright sun, laundry drying, jungle mountains behind,
+    nobody, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: ABOUT 3 WEEKS AT THE CLEARING
+- line: 91
+  plate: ep13/125_line_down_trail
+  beat: behind
+  prompt: A line of people with packs walking down a mountain trail through moss forest, seen from behind, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  day_sub: FRIDAY 15 JUNE 1945
+- line: 92
+  plate: ep13/125_line_down_trail
+  card:
+    source: International News Service
+    date: 9 Aug 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. XV · via Detroit Evening Times
+    quote: As we left, Pete and his men followed us down the trail, weeping at our departure.
+- line: 93
+  plate: ep13/126_moss_trail
+  beat: environment
+  prompt: A narrow trail through dripping moss forest, roots and mud, green light, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  label: ABOUT 10 MILES (AP)
+  camera: push_in
+- line: 93
+  plate: ep13/127_log_bridge
+  beat: behind
+  prompt: Small figures with packs crossing a log bridge over a jungle river, seen from behind and far away, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  label: 15 MILES (AP)
+- line: 93
+  plate: ep13/128_ridge_after_ridge
+  beat: establishing
+  prompt: Ridge after ridge of jungle mountains fading into haze, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: 45 MILES (HASTINGS)
+  camera: pan_left
+- line: 94
+  plate: ep13/129_valley_camp
+  beat: establishing
+  prompt: A small camp of army tents on a wide flat highland valley floor, mountains all round, seen from far away, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 94
+  plate: ep13/130_arriving_camp
+  beat: behind
+  prompt: Tired walkers with packs arriving at a camp of tents on a valley floor, seen from behind, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  label: 18 JUNE (UP) · ABOUT DAY 36
+- line: 95
+  plate: ep13/131_cowrie_palm
+  beat: hands
+  prompt: An open palm full of small white cowrie shells, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  label: COWRIE SHELLS, DROPPED TO TRADE
+- line: 96
+  plate: ep13/132_shells_hand_to_hand
+  beat: hands
+  prompt: One hand passing small white cowrie shells into a brown hand, a wooden crate of plain unmarked ration tins pushed
+    aside behind, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 97
+  plate: ep13/133_pig_in_garden
+  beat: environment
+  prompt: A black pig standing in a sweet-potato garden near round thatched houses, nobody, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  label: 15 SHELLS FOR A PIG (HASTINGS)
+- line: 98
+  plate: ep13/134_people_walk_home
+  beat: establishing
+  prompt: Highland people of the valley walking home along a garden path in evening light, seen from far away and from behind,
+    calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 99
+  plate: ep13/135_glider_dawn_floor
+  beat: title
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings standing alone on a highland valley floor at dawn, mist, mountains behind, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  title: THE HOOK
+- line: 100
+  plate: ep13/136_glider_poles
+  beat: environment
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings on grass, its tow rope looped up between two tall poles standing in front of it, mountains behind,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 101
+  plate: ep13/137_c47_hook_approach
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings coming in very low over a grassy
+    valley floor, a long steel cable with a hook trailing below it toward two poles with a loop between them, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 101
+  plate: ep13/138_glider_jerked_up
+  beat: establishing
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings jerked up off the grass into the air behind a plain olive-drab 1940s Douglas C-47 twin-engined transport
+    plane with no markings, the tow line taut, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  transition: cut
+- line: 102
+  plate: ep13/139_practice_coast
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings swooping low over a tropical
+    coastal airfield toward two poles, palms and sea, a glider waiting, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: PRACTICE AT THE COAST
+- line: 103
+  plate: ep13/140_valley_mist_dawn
+  beat: environment
+  prompt: Dawn mist lying over a wide highland valley floor, mountains emerging, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  day_sub: THURSDAY 28 JUNE 1945
+  transition: time
+- line: 104
+  plate: ep13/141_glider_landing
+  beat: establishing
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings gliding down to land on a grassy highland valley floor, mountains behind, morning light, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 105
+  plate: ep13/142_c47_side
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings in flight above clouds, seen
+    from the side, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: '''LEAKING LOUISE'''
+  camera: pan_left
+- line: 105
+  plate: ep13/143_pilot_cockpit_back
+  beat: behind
+  prompt: A pilot in a 1940s cockpit seen from behind, hands on the control yoke, jungle mountains ahead through the windscreen,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: MAJ. WILLIAM SAMUELS
+- line: 106
+  plate: ep13/144_walk_to_glider
+  beat: behind
+  prompt: Five figures in 1940s US Army khaki clothes walking toward a plain olive-drab 1940s Waco CG-4A troop glider with
+    a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings on a valley floor, seen from behind,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 106
+  plate: ep13/145_glider_cabin
+  beat: environment
+  prompt: 'Inside an empty 1940s troop glider cabin: bench seats, a tubular frame, fabric walls, light through small windows,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
+  label: 'WHICH TWO SOLDIERS: ACCOUNTS DISAGREE'
+- line: 107
+  plate: ep13/146_through_the_pass
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings diving low through a narrow
+    mountain pass toward a valley floor, seen from far away, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+- line: 107
+  plate: ep13/146_through_the_pass
+  card:
+    source: United Press
+    date: 2 Jul 1945
+    title: '"Shangri-La" Trio Miss Death Again By Inches'
+    kind: Wire report
+    ref: Maj. William Samuels · via Wilmington Morning Star
+    quote: made our pass at 137 miles per hour, and at an altitude of 20 feet.
+- line: 108
+  plate: ep13/147_hook_catches
+  beat: environment
+  prompt: A steel hook trailing from a cable snagging a rope loop stretched between two tall poles, grass flying, motion blur,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  transition: cut
+  camera: push_in
+- line: 109
+  plate: ep13/148_glider_over_trees
+  beat: establishing
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings climbing off a valley floor behind a plain olive-drab 1940s Douglas C-47 twin-engined transport plane
+    with no markings, its tow line dragging through the treetops, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  camera: push_up
+- line: 110
+  plate: ep13/149_fabric_torn
+  beat: environment
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings in flight against the sky, strips of fabric torn and flapping on its side, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  camera: pan_right
+- line: 111
+  plate: ep13/150_watchers_field_edge
+  beat: establishing
+  prompt: Highland people of the valley standing at the edge of a field watching a glider climb away in the distance, seen
+    from far away and from behind, calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  label: 'AP: THEY WEPT'
+- line: 111
+  plate: ep13/151_empty_poles
+  beat: environment
+  prompt: Two tall poles standing on an empty grassy valley floor after the glider has gone, mountains behind, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 112
+  plate: ep13/152_tow_over_clouds
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a plain olive-drab 1940s
+    Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings on a long
+    line over cloud and jungle ridges toward the coast, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+- line: 112
+  plate: ep13/153_glider_coast_landing
+  beat: establishing
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings landing on a tropical coastal airfield, palms, sea, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  label: ABOUT 1 H 30, OR 1 H 20, TO HOLLANDIA
+- line: 113
+  plate: ep13/154_second_glider
+  beat: environment
+  prompt: a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed
+    wheels, no markings waiting between two tall poles on a highland valley floor under grey cloud, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  label: TWO MORE LIFTS
+- line: 113
+  plate: ep13/155_last_lift_sunset
+  beat: silhouette
+  prompt: A plane towing a glider over a mountain ridge at sunset, both dark silhouettes, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  label: 'THE LAST: 1 JULY'
+- line: 114
+  plate: ep13/156_valley_aerial_late
+  beat: title
+  prompt: High aerial view of a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden
+    plots and grass, a winding brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains,
+    low cloud in late light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  title: 46 DAYS, OR 47?
+- line: 114
+  plate: ep13/157_crash_mountain_cloud
+  beat: environment
+  prompt: A jungle mountain in cloud, the ridge high above a valley, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: 13 MAY → 28 JUNE
+  camera: push_left
+- line: 115
+  plate: ep13/158_blank_calendar
+  beat: hands
+  prompt: A finger tracing across a plain paper calendar grid with blank empty squares, nothing written on it, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'COUNT BOTH ENDS: 47'
+- line: 115
+  plate: ep13/159_valley_dusk
+  beat: environment
+  prompt: A highland valley at dusk, mountains dark against an orange sky, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  camera: pan_right
+- line: 116
+  plate: ep13/160_tail_overgrown
+  beat: environment
+  prompt: The broken tail of an old plane half hidden in jungle on a slope, mist, nobody, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  label: 'AP: 46 · AP: 48'
+- line: 117
+  plate: ep13/161_c47_over_knoll
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings passing over a hilltop clearing,
+    seen from far away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'SEEN: 15, 16 OR 17 MAY'
+- line: 118
+  plate: ep13/162_airfield_dusk
+  beat: environment
+  prompt: A 1940s tropical military airfield at dusk, an empty runway, nobody, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  label: 24 ABOARD (HASTINGS, CRASH RECORD) · 23 (AP)
+- line: 118
+  plate: ep13/163_cabin_empty_seats
+  beat: environment
+  prompt: Empty bench seats inside a 1940s transport plane cabin, light through the round windows, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 119
+  plate: ep13/164_flying_boat_lake
+  beat: establishing
+  prompt: A large plain 1930s twin-engined flying boat moored on a mountain lake in New Guinea, no markings, seen from far
+    away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: '1938: AN AMERICAN EXPEDITION'
+- line: 119
+  plate: ep13/165_valley_wide_noon
+  beat: establishing
+  prompt: a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden plots and grass, a winding
+    brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains, low cloud at noon,
+    clear light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 120
+  plate: ep13/166_mirror_candy_moss
+  beat: hands
+  prompt: A small round signal mirror and two wrapped hard candies resting on green moss, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 120
+  plate: ep13/167_three_walking
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind, walking down a mountain trail, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 121
+  plate: ep13/168_clearing_quiet
+  beat: environment
+  prompt: A quiet empty hilltop clearing in soft afternoon light, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  camera: push_right
+- line: 122
+  plate: ep13/169_open_light
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind, standing in bright sunlight in an open grassy clearing,
+    jungle behind them, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 122
+  plate: ep13/170_wings_dipped
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings banking low over a clearing
+    with its wings dipped, seen from the ground, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: SEEN, ON HASTINGS'S ACCOUNT, WITHIN THE HOUR
+- line: 123
+  plate: ep13/171_net_bags_gardens
+  beat: behind
+  prompt: Highland men of the valley walking through garden terraces carrying woven net bags of sweet potatoes, seen from
+    far away and from behind, calm and dignified, no faces visible, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+- line: 123
+  plate: ep13/172_bundle_given
+  beat: hands
+  prompt: A brown hand giving a small bundle wrapped in leaves into an open hand in a khaki sleeve, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+- line: 124
+  plate: ep13/173_chutes_over_jungle
+  beat: establishing
+  prompt: Two parachutes drifting over a wide jungle valley, seen from far away, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  camera: tilt_down
+- line: 124
+  plate: ep13/174_patrol_walking
+  beat: behind
+  prompt: A line of 1940s paratroopers with packs, seen from behind, walking out of jungle into a grassy valley, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 125
+  plate: ep13/175_c47_glider_low
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings only twenty feet above a valley
+    floor, pulling a plain olive-drab 1940s Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings
+    and fixed wheels, no markings into the air behind it, mountains around, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  camera: pan_right
+- line: 126
+  plate: ep13/176_valley_golden
+  beat: establishing
+  prompt: a long wide green highland valley in central New Guinea, a patchwork of sweet-potato garden plots and grass, a winding
+    brown river, small clusters of round thatched huts, ringed by steep dark jungle-covered mountains, low cloud at golden
+    hour, tiny figures walking home along the garden paths, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  camera: pull_out
+- line: 126
+  plate: ep13/176_valley_golden
+  card:
+    source: International News Service
+    date: 9 Aug 1945
+    title: Shangri-La Diary
+    kind: Survivor's account
+    ref: Cpl. Margaret Hastings, ch. XV · via Detroit Evening Times
+    quote: good and gentle people.
+- line: 127
+  plate: ep13/177_trail_toward_light
+  beat: behind
+  prompt: Three figures in 1940s US Army khaki clothes seen from behind, walking down a mountain trail toward bright light,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 127
+  plate: ep13/178_glider_above_clouds
+  beat: establishing
+  prompt: a plain olive-drab 1940s Douglas C-47 twin-engined transport plane with no markings towing a plain olive-drab 1940s
+    Waco CG-4A troop glider with a boxy fabric-covered fuselage, high straight wings and fixed wheels, no markings high above
+    white clouds in clear sky, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 128
+  plate: ep13/179_valley_dusk_end
+  beat: title
+  prompt: A highland valley in New Guinea at dusk, mountains dark, the last light on the clouds, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  title: DAY 46
+  subtitle: THURSDAY 28 JUNE 1945

@@ -1,6 +1,6 @@
 # Episode 13 — "Why Did 3 Survivors Leave the Wreck?" (working title)
 
-Status: DRAFT 16 Dec 2026 (script only: no voice, plates, images or YAML yet). Painted documentary style with evidence
+Status: FINAL 16 Dec 2026 (saturation re-checked before voicing and passed; see "Saturation check"). Painted documentary style with evidence
 frames (docs/style-painted.md, "Evidence frames") and the strict survival dashboard. Target publish
 2027-01-03T17:00Z (docs/decisions.md, 16 Dec 2026). Word count and timings at the foot of this header.
 Logline: Dutch New Guinea, May 1945. A sightseeing flight over a hidden valley hits a mountain. Three of the
@@ -10,8 +10,8 @@ with help from the people of the valley and from paratroopers who jumped in blin
 floor is hooked into the air by a plane that never lands.
 
 Why this story (decision of 16 Dec 2026, docs/decisions.md):
-- It passed the orchestrator's saturation check on 16 Dec. **Not re-run for this draft**; the decision log says a
-  pass is good for about a week, so re-check just before voicing (see "Saturation check" below).
+- It passed the orchestrator's saturation check on 16 Dec, and the production re-check before voicing the same day
+  (see "Saturation check" below).
 - It has a clean, documented decision on day one: stay at the wreck, or go down to the clearing McCollom saw from
   the tail [HAS][MUS][WATM]. That is the decision point.
 - The three who began the ordeal all lived. Third plane-crash premise after ep03 and ep05: the episode leans on what
@@ -31,15 +31,16 @@ Why this story (decision of 16 Dec 2026, docs/decisions.md):
   as one side of a stated disagreement.
 
 Title candidates (run through `.claude/skills/yt-package/title.py`, 2026-12-16; output in "Notes"):
-- KEEP: "Why Did 3 Survivors Leave the Wreck?" + thumbnail "47 DAYS LOST" (36 chars, 100/100, inside the mobile
+- KEEP: "Why Did 3 Survivors Leave the Wreck?" + thumbnail "46 DAYS LOST" (36 chars, 100/100, inside the mobile
   cut). The object is the wreck; the question is the decision point, answered at ~4:35. "Shangri-La", "1945" and
   "glider" go in the description and tags.
-- "Why Send a Glider for 3 Crash Survivors?" + "47 DAYS LOST" (40 chars, 100/100). Leans on the glider, the part
+- "Why Send a Glider for 3 Crash Survivors?" + "46 DAYS LOST" (40 chars, 100/100). Leans on the glider, the part
   that separates this from ep03 and ep05. Second, because its answer comes at the end, not the middle.
-- "How Did a Glider Get 3 Survivors Out?" + "47 DAYS LOST" (37 chars, 100/100). Fallback.
-Thumbnail: "47 DAYS LOST" (count plus one word, experiment 9 style, the 47 in yellow; repeats no title word). 47 is the
-count the sources give (13 May to 28 June counted inclusive [HAS][UP1][MUS]); the panel's clock stops at DAY 46,
-and chapter 12 explains the difference. Image: a glider seen from above and behind, lifting off a green valley floor
+- "How Did a Glider Get 3 Survivors Out?" + "46 DAYS LOST" (37 chars, 100/100). Fallback.
+Thumbnail: "46 DAYS LOST" (count plus one word, experiment 9 style, the 46 in yellow; repeats no title word). Changed
+from 47 at production (16 Dec) so the thumbnail agrees with the panel's final counter (DAY 46 · 28 JUN 1945) and with
+the narration ("Forty-six days later", "That was day forty-six"). 47 is the count most sources give (13 May to 28
+June counted inclusive [HAS][UP1][MUS]); chapter 12 explains the difference. Image: a glider seen from above and behind, lifting off a green valley floor
 at the end of a taut line toward a transport plane climbing away, mountain walls on both sides, low cloud. No
 markings, no stars or numbers on either aircraft, no people's faces; small figures at the field edge, from behind,
 not identifiable.
@@ -94,7 +95,7 @@ Editorial lines (brief of 16 Dec 2026):
   with the survivors (ch 11), and in chapter 12 the total days, the day they were seen, the number aboard and the
   "first outsiders" claim.
 - Experiment 16: episode 13 is in the NO-ASK arm. No subscribe line anywhere in the narration. The end plate has
-  `ask: false`; episode 14 is not chosen yet, so its card is a marked placeholder.
+  `ask: false`; the card names episode 14, Death Valley (chosen 16 Dec).
 - Narration word count (lines starting `> `, citation tags removed): 2,003 words; about 13:21 at 150 wpm, 13:28 with
   the 7 s decision pause. The cold open runs about 48 s and states the stakes (the crash, three alive, the choice,
   the glider) by 0:30. The decision question is at ~3:38; the reveal at ~4:35.
@@ -105,14 +106,31 @@ Editorial lines (brief of 16 Dec 2026):
 
 ---
 
-## Saturation check (not re-run in this draft)
+## Saturation check (2026-12-16, production re-check before voicing; GetAnyAPI YouTube search via Composio)
 
-The orchestrator passed Shangri-La on 16 Dec 2026 when it was chosen (docs/decisions.md). This draft made no
-YouTube searches (no Composio, no paid lookups). Per the decision log, re-run the episode 9-11 method (story videos
-over 100k at most 5; no faceless version in the last 60 days over 10k) **just before voicing**, and record it here
-in the ep11 table format. Search terms to use: "Shangri-La 1945 plane crash", "Margaret Hastings New Guinea",
-"Gremlin Special glider rescue", "Lost in Shangri-La" (Zuckoff's 2011 book, the likeliest source of existing
-videos), "Shangri-La valley glider snatch", plus one non-English query.
+Method as the episode 12 re-check: the names in English, generic English phrasings that avoid the names, and the same
+idea in Spanish, Portuguese and Russian. Rule (decisions of 15 Dec): FAIL if more than 5 story videos over 100k, OR
+any faceless version uploaded in the last 60 days with over 10k views, non-English included. Counts are a lower bound
+(about 20 results per query). Searches (16, of which 14 returned results; two were sent in a call that timed out
+and were re-sent): "Gremlin Special", "Shangri-La New Guinea 1945", "Margaret Hastings", "Lost in Shangri-La glider
+rescue"; generic English "WW2 plane crash survivors hidden valley jungle rescued by glider", "1945 plane crash 3
+survivors jungle tribe rescue", "plane crashed into a lost valley only 3 survived"; Spanish "Shangri-La Nueva Guinea
+1945 accidente avión sobrevivientes planeador", "accidente de avión 1945 valle oculto Nueva Guinea tres
+sobrevivientes"; Portuguese "Shangri-La Nova Guiné 1945 queda de avião sobreviventes planador", "acidente de avião
+1945 vale escondido Nova Guiné três sobreviventes"; Russian "Шангри-Ла 1945 Новая Гвинея планер" (no results),
+"Шангри-Ла 1945 Новая Гвинея", "крушение самолета Новая Гвинея 1945 трое выживших". No YOUTUBE_* tools used.
+
+| | Result |
+|---|---|
+| Story videos over 100k | **1**: The History Guy, "1945 New Guinea Rescue", 420k, 9 y (presenter-led, English). Nothing else about the story reaches 100k in any language searched |
+| Other story-related videos over 5k (any age) | Mitchell Zuckoff talk on "Lost in Shangri-La" 65k, 15 y; PeriscopeFilm, "Rescue from Shangri-La" (the 1945 Army film) 36.7k, 7 y; Basgin 8.3k, 4 y; Shadows of War 7.0k, 1 y; a Boston University talk 6.7k; Nuclear Vault 5.2k; travelfilmarchive 5.0k (archival) |
+| Faceless versions, last 60 days | **About 15, all under 500**: АТЛАС ИСТОРИИ НА НОЧЬ 468 (1 mo, Russian channel, English title), obscura ledger 317 (1 mo), Da non credere 246 (2 wk), Pilgrim's Chronicles 229 (1 mo), Road to WW2 181 (3 wk), LO QUE LA SELVA SE LLEVÓ 145 (1 mo, Spanish), Lost Coordinates 106 (2 mo), How They Live 41 (1 mo, shown in Spanish and Russian search), Against The Ending 40 (3 wk), Beyond Human Limits 40 (2 wk), several more under 20 |
+| Non-English | Spanish: one faceless story video in 60 days (145 views). Portuguese: no story video found under either phrasing. Russian: one Russian channel (468, English title) plus English uploads under translated titles |
+| Closest threat | None inside the window over 500 views |
+
+Verdict: **passes.** Story videos over 100k: 1, under the limit of 5. No faceless version in 60 days reached 10k in
+any of the four languages; the largest is 468. Risk to note: about ten small faceless uploads in the last two months,
+so the story is being found; none uses our decision point (stay with the wreck or go) in its title.
 
 ---
 
@@ -408,14 +426,12 @@ videos), "Shangri-La valley glider snatch", plus one non-English query.
 STOPPED"; frame dims; 20 s hold. `ask: false`: the narrated line names the next date only and says nothing else. No
 subscribe line; the end-screen Subscribe element and leader line stay, as on every episode.)*
 
-**PLACEHOLDERS:** episode 14 is not chosen (16 Dec 2026). `header`, `title`, `when`, `teaser` and `line` below are
-placeholders, to be replaced when ep14 is decided; `title` must then measure under ~15 characters at 52 px and
-`teaser` stay within the end plate's limit. The `line` is narrated only if ep14 really publishes 6 Jan; otherwise
-rewrite it.
+Episode 14 is Death Valley, the Lost '49ers (chosen 16 Dec by the orchestrator, docs/decisions.md); it publishes
+6 Jan. "Death Valley" measures under the ~15-character title limit at 52 px.
 
 ```yaml
 endplate:
-  plate: ep13/END_endplate_valley   # PLACEHOLDER: plate not drawn yet
+  plate: ep13/180_endplate_valley   # see the shot list
   hold: 20
   ask: false                        # experiment 16: ep13 is the no-ask arm
   header: "NEXT CLOCK · 6 JAN"
@@ -750,7 +766,7 @@ Dates for the gap 30 Jan - 10 Feb 2027 (ep12's Shorts hold 10-12, 15-17, 20-22 a
 
 - Spend for this file: $0. No Composio, no GetAnyAPI, no paid scrapes, no ElevenLabs, no image calls. Library of
   Congress pages via the free loc.gov JSON API; other pages via the session's fetch and search tools (no cost).
-  Saturation not re-run (see above).
+  The production saturation re-check (see above) was run later, at voicing, and its spend is in the shot list.
 - Decision point (once): ch 4, Monday on the mountain: stay with the wreck, or go down to the clearing McCollom saw
   from the tail. Chosen over "glider vs overland" because it is the best-documented choice the three made
   themselves ([HAS] primary, [MUS], [WATM]), it happens on day one, and the reveal has a measurable price (two days
