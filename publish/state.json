@@ -570,13 +570,20 @@
       "video_id": "MnBa_DZ7F-g"
     },
     "short-ep09-coldopen": {
-      "at": "2026-12-16T01:32:15Z",
+      "at": "2026-12-16T15:50:59Z",
       "publish_at": "2027-01-03T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-16T16:27:26Z",
+          "publish_at": "2027-01-03T17:00:00Z",
+          "video_id": "FS5mfWG938s"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "FS5mfWG938s"
+      "video_id": "leUQVjbEnOE"
     },
     "short-ep11-anniversary": {
       "at": "2026-12-16T12:41:45Z",
