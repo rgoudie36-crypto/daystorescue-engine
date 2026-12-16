@@ -246,9 +246,9 @@ frames:
 - line: 6
   map:
     center:
-    - -3.4
-    - 139.4
-    zoom_km: 450
+    - -3.2
+    - 139.7
+    zoom_km: 520
     pins:
     - at:
       - -2.57
@@ -263,8 +263,8 @@ frames:
       sub: the crash
     labels:
     - at:
-      - -4.18
-      - 138.95
+      - -3.75
+      - 139.05
       text: Baliem Valley
       size: 16
     - at:
@@ -1037,8 +1037,8 @@ frames:
       text: 'PLANNED: ~10 MI'
       size: 14
     - at:
-      - -4.32
-      - 138.95
+      - -4.2
+      - 138.85
       text: 'ACTUAL: ~45 MI'
       size: 14
   label: 'SOURCES: ~10 MI PLANNED, ~45 ACTUAL'
