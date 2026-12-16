@@ -10,6 +10,8 @@
 #             replaces: <video id> re-cuts a Short that is already up, private and scheduled, and swaps
 #             it for the new cut (same title, time and playlist); see docs/publisher.md.
 #             end_note: true/false overrides settings.shorts_end_note for this Short.
+#             end_pointer: true ends the Short on the subscribe pointer (experiment 17) instead of the
+#             end note: a gold arrow down to the player's channel row; exclusive with end_note: true.
 #             dashboard: the survival dashboard (daystorescue/dashboard.py; key times are seconds into the
 #             Short or words of its narration). source: a source line for the last 4 s. Both optional.
 #   playlist  title, description, privacy, videos (queue ids or video ids, in order).

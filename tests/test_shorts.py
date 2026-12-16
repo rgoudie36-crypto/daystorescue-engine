@@ -156,3 +156,98 @@ def test_rendered_captions_and_end_note_do_not_collide(tmp_path):
     assert top > shorts.PIC_Y + shorts.PIC_H / 2  # below the middle of the picture, where faces are
     assert bottom < shorts.SH - shorts.UI_BOTTOM
     assert rows[2.0][1] < box[1] - 10  # with the note on, the caption ends above the badge
+
+
+# -- the subscribe pointer (experiment 17) ---------------------------------------------------------
+
+
+@pytest.mark.parametrize("lt", [i / 24 for i in range(0, 73, 3)])
+def test_pointer_stays_left_of_the_action_column_and_above_the_player_band(lt):
+    alpha = np.asarray(shorts.pointer_layer(lt))[:, :, 3]
+    ys, xs = np.where(alpha > 0)
+    if lt == 0:
+        assert len(xs) == 0  # nothing on the first frame: it animates in
+        return
+    assert xs.max() < shorts.ACTION_X  # the like / comment / share column on the right
+    assert ys.max() <= shorts.SH - shorts.UI_BOTTOM  # the title, channel row and Related video band
+    x0, y0, x1, y1 = shorts.pointer_box()
+    assert x0 <= xs.min() and xs.max() <= x1 and y0 <= ys.min() and ys.max() <= y1
+
+
+def test_pointer_points_down_the_channel_rows_column():
+    g = shorts.pointer_geometry()
+    (sx, sy), (tx, ty) = g["start"], g["tip"]
+    assert tx == shorts.POINTER_TARGET[0] and ty < shorts.POINTER_TARGET[1] and sy < ty
+    assert shorts.POINTER_TARGET[1] > shorts.SH - shorts.UI_BOTTOM  # the target is inside the player's band
+    assert g["label"][2] < shorts.ACTION_X
+    done = np.asarray(shorts.pointer_layer(shorts.POINTER_SECONDS - 0.1))[:, :, 3]
+    col = done[:, tx - 3:tx + 4].max(axis=1)
+    assert col[ty - 40:ty - 6].min() > 0  # the head reaches down to the tip
+
+
+def test_pointer_label_keeps_the_brand_voice():
+    text = shorts.POINTER_TEXT.lower()
+    for banned in ("smash", "subscribe or", "before it's gone", "now", "don't miss", "insane"):
+        assert banned not in text
+
+
+def test_captions_and_source_line_move_above_the_pointer(tmp_path):
+    src = srt(tmp_path, [(0, 2, "early words here"), (20, 23, "late words here")])
+    shorts.captions(src, [(0, 23)], tmp_path / "cap.ass", note_from=20.0, source_from=19.0, pointer=True)
+    ev = events(tmp_path / "cap.ass")
+    top = shorts.pointer_box()[1]
+    assert shorts.SH - ev[0][2] == shorts.CAP_BOTTOM
+    src_box = shorts.source_line("Sources: Viven; Irish Examiner, 2024", tmp_path / "s.png", pointer=True)
+    assert src_box[3] <= top - shorts.SRC_GAP + 1
+    assert shorts.SH - ev[-1][2] <= src_box[1] - shorts.SRC_GAP
+
+
+GOLD_RGB = np.array(shorts.GOLD)
+
+
+def gold_share(img: np.ndarray, box) -> float:
+    x0, y0, x1, y1 = (int(v) for v in box)
+    crop = img[y0:y1, x0:x1].astype(int)
+    return float((np.abs(crop - GOLD_RGB).sum(axis=2) < 90).mean())
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+@pytest.mark.parametrize("flag", [None, "--end-note", "--end-pointer"])
+def test_rendered_short_shows_the_pointer_only_when_asked(tmp_path, monkeypatch, flag):
+    """A 6 s Short cut from a synthetic episode: the pointer only with --end-pointer, the FULL VIDEO badge
+    only with --end-note, neither in the opening, and nothing new in the right-hand action column."""
+    (tmp_path / "out").mkdir()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x406080:s=1280x720:d=6:r=24",
+                    "-f", "lavfi", "-i", "sine=f=220:d=6", "-shortest", "-c:v", "libx264", "-preset", "ultrafast",
+                    "-c:a", "aac", str(tmp_path / "out" / "ep.mp4")], check=True)
+    srt(tmp_path / "out", [(0, 6, "word")]).rename(tmp_path / "out" / "ep.srt")
+    monkeypatch.setattr(shorts, "ROOT", tmp_path)
+    out = tmp_path / "s.mp4"
+    monkeypatch.setattr(sys, "argv", ["shorts.py", "ep", "0-6", "A B C", str(out), "0.5",
+                                      *([flag] if flag else [])])
+    shorts.main()
+    frames = {}
+    for t in (1.0, 5.8):
+        png = tmp_path / f"f{t}.png"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", str(out), "-frames:v", "1",
+                        str(png)], check=True)
+        frames[t] = np.asarray(Image.open(png).convert("RGB"))
+    w, h = shorts.note_size()
+    note = (shorts.NOTE_X, shorts.NOTE_BOTTOM - h, shorts.NOTE_X + w, shorts.NOTE_BOTTOM)
+    g = shorts.pointer_geometry()
+    tx, ty = g["tip"]
+    line = (tx - 4, ty - 120, tx + 5, ty - 30)  # a strip of the leader line, under the label
+    early, late = frames[1.0], frames[5.8]
+    assert gold_share(early, note) < 0.02 and gold_share(early, line) < 0.02  # nothing in the opening
+    assert (gold_share(late, note) > 0.4) == (flag == "--end-note")  # FULL VIDEO badge only when asked
+    assert (gold_share(late, line) > 0.6) == (flag == "--end-pointer")
+    right = (shorts.ACTION_X, shorts.PIC_Y + 20, shorts.SW, shorts.SH - 20)
+    x0, y0, x1, y1 = right
+    assert np.abs(late[y0:y1, x0:x1].astype(int) - early[y0:y1, x0:x1].astype(int)).max() < 24
+
+
+def test_end_note_and_end_pointer_are_exclusive(tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["shorts.py", "ep", "0-6", "A B C", str(tmp_path / "s.mp4"),
+                                      "--end-note", "--end-pointer"])
+    with pytest.raises(SystemExit):
+        shorts.main()

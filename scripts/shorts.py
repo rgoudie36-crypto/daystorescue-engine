@@ -27,6 +27,13 @@ Short or words of the narration (looked up in the Short's own subtitles). --sour
 adds a small source line at the bottom left of the picture for the last SOURCE_SECONDS; captions in those
 seconds move up to clear it (and it sits above the end note when both show). Both are off unless given
 (publish/queue.yaml: per-item `dashboard:` and `source:`).
+
+--end-pointer (experiment 17, docs/intel/subscribers.md S2) replaces the end note: for the last
+POINTER_SECONDS a gold leader line in the end plate's style (daystorescue/endplate.py: a dot, a line drawn
+in, here ending in a chevron) points down at POINTER_TARGET, where the phone Shorts player shows the channel
+avatar, @handle and Subscribe pill, with a short label in a dashboard-style panel beside it. It never draws
+in the player's right-hand action column (x >= ACTION_X) or in the bottom UI band; the source line and
+captions move up above it, as they do for the end note. Exclusive with --end-note.
 """
 
 from __future__ import annotations
@@ -77,6 +84,27 @@ DASH_X, DASH_Y, DASH_SCALE = 36, PIC_Y + 26, 1.25
 # The source line (optional): small, bottom left of the picture, for the last SOURCE_SECONDS.
 SOURCE_SECONDS, SOURCE_FADE, SOURCE_MAX = 4.0, 0.4, 70
 SRC_X, SRC_BOTTOM, SRC_SIZE, SRC_H, SRC_PAD, SRC_GAP = 40, SH - UI_BOTTOM - 14, 31, 50, 18, 22
+# The subscribe pointer (experiment 17, optional, exclusive with the end note).
+# Where to point: the phone Shorts player draws its channel row (round avatar, @handle, Subscribe pill) at the
+# bottom left, inside the bottom UI_BOTTOM band: above the title/description lines and just under the Related
+# video link. On a 1080x1920 frame the avatar's centre sits about 84 px from the left and 300 px from the
+# bottom, and the row runs right from there to about x 520. This is an estimate from the player's layout on
+# common phones (it moves a little with screen shape and app version), so the arrow stops ABOVE the band
+# (POINTER_TIP_Y) and points straight down the avatar's column instead of reaching for a precise spot.
+POINTER_TARGET = (84, SH - 300)
+# The player's like / dislike / comment / share / remix buttons run down the right edge, about 150 px wide
+# from the middle of the frame to the bottom: nothing of the pointer may draw at or right of ACTION_X.
+ACTION_X = SW - 170
+POINTER_SECONDS = END_NOTE_SECONDS  # the end note's slot: the last 3 s
+POINTER_TIP_Y = SH - UI_BOTTOM - 8  # the arrow's tip, just above the player's bottom band
+POINTER_LEN = 170  # leader line length (px), from its start dot down to the tip
+POINTER_TEXT, POINTER_TEXT_SIZE, POINTER_H = "MORE TRUE STORIES", 44, 76  # the label beside the line
+POINTER_LABEL_GAP = 34  # from the line to the label panel's left edge
+POINTER_LINE, POINTER_HEAD, POINTER_DOT = 14, 68, 12  # line width, chevron width, start dot radius
+# timeline, seconds into the pointer: the label fades in and rises; the line draws in from the dot; the head
+# lands with a small push and then nudges toward the target once a second
+PT_LABEL, PT_LINE, PT_HEAD = 0.0, 0.25, 0.7
+PT_LABEL_FADE, PT_LINE_DRAW, PT_HEAD_POP, PT_BOB = 0.35, 0.45, 0.22, 1.0
 
 
 def ts(s: str) -> float:
@@ -132,22 +160,29 @@ def ass_ts(t: float) -> str:
 
 
 def caption_bottom(start: float, end: float, note_from: float | None, source_from: float | None = None,
-                   note_on: bool = False) -> int:
+                   note_on: bool = False, pointer: bool = False) -> int:
     """Where the bottom of a caption shown from `start` to `end` sits (px from the top): CAP_BOTTOM,
-    or above the end-note badge and the source line when they are on screen at the same time."""
+    or above the end-note badge (the subscribe pointer when `pointer`) and the source line when they are
+    on screen at the same time. `note_from` is when the end note or the pointer shows."""
     bottom = CAP_BOTTOM
     if note_from is not None and end > note_from:
-        bottom = NOTE_BOTTOM - note_size()[1] - NOTE_GAP
+        bottom = end_slot_top(pointer) - NOTE_GAP
     if source_from is not None and end > source_from:
-        bottom = min(bottom, source_box_top(note_on) - SRC_GAP)
+        bottom = min(bottom, source_box_top(note_on, pointer) - SRC_GAP)
     return bottom
 
 
+def end_slot_top(pointer: bool = False) -> int:
+    """Top (px) of what the Short shows in its end slot: the end-note badge, or the subscribe pointer."""
+    return pointer_box()[1] if pointer else NOTE_BOTTOM - note_size()[1]
+
+
 def captions(src: Path, segments, dst: Path, note_from: float | None = None, words: int = 3,
-             source_from: float | None = None, note_on: bool = False) -> None:
+             source_from: float | None = None, note_on: bool = False, pointer: bool = False) -> None:
     """The burned-in captions as an .ass file on a 1080x1920 canvas, so every position is in frame
-    pixels. `note_from`: when the end note shows, captions from then on are raised above it;
-    `source_from` the same for the source line (`note_on`: the end note is on in this Short)."""
+    pixels. `note_from`: when the end note (or with `pointer`, the subscribe pointer) shows, captions from
+    then on are raised above it; `source_from` the same for the source line (`note_on`: the end note is on
+    in this Short)."""
     head = ("[Script Info]\nScriptType: v4.00+\n"
             f"PlayResX: {SW}\nPlayResY: {SH}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
@@ -159,7 +194,7 @@ def captions(src: Path, segments, dst: Path, note_from: float | None = None, wor
     lines = []
     for a, b, text in caption_chunks(src, segments, words):
         text = text.replace("\\", "/").replace("{", "(").replace("}", ")")
-        bottom = caption_bottom(a, b, note_from, source_from, note_on)
+        bottom = caption_bottom(a, b, note_from, source_from, note_on, pointer)
         lines.append(f"Dialogue: 0,{ass_ts(a)},{ass_ts(b)},Cap,,0,0,{SH - bottom},,{text}")
     dst.write_text(head + "\n".join(lines) + "\n")
 
@@ -283,9 +318,13 @@ def end_note(dst: Path) -> tuple[int, int, int, int]:
     return x0, y0, x1, y1
 
 
-def source_box_top(note_on: bool = False) -> int:
-    """Top of the source line's panel (px): just above the player's UI, or above the end note when it is on."""
-    bottom = NOTE_BOTTOM - NOTE_H - SRC_GAP if note_on else SRC_BOTTOM
+def source_box_top(note_on: bool = False, pointer: bool = False) -> int:
+    """Top of the source line's panel (px): just above the player's UI, or above the end note or the
+    subscribe pointer when one is on."""
+    if pointer:
+        bottom = pointer_box()[1] - SRC_GAP
+    else:
+        bottom = NOTE_BOTTOM - NOTE_H - SRC_GAP if note_on else SRC_BOTTOM
     return bottom - SRC_H
 
 
@@ -299,14 +338,14 @@ def source_font(text: str) -> ImageFont.FreeTypeFont:
     return f
 
 
-def source_line(text: str, dst: Path, note_on: bool = False) -> tuple[int, int, int, int]:
+def source_line(text: str, dst: Path, note_on: bool = False, pointer: bool = False) -> tuple[int, int, int, int]:
     """The source-line layer: the source in small light letters on a dark pill, bottom left of the picture;
     the words up to the first colon ("Source:") in gold. Returns the pill's box (left, top, right, bottom)."""
     f = source_font(text)
     img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     w = d.textlength(text, font=f)
-    x0, y0 = SRC_X, source_box_top(note_on)
+    x0, y0 = SRC_X, source_box_top(note_on, pointer)
     x1, y1 = round(x0 + SRC_PAD + w + SRC_PAD), y0 + SRC_H
     d.rounded_rectangle([x0, y0, x1, y1], radius=SRC_H // 2, fill=(*INK, 190))
     bx = d.textbbox((0, 0), text, font=f)
@@ -319,6 +358,115 @@ def source_line(text: str, dst: Path, note_on: bool = False) -> tuple[int, int, 
         d.text((x0 + SRC_PAD, ty), text, font=f, fill=(240, 236, 228, 255))
     img.save(dst)
     return x0, y0, x1, y1
+
+
+def _ease(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def pointer_geometry() -> dict:
+    """The pointer's fixed layout in frame px: the line's start dot and tip (straight down the avatar's
+    column), and the label panel's box beside the upper part of the line."""
+    x = POINTER_TARGET[0]
+    tip = (x, POINTER_TIP_Y)
+    start = (x, POINTER_TIP_Y - POINTER_LEN)
+    f = _font("InterTight-Variable.ttf", POINTER_TEXT_SIZE, 900)
+    w = ImageDraw.Draw(Image.new("L", (1, 1))).textlength(POINTER_TEXT, font=f)
+    bar, pad = 9, 24
+    lx0 = x + POINTER_LABEL_GAP
+    ly0 = start[1] + 8  # level with the top of the line, so the arrow runs on below the label
+    label = (lx0, ly0, round(lx0 + bar + pad * 2 + w), ly0 + POINTER_H)
+    return dict(start=start, tip=tip, label=label, font=f, bar=bar, pad=pad)
+
+
+def pointer_box() -> tuple[int, int, int, int]:
+    """The largest box the pointer covers (left, top, right, bottom), in frame px, over its whole animation."""
+    g = pointer_geometry()
+    (sx, sy), (tx, ty) = g["start"], g["tip"]
+    half = POINTER_HEAD / 2 + 4
+    lx0, ly0, lx1, ly1 = g["label"]
+    return (round(min(sx - POINTER_DOT - 4, tx - half)), round(min(sy - POINTER_DOT - 4, ly0 - 6)),
+            round(max(lx1 + 4, tx + half)), round(max(ty + 4, ly1 + 6)))
+
+
+def pointer_layer(lt: float) -> Image.Image:
+    """The subscribe pointer `lt` seconds after it starts, as a transparent full-frame RGBA layer: the label
+    panel (the dashboard's dark panel with its gold bar, white heavy letters) fading in as it rises, then a
+    gold leader line drawn down from a dot, ending in a chevron that lands with a small push and nudges
+    toward the channel row once a second. Gold with a thin black edge, like the hook's outline."""
+    img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    g = pointer_geometry()
+    # the label
+    a = _ease((lt - PT_LABEL) / PT_LABEL_FADE)
+    if a > 0:
+        layer = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        rise = round(14 * (1 - a))
+        x0, y0, x1, y1 = g["label"]
+        y0, y1 = y0 + rise, y1 + rise
+        r, bar = 14, g["bar"]
+        d.rounded_rectangle([x0, y0, x1, y1], r, fill=(*INK, 205))
+        d.rounded_rectangle([x0, y0, x0 + bar + r, y1], r, fill=(*GOLD, 255))
+        d.rectangle([x0 + bar, y0, x0 + bar + r + 2, y1], fill=(*INK, 205))
+        f = g["font"]
+        bx = d.textbbox((0, 0), POINTER_TEXT, font=f)
+        ty = y0 + (POINTER_H - (bx[3] - bx[1])) / 2 - bx[1]
+        d.text((x0 + bar + g["pad"], ty), POINTER_TEXT, font=f, fill=(255, 255, 255, 255))
+        if a < 1:
+            layer.putalpha(layer.getchannel("A").point(lambda v: round(v * a)))
+        img.alpha_composite(layer)
+    # the leader line and its head
+    u = _ease((lt - PT_LINE) / PT_LINE_DRAW)
+    if u <= 0:
+        return img
+    (sx, sy), (tx, ty) = g["start"], g["tip"]
+    pop = _ease((lt - PT_HEAD) / PT_HEAD_POP)
+    bob = 0.0
+    if lt > PT_HEAD + PT_HEAD_POP:
+        bob = 7 * (0.5 - 0.5 * math.cos(2 * math.pi * (lt - PT_HEAD - PT_HEAD_POP) / PT_BOB))
+    head_h = POINTER_HEAD * 0.62
+    rest = ty - 7  # the tip at rest; the nudge takes it down to `ty`
+    tip_y = rest + bob if pop > 0 else sy + (rest - sy) * u
+    end_y = tip_y - head_h * 0.6 if pop > 0 else tip_y  # the line runs into the head
+    d = ImageDraw.Draw(img)
+    lw = POINTER_LINE
+    edge = 3
+    # black edge first, then gold, so the line reads on snow and on night
+    d.ellipse([sx - POINTER_DOT - edge, sy - POINTER_DOT - edge, sx + POINTER_DOT + edge, sy + POINTER_DOT + edge],
+              fill=(0, 0, 0, 230))
+    d.rectangle([sx - lw / 2 - edge, sy, sx + lw / 2 + edge, end_y], fill=(0, 0, 0, 230))
+    head = None
+    if pop > 0:
+        k = 1.0 + 0.08 * (1 - pop) if pop < 1 else 1.0  # a 108 -> 100% push as it lands
+        hw, hh = POINTER_HEAD / 2 * k * (0.6 + 0.4 * pop), head_h * k * (0.6 + 0.4 * pop)
+        head = [(tx - hw, tip_y - hh), (tx + hw, tip_y - hh), (tx, tip_y)]
+        d.polygon(head, fill=(0, 0, 0, 230), outline=(0, 0, 0, 230), width=edge * 2)
+    d.ellipse([sx - POINTER_DOT, sy - POINTER_DOT, sx + POINTER_DOT, sy + POINTER_DOT], fill=(*GOLD, 255))
+    d.rectangle([sx - lw / 2, sy, sx + lw / 2, end_y], fill=(*GOLD, 255))
+    if head:
+        d.polygon(head, fill=(*GOLD, 255))
+    return img
+
+
+def pointer_frames(seconds: float, folder: Path) -> tuple[Path, tuple[int, int, int, int]]:
+    """One PNG per frame of the pointer's `seconds`, cropped to a fixed box around it (identical frames are
+    hard links of one file). Returns the ffmpeg image-sequence pattern and the box (left, top, right, bottom)."""
+    import os
+    folder.mkdir(parents=True, exist_ok=True)
+    x0, y0, x1, y1 = pointer_box()
+    box = (max(0, x0 - 20) // 2 * 2, max(0, y0 - 30) // 2 * 2, min(SW, x1 + 20), min(SH, y1 + 20))
+    prev_key, prev_path = None, None
+    for i in range(int(math.ceil(seconds * FPS)) + 1):
+        img = pointer_layer(i / FPS).crop(box)
+        raw = img.tobytes()
+        path = folder / f"{i:05d}.png"
+        if raw == prev_key:
+            os.link(prev_path, path)
+        else:
+            img.save(path)
+            prev_key, prev_path = raw, path
+    return folder / "%05d.png", box
 
 
 def short_spans(src: Path, segments) -> list[tuple[float, float, str]]:
@@ -446,8 +594,11 @@ def main() -> None:
             i = argv.index(name)
             opts[name] = argv[i + 1]
             del argv[i:i + 2]
-    args = [a for a in argv if a != "--end-note"]
+    args = [a for a in argv if a not in ("--end-note", "--end-pointer")]
     with_note = "--end-note" in argv
+    with_pointer = "--end-pointer" in argv
+    if with_note and with_pointer:
+        sys.exit("--end-note and --end-pointer share the end slot: give one")
     source = (opts.get("--source") or "").strip() or None
     stem, segs, hook, out = args[:4]
     crop_x = float(args[4]) if len(args) > 4 else 0.5
@@ -462,18 +613,21 @@ def main() -> None:
         tmp = Path(tmp)
         dur = sum(b - a for a, b in segments)
         note_from = max(0.0, dur - END_NOTE_SECONDS) if with_note else None
+        pointer_from = max(0.0, dur - POINTER_SECONDS) if with_pointer else None
         source_from = max(0.0, dur - SOURCE_SECONDS) if source else None
         srt = ROOT / "out" / f"{stem}.srt"
-        if source_from is None:
+        slot_from = pointer_from if with_pointer else note_from
+        if source_from is None and not with_pointer:
             captions(srt, segments, tmp / "cap.ass", note_from)
         else:
-            captions(srt, segments, tmp / "cap.ass", note_from, source_from=source_from, note_on=with_note)
+            captions(srt, segments, tmp / "cap.ass", slot_from, source_from=source_from, note_on=with_note,
+                     pointer=with_pointer)
         dash = short_dashboard(json.loads(opts["--dashboard"]), srt, segments) if opts.get("--dashboard") else None
         overlay(hook, tmp / "top.png")
         if with_note:
             end_note(tmp / "note.png")
         if source:
-            source_line(source, tmp / "source.png", note_on=with_note)
+            source_line(source, tmp / "source.png", note_on=with_note, pointer=with_pointer)
         clips = clean_segments(stem, segments, tmp)
         gamma = lift_gamma(frame_luma(clips[0]) if clips else frame_luma(episode, segments[0][0]))
         if clips:  # one input per clean segment, each already trimmed
@@ -513,6 +667,7 @@ def main() -> None:
             extra_in += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(tmp / "source.png")]
             vf += (f"[{nxt}:v]format=rgba,fade=t=in:st={source_from:.3f}:d={SOURCE_FADE}:alpha=1[src];"
                    f"[v3][src]overlay=0:0:enable='gte(t,{source_from:.3f})'[v3s];")
+            nxt += 1
             v3 = "v3s"
         else:
             v3 = "v3"
@@ -520,6 +675,13 @@ def main() -> None:
             vf += (f"[{ov + 1}:v]format=rgba,fade=t=in:st={note_from:.3f}:d={END_NOTE_FADE}:alpha=1[note];"
                    f"[{v3}][note]overlay=0:0:enable='gte(t,{note_from:.3f})'[v]")
             note_in = ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(tmp / "note.png")]
+        elif with_pointer:  # the pointer's frames start at pointer_from, cropped to its box
+            pattern, box = pointer_frames(dur - pointer_from, tmp / "pointer")
+            extra_in += ["-framerate", str(FPS), "-i", str(pattern)]
+            vf += (f"[{nxt}:v]format=rgba,setpts=PTS+{pointer_from:.3f}/TB[ptr];"
+                   f"[{v3}][ptr]overlay={box[0]}:{box[1]}:eof_action=pass[v]")
+            nxt += 1
+            note_in = []
         else:
             vf += f"[{v3}]null[v]"
             note_in = []
@@ -530,6 +692,7 @@ def main() -> None:
         subprocess.run(cmd, check=True)
     print(out, round(out.stat().st_size / 1e6, 1), "MB", round(dur, 1), "s",
           f"(lead trimmed {lead:.2f}s, opening gamma {gamma}, end note {'on' if with_note else 'off'}"
+          + (", end pointer on" if with_pointer else "")
           + (", dashboard on" if opts.get("--dashboard") else "") + (", source line on" if source else "") + ")")
 
 

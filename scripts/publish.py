@@ -249,6 +249,11 @@ def validate(q: Queue) -> None:
                 raise QueueError(f"{qid}: crop_x must be between 0 and 1")
         if "end_note" in r and (item.kind != "short" or not isinstance(r["end_note"], bool)):
             raise QueueError(f"{qid}: end_note is true or false, on a short item")
+        if "end_pointer" in r:
+            if item.kind != "short" or not isinstance(r["end_pointer"], bool):
+                raise QueueError(f"{qid}: end_pointer is true or false, on a short item")
+            if r["end_pointer"] and r.get("end_note") is True:
+                raise QueueError(f"{qid}: end_pointer and end_note share the end slot: set one")
         if "dashboard" in r:
             if item.kind != "short":
                 raise QueueError(f"{qid}: dashboard goes on a short item")
@@ -600,8 +605,16 @@ def remap(segments: list[tuple[float, float]], ref: list, new: list) -> list[tup
 
 def wants_end_note(q: Queue, item: Item) -> bool:
     """Whether the Short gets the "FULL VIDEO" end note: its own end_note, else the queue's
-    shorts_end_note setting (off by default until Related video links can be set)."""
+    shorts_end_note setting (off by default until Related video links can be set). Never with
+    `end_pointer: true`, which takes the same slot."""
+    if wants_end_pointer(item):
+        return False
     return bool(item.get("end_note", q.settings.get("shorts_end_note", False)))
+
+
+def wants_end_pointer(item: Item) -> bool:
+    """Whether the Short ends on the subscribe pointer instead of the end note (experiment 17)."""
+    return item.get("end_pointer") is True
 
 
 def cut_short(q: Queue, item: Item, dst: Path) -> None:
@@ -613,7 +626,8 @@ def cut_short(q: Queue, item: Item, dst: Path) -> None:
     text = ",".join(f"{a:.3f}-{b:.3f}" for a, b in segs)
     dst.parent.mkdir(parents=True, exist_ok=True)
     run([sys.executable, "scripts/shorts.py", stem, text, item.hook, str(dst), str(item.get("crop_x", 0.5)),
-         *(["--end-note"] if wants_end_note(q, item) else []), *short_options(item)])
+         *(["--end-note"] if wants_end_note(q, item) else []),
+         *(["--end-pointer"] if wants_end_pointer(item) else []), *short_options(item)])
 
 
 def short_options(item: Item) -> list[str]:

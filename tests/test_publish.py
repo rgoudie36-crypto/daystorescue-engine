@@ -996,3 +996,38 @@ def test_dry_run_marks_an_episode_replacement(tmp_path, capsys):
     q = episode_queue(tmp_path)
     publish.print_plan(q, episode_state(), publish.plan(q, episode_state(), LATER), LATER)
     assert f"[replaces {OLD_EP}]" in capsys.readouterr().out
+
+
+def test_end_pointer_validates_and_takes_the_end_slot(tmp_path):
+    base = {"id": "ep", "kind": "update", "video_id": "YWZfgJrn9vg", "yaml": "episodes/ep01-chile-mine.yaml"}
+
+    def short(qid, **kw):
+        return {"id": qid, "kind": "short", "parent": "ep", "segments": "1-20", "hook": "A B C",
+                "title": qid, "publish_at": "2026-12-20T17:00:00Z", **kw}
+
+    q = publish.load_queue(write_queue(tmp_path, [base, short("a"), short("b", end_pointer=True),
+                                                  short("c", end_pointer=False)], {"shorts_end_note": True}))
+    assert [publish.wants_end_pointer(i) for i in q.items[1:]] == [False, True, False]
+    assert [publish.wants_end_note(q, i) for i in q.items[1:]] == [True, False, True]  # the pointer wins the slot
+    for bad, match in ((short("a", end_pointer="yes"), "end_pointer"),
+                       (short("a", end_pointer=True, end_note=True), "end slot")):
+        with pytest.raises(publish.QueueError, match=match):
+            publish.load_queue(write_queue(tmp_path, [base, bad]))
+    with pytest.raises(publish.QueueError, match="end_pointer"):
+        publish.load_queue(write_queue(tmp_path, [{**base, "end_pointer": True}]))
+
+
+def test_cut_short_passes_the_end_pointer_flag_only_when_set(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(publish, "run", lambda cmd: calls.append(cmd))
+    monkeypatch.setattr(publish, "OUT", tmp_path)
+    monkeypatch.setattr(publish, "REF_SRT", tmp_path / "none")
+    q = publish.load_queue()
+    item = q.by_id("short-ep06-coldopen")
+    item.raw.pop("end_pointer", None)
+    publish.cut_short(q, item, tmp_path / "a.mp4")
+    item.raw["end_pointer"] = True
+    publish.cut_short(q, item, tmp_path / "b.mp4")
+    assert "--end-pointer" not in calls[0]
+    assert "--end-pointer" in calls[1] and "--end-note" not in calls[1]
+
