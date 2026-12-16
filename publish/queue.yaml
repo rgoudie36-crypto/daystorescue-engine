@@ -134,6 +134,7 @@ items:
     publish_at: 2026-12-28T17:00:00Z
     playlist: "Survival, Day by Day"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+    replaces: 0v-pzfd6vts  # first upload named the Karluk on the NEXT CLOCK card; the Karluk failed saturation
 
   # -- Shorts: one a day at 17:00 UTC, in the order of docs/shorts-plan.md -------------------------
   - id: short-ep01-note
