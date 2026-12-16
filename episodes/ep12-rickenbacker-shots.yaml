@@ -24,14 +24,15 @@
 # Experiment 16 (ask arm): the subscribe line after the first payoff (line 29) and `endplate:` with `ask: true`
 # naming episode 13 (Shangri-La); the orchestrator's line is followed by the subscribe sentence the check requires.
 # Dashboard: the script's strict block as written (FOOD, WATER from DAY 1, 22 Oct 1942).
-# Plates: 215 image calls (gemini-3.1-flash-lite-image), no failed calls: 175 first-pass prompts (episodes/ep12-
-# prompts.jsonl, the first one sent twice as a test) and 40 retakes after contact-sheet QA (episodes/ep12-prompts-
-# regen.jsonl). The first pass put coasts, cliffs and pine shores behind open-sea frames, drew the Kingfisher as a
-# high-wing bush plane, painted wooden boats and modern orange vests instead of yellow rafts and Mae Wests, and miscounted
-# rafts and oranges; those were re-prompted. 021 lost a navigator's chin, 046 became backs cropped below the heads after
-# a second try still showed two partial profiles, 101 became hands only, 126 waves a shirt (the hat was cut), 164 is the
-# night sea from wave height (the first pass looked like orbit). Near-duplicate flags are open-sea plates on different
-# lines and were kept.
+# Plates: 217 image calls (gemini-3.1-flash-lite-image), no failed calls: 175 first-pass prompts (episodes/ep12-
+# prompts.jsonl, the first one sent twice as a test) and 42 retakes after contact-sheet QA (episodes/ep12-prompts-
+# regen.jsonl, 41 prompts; the thumbnail plate was drawn twice and the better kept). The first pass put coasts, cliffs
+# and pine shores behind open-sea frames, drew the Kingfisher as a high-wing bush plane, painted wooden boats and
+# modern orange vests instead of yellow rafts and Mae Wests, miscounted rafts and oranges, and roofed the thumbnail's
+# rafts; those were re-prompted. 021 lost a navigator's chin, 046 became backs below the heads after a second try still
+# showed two partial profiles, 101 became hands only, 126 waves a shirt (the hat was cut), 164 is the night sea from
+# wave height (the first pass looked like orbit). Near-duplicate flags are open-sea plates on different lines and were
+# kept.
 script: episodes/ep12-rickenbacker-script.md
 title: Why Did 8 Men Untie Their Rafts?
 voice:
@@ -208,7 +209,7 @@ frames:
   prompt: A tall older man in a 1940s grey suit and grey fedora seen from behind on a tropical military airfield at night,
     palm trees, floodlights, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
   label: EDDIE RICKENBACKER, 52
-  title: A MESSAGE FOR MacARTHUR
+  title: FOR MACARTHUR
   title_y: 200
 - line: 8
   plate: ep12/009_ww1_biplane
@@ -287,9 +288,9 @@ frames:
 - line: 15
   map:
     center:
-    - 10.0
+    - 9.0
     - -165.0
-    zoom_km: 4200
+    zoom_km: 6500
     pins:
     - at:
       - 21.32
@@ -1321,9 +1322,9 @@ frames:
 - line: 139
   map:
     center:
-    - -5.0
-    - -178.0
-    zoom_km: 1600
+    - -5.5
+    - -176.0
+    zoom_km: 1900
     pins:
     - at:
       - -2.81
@@ -1333,14 +1334,14 @@ frames:
       kind: place
     - at:
       - -8.52
-      - 179.2
+      - -180.8  # 179.2 E, written west of -180 so it plots across the date line
       label: Ellice Islands
       sub: where they were found
       kind: place
     labels:
     - at:
-      - 1.5
-      - 180.0
+      - -1.4
+      - -180.0
       text: INTERNATIONAL DATE LINE · 180°
       kind: sea
 - line: 139
