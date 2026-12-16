@@ -463,9 +463,8 @@ of fact. Episodes 11 and 13 leave it out.)*
 frame dims; 20 s hold. `ask: true`: the narrated line names the next story and asks once. The end-screen Subscribe
 element sits on the ring at the end of the leader line.)*
 
-Episode 13 is not chosen yet (decision for the orchestrator). The build uses the orchestrator's PLACEHOLDERS below; they
-are swapped for the real values, and the line re-voiced, before the final render. The subscribe sentence is appended
-to the placeholder line because `ask: true` requires the word (endplate.check, enforced by the loader).
+Episode 13 is Shangri-La (chosen 16 Dec by the orchestrator). The subscribe sentence follows the orchestrator's line
+because `ask: true` requires the word (endplate.check, enforced by the loader).
 `card_layout` does not wrap the title: at 52 px it must measure under 482 px, about 15 characters ("The Stolpas" 296,
 "Three Rafts" 289; "The Rickenbacker Rafts" 591 overflows).
 
@@ -474,11 +473,11 @@ endplate:
   plate: ep12/END_endplate_sea   # see the shot list for the plate name
   hold: 20
   ask: true               # experiment 16: ep12 is the ask arm
-  header: "NEXT CLOCK · 3 JAN"   # PLACEHOLDER
-  title: "TBD"                   # PLACEHOLDER
-  when: "TBD"                    # PLACEHOLDER
-  teaser: "TBD"                  # PLACEHOLDER
-  line: "The next clock starts on the third of January. If you want to be there for day one, subscribe."   # PLACEHOLDER
+  header: "NEXT CLOCK · 3 JAN"
+  title: "Shangri-La"
+  when: "13 MAY 1945 · DUTCH NEW GUINEA"
+  teaser: "Three survivors, a hidden valley, and no way to land"
+  line: "The next clock starts in the jungle of New Guinea, in May nineteen forty-five. If you want to be there for day one, subscribe."
 ```
 
 ---

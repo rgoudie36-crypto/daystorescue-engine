@@ -1,0 +1,1398 @@
+# Episode 12 shot list (painted style, docs/style-painted.md). One entry per painted frame.
+# Build: python scripts/painted.py build episodes/ep12-rickenbacker-shots.yaml --voiced  ->  episodes/ep12-rickenbacker.yaml
+# Frame counts per line follow `painted.py plan --voiced` (193 frames for 146 lines, 750 s of narration).
+# References: the central and south-west Pacific near the equator, 21 Oct - 13 Nov 1942: deep blue open ocean, long
+# swells, cumulus, squalls; low coral atolls with palms. The bomber: an olive-drab B-17D, never a serial, nose art,
+# insignia or flag. The rafts: small yellow 1940s inflatable rubber life rafts, two larger and one two-man, tied in a
+# line by one rope. The rescue aircraft: a single-float, two-seat Navy scouting floatplane (the Kingfisher), plain,
+# no insignia; the "first reports" frame shows a twin-engined flying boat (the Catalina the papers named). The boats:
+# plain grey wooden PT boats, no numbers. Clothes: 1940s Army aircrew khaki; Rickenbacker and Adamson in civilian suits
+# and hats before the flight.
+# Real people, all dead: never a recognisable face. Backs, silhouettes, hands and wide frames only.
+# Kaczmarczyk's death (lines 63-64) is the empty sea at night and at dawn: no body, no burial. Hunger, thirst and
+# sunburn are told, never painted on skin; the gull is shown on a hat, wide, never eaten.
+# Cut from the narration on 16 Dec (single source) and so kept out of the pictures: the felt hat, men without hats,
+# the minute to get out, the squall that hid the raft from the planes.
+# Evidence frames: twenty-five source cards (about one per chapter, plus the "sources disagree" sets: three for the
+# oranges, three for the weight, four for the count of days, two for the rescue aircraft), each on the plate of a
+# frame of its own line or the line before; two Natural Earth maps (Hickam to Canton; the date line between Canton and
+# the Ellice Islands, both positions from the script's sources, the base and Whittaker's island left unnamed).
+# Card quotes were re-read on 16 Dec 2026 against the Library of Congress OCR of each page and are verbatim (OCR
+# errors corrected only); the Navy fuel quote and the 14 Nov AP headline differ from the script's draft table, which
+# quoted them from memory of the page: the card carries what the page prints.
+# The decision point: lines 83-85 with a 7 s silent hold after line 85 (`pauses:`).
+# Experiment 16 (ask arm): the subscribe line after the first payoff (line 29) and `endplate:` with `ask: true`
+# naming episode 13 (Shangri-La); the orchestrator's line is followed by the subscribe sentence the check requires.
+# Dashboard: the script's strict block as written (FOOD, WATER from DAY 1, 22 Oct 1942).
+script: episodes/ep12-rickenbacker-script.md
+title: Why Did 8 Men Untie Their Rafts?
+voice:
+  engine: elevenlabs
+  voice_id: VMCgCMbBs53ElBxVD4VB
+  model: eleven_multilingual_v2
+  stability: 0.5
+  similarity: 0.75
+  style: 0.0
+  speed: 1.0
+music:
+  generate: ambient
+  gain: 0.1
+lead: 0.6
+gap: 0.6
+dashboard:
+  strict: true
+  counter: DAY
+  day1: 1942-10-22
+  gauges:
+  - FOOD
+  - WATER
+  keys:
+  - at: 0
+    hide: true
+    fact: Cold open; DAY 0 is the afternoon of 21 Oct 1942, when the B-17 ditched [R42][AH][WW2M]
+  - at: Day one. Thursday
+    day: 1
+    levels:
+      FOOD:
+        level: 0.2
+        says: 4 oranges for 8 men
+        est: true
+      WATER:
+        level: 0
+        says: no water
+    fact: Four oranges and no water saved from the plane [R42][BART][AH]
+  - at: Day eight.
+    day: 8
+    about: true
+    levels:
+      FOOD:
+        level: 0
+        says: the oranges are gone
+    fact: About 29 Oct 1942 [CALC]; oranges gone before the gull [R42][AH]; gull day 6 in [BART], day 8 in [AH][DMN]
+  - at: they catch a couple of small fish
+    levels:
+      FOOD:
+        level: 0.1
+        says: a gull, then 2 small fish
+        est: true
+    fact: The gull, and a mackerel and a sea bass on its bait [R42][WW2M][DMN]
+  - at: The ration is two sips
+    levels:
+      WATER:
+        level: 0.2
+        says: 2 sips a man a day
+        est: true
+    fact: First rain caught in clothes and stored in life vests; two sips a man [R42][BART][AH]
+  - at: Day thirteen. Tuesday
+    day: 13
+    fact: 3 Nov 1942 [CALC]; Kaczmarczyk died that night [R42][DMN][PW]
+  - at: bury him at sea
+    hide: true
+    fact: Burial at sea; panel off for the end of ch 5 [BART][WW2M]
+  - at: Day seventeen.
+    day: 17
+    fact: 7 Nov 1942 [CALC]; first plane passes [R42][DMN][WW2M]
+  - at: Day eighteen.
+    day: 18
+    fact: 8 Nov 1942 [CALC]; two planes [R42][DMN]
+  - at: Day nineteen.
+    day: 19
+    fact: 9 Nov 1942 [CALC]; four planes [R42][DMN]
+  - at: Day twenty. Tuesday
+    day: 20
+    about: true
+    fact: 'Rafts separated: 10 Nov [BART], 9 Nov [AP23], day 20 [WW2M][DMN]'
+  - at: Day twenty-one. Wednesday
+    day: 21
+    about: true
+    fact: Cherry found, night of 11 Nov [AP23]; first rescued [AH][UP14]
+  - at: Day twenty-two. Thursday
+    day: 22
+    fact: 12 Nov 1942, the day after Cherry [AP23][CALC]
+  - at: they set foot on land
+    hide: true
+    fact: Ashore early Friday 13 Nov 1942 [AP23]
+pauses:
+- after: 85
+  hold: 7
+  frames:
+  - plate: ep12/173_decision_split
+    beat: title
+    prompt: Aerial view of three small yellow rafts on the open sea, two tied close and one drifting a little away, a slack
+      rope, late afternoon, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+    title: A OR B?
+    label2: 'A: STAY TIED TOGETHER, WAIT TO BE SEEN'
+    label: 'B: UNTIE THE RAFTS AND SPREAD OUT'
+    label_gold: false
+    camera: hold
+    transition: cut
+    dim: 0.4
+endplate:
+  plate: ep12/174_endplate_sea
+  hold: 20
+  ask: true
+  header: NEXT CLOCK · 3 JAN
+  title: Shangri-La
+  when: 13 MAY 1945 · DUTCH NEW GUINEA
+  teaser: Three survivors, a hidden valley, and no way to land
+  line: The next clock starts in the jungle of New Guinea, in May nineteen forty-five. If you want to be there for day one,
+    subscribe.
+frames:
+- line: 0
+  plate: ep12/001_pacific_aerial
+  beat: establishing
+  prompt: High aerial view over the deep blue open equatorial Pacific Ocean, long low swells, no land, scattered white cumulus
+    and their shadows, hard tropical light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CENTRAL PACIFIC · OCTOBER 1942
+  camera: pan_right
+- line: 1
+  plate: ep12/002_b17_on_sea
+  beat: environment
+  prompt: an olive-drab 1940s B-17D four-engined bomber with no markings, no insignia, no serial numbers floating low in a
+    long ocean swell after ditching, nose dipping, spray over the wings, afternoon, nobody visible, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  camera: push_in
+- line: 2
+  plate: ep12/003_rafts_rope_aerial
+  beat: establishing
+  prompt: Seen from high above, three small yellow 1940s inflatable rubber life rafts tied together in a line by one rope
+    on a big blue swell, eight tiny figures in them, no faces visible, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: 8 MEN · 3 RAFTS
+- line: 3
+  card:
+    source: Evening Star
+    date: 20 Dec 1942
+    title: Rickenbacker Tells Epic Story Of Cheating Death in Pacific
+    kind: Press-conference statement
+    ref: Capt. E. V. Rickenbacker, in his own words
+    quote: We saved four oranges, and they were scrawny ones at that
+  plate: ep12/003_rafts_rope_aerial
+  label: NO WATER · 4 ORANGES
+- line: 4
+  plate: ep12/004_plane_far_raft
+  beat: establishing
+  prompt: From low over the water, a small yellow 1940s inflatable rubber life raft in the foreground swell, and far away
+    on the horizon one tiny 1940s floatplane flying past, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  label: DAY 20
+- line: 5
+  plate: ep12/005_lone_paddler
+  beat: behind
+  prompt: One man in a single small yellow 1940s inflatable rubber life raft, seen from behind, paddling away alone across
+    the deep blue open equatorial Pacific Ocean, long low swells, no land, a vast empty sea ahead, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  camera: push_right
+- line: 6
+  plate: ep12/006_raft_sunset_silhouette
+  beat: silhouette
+  prompt: A lone man sitting in a small yellow 1940s inflatable rubber life raft, dark silhouette against a huge orange sunset
+    over the open ocean, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 6
+  plate: ep12/007_watch_on_wrist
+  beat: hands
+  prompt: A weathered 1940s wristwatch with a plain blank dial on a forearm in a rolled khaki sleeve, resting on the yellow
+    rubber side of a life raft, sea behind, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 7
+  plate: ep12/008_suit_hat_airfield
+  beat: behind
+  prompt: A tall older man in a 1940s grey suit and grey fedora seen from behind on a tropical military airfield at night,
+    palm trees, floodlights, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: EDDIE RICKENBACKER, 52
+  title: A MESSAGE FOR MacARTHUR
+  title_y: 200
+- line: 8
+  plate: ep12/009_ww1_biplane
+  beat: establishing
+  prompt: A 1918 First World War biplane fighter in plain olive and canvas colours, small in the sky over French farmland
+    and hedgerows, puffs of distant smoke, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: AMERICA'S TOP FIGHTER ACE, 1918
+  camera: pan_right
+- line: 8
+  plate: ep12/010_dc3_airfield
+  beat: environment
+  prompt: A plain silver 1940s twin-engined airliner of the DC-3 type parked on an airfield apron at dawn, no livery, no lettering,
+    nobody, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: PRESIDENT, EASTERN AIR LINES
+- line: 9
+  plate: ep12/011_war_office
+  beat: environment
+  prompt: A 1940s Washington government office, dark wood desk, green-shaded lamp, a blank unmarked sea chart pinned on the
+    wall, tall window, nobody, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: push_left
+- line: 9
+  plate: ep12/012_island_airbase
+  beat: establishing
+  prompt: A wartime 1942 airfield on a tropical Pacific island, palm trees, a crushed coral runway, a few olive-drab bombers
+    parked far away, tiny ground crew, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: AIR BASES OF THE PACIFIC · FOR SECRETARY STIMSON
+- line: 10
+  plate: ep12/013_sealed_envelope
+  beat: hands
+  prompt: One hand holding a plain sealed buff envelope with no writing beside an old leather briefcase on a desk, lamplight,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  card:
+    source: American Heritage
+    date: Fall 2008
+    title: Lost at Sea for 24 Days
+    kind: Magazine
+    ref: Thomas Fleming
+  label: A MESSAGE FOR GEN. DOUGLAS MacARTHUR
+- line: 11
+  plate: ep12/014_two_men_tarmac
+  beat: behind
+  prompt: Two men in 1940s civilian suits and hats walking side by side across a night airfield toward a parked four-engined
+    bomber, seen from behind, floodlights, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: COL. HANS ADAMSON
+- line: 12
+  plate: ep12/015_b17_hardstand
+  beat: environment
+  prompt: an olive-drab 1940s B-17D four-engined bomber with no markings, no insignia, no serial numbers parked on a hardstand
+    at night under floodlights, propellers still, nobody, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+- line: 12
+  plate: ep12/016_cockpit_back
+  beat: behind
+  prompt: Inside the cockpit of a 1940s bomber at night, the pilot seen from behind, his cap and shoulders dark against glowing
+    round instrument dials without numbers, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'PILOT: CAPT. WILLIAM CHERRY'
+  setting: interior
+- line: 13
+  plate: ep12/017_runway_stopped
+  beat: establishing
+  prompt: A four-engined bomber stopped at the far end of a runway at night, small figures with flashlights walking around
+    its wheels, haze, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 14
+  plate: ep12/018_night_takeoff
+  beat: establishing
+  prompt: A four-engined 1940s bomber lifting off a runway at night, landing lights blazing, palm silhouettes, a dark Hawaiian
+    ridge behind, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: HICKAM FIELD · 21 OCT 1942 · ABOUT 1:30 A.M.
+- line: 14
+  plate: ep12/019_wing_moon_ocean
+  beat: environment
+  prompt: View along the wing of a bomber in flight at night, two engines and propellers blurred, a moonlit ocean far below,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: night
+  camera: pan_left
+- line: 15
+  map:
+    center:
+    - 10.0
+    - -165.0
+    zoom_km: 4200
+    pins:
+    - at:
+      - 21.32
+      - -157.94
+      label: Hickam Field
+      sub: 21 Oct 1942, about 1:30 a.m.
+      kind: place
+    - at:
+      - -2.81
+      - -171.68
+      label: Canton Island
+      sub: refuelling stop
+      kind: place
+    route:
+    - - 21.32
+      - -157.94
+    - - -2.81
+      - -171.68
+    distance: ABOUT 1,800 MI
+    labels:
+    - at:
+      - 12.0
+      - -150.0
+      text: Pacific Ocean
+      kind: sea
+- line: 15
+  plate: ep12/020_atoll_speck
+  beat: establishing
+  prompt: A tiny flat ring-shaped coral atoll alone in an immense dark-blue ocean seen from very high, a turquoise lagoon,
+    nothing else to the horizon, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CANTON ISLAND · A SMALL ATOLL
+- line: 16
+  plate: ep12/021_octant_table
+  beat: hands
+  prompt: Hands holding a 1940s brass bubble octant over a navigator's small table inside a bomber, a blank chart and pencils,
+    dim red lamp, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 16
+  plate: ep12/022_speck_dawn
+  beat: establishing
+  prompt: A minuscule speck of low land almost lost in a vast ocean at dawn, seen from a great height, endless water in every
+    direction, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pull_out
+- line: 17
+  plate: ep12/023_nose_empty_sea
+  beat: environment
+  prompt: View forward through the glazed nose of a 1940s bomber over an empty sparkling ocean in mid-morning, scattered clouds,
+    no land anywhere, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 18
+  plate: ep12/024_bomber_banking
+  beat: establishing
+  prompt: an olive-drab 1940s B-17D four-engined bomber with no markings, no insignia, no serial numbers small in the frame,
+    banking in a wide circle low over an empty ocean under cumulus clouds, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  camera: pan_right
+- line: 19
+  plate: ep12/025_octant_close
+  beat: hands
+  prompt: Close view of a 1940s bubble octant held in two hands near a window, sunlight on brass, no markings readable, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: THE NAVIGATOR'S OCTANT
+- line: 19
+  plate: ep12/026_stars_over_sea
+  beat: environment
+  prompt: A night sky full of stars over a calm dark ocean, the Milky Way, a faint horizon line, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  setting: night
+- line: 20
+  plate: ep12/027_waist_jettison
+  beat: behind
+  prompt: Inside the fuselage of a 1940s bomber, a crewman seen from behind heaving a canvas mailbag out of an open side window,
+    bright ocean far below, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: interior
+  label: MAIL, TOOLS, BAGGAGE OVERBOARD
+- line: 21
+  plate: ep12/028_fuel_dials
+  beat: hands
+  prompt: A gloved hand tapping a round aircraft fuel gauge with a plain unmarked face, its needle near the bottom, dim cockpit,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  card:
+    source: Associated Press
+    date: 14 Nov 1942
+    title: Three Rescued On Rubber Raft By Flying Boat
+    kind: Wire report
+    ref: via Evening Star
+    quote: the fuel supplies of his plane would not last an hour
+- line: 22
+  plate: ep12/029_ditching_spray
+  beat: establishing
+  prompt: an olive-drab 1940s B-17D four-engined bomber with no markings, no insignia, no serial numbers touching down on
+    the sea in the trough between two big swells, a great sheet of white spray, afternoon light, wide, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  transition: cut
+  camera: push_left
+- line: 23
+  plate: ep12/030_wreck_awash
+  beat: environment
+  prompt: A bomber floating low in the water, waves washing over its wings, grey-blue sea, overcast afternoon, nobody, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 24
+  plate: ep12/031_rafts_beside_plane
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts, two larger and one very small, on the water beside a sinking
+    bomber's wing, tiny figures climbing in, seen from behind, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia
+  label: 2 LARGER RAFTS · 1 TWO-MAN RAFT
+- line: 25
+  plate: ep12/032_rope_tie_hands
+  beat: hands
+  prompt: Hands tying a rope to the grab line of a small yellow 1940s inflatable rubber life raft, sea water, wet knuckles,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 25
+  plate: ep12/033_rafts_in_line
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts in a line about twenty feet apart, joined by one rope, small
+    figures, seen from above on a blue swell, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: ABOUT 20 FT APART
+- line: 26
+  plate: ep12/034_raft_items
+  beat: hands
+  prompt: 'Hands laying out a few items on the yellow rubber floor of a life raft: a small bailing bucket, a flare pistol,
+    a pocket knife, a coil of thin fishing line, no text, no letters, no numbers, no markings, no logos, no flags, no insignia'
+- line: 27
+  plate: ep12/035_eight_from_behind
+  beat: establishing
+  prompt: Eight small figures in three small yellow 1940s inflatable rubber life rafts seen from behind and above, the bomber
+    gone, empty sea to the horizon, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: ALL 8 ALIVE
+- line: 28
+  plate: ep12/036_afternoon_swells
+  beat: environment
+  prompt: An afternoon sun over the deep blue open equatorial Pacific Ocean, long low swells, no land, three tiny yellow rafts
+    far away on the glittering water, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: DAY 0 · WEDNESDAY 21 OCTOBER 1942
+- line: 29
+  plate: ep12/037_dusk_rafts_first
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts tied together at dusk, a red sky, dark swells, small hunched
+    figures from behind, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 29
+  plate: ep12/038_sun_dial_sea
+  beat: environment
+  prompt: The sun half sunk on a perfectly flat ocean horizon, a long gold path of light on the water, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  camera: push_up
+- line: 30
+  plate: ep12/039_raft_floor_hands
+  beat: hands
+  prompt: Hands gripping the yellow rubber side of a life raft, salt-stained khaki sleeves, blue water beyond, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 31
+  plate: ep12/040_radio_flooding
+  beat: environment
+  prompt: Inside the radio compartment of a sinking 1940s bomber, seawater pouring in, metal canteens and plain ration tins
+    floating, nobody, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: interior
+- line: 32
+  plate: ep12/041_empty_canteen
+  beat: hands
+  prompt: One hand holding an empty 1940s metal canteen upside down over a raft, no water falling, harsh sun, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  label: NO WATER
+- line: 33
+  plate: ep12/042_four_oranges_hands
+  beat: hands
+  prompt: Two hands holding exactly four small scrawny oranges over the yellow rubber floor of a life raft, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  label: 4 ORANGES
+- line: 34
+  plate: ep12/043_oranges_floor
+  beat: environment
+  prompt: Exactly four small oranges lying together on the yellow rubber floor of a life raft, shadow of the raft's side,
+    bright sea light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 35
+  plate: ep12/044_dawn_day1
+  beat: establishing
+  prompt: Sunrise over the deep blue open equatorial Pacific Ocean, long low swells, no land, three small yellow 1940s inflatable
+    rubber life rafts tied together, tiny and dark against the light, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+- line: 36
+  plate: ep12/045_knife_orange
+  beat: hands
+  prompt: Hands cutting one small orange into eight equal pieces with a pocket knife over the side of a yellow life raft,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 1 ORANGE · 8 PIECES
+- line: 37
+  plate: ep12/046_hunched_backs
+  beat: behind
+  prompt: Several 1940s US Army airmen in faded khaki shirts and trousers hunched in a yellow life raft seen from behind,
+    all looking toward one man's hands, bright sun, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 37
+  card:
+    source: Evening Star
+    date: 20 Dec 1942
+    title: Rickenbacker Tells Epic Story Of Cheating Death in Pacific
+    kind: Press-conference statement
+    ref: Capt. E. V. Rickenbacker, in his own words
+    quote: if you ever had seven hungry pairs of eyes watching you carve, you prove to be a pretty good carver
+  plate: ep12/046_hunched_backs
+- line: 38
+  plate: ep12/047_orange_peel
+  beat: hands
+  prompt: One curl of orange peel in an open palm over the yellow rubber floor of a life raft, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 39
+  card:
+    source: Evening Star
+    date: 20 Dec 1942
+    title: Rickenbacker Tells Epic Story Of Cheating Death in Pacific
+    kind: Press-conference statement
+    ref: Capt. E. V. Rickenbacker, in his own words
+    quote: which we lived on for eight days
+  plate: ep12/047_orange_peel
+  label: 'RICKENBACKER, DEC 1942: ORANGES FOR 8 DAYS'
+- line: 40
+  card:
+    source: International News Service
+    date: 19 Dec 1942
+    title: Tells of Suffering Adrift With Rick
+    kind: Survivor's account
+    ref: John Bartek · via Detroit Evening Times
+    quote: Divided the last orange; began worrying about water.
+  plate: ep12/047_orange_peel
+  label: 'BARTEK: LAST ORANGE ON 25 OCT, DAY 4'
+- line: 40
+  card:
+    source: Defense Media Network
+    date: 15 Nov 2012
+    title: 'Eddie Rickenbacker: Adrift in the Pacific Ocean'
+    kind: Article
+    ref: Dwight Jon Zimmerman
+  plate: ep12/047_orange_peel
+  label: 'A MODERN ACCOUNT: 6 DAYS'
+- line: 41
+  plate: ep12/048_open_hand_sea
+  beat: hands
+  prompt: An empty open hand resting palm up on the rounded side of a yellow life raft, glittering sea beyond, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 41
+  plate: ep12/049_rafts_noon
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts small on a flat glassy sea under a white noon sky, heat haze,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  camera: pan_left
+- line: 42
+  plate: ep12/050_sun_glare
+  beat: environment
+  prompt: A blinding tropical sun high over a flat equatorial ocean, hard glare on the water, heat shimmer, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  particles:
+  - haze
+- line: 43
+  plate: ep12/051_open_rafts_heat
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts in the open with no shade, figures small, harsh vertical sunlight,
+    short shadows, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: NEAR THE EQUATOR
+- line: 44
+  plate: ep12/052_shirt_over_legs
+  beat: hands
+  prompt: A khaki shirt draped over a man's legs on the yellow floor of a life raft, hands holding it down against the sun,
+    no skin showing below the sleeves, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 45
+  plate: ep12/053_bible_hands
+  beat: hands
+  prompt: Hands holding a small worn Bible with a plain dark cover and no lettering, open, in a yellow life raft at dawn,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 46
+  plate: ep12/054_hot_calm_sea
+  beat: environment
+  prompt: A flat hot equatorial sea under a pale sky, the edge of a yellow raft in the foreground, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+- line: 47
+  plate: ep12/055_empty_palms
+  beat: hands
+  prompt: Two empty hands open over the yellow floor of a raft, a few dried orange seeds, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 48
+  plate: ep12/056_hook_no_bait
+  beat: hands
+  prompt: Hands holding a thin fishing line with one bare hook, no bait, over clear blue water, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 49
+  plate: ep12/057_gull_low
+  beat: environment
+  prompt: A single white seagull gliding low over the open sea toward the viewer, bright sky, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  camera: tilt_down
+- line: 49
+  card:
+    source: Evening Star
+    date: 20 Dec 1942
+    title: Rickenbacker Tells Epic Story Of Cheating Death in Pacific
+    kind: Press-conference statement
+    ref: Capt. E. V. Rickenbacker, in his own words
+    quote: Within an hour after prayer meeting a sea gull came in and landed on my head
+  plate: ep12/057_gull_low
+- line: 50
+  plate: ep12/058_gull_hat_back
+  beat: behind
+  prompt: A man in a yellow life raft seen from behind, wearing a 1940s hat, a seagull landing on top of his head, wide, open
+    sea, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 51
+  plate: ep12/059_small_fish_line
+  beat: hands
+  prompt: Hands pulling a small silver mackerel on a thin line over the side of a yellow raft, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  label: A GULL · THEN 2 SMALL FISH
+- line: 52
+  plate: ep12/060_pocket_notebook
+  beat: hands
+  prompt: Hands holding a small battered pocket notebook closed with a pencil, in a life raft, no writing visible, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 52
+  plate: ep12/061_calm_afternoon
+  beat: establishing
+  prompt: Three yellow rafts on a calm afternoon sea, a few gulls far off, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  camera: pan_right
+- line: 53
+  plate: ep12/062_squall_night
+  beat: environment
+  prompt: A black rain squall moving across the dark ocean at night, curtains of rain, a flash of lightning far off, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: storm
+  transition: time
+- line: 54
+  plate: ep12/063_paddle_into_squall
+  beat: behind
+  prompt: 1940s US Army airmen in faded khaki shirts and trousers seen from behind paddling a small yellow 1940s inflatable
+    rubber life raft toward a black wall of rain at night, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  setting: storm
+- line: 55
+  plate: ep12/064_wring_shirt
+  beat: hands
+  prompt: Hands wringing a soaked shirt into a small bailing bucket in pouring rain at night, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  setting: storm
+- line: 55
+  plate: ep12/065_rain_on_rafts
+  beat: establishing
+  prompt: Rain hammering down on three small yellow 1940s inflatable rubber life rafts at night, small dark figures holding
+    up cloth, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: storm
+- line: 56
+  plate: ep12/066_vest_water
+  beat: hands
+  prompt: Hands squeezing a little rainwater from an inflatable 1940s life vest into a cupped palm, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  label: 2 SIPS A MAN A DAY
+- line: 57
+  plate: ep12/067_bucket_bottom
+  beat: hands
+  prompt: A little clear water in the bottom of a small bailing bucket held in two hands, dawn light, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 57
+  plate: ep12/068_after_rain_dawn
+  beat: establishing
+  prompt: Dawn after the storm, three small yellow 1940s inflatable rubber life rafts on a grey-gold sea, clearing sky, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 58
+  plate: ep12/069_two_man_raft_dawn
+  beat: establishing
+  prompt: The smallest two-man small yellow 1940s inflatable rubber life raft tied behind a larger one at grey dawn, seen
+    from far away, figures tiny, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 58
+  card:
+    source: Associated Press
+    date: 14 Nov 1942
+    title: Three Rescued On Rubber Raft By Flying Boat
+    kind: Wire report
+    ref: via Evening Star
+    quote: Sergt. Alexander T. Kaczmarczyk, Torrington, Conn.
+  plate: ep12/069_two_man_raft_dawn
+  label: SGT. ALEX KACZMARCZYK · TORRINGTON, CONN.
+- line: 59
+  plate: ep12/070_raft_overturned
+  beat: establishing
+  prompt: A small yellow 1940s inflatable rubber life raft overturned in a swell beside a ditched bomber, a splash, tiny figures
+    in the water far away, wide, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 60
+  plate: ep12/071_night_moon_sea
+  beat: environment
+  prompt: The dark ocean at night under a hazy moon, the rounded edge of a raft in the foreground, nobody, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  setting: night
+- line: 61
+  plate: ep12/072_two_silhouettes_night
+  beat: silhouette
+  prompt: Two men in a small raft at night, one holding the other close under a jacket to keep him warm, pure silhouette against
+    a moonlit sky, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: night
+- line: 62
+  plate: ep12/073_dusk_day13
+  beat: environment
+  prompt: Dusk over the open ocean, purple-grey clouds, the last light on the water, three tiny rafts, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 63
+  plate: ep12/074_night_empty_stars
+  beat: environment
+  prompt: The empty dark ocean at night under stars, calm, nothing on the water, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  setting: night
+  transition: time
+- line: 64
+  plate: ep12/075_empty_sea_dawn
+  beat: environment
+  prompt: The empty open sea at dawn, pale gold light on calm water, nothing on the surface, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  transition: time
+- line: 65
+  plate: ep12/076_sunrise_far_rafts
+  beat: environment
+  prompt: Sunrise over a calm ocean, three yellow rafts very small and far away, still, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+- line: 66
+  plate: ep12/077_bright_noon_sky
+  beat: environment
+  prompt: A bright empty blue sky with scattered cumulus over the ocean, seen from the water level, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+- line: 67
+  plate: ep12/078_floatplane_distant
+  beat: establishing
+  prompt: From the side of a yellow raft, far away near the horizon a 1940s US Navy single-engine two-seat monoplane floatplane
+    with one large central float, plain grey-blue, no insignia flying past, tiny, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  label: ABOUT 5 MILES AWAY
+- line: 68
+  plate: ep12/079_two_planes_far
+  beat: establishing
+  prompt: Two tiny floatplanes far off over the sea in a hazy sky, a raft's yellow edge in the foreground, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  label: DAY 18 · 2 PLANES
+- line: 69
+  plate: ep12/080_four_planes_sides
+  beat: establishing
+  prompt: Wide sea view with two tiny aircraft far off on the left horizon and two on the right, three yellow rafts small
+    in the middle, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: DAY 19 · 4 PLANES · 4-6 MILES OFF
+- line: 69
+  plate: ep12/081_waving_shirts
+  beat: behind
+  prompt: 1940s US Army airmen in faded khaki shirts and trousers seen from behind in a yellow raft waving shirts toward a
+    distant plane, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 70
+  plate: ep12/082_empty_sky_after
+  beat: environment
+  prompt: An empty sky over a heaving sea, the planes gone, only clouds, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+- line: 71
+  plate: ep12/083_breaking_sea_air
+  beat: establishing
+  prompt: View from a plane high above a breaking sea covered with whitecaps, three minuscule yellow dots almost invisible
+    among the foam, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 71
+  card:
+    source: Evening Star
+    date: 20 Dec 1942
+    title: Rickenbacker Tells Epic Story Of Cheating Death in Pacific
+    kind: Press-conference statement
+    ref: Capt. E. V. Rickenbacker, in his own words
+    quote: though we were all tied together and the rafts were yellow, it is probably one of the most difficult things in
+      the world
+  plate: ep12/083_breaking_sea_air
+- line: 72
+  plate: ep12/084_slumped_backs
+  beat: behind
+  prompt: 1940s US Army airmen in faded khaki shirts and trousers slumped in a yellow life raft seen from behind, wide, empty
+    horizon, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 73
+  plate: ep12/085_plane_crosses_sun
+  beat: silhouette
+  prompt: A small plane silhouette crossing high in front of the sun over the ocean, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  camera: tilt_up
+- line: 74
+  plate: ep12/086_rowing_back
+  beat: behind
+  prompt: Three 1940s US Army airmen in faded khaki shirts and trousers seen from behind rowing a small yellow 1940s inflatable
+    rubber life raft with short paddles against the waves, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+- line: 74
+  plate: ep12/087_current_streaks
+  beat: environment
+  prompt: Long current streaks and wind lines on the surface of the open ocean, foam lines, no land, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 75
+  plate: ep12/088_rafts_late_day
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts tied in a line late in the day, the sea huge around them,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 76
+  plate: ep12/089_day20_aerial
+  beat: establishing
+  prompt: Aerial view of three small yellow 1940s inflatable rubber life rafts tied in a line on an afternoon sea, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  title: UNTIE THE RAFTS?
+  title_y: 200
+- line: 77
+  plate: ep12/090_rope_between
+  beat: environment
+  prompt: Close view of a taut rope stretched between two small yellow 1940s inflatable rubber life rafts on blue water, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 78
+  plate: ep12/091_seven_in_line
+  beat: establishing
+  prompt: Seven small figures in three small yellow 1940s inflatable rubber life rafts tied in a line, seen from behind and
+    above, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 7 MEN · 3 RAFTS
+- line: 79
+  plate: ep12/092_fish_on_hook
+  beat: hands
+  prompt: A hand holding a tiny silver fish on a hook over a yellow raft, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+- line: 80
+  plate: ep12/093_cupped_water
+  beat: hands
+  prompt: A cupped hand holding a few drops of water beside a 1940s inflatable life vest, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 81
+  plate: ep12/094_plane_horizon_line
+  beat: establishing
+  prompt: A single small aircraft crossing the far horizon over the sea, three yellow rafts in the foreground, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 82
+  plate: ep12/095_small_raft_end
+  beat: environment
+  prompt: The smallest two-man small yellow 1940s inflatable rubber life raft empty at the end of the rope, bobbing on the
+    swell, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CHERRY WANTS TO GO ALONE
+- line: 83
+  plate: ep12/096_afternoon_silhouettes
+  beat: silhouette
+  prompt: Men sitting in three tied rafts as dark silhouettes against bright afternoon sea glare, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+- line: 84
+  plate: ep12/097_together_cluster
+  beat: environment
+  prompt: Aerial view of three small yellow 1940s inflatable rubber life rafts tied close together in one cluster on the open
+    sea, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'A: STAY TIED TOGETHER'
+  label_gold: false
+- line: 85
+  plate: ep12/098_spread_apart
+  beat: environment
+  prompt: Aerial view of three small yellow 1940s inflatable rubber life rafts far apart from each other on the open sea,
+    miles of water between them, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'B: UNTIE AND SPREAD OUT'
+  label_gold: false
+- line: 86
+  plate: ep12/099_knot_grab_line
+  beat: hands
+  prompt: Close view of a rope knot tied to the grab line of a yellow rubber raft, water drops, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 87
+  plate: ep12/100_rafts_swell_low
+  beat: environment
+  prompt: Three yellow rafts riding a long swell, seen from water level, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+- line: 88
+  plate: ep12/101_passing_vest
+  beat: hands
+  prompt: Hands passing an inflatable life vest from one yellow raft to another across a short rope, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 88
+  plate: ep12/102_shoulder_to_shoulder
+  beat: silhouette
+  prompt: Two men sitting shoulder to shoulder in a raft at night, silhouetted against a moonlit sea, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  setting: night
+- line: 89
+  plate: ep12/103_cluster_high
+  beat: establishing
+  prompt: Seen from very high, a tiny cluster of three yellow rafts on a vast blue sea, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+- line: 89
+  plate: ep12/104_cockpit_view_sea
+  beat: environment
+  prompt: View through the windscreen of a 1940s floatplane over a glittering sea, the sea empty to the eye, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 90
+  plate: ep12/105_plane_going_away
+  beat: establishing
+  prompt: A small floatplane flying away into the distance over the open ocean, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 91
+  plate: ep12/106_three_points
+  beat: establishing
+  prompt: Aerial view of an enormous ocean with three tiny yellow rafts miles apart from each other, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 91
+  plate: ep12/107_search_sweep
+  beat: establishing
+  prompt: a 1940s US Navy single-engine two-seat monoplane floatplane with one large central float, plain grey-blue, no insignia
+    flying low over a wide sea, one tiny yellow raft below and ahead of it, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 91
+  plate: ep12/108_one_raft_alone
+  beat: environment
+  prompt: A single small yellow 1940s inflatable rubber life raft alone on the open sea, small in the frame, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 92
+  plate: ep12/109_lone_raft_night
+  beat: environment
+  prompt: A single small yellow 1940s inflatable rubber life raft alone on a dark sea at night, nothing near it, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: night
+- line: 93
+  plate: ep12/110_untie_knot
+  beat: hands
+  prompt: Hands untying a rope knot from the grab line of a yellow rubber raft, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  transition: cut
+- line: 94
+  plate: ep12/111_slack_rope
+  beat: environment
+  prompt: A slack loose rope floating on the water between yellow rafts drifting apart, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+- line: 95
+  plate: ep12/112_cherry_paddles_away
+  beat: behind
+  prompt: One man seen from behind in the smallest small yellow 1940s inflatable rubber life raft paddling away alone over
+    a big swell, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CHERRY · ALONE
+- line: 96
+  plate: ep12/113_three_paddle_away
+  beat: behind
+  prompt: A larger small yellow 1940s inflatable rubber life raft with three men seen from behind, one lying low, the other
+    two paddling away, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: WHITTAKER · DE ANGELIS · REYNOLDS
+- line: 97
+  plate: ep12/114_watching_go
+  beat: behind
+  prompt: Three men in a larger small yellow 1940s inflatable rubber life raft seen from behind, watching two other rafts
+    grow small on the horizon, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: RICKENBACKER · ADAMSON · BARTEK
+- line: 98
+  card:
+    source: International News Service
+    date: 19 Dec 1942
+    title: Tells of Suffering Adrift With Rick
+    kind: Survivor's account
+    ref: John Bartek · via Detroit Evening Times
+    quote: Decided to separate the rafts. In three hours we couldn't see the others.
+  plate: ep12/114_watching_go
+- line: 99
+  plate: ep12/115_three_far_apart
+  beat: establishing
+  prompt: High aerial view of the open ocean with three tiny yellow rafts very far apart, afternoon light, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 100
+  plate: ep12/116_morning_day21
+  beat: environment
+  prompt: Early morning over the open ocean, soft light, a few low clouds, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+- line: 101
+  plate: ep12/117_float_over_raft
+  beat: establishing
+  prompt: a 1940s US Navy single-engine two-seat monoplane floatplane with one large central float, plain grey-blue, no insignia
+    flying low over one tiny yellow raft with a single man in it, open sea, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 102
+  plate: ep12/118_pt_to_raft
+  beat: establishing
+  prompt: a 1940s wooden US Navy motor torpedo boat, plain grey, no numbers slowing beside a single small yellow raft, small
+    figures, wide, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: CHERRY · PICKED UP
+- line: 103
+  card:
+    source: United Press
+    date: 14 Nov 1942
+    title: Rickenbacker And 2 Others Found Alive
+    quote: It was the finding of Cherry which led directly to locating Rickenbacker and the others.
+    kind: Wire report
+    ref: via Detroit Evening Times
+  plate: ep12/118_pt_to_raft
+- line: 104
+  plate: ep12/119_drift_to_island
+  beat: establishing
+  prompt: A small yellow 1940s inflatable rubber life raft drifting toward a tiny low island with palm trees and a white coral
+    beach, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 104
+  plate: ep12/120_raft_on_beach
+  beat: environment
+  prompt: A small yellow 1940s inflatable rubber life raft lying on white coral sand under palm trees, nobody, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 105
+  plate: ep12/121_outrigger_beach
+  beat: establishing
+  prompt: An outrigger canoe approaching a palm-fringed beach on a Pacific island, figures small and seen from behind, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 106
+  plate: ep12/122_afternoon_day22
+  beat: environment
+  prompt: A clear afternoon sky over a slightly rough ocean, the sun lower, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 107
+  plate: ep12/123_planes_from_lagoon
+  beat: establishing
+  prompt: Two small 1940s Navy floatplanes taking off from a calm atoll lagoon, spray from their floats, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 108
+  plate: ep12/124_listening_back
+  beat: behind
+  prompt: A man in a small yellow 1940s inflatable rubber life raft seen from behind, looking up at two tiny planes in the
+    sky, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 109
+  plate: ep12/125_plane_low_circle
+  beat: establishing
+  prompt: a 1940s US Navy single-engine two-seat monoplane floatplane with one large central float, plain grey-blue, no insignia
+    circling low over a single yellow raft, open sea, no text, no letters, no numbers, no markings, no logos, no flags, no
+    insignia
+- line: 109
+  plate: ep12/126_waving_hat
+  beat: behind
+  prompt: A man in a yellow raft seen from behind, waving his hat at a floatplane passing low overhead, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 110
+  plate: ep12/127_sunset_circling
+  beat: establishing
+  prompt: Sunset over the ocean, a small floatplane circling over a tiny raft, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 111
+  plate: ep12/128_red_flare
+  beat: silhouette
+  prompt: A red signal flare arcing into a dusk sky over the sea, the dark silhouette of a floatplane below it, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 111
+  plate: ep12/129_boat_lights_horizon
+  beat: environment
+  prompt: Dusk over the ocean, faint lights of a small boat on the horizon, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  setting: night
+- line: 112
+  plate: ep12/130_landing_last_light
+  beat: establishing
+  prompt: a 1940s US Navy single-engine two-seat monoplane floatplane with one large central float, plain grey-blue, no insignia
+    landing on the sea at last light near a small yellow raft, spray, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+- line: 113
+  plate: ep12/131_lift_into_cockpit
+  beat: silhouette
+  prompt: Silhouettes of men helping a weak man up into the cockpit of a floatplane on the water at dusk, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 114
+  plate: ep12/132_men_on_wings
+  beat: silhouette
+  prompt: Two men lying tied on the wings of a floatplane on the water, legs hanging over the front edge of the wing, silhouettes
+    at dusk, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 114
+  card:
+    source: Navy Department (wire)
+    date: 18 Nov 1942
+    title: Sea Rescue Is Related in Navy Report
+    quote: Rickenbacker and Private John Bartek were lashed to the wings of the plane
+    kind: Navy statement as reported
+    ref: via The Daily Alaska Empire
+  plate: ep12/132_men_on_wings
+- line: 115
+  plate: ep12/133_taxi_night
+  beat: establishing
+  prompt: A floatplane taxiing across a dark sea at night, small figures on its wings, a wake behind it, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+  setting: night
+  label: ABOUT 40 MILES TO BASE
+- line: 116
+  plate: ep12/134_pt_alongside_night
+  beat: establishing
+  prompt: a 1940s wooden US Navy motor torpedo boat, plain grey, no numbers alongside a floatplane on the dark sea at night,
+    men being helped aboard, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: night
+- line: 117
+  plate: ep12/135_shore_night
+  beat: environment
+  prompt: A dark tropical shoreline at night, palm trees, a few dim lights of a 1940s naval base, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+  setting: night
+- line: 118
+  card:
+    source: Evening Star
+    date: 20 Dec 1942
+    title: Rickenbacker Tells Epic Story Of Cheating Death in Pacific
+    kind: Press-conference statement
+    ref: Capt. E. V. Rickenbacker, in his own words
+    quote: the three men couldn't have lasted another 48 hours
+  plate: ep12/135_shore_night
+- line: 119
+  plate: ep12/136_navy_ward
+  beat: environment
+  prompt: A 1940s US Navy hospital ward in the tropics, white iron beds, ceiling fans, louvred windows with green hills beyond,
+    nobody, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: NAVY HOSPITAL · SAMOA
+  setting: interior
+- line: 120
+  plate: ep12/137_pago_harbour
+  beat: establishing
+  prompt: A deep green harbour with steep jungle mountains on Tutuila, Samoa, 1940s grey navy ships at anchor, morning, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 7 OF 8 CAME HOME
+- line: 121
+  card:
+    source: Wikipedia
+    date: read 16 Dec 2026
+    title: Eddie Rickenbacker
+    kind: Encyclopedia
+    ref: 'section: Adrift at sea'
+  plate: ep12/136_navy_ward
+  label: ABOUT 40 LB
+- line: 121
+  card:
+    source: American Heritage
+    date: Fall 2008
+    title: Lost at Sea for 24 Days
+    kind: Magazine
+    ref: Thomas Fleming
+  plate: ep12/136_navy_ward
+  label: 60 LB
+- line: 121
+  card:
+    source: Defense Media Network
+    date: 15 Nov 2012
+    title: 'Eddie Rickenbacker: Adrift in the Pacific Ocean'
+    kind: Article
+    ref: Dwight Jon Zimmerman
+  plate: ep12/136_navy_ward
+  label: 80 LB
+- line: 122
+  plate: ep12/138_new_guinea_strip
+  beat: establishing
+  prompt: A 1942 jungle airstrip in New Guinea, steep green hills, olive-drab aircraft, a small man in a civilian suit seen
+    from behind walking toward tents, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: THE MESSAGE DELIVERED
+- line: 123
+  plate: ep12/139_calm_reflection
+  beat: environment
+  prompt: A calm ocean at late afternoon reflecting the sky, nothing on it, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 124
+  plate: ep12/140_rope_coil
+  beat: environment
+  prompt: A coil of rope lying in the bottom of a yellow raft, sunlight, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+- line: 125
+  plate: ep12/141_rope_tied_wide
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts tied together by one rope on a calm sea, from above, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 125
+  plate: ep12/142_sharing_segment
+  beat: hands
+  prompt: One hand passing a small segment of orange to another hand between two yellow rafts, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+- line: 126
+  plate: ep12/143_rain_curtain
+  beat: environment
+  prompt: A curtain of rain falling on the open ocean under a dark cloud, sunlight behind, no text, no letters, no numbers,
+    no markings, no logos, no flags, no insignia
+  setting: storm
+- line: 126
+  plate: ep12/144_gull_over_rafts
+  beat: establishing
+  prompt: A single seagull flying over three small yellow rafts on the open sea, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 127
+  plate: ep12/145_rope_end_trailing
+  beat: environment
+  prompt: The loose end of a rope trailing in clear blue water from a yellow raft, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 128
+  plate: ep12/146_search_line
+  beat: establishing
+  prompt: Three small 1940s floatplanes flying a wide search line over the open ocean, seen from above, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 129
+  plate: ep12/147_ops_chart_table
+  beat: environment
+  prompt: A 1940s navy operations hut, a large blank sea chart on a table under a lamp, pencils and dividers, nobody, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+  setting: interior
+- line: 129
+  card:
+    source: Associated Press
+    date: 14 Nov 1942
+    title: Three Rescued On Rubber Raft By Flying Boat
+    kind: Wire report
+    ref: via Evening Star
+    quote: The approximate location of the plane was not known by the searchers when the hunt began.
+  plate: ep12/147_ops_chart_table
+- line: 130
+  plate: ep12/148_pt_lone_raft_wide
+  beat: establishing
+  prompt: a 1940s wooden US Navy motor torpedo boat, plain grey, no numbers and a single small yellow raft on a wide sea in
+    morning light, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 130
+  card:
+    source: Associated Press
+    date: 23 Nov 1942
+    title: Rickenbacker Sure Of Rescue During Three Weeks on Raft
+    kind: Wire report
+    ref: via Evening Star
+    quote: acting on information supplied by Capt. Cherry, Lt. Eadie resumed the search
+  plate: ep12/148_pt_lone_raft_wide
+- line: 130
+  plate: ep12/149_planes_dawn_out
+  beat: establishing
+  prompt: Two floatplanes heading out over the sea at dawn, sun behind them, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 131
+  plate: ep12/150_lone_raft_silhouette
+  beat: silhouette
+  prompt: A lone raft with one man as a dark silhouette on a gold sunset sea, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 131
+  plate: ep12/151_plane_over_two
+  beat: establishing
+  prompt: A floatplane circling above a raft far out at sea, afternoon, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+- line: 132
+  plate: ep12/152_glitter_invisible
+  beat: establishing
+  prompt: Seen from high, a vast glittering sea where three tiny tied rafts are almost lost in the sun glare, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 132
+  plate: ep12/153_glare_close
+  beat: environment
+  prompt: Blinding sun glare on the open ocean, nothing visible, no text, no letters, no numbers, no markings, no logos, no
+    flags, no insignia
+- line: 132
+  plate: ep12/154_three_separate_routes
+  beat: establishing
+  prompt: Three tiny yellow rafts far apart on a vast sea, one with a plane above it, no text, no letters, no numbers, no
+    markings, no logos, no flags, no insignia
+- line: 132
+  plate: ep12/155_plane_found_one
+  beat: establishing
+  prompt: a 1940s US Navy single-engine two-seat monoplane floatplane with one large central float, plain grey-blue, no insignia
+    circling low over a single raft at sunset, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 133
+  plate: ep12/156_sun_watch_hand
+  beat: hands
+  prompt: A hand shading eyes against the sun, a 1940s wristwatch on the wrist with a blank dial, sea beyond, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 134
+  card:
+    source: Evening Star
+    date: 20 Dec 1942
+    title: Rickenbacker Tells Epic Story Of Cheating Death in Pacific
+    kind: Press-conference statement
+    ref: Capt. E. V. Rickenbacker, in his own words
+    quote: during the 21 days
+  plate: ep12/156_sun_watch_hand
+  label: 'RICKENBACKER, DEC 1942: 21 DAYS'
+- line: 134
+  card:
+    source: United Press
+    date: 21 Dec 1942
+    title: Gull Saved Lives of 7, Says "Rick"
+    quote: rescued from the Pacific after 22 days' adrift
+    kind: Wire report
+    ref: via The Tacoma Times
+  plate: ep12/156_sun_watch_hand
+  label: 'UNITED PRESS: 22 DAYS'
+- line: 134
+  card:
+    source: Associated Press
+    date: 23 Nov 1942
+    title: Rickenbacker Sure Of Rescue During Three Weeks on Raft
+    kind: Wire report
+    ref: Mrs. Rickenbacker, quoted · via Evening Star
+    quote: those 23 terrible days at sea
+  plate: ep12/156_sun_watch_hand
+  label: 'HIS WIFE: 23 DAYS'
+- line: 135
+  card:
+    source: Detroit Evening Times
+    date: 25 Jan 1943
+    title: No Fizzle Soda Pop Gas Credited With Saving Rick
+    quote: drifted for 24 days before they were finally rescued
+    kind: Newspaper report
+    ref: automotive page
+  plate: ep12/157_old_book
+  label: 'JANUARY 1943: 24 DAYS'
+- line: 135
+  plate: ep12/157_old_book
+  beat: hands
+  prompt: Hands holding a closed old hardback book with a plain worn cloth cover and no lettering, lamplight, no text, no
+    letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'HIS AUTOBIOGRAPHY: 24 DAYS'
+- line: 136
+  plate: ep12/158_ditch_wide_again
+  beat: establishing
+  prompt: an olive-drab 1940s B-17D four-engined bomber with no markings, no insignia, no serial numbers far away settling
+    on an afternoon sea, wide, no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+  label: 'DOWN: WED 21 OCT'
+- line: 136
+  plate: ep12/159_found_at_dusk
+  beat: establishing
+  prompt: A floatplane on the water beside a raft at dusk, far away, wide, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  label: 'FOUND: THU 12 NOV · ASHORE: FRI 13 NOV'
+- line: 137
+  plate: ep12/160_dusk_horizon_count
+  beat: environment
+  prompt: The sun on the ocean horizon at dusk, long gold reflection, no text, no letters, no numbers, no markings, no logos,
+    no flags, no insignia
+  label: 22 DAYS TO THE RESCUE
+- line: 137
+  plate: ep12/161_sunrise_shore_palms
+  beat: environment
+  prompt: Sunrise over a calm lagoon with palms, a new day, no text, no letters, no numbers, no markings, no logos, no flags,
+    no insignia
+  label: 'BOTH ENDS COUNTED: 24'
+- line: 138
+  plate: ep12/162_watch_sunrise
+  beat: hands
+  prompt: A hand holding a 1940s wristwatch with a blank dial up against a rising sun over the sea, no text, no letters, no
+    numbers, no markings, no logos, no flags, no insignia
+- line: 138
+  plate: ep12/163_sunset_watcher
+  beat: silhouette
+  prompt: A man in a raft as a silhouette watching the sun set over the ocean, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 138
+  plate: ep12/164_night_ocean_high
+  beat: environment
+  prompt: The open ocean from very high at night under stars, a curving horizon, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+  setting: night
+- line: 139
+  map:
+    center:
+    - -5.0
+    - -178.0
+    zoom_km: 1600
+    pins:
+    - at:
+      - -2.81
+      - -171.68
+      label: Canton Island
+      sub: east of the date line
+      kind: place
+    - at:
+      - -8.52
+      - 179.2
+      label: Ellice Islands
+      sub: where they were found
+      kind: place
+    labels:
+    - at:
+      - 1.5
+      - 180.0
+      text: INTERNATIONAL DATE LINE · 180°
+      kind: sea
+- line: 139
+  plate: ep12/165_low_atolls
+  beat: establishing
+  prompt: Low green coral islands with palms and turquoise lagoons seen from the air, open ocean around, no text, no letters,
+    no numbers, no markings, no logos, no flags, no insignia
+- line: 140
+  plate: ep12/166_counter_alone_dusk
+  beat: behind
+  prompt: A man in a small yellow 1940s inflatable rubber life raft seen from behind at dusk, looking at the horizon, no text,
+    no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 141
+  plate: ep12/167_flying_boat
+  beat: establishing
+  prompt: A large twin-engined 1940s flying boat of the Catalina type, plain grey, no insignia, flying low over the ocean,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 141
+  card:
+    source: Associated Press
+    date: 14 Nov 1942
+    title: Three Rescued On Rubber Raft By Flying Boat
+    kind: Wire report
+    ref: via Evening Star
+    quote: by a Navy Catalina flying boat
+  plate: ep12/167_flying_boat
+  label: 'FIRST REPORTS: A NAVY FLYING BOAT'
+- line: 141
+  card:
+    source: Navy Department (wire)
+    date: 18 Nov 1942
+    title: Sea Rescue Is Related in Navy Report
+    quote: their two place Kingfisher scouting plane
+    kind: Navy statement as reported
+    ref: via The Daily Alaska Empire
+  plate: ep12/130_landing_last_light
+  label: 'THE NAVY: A TWO-SEAT KINGFISHER'
+- line: 142
+  plate: ep12/168_rafts_shape
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts tied in a line on the open sea from above, late light, no
+    text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 142
+  plate: ep12/169_rafts_untied_shape
+  beat: establishing
+  prompt: three small yellow 1940s inflatable rubber life rafts drifting apart on the open sea from above, the rope loose,
+    no text, no letters, no numbers, no markings, no logos, no flags, no insignia
+- line: 143
+  plate: ep12/170_lone_found_last
+  beat: establishing
+  prompt: A floatplane circling a single small yellow raft on a gold evening sea, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 144
+  plate: ep12/171_harbour_dawn
+  beat: environment
+  prompt: A tropical harbour at dawn, calm water, mountains, a few 1940s ships, no text, no letters, no numbers, no markings,
+    no logos, no flags, no insignia
+- line: 145
+  plate: ep12/172_last_sea_dusk
+  beat: environment
+  prompt: The calm open ocean at dusk, empty, the last light on the water, no text, no letters, no numbers, no markings, no
+    logos, no flags, no insignia
+  camera: pull_out
