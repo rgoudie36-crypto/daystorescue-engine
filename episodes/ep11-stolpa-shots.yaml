@@ -17,7 +17,7 @@
 # Natural Earth maps (the route; the two places Jim was found, about 30 mi apart).
 # Card quotes were re-read against each source page on 15 Dec 2026 (fetched text) and are verbatim; see the script.
 # The decision point: lines 49-51 with a 7 s silent hold after line 51 (`pauses:`).
-# Experiment 16 (no-ask arm): no subscribe line in the narration; `endplate:` names the Karluk with `ask: false`.
+# Experiment 16 (no-ask arm): no subscribe line in the narration; `endplate:` names the next story (Rickenbacker's rafts since 16 Dec; the Karluk failed saturation) with `ask: false`.
 # Dashboard: the script's strict block as written (FOOD, WATER, SHELTER from DAY 1, 30 Dec 1992), hidden from the cave.
 # Plates: gemini-3.1-flash-lite-image (16:9, 1K) via Composio, every prompt ending "no text, no letters, no numbers,
 # no licence plates, no markings, no logos, no flags, no insignia". 248 calls, retakes and the thumbnail plate included
@@ -127,10 +127,10 @@ endplate:
   hold: 20
   ask: false
   header: NEXT CLOCK · 31 DEC
-  title: The Karluk
-  when: 11 JAN 1914 · CHUKCHI SEA
-  teaser: A ship crushed in the ice, and 25 people left on it
-  line: The next clock starts on the Arctic ice, in January nineteen fourteen.
+  title: Three Rafts
+  when: 21 OCT 1942 · CENTRAL PACIFIC
+  teaser: Eight men, three rafts, four oranges
+  line: The next clock starts on the Pacific, in October nineteen forty-two.
 frames:
 - line: 0
   plate: ep11/001_truck_dusk

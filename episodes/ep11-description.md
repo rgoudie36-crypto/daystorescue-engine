@@ -37,7 +37,7 @@ All 9 sources are in the pinned comment.
 
 The pictures are AI-generated illustrations, dramatized: the family are living people and are never shown with a face. Narration is AI-generated.
 
-Next on Day Count Files: The Karluk. 11 January 1914, the Chukchi Sea: a ship crushed in the ice, and 25 people left on it.
+Next on Day Count Files: Three Rafts. 21 October 1942, the central Pacific: eight men, three rafts, four oranges.
 #Stolpa #Nevada #TrueStory
 ---
 

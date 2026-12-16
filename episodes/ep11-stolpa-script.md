@@ -439,7 +439,7 @@ audience. Spend: 7 searches, 3 video lookups, 1 page scrape ([LVS], paywalled to
 frame dims; 20 s hold. `ask: false`: the narrated line names the next story and says nothing else. No subscribe
 line; the end-screen Subscribe element and leader line stay, as on every episode.)*
 
-Decided 15 Dec 2026: episode 12 is the Karluk (DAY 1 11 Jan 1914, Chukchi Sea), published 31 Dec.
+Decided 15 Dec 2026: episode 12 is the Karluk. Changed 16 Dec 2026: the Karluk failed the saturation re-check (docs/decisions.md), so the card below was replaced by Rickenbacker's rafts ("Three Rafts", 21 Oct 1942, central Pacific) in episodes/ep11-stolpa.yaml and the shots file.
 
 ```yaml
 endplate:
