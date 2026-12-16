@@ -24,6 +24,14 @@
 # Experiment 16 (ask arm): the subscribe line after the first payoff (line 29) and `endplate:` with `ask: true`
 # naming episode 13 (Shangri-La); the orchestrator's line is followed by the subscribe sentence the check requires.
 # Dashboard: the script's strict block as written (FOOD, WATER from DAY 1, 22 Oct 1942).
+# Plates: 215 image calls (gemini-3.1-flash-lite-image), no failed calls: 175 first-pass prompts (episodes/ep12-
+# prompts.jsonl, the first one sent twice as a test) and 40 retakes after contact-sheet QA (episodes/ep12-prompts-
+# regen.jsonl). The first pass put coasts, cliffs and pine shores behind open-sea frames, drew the Kingfisher as a
+# high-wing bush plane, painted wooden boats and modern orange vests instead of yellow rafts and Mae Wests, and miscounted
+# rafts and oranges; those were re-prompted. 021 lost a navigator's chin, 046 became backs cropped below the heads after
+# a second try still showed two partial profiles, 101 became hands only, 126 waves a shirt (the hat was cut), 164 is the
+# night sea from wave height (the first pass looked like orbit). Near-duplicate flags are open-sea plates on different
+# lines and were kept.
 script: episodes/ep12-rickenbacker-script.md
 title: Why Did 8 Men Untie Their Rafts?
 voice:
