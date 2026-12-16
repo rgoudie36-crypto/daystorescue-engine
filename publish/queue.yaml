@@ -147,6 +147,17 @@ items:
     playlist: "Survival, Day by Day"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
 
+  - id: ep13
+    kind: episode
+    yaml: episodes/ep13-shangri-la.yaml
+    title: "Why Did 3 Survivors Leave the Wreck?"
+    description: {path: episodes/ep13-description.md, section: Description}
+    tags: {path: episodes/ep13-description.md, section: Tags}
+    thumbnail: episodes/ep13-thumbnail.jpg
+    publish_at: 2027-01-03T17:00:00Z
+    playlist: "Survival, Day by Day"
+    contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
+
   # -- Shorts: one a day at 17:00 UTC, in the order of docs/shorts-plan.md -------------------------
   - id: short-ep01-note
     kind: short
