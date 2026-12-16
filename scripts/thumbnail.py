@@ -344,6 +344,27 @@ def ep12() -> Image.Image:
     return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
 
 
+def ep13() -> Image.Image:
+    """46 DAYS LOST: the glider lifting off the valley floor toward the tow plane. Wide: nobody has a face."""
+    Boil.set_time(0.0)
+    size = (W * K, H * K)
+    bg = _zoomed("ep13/thumb_glider", 0.48, 0.66, 1.3)
+    bg = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(1.0)).enhance(1.25)
+    img = bg.convert("RGBA")
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = draw(shade)
+    sd.rectangle([0, 0, W, 230], fill=(8, 12, 18, 170))
+    img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(60 * K)))
+    d = draw(img)
+    f2 = font("display", 132, 700)
+    num, rest = "46 ", "DAYS LOST"
+    tw = d.textlength(num + rest, font=f2)
+    x = (W - tw) / 2
+    d.text((x, 34), num, font=f2, fill=YELLOW, stroke_width=11, stroke_fill=LINE)
+    d.text((x + d.textlength(num, font=f2), 34), rest, font=f2, fill=(246, 244, 238), stroke_width=11, stroke_fill=LINE)
+    return img.convert("RGB").resize((1280, 720), Image.LANCZOS)
+
+
 # --- A/B/C candidates for YouTube Studio's Test & Compare -----------------------------------------
 # A is the episode's original thumbnail (the functions above). B and C are built from the same painted
 # plates, cropped hard onto one subject so it still reads at phone size. Living people are only ever a
@@ -536,9 +557,9 @@ def main() -> None:
     if sys.argv[1:2] == ["variants"]:   # python scripts/thumbnail.py variants [ep06 ep07 ep08]
         save_variants(sys.argv[2:] or sorted(VARIANTS))
         return
-    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05", "ep06", "ep07", "ep08", "ep09", "ep10", "ep11", "ep12"]
+    which = sys.argv[1:] or ["ep01", "ep02", "ep03", "ep04", "ep05", "ep06", "ep07", "ep08", "ep09", "ep10", "ep11", "ep12", "ep13"]
     for name in which:
-        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05, "ep06": ep06, "ep07": ep07, "ep08": ep08, "ep09": ep09, "ep10": ep10, "ep11": ep11, "ep12": ep12}[name](), name)
+        save({"ep01": ep01, "ep02": ep02, "ep03": ep03, "ep04": ep04, "ep05": ep05, "ep06": ep06, "ep07": ep07, "ep08": ep08, "ep09": ep09, "ep10": ep10, "ep11": ep11, "ep12": ep12, "ep13": ep13}[name](), name)
 
 
 if __name__ == "__main__":
