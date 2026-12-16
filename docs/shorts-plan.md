@@ -132,6 +132,30 @@ The four Andes Shorts carry both (facts from episodes/ep05-andes-script.md; DAY 
 No Andes gauge ever refills RATIONS or mentions what they ate. New Shorts: add both when cutting, from the parent
 script's day numbers and sources; a Short cut from an episode with a dashboard can copy its keys for the same lines.
 
+## Subscribe pointer, experiment 17 (16 Dec)
+
+Shorts bring most of our views and almost no subscribers (docs/intel/subscribers.md, S2). From 30 Dec, alternate
+Shorts end on a subscribe pointer instead of the "FULL VIDEO" note: `end_pointer: true` on the queue item
+(scripts/shorts.py `--end-pointer`; exclusive with `end_note: true`, and it wins over `shorts_end_note`). For the last
+3 s a gold leader line in the end plate's style (a dot, the line drawn in, a chevron that lands with a small push and
+nudges once a second) points straight down at the player's channel row (avatar, @handle, Subscribe pill), with
+"MORE TRUE STORIES" in a dashboard-style panel beside it. It is a label, not an ask: no "subscribe", no urgency.
+The target is `POINTER_TARGET` in scripts/shorts.py, an estimate of where phones put the avatar, so the arrow stops
+just above the player's bottom band; it never draws in the right-hand action column (`ACTION_X`). The source line
+and captions move up above it, as they do for the note. QA stills: out/qa/exp17/ (not in git).
+
+| Short | Date | How |
+|---|---|---|
+| short-ep05-avalanche | 30 Dec | re-cut, `replaces: 31yrgqfXA-0` |
+| short-ep05-river | 1 Jan | re-cut, `replaces: Hxk-qqWng6I` |
+| short-ep09-coldopen | 3 Jan | re-cut, `replaces: FS5mfWG938s` (the run after ep05's) |
+| short-ep09-snow | 6 Jan | first cut |
+| short-ep09-chain | 7 Jan | first cut |
+
+short-ep09-choice (5 Jan) keeps the note: it is experiment 10's A/B Short, and a subscribe pointer over "Comment A
+or B" would be a second ask over the one that experiment measures. After each swap, set the new Short's Related
+video to its episode again in Studio. Read and decide by 31 Jan (docs/experiments.md, row 17).
+
 ## Standing rules from the council
 - New long episodes are 8-12 minutes until a retention curve exists.
 - Visible human work (for the monetisation review): a structure that fits each story, sources on screen,
