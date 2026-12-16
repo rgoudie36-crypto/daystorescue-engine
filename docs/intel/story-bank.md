@@ -4,6 +4,72 @@ Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 D
 evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
 data, [Verify] = a fact the script writer must check against a primary source before recording.
 
+## Episode 14 screen, 16 Dec 2026 (publishes 6 Jan 2027)
+
+Method: the 16 Dec rule (decisions.md). For each story: the name, 2-3 generic English phrasings without the
+name, and Spanish, Portuguese and Russian queries, through GetAnyAPI YouTube search (popular or relevance sort,
+some with a this-month filter). 59 searches in all. Setting had to differ from eps 11-13 (snow, ocean raft,
+jungle crash). [Certain] for the counts below; "faceless" means narrated/AI channels, not TV or news.
+
+| Story | Setting | Outcome | Over 100k | Recent faceless/non-English max (60 d) | Verdict |
+|---|---|---|---|---|---|
+| **Lost '49ers, Death Valley 1849-50** | desert | mostly survived (Bennett-Arcan camp: 1 death) | 2 (National Park Diaries 261k, 3 y, 7 min; Wonderhussy 137k, 4 y, trail vlog) | Segredos do Velho Oeste (pt) 4.8k, 2 mo | **Pass. Ep14.** 14 searches |
+| **Beaconsfield mine, Tasmania 2006** | mine | survived (Larry Knight died in the rockfall) | 2 (60 Minutes Australia 1.34M, 7 y; 7NEWS news clip 195k, 1 mo) | Greggo 7.0k, 3 wk (watch it) | **Pass. Backup.** 11 searches |
+| Pablo Valencia, Sonoran desert 1905 | desert | survived | 0 | Los Daban Por Muertos (es) 4.9k, 3 wk | Passes; rejected: McGee's description of his body is graphic, 8 days, one man |
+| Quecreek mine, 2002 | mine | survived | 1 (TV special 213k) | The Mystery Loop 3.5k | Passes; only 77 hours, too short for a day counter |
+| Amy Racina, Sierra 2004 | mountain | survived | 0 | none | Passes; demand unproven (top 5.4k); her book is the only full source |
+| Riesending cave, 2014 | cave | survived | 5 (BR24 616k, tatsache 608k, 神祕園 254k, Adventures Gone Wrong 123k, Mr Grit 101k) | Chronicle Chapters 40k (1 y) | Fail: at the 5 limit on the name alone; a sixth is likely |
+| Mark Dickey, Morca cave 2023 | cave | survived | 2 | Mehmet Ali Güldal 390k, 1 mo | Fail (recent) |
+| Saint-Exupéry, Libyan desert 1935 | desert | survived | 2 | التاريخ يروي (ar) 60k, 13 d; 아니야 연대기 (ko) 105k, 2 mo | Fail (recent); also a 4th plane premise |
+| Powell, Colorado River 1869 | river | mixed | 3 | Nauvo 18k, 1 mo; The Great Explorers 186k, 3 mo | Fail (recent) |
+| Tromelin castaways 1761-76 | island | mixed | 11 | TELLUS (es) 359k, 13 d | Fail (saturated) |
+| Doddington, Bird Island 1755 | island | mixed | 0 | Left For Years 13.4k, 3 wk | Fail (recent) |
+| Sydney Cove walk, 1797 | coast | mostly died | 0 | Castaway Stories 40.6k, 1 mo | Fail (recent; fatal) |
+| Jamie Neale, Blue Mountains 2007 | bush | survived | 1 (60 Minutes 120k) | DÉRIVE 19.7k, 3 mo (outside 60 d) | Passes narrowly; rejected: thin sourcing, the public dispute about his account, living person |
+| Springhill bump, 1958 | mine | mixed (75 died) | 2 (Scary Interesting 1.53M) | none over 10k | Not pursued: mostly fatal, mass casualty |
+| Wangjialing, Lechuguilla | mine / cave | survived | 0 | none | Not pursued: too little English coverage to source the day-by-day |
+
+### Lost '49ers, Death Valley: "Why Did 2 Families Stay in Death Valley?"
+- **Hook:** Two young men walk out of Death Valley to find help and promise to be back in 15 days. Twenty-six days
+  later they walk back in, and the camp is silent.
+- **Day count:** Day 0 = 24 Dec 1849, Christmas Eve, when the emigrants reach Travertine Springs (Furnace Creek).
+  Escape: the fore part of February 1850. Clock stops DAY 73 · 7 MAR 1850, when the families reach the Del Valle
+  ranch house on Rancho San Francisco. Optional prologue: Manly's other anchor, 4 Nov 1849, the day they left the
+  Old Spanish Trail for the cut-off.
+- **Key facts:**
+  1. 4 Nov 1849: the cut-off leaves the trail; "for four long months we had wandered" (Manly, *Death Valley in '49*, 1894, ch. on 7 Mar 1850). [Certain: Gutenberg #12236]
+  2. 24-25 Dec 1849: Christmas Eve arrival at Travertine Springs; Manly finds Rev. Brier lecturing his sons on education on Christmas Day (NPS, "Christmas on the Emigrant Trails"; Manly). [Certain]
+  3. At Long Camp: Bennett (Asabel, Sarah, George, Melissa, Martha), Arcane (J.B., wife, Charles), the Earhart brothers, Capt. Culverwell and others, "eleven grown people in all", plus the Wade family camping apart (Manly). [Certain]
+  4. Manly and Rogers leave with a 15-day agreement and about two weeks of supplies; they reach the settlements on "the very last of December 1849 or the first of January 1850" by Manly's memory, which historians doubt [Verify: sources disagree; Wikipedia says they set out "at the start of 1850"].
+  5. Round trip 26 days (Wikipedia, Death Valley '49ers; Library of Congress *Death Valley in '49* scan). Near camp they find Culverwell dead; he had left with the last party, could not keep up, and turned back (Manly). They fire a shot and a man shouts "The boys have come!" (Manly). [Certain]
+  6. 4 Feb 1850: the Jayhawkers reach Rancho San Francisco; survivors held reunions on that date 1872-1918 (Wikipedia). [Likely; Verify against Johnson, *Escape from Death Valley*, 1987]
+  7. Fore part of February 1850: the families walk out with the oxen, the children in pockets on Old Crump; from the Panamint ridge: "Good bye Death Valley!" (Manly). 7 Mar 1850: they reach the ranch (Manly). [Certain]
+  8. At least 13 emigrants died on the whole detour (NPS). [Certain]
+- **Decision point:** the 15 days run out. A: wait at the wagons for Manly and Rogers. B: pack the oxen and walk
+  out now. The Bennetts and Arcanes waited and all lived; the Wades left alone and also got out, with their wagon;
+  Culverwell left with the last party and died. Both choices were real and both had survivors, which is the honest
+  original-analysis angle.
+- **Sources:** Manly, *Death Valley in '49* (1894, public domain); NPS Death Valley pages ("The Lost '49ers",
+  "Christmas 1849 at Death Valley", Sarah Bennett and Mary Wade biographies); Juliet Brier's account (*San Francisco
+  Call*, 25 Dec 1898); Louis Nusbaumer's journal; LeRoy and Jean Johnson, *Escape from Death Valley* (1987); Richard
+  Lingenfelter, *Death Valley and the Amargosa* (1988).
+- **Risks:** Manly's text calls Native people "red devils" and expects attacks; never quote that framing. The valley
+  was the Timbisha Shoshone homeland, so say so once and do not make them the threat. Culverwell's death is told,
+  not shown. Name clash: "Death Valley Germans" (1996) fills English search with 1M+ videos; it is a different
+  story, so keep "1849" or "'49ers" in titles and description.
+- **Timing:** 6 Jan is mid-wait (Manly and Rogers were on the walk), so the episode lands inside its own anniversary.
+
+### Beaconsfield (backup): "Why Did Rescuers Stop Blasting?"
+- 25 Apr 2006, 9:26 pm: a magnitude 2.3 quake sets off a rockfall about 925 m down; 14 of 17 get out; Larry Knight
+  is killed (body found 27 Apr). 30 Apr (day 5), 5:45 pm: Todd Russell and Brant Webb are found alive in a
+  telehandler cage. A 90 mm borehole brings water, food and a phone line. 29 Apr blasting starts, then rescuers
+  switch to a raise borer and hand drilling because blasting shakes bad ground. 9 May: reached 4:27 am, both walk
+  out of the lift at 5:58 am (DAY 14). (Wikipedia, "Beaconsfield Mine collapse", background; Tony Wright, *Bad Ground*,
+  2006; ABC, 10 Nov 2026.) [Verify each against the Tasmanian inquest findings before recording]
+- Decision point: blast through fast, or drill slowly through bad ground?
+- Risk: Todd Russell died on 10 Nov 2026, aged 54. A respectful tribute framing only, no likenesses, nothing about
+  his illness. Brant Webb and the Knight family are living. Second mine story (ep01 was Copiapó).
+
 ## How to read this
 
 - **Saturation rule** (decisions.md, 15 Dec): at most 5 story videos over 100k views, AND no faceless version
