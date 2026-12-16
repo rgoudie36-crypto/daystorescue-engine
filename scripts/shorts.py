@@ -104,11 +104,11 @@ POINTER_LABEL_Y = SH - UI_BOTTOM - 170  # top of the label panel
 POINTER_TEXT, POINTER_TEXT_SIZE, POINTER_H = "MORE TRUE STORIES", 44, 76  # the label
 POINTER_LABEL_GAP = 34  # from the avatar's column to the label panel's left edge
 # The mark, at the end plate's weight: its leader line and ring are 3 px on the 1280-wide layout, 4.5 px on
-# its 1920-wide render, so 4 px here. The line leaves the DAY card's bar at the bar's width and tapers to
+# its 1920-wide render. Shorts use 6 px: they are watched on a phone, where 4 px read as faint (owner, 16 Dec). The line leaves the DAY card's bar at the bar's width and tapers to
 # POINTER_LINE over POINTER_TAPER px; it drops down the left margin at the bar's x, then one soft S-elbow
 # (POINTER_ELBOW px tall) carries it right into the ring's 12 o'clock. A faint keyline under the gold keeps it
 # readable on snow (no glow, no shadow).
-POINTER_LINE, POINTER_TAPER, POINTER_RING, POINTER_ELBOW = 4, 70, 52, 150
+POINTER_LINE, POINTER_TAPER, POINTER_RING, POINTER_ELBOW = 6, 70, 52, 150
 POINTER_KEYLINE = 90  # alpha of the 1 px dark keyline either side of the gold
 # Variant B: a watch bezel, POINTER_TICKS short ticks round the ring at low alpha (0 = none, variant A).
 POINTER_TICKS, TICK_IN, TICK_OUT, TICK_W, TICK_ALPHA = 0, 9, 17, 2, 110
