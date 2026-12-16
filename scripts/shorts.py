@@ -29,9 +29,10 @@ seconds move up to clear it (and it sits above the end note when both show). Bot
 (publish/queue.yaml: per-item `dashboard:` and `source:`).
 
 --end-pointer (experiment 17, docs/intel/subscribers.md S2) replaces the end note: for the last
-POINTER_SECONDS a gold leader line in the end plate's style (daystorescue/endplate.py: a dot, a line drawn
-in, here ending in a chevron) points down at POINTER_TARGET, where the phone Shorts player shows the channel
-avatar, @handle and Subscribe pill, with a short label in a dashboard-style panel beside it. It never draws
+POINTER_SECONDS a "MORE TRUE STORIES" label in a dashboard-style panel appears, and the end plate's mark
+(daystorescue/endplate.py: a thin gold leader line drawn in from a dot, ending in a ring) runs from the label's
+left edge, elbows down, and draws a gold ring round POINTER_TARGET, where the phone Shorts player shows the
+channel avatar beside the @handle and Subscribe pill. The ring then breathes slowly; no arrowhead. It never draws
 in the player's right-hand action column (x >= ACTION_X) or in the bottom UI band; the source line and
 captions move up above it, as they do for the end note. Exclusive with --end-note.
 """
@@ -89,22 +90,24 @@ SRC_X, SRC_BOTTOM, SRC_SIZE, SRC_H, SRC_PAD, SRC_GAP = 40, SH - UI_BOTTOM - 14, 
 # bottom left, inside the bottom UI_BOTTOM band: above the title/description lines and just under the Related
 # video link. On a 1080x1920 frame the avatar's centre sits about 84 px from the left and 300 px from the
 # bottom, and the row runs right from there to about x 520. This is an estimate from the player's layout on
-# common phones (it moves a little with screen shape and app version), so the arrow stops ABOVE the band
-# (POINTER_TIP_Y) and points straight down the avatar's column instead of reaching for a precise spot.
+# common phones (it moves a little with screen shape and app version), so the ring is drawn a little wider
+# than the avatar (POINTER_RING) and left open in the middle: the player's own avatar shows through it.
 POINTER_TARGET = (84, SH - 300)
 # The player's like / dislike / comment / share / remix buttons run down the right edge, about 150 px wide
 # from the middle of the frame to the bottom: nothing of the pointer may draw at or right of ACTION_X.
 ACTION_X = SW - 170
 POINTER_SECONDS = END_NOTE_SECONDS  # the end note's slot: the last 3 s
-POINTER_TIP_Y = SH - UI_BOTTOM - 8  # the arrow's tip, just above the player's bottom band
-POINTER_LEN = 170  # leader line length (px), from its start dot down to the tip
-POINTER_TEXT, POINTER_TEXT_SIZE, POINTER_H = "MORE TRUE STORIES", 44, 76  # the label beside the line
-POINTER_LABEL_GAP = 34  # from the line to the label panel's left edge
-POINTER_LINE, POINTER_HEAD, POINTER_DOT = 14, 68, 12  # line width, chevron width, start dot radius
-# timeline, seconds into the pointer: the label fades in and rises; the line draws in from the dot; the head
-# lands with a small push and then nudges toward the target once a second
-PT_LABEL, PT_LINE, PT_HEAD = 0.0, 0.25, 0.7
-PT_LABEL_FADE, PT_LINE_DRAW, PT_HEAD_POP, PT_BOB = 0.35, 0.45, 0.22, 1.0
+POINTER_LABEL_Y = SH - UI_BOTTOM - 170  # top of the label panel (the same place as the first design's label)
+POINTER_TEXT, POINTER_TEXT_SIZE, POINTER_H = "MORE TRUE STORIES", 44, 76  # the label
+POINTER_LABEL_GAP = 34  # from the avatar's column to the label panel's left edge
+# The end plate's mark at Short scale: a thin gold line (with a dark edge so it reads on snow), a start dot at
+# the label's left edge, an elbow of radius POINTER_BEND, and a ring of radius POINTER_RING round the target.
+POINTER_LINE, POINTER_EDGE, POINTER_DOT, POINTER_BEND, POINTER_RING = 6, 2, 7, 26, 60
+POINTER_SS = 3  # the line and ring are drawn this many times larger, then scaled down, for clean curves
+# timeline, seconds into the pointer: the label fades in and rises; the line draws in from the dot; the ring
+# sweeps round from 12 o'clock; then the ring breathes (alpha and a few px of radius) every PT_PULSE seconds
+PT_LABEL, PT_LINE, PT_RING = 0.0, 0.3, 0.85
+PT_LABEL_FADE, PT_LINE_DRAW, PT_RING_DRAW, PT_PULSE = 0.35, 0.55, 0.6, 1.6
 
 
 def ts(s: str) -> float:
@@ -366,35 +369,55 @@ def _ease(x: float) -> float:
 
 
 def pointer_geometry() -> dict:
-    """The pointer's fixed layout in frame px: the line's start dot and tip (straight down the avatar's
-    column), and the label panel's box beside the upper part of the line."""
-    x = POINTER_TARGET[0]
-    tip = (x, POINTER_TIP_Y)
-    start = (x, POINTER_TIP_Y - POINTER_LEN)
+    """The pointer's fixed layout in frame px: the label panel's box, the leader line's path (from a dot at
+    the label's left edge, left and round an elbow, then straight down to the top of the ring) and the ring
+    (centre and radius) round POINTER_TARGET."""
+    cx, cy = POINTER_TARGET
     f = _font("InterTight-Variable.ttf", POINTER_TEXT_SIZE, 900)
     w = ImageDraw.Draw(Image.new("L", (1, 1))).textlength(POINTER_TEXT, font=f)
     bar, pad = 9, 24
-    lx0 = x + POINTER_LABEL_GAP
-    ly0 = start[1] + 8  # level with the top of the line, so the arrow runs on below the label
+    lx0, ly0 = cx + POINTER_LABEL_GAP, POINTER_LABEL_Y
     label = (lx0, ly0, round(lx0 + bar + pad * 2 + w), ly0 + POINTER_H)
-    return dict(start=start, tip=tip, label=label, font=f, bar=bar, pad=pad)
+    sx, sy = lx0 - 4, ly0 + POINTER_H / 2  # the dot sits on the label's left edge, at its middle
+    r = POINTER_BEND
+    path = [(sx, sy), (cx + r, sy)]
+    path += [(cx + r - r * math.sin(a), sy + r - r * math.cos(a))
+             for a in (k * math.pi / 2 / 12 for k in range(1, 13))]
+    path.append((cx, cy - POINTER_RING))
+    return dict(label=label, font=f, bar=bar, pad=pad, start=(sx, sy), path=path, ring=(cx, cy, POINTER_RING))
 
 
 def pointer_box() -> tuple[int, int, int, int]:
     """The largest box the pointer covers (left, top, right, bottom), in frame px, over its whole animation."""
     g = pointer_geometry()
-    (sx, sy), (tx, ty) = g["start"], g["tip"]
-    half = POINTER_HEAD / 2 + 4
+    cx, cy, r = g["ring"]
+    r += 4 + POINTER_LINE / 2 + POINTER_EDGE  # the ring's breath and its stroke
     lx0, ly0, lx1, ly1 = g["label"]
-    return (round(min(sx - POINTER_DOT - 4, tx - half)), round(min(sy - POINTER_DOT - 4, ly0 - 6)),
-            round(max(lx1 + 4, tx + half)), round(max(ty + 4, ly1 + 6)))
+    return (round(min(cx - r, g["start"][0] - POINTER_DOT - POINTER_EDGE)), round(ly0 - 2),
+            round(max(lx1 + 2, cx + r)), round(max(ly1 + 16, cy + r)))
+
+
+def _partial(path, u: float):
+    """The first fraction `u` of a polyline, by length."""
+    seg = [math.dist(a, b) for a, b in zip(path, path[1:])]
+    left = sum(seg) * max(0.0, min(1.0, u))
+    out = [path[0]]
+    for (a, b), n in zip(zip(path, path[1:]), seg):
+        if left >= n:
+            out.append(b)
+            left -= n
+        else:
+            k = left / n if n else 0
+            out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+            break
+    return out
 
 
 def pointer_layer(lt: float) -> Image.Image:
     """The subscribe pointer `lt` seconds after it starts, as a transparent full-frame RGBA layer: the label
-    panel (the dashboard's dark panel with its gold bar, white heavy letters) fading in as it rises, then a
-    gold leader line drawn down from a dot, ending in a chevron that lands with a small push and nudges
-    toward the channel row once a second. Gold with a thin black edge, like the hook's outline."""
+    panel (the dashboard's dark panel with its gold bar, white heavy letters) fading in as it rises, then the
+    end plate's mark: a thin gold leader line drawn in from a dot on the label's left edge, elbowing down to
+    a gold ring that sweeps round the channel avatar and then breathes slowly."""
     img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     g = pointer_geometry()
     # the label
@@ -416,36 +439,39 @@ def pointer_layer(lt: float) -> Image.Image:
         if a < 1:
             layer.putalpha(layer.getchannel("A").point(lambda v: round(v * a)))
         img.alpha_composite(layer)
-    # the leader line and its head
+    # the leader line and the ring, drawn POINTER_SS times larger in the pointer's box, then scaled down
     u = _ease((lt - PT_LINE) / PT_LINE_DRAW)
     if u <= 0:
         return img
-    (sx, sy), (tx, ty) = g["start"], g["tip"]
-    pop = _ease((lt - PT_HEAD) / PT_HEAD_POP)
-    bob = 0.0
-    if lt > PT_HEAD + PT_HEAD_POP:
-        bob = 7 * (0.5 - 0.5 * math.cos(2 * math.pi * (lt - PT_HEAD - PT_HEAD_POP) / PT_BOB))
-    head_h = POINTER_HEAD * 0.62
-    rest = ty - 7  # the tip at rest; the nudge takes it down to `ty`
-    tip_y = rest + bob if pop > 0 else sy + (rest - sy) * u
-    end_y = tip_y - head_h * 0.6 if pop > 0 else tip_y  # the line runs into the head
-    d = ImageDraw.Draw(img)
-    lw = POINTER_LINE
-    edge = 3
-    # black edge first, then gold, so the line reads on snow and on night
-    d.ellipse([sx - POINTER_DOT - edge, sy - POINTER_DOT - edge, sx + POINTER_DOT + edge, sy + POINTER_DOT + edge],
-              fill=(0, 0, 0, 230))
-    d.rectangle([sx - lw / 2 - edge, sy, sx + lw / 2 + edge, end_y], fill=(0, 0, 0, 230))
-    head = None
-    if pop > 0:
-        k = 1.0 + 0.08 * (1 - pop) if pop < 1 else 1.0  # a 108 -> 100% push as it lands
-        hw, hh = POINTER_HEAD / 2 * k * (0.6 + 0.4 * pop), head_h * k * (0.6 + 0.4 * pop)
-        head = [(tx - hw, tip_y - hh), (tx + hw, tip_y - hh), (tx, tip_y)]
-        d.polygon(head, fill=(0, 0, 0, 230), outline=(0, 0, 0, 230), width=edge * 2)
-    d.ellipse([sx - POINTER_DOT, sy - POINTER_DOT, sx + POINTER_DOT, sy + POINTER_DOT], fill=(*GOLD, 255))
-    d.rectangle([sx - lw / 2, sy, sx + lw / 2, end_y], fill=(*GOLD, 255))
-    if head:
-        d.polygon(head, fill=(*GOLD, 255))
+    bx0, by0, bx1, by1 = pointer_box()
+    k = POINTER_SS
+    big = Image.new("RGBA", ((bx1 - bx0) * k, (by1 - by0) * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+
+    def P(pt):
+        return ((pt[0] - bx0) * k, (pt[1] - by0) * k)
+
+    lw, e = POINTER_LINE * k, POINTER_EDGE * k
+    pts = [P(q) for q in _partial(g["path"], u)]
+    sx, sy = P(g["start"])
+    cx, cy, r = g["ring"]
+    sweep = _ease((lt - PT_RING) / PT_RING_DRAW)
+    breath = 0.0
+    if lt > PT_RING + PT_RING_DRAW:  # a slow, small breath: from rest, out and back once per PT_PULSE
+        breath = 0.5 - 0.5 * math.cos(2 * math.pi * (lt - PT_RING - PT_RING_DRAW) / PT_PULSE)
+    rr = (r + 4 * breath) * k
+    ring_a = round(255 * (1 - 0.3 * breath))
+    rbox = [(cx - bx0) * k - rr, (cy - by0) * k - rr, (cx - bx0) * k + rr, (cy - by0) * k + rr]
+    for colour, width, dot in (((0, 0, 0, 150), lw + 2 * e, POINTER_DOT * k + e), ((*GOLD, 255), lw, POINTER_DOT * k)):
+        d.line(pts, fill=colour, width=round(width), joint="curve")
+        d.ellipse([sx - dot, sy - dot, sx + dot, sy + dot], fill=colour)
+        if sweep > 0:
+            ring_colour = colour[:3] + (round(colour[3] * ring_a / 255),)
+            ebox = [rbox[0] - (width - lw) / 2, rbox[1] - (width - lw) / 2, rbox[2] + (width - lw) / 2,
+                    rbox[3] + (width - lw) / 2]
+            d.arc(ebox, -90, -90 + 360 * sweep, fill=ring_colour, width=round(width))
+    small = big.resize((bx1 - bx0, by1 - by0), Image.LANCZOS)
+    img.alpha_composite(small, (bx0, by0))
     return img
 
 

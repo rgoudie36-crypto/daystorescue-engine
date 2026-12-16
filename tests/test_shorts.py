@@ -1,6 +1,7 @@
 """No-network tests for the Shorts opening in scripts/shorts.py: the hook layout, the voice start,
 the push-in and the lift of a dark first frame."""
 
+import math
 import shutil
 import subprocess
 import sys
@@ -162,27 +163,58 @@ def test_rendered_captions_and_end_note_do_not_collide(tmp_path):
 
 
 @pytest.mark.parametrize("lt", [i / 24 for i in range(0, 73, 3)])
-def test_pointer_stays_left_of_the_action_column_and_above_the_player_band(lt):
+def test_pointer_stays_left_of_the_action_column_and_clear_of_the_title_lines(lt):
     alpha = np.asarray(shorts.pointer_layer(lt))[:, :, 3]
     ys, xs = np.where(alpha > 0)
     if lt == 0:
         assert len(xs) == 0  # nothing on the first frame: it animates in
         return
     assert xs.max() < shorts.ACTION_X  # the like / comment / share column on the right
-    assert ys.max() <= shorts.SH - shorts.UI_BOTTOM  # the title, channel row and Related video band
+    cx, cy = shorts.POINTER_TARGET
+    # the only thing below the player's band edge is the ring round the avatar, never the title lines under it
+    assert ys.max() <= cy + shorts.POINTER_RING + 4 + shorts.POINTER_LINE
+    low = xs[ys > shorts.SH - shorts.UI_BOTTOM]
+    assert len(low) == 0 or low.max() <= cx + shorts.POINTER_RING + 4 + shorts.POINTER_LINE
     x0, y0, x1, y1 = shorts.pointer_box()
     assert x0 <= xs.min() and xs.max() <= x1 and y0 <= ys.min() and ys.max() <= y1
 
 
-def test_pointer_points_down_the_channel_rows_column():
+def ring_alpha(img, r_off=0):
+    """Alpha sampled round the ring's circle at 24 angles, and at its centre."""
+    a = np.asarray(img)[:, :, 3]
+    cx, cy, r = shorts.pointer_geometry()["ring"]
+    pts = [a[round(cy + (r + r_off) * math.sin(t)), round(cx + (r + r_off) * math.cos(t))]
+           for t in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
+    return np.array(pts), a[cy, cx]
+
+
+def test_pointer_rings_the_avatar_and_leads_from_the_label():
     g = shorts.pointer_geometry()
-    (sx, sy), (tx, ty) = g["start"], g["tip"]
-    assert tx == shorts.POINTER_TARGET[0] and ty < shorts.POINTER_TARGET[1] and sy < ty
-    assert shorts.POINTER_TARGET[1] > shorts.SH - shorts.UI_BOTTOM  # the target is inside the player's band
+    cx, cy, r = g["ring"]
+    assert (cx, cy) == shorts.POINTER_TARGET
+    assert cy > shorts.SH - shorts.UI_BOTTOM  # the target is the player's channel row
     assert g["label"][2] < shorts.ACTION_X
-    done = np.asarray(shorts.pointer_layer(shorts.POINTER_SECONDS - 0.1))[:, :, 3]
-    col = done[:, tx - 3:tx + 4].max(axis=1)
-    assert col[ty - 40:ty - 6].min() > 0  # the head reaches down to the tip
+    sx, sy = g["start"]
+    assert abs(sx - g["label"][0]) <= 6 and g["label"][1] < sy < g["label"][3]  # from the label's left edge
+    end = g["path"][-1]
+    assert end == (cx, cy - r)  # the line meets the ring at 12 o'clock
+    early, _ = ring_alpha(shorts.pointer_layer(shorts.PT_RING - 0.05))
+    assert early.max() == 0  # the ring has not started drawing
+    half, _ = ring_alpha(shorts.pointer_layer(shorts.PT_RING + shorts.PT_RING_DRAW / 2))
+    assert 0.2 < (half > 0).mean() < 0.8  # sweeping round
+    done, centre = ring_alpha(shorts.pointer_layer(shorts.POINTER_SECONDS - 0.05))
+    assert (done > 0).all() and centre == 0  # a closed ring, open in the middle so the avatar shows
+
+
+def test_pointer_ring_breathes_without_bouncing():
+    """After the sweep the ring only pulses (a few px, some alpha); the label and line hold still."""
+    t0 = shorts.PT_RING + shorts.PT_RING_DRAW + 0.01
+    frames = [np.asarray(shorts.pointer_layer(t0 + k / 24)) for k in range(0, 48, 4)]
+    x0, y0, x1, y1 = shorts.pointer_geometry()["label"]
+    for f in frames[1:]:
+        assert np.array_equal(f[y0:y1, x0:x1], frames[0][y0:y1, x0:x1])
+    alphas = [ring_alpha(Image.fromarray(f))[0].mean() for f in frames]
+    assert max(alphas) - min(alphas) > 5  # it breathes
 
 
 def test_pointer_label_keeps_the_brand_voice():
@@ -234,9 +266,8 @@ def test_rendered_short_shows_the_pointer_only_when_asked(tmp_path, monkeypatch,
         frames[t] = np.asarray(Image.open(png).convert("RGB"))
     w, h = shorts.note_size()
     note = (shorts.NOTE_X, shorts.NOTE_BOTTOM - h, shorts.NOTE_X + w, shorts.NOTE_BOTTOM)
-    g = shorts.pointer_geometry()
-    tx, ty = g["tip"]
-    line = (tx - 4, ty - 120, tx + 5, ty - 30)  # a strip of the leader line, under the label
+    cx, cy, r = shorts.pointer_geometry()["ring"]
+    line = (cx - 2, cy - r - 120, cx + 3, cy - r - 30)  # a strip of the leader line, above the ring
     early, late = frames[1.0], frames[5.8]
     assert gold_share(early, note) < 0.02 and gold_share(early, line) < 0.02  # nothing in the opening
     assert (gold_share(late, note) > 0.4) == (flag == "--end-note")  # FULL VIDEO badge only when asked
