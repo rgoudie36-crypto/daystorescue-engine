@@ -714,7 +714,8 @@ def test_every_scheduled_short_from_15_dec_gets_the_new_opening():
             assert item.get("replaces") == e["video_id"], item.id
         if item.id in ROLLOUT:
             assert item.publish_at >= cutoff
-    later = [i.id for i in q.items if i.get("replaces") and i.kind == "short" and i.publish_at >= cutoff]
+    later = [i.id for i in q.items if i.get("replaces") and i.kind == "short" and i.publish_at >= cutoff
+             and not publish.wants_end_pointer(i)]  # experiment 17's re-cuts are a later, separate swap
     assert later == ROLLOUT
     # nothing publishing before 15 Dec is touched beyond the first six
     early = [i.id for i in q.items if i.get("replaces") and i.publish_at < cutoff]
@@ -1031,3 +1032,19 @@ def test_cut_short_passes_the_end_pointer_flag_only_when_set(tmp_path, monkeypat
     assert "--end-pointer" not in calls[0]
     assert "--end-pointer" in calls[1] and "--end-note" not in calls[1]
 
+
+
+def test_experiment_17_shorts_carry_the_pointer_and_swap_the_upload():
+    q, state = publish.load_queue(), publish.load_state()
+    on = [i.id for i in q.items if i.kind == "short" and publish.wants_end_pointer(i)]
+    assert on == ["short-ep05-avalanche", "short-ep05-river", "short-ep09-coldopen", "short-ep09-snow",
+                  "short-ep09-chain"]
+    for qid in on:
+        entry, item = state["items"].get(qid, {}), q.by_id(qid)
+        done = [r.get("video_id") for r in entry.get("replaced") or []]
+        if item.get("replaces"):  # the uploaded cut, or one the publisher has already swapped out
+            assert item.get("replaces") in (entry.get("video_id"), *done), qid
+        else:
+            # not up when the pointer was added (16 Dec), so its first upload is cut with it
+            assert "video_id" not in entry or entry.get("at", "") >= "2026-12-16T12:00:00Z", qid
+    assert not publish.wants_end_pointer(q.by_id("short-ep09-choice"))  # experiment 10's A/B ending
