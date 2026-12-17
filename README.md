@@ -1,6 +1,6 @@
 # daystorescue-engine
 
-The video engine behind **Days To Rescue**: stick-figure survival countdowns based on real events.
+The video engine behind **Days To Rescue**: painted-documentary survival countdowns based on real events (stick figures until episode 5).
 You write an episode file (one shot per line of narration); the engine voices it, times every shot
 to the voice, draws the characters and scenes, adds the day counter and captions, and encodes an mp4.
 

@@ -1,7 +1,7 @@
 [project]
 name = "daystorescue"
 version = "0.1.0"
-description = "Turns an episode file into a narrated stick-figure survival video."
+description = "Turns an episode file into a narrated survival documentary video."
 requires-python = ">=3.11"
 dependencies = ["pillow>=10", "numpy>=1.26", "pyyaml>=6", "soundfile>=0.12"]
 

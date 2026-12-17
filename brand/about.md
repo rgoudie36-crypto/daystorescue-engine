@@ -1,20 +1,20 @@
 # Day Count Files: channel text
 
-## Description (paste into YouTube Studio → Customization → Basic info; 537 of 1,000 characters)
+## Description (paste into YouTube Studio → Customization → Basic info; 580 of 1,000 characters; matches the live channel, 17 Dec)
 
 Real survival stories, told one day at a time.
 
 Trapped miners. Lost sailors. Plane crashes, shipwrecks, blackouts and sieges. Every Day Count Files story is a real event, told as a countdown: what happened on Day 1, what changed by Day 17, and what the people inside decided while the clock kept running.
 
-Every fact is sourced. The sources are listed in each video's description.
+Every fact is sourced. The sources are listed in each video's description and shown on screen.
 
-Animated with stick figures. No gore, no guesswork: just what really happened, and how long it took.
+Told with painted illustrations and real maps. No gore, no guesswork: just what really happened, and how long it took.
 
-New stories regularly. Subscribe and start counting.
+New stories every few days. Subscribe and start counting.
 
 ## Channel keywords (YouTube Studio → Settings → Channel → Keywords)
 
-survival stories, true stories, real events, animated history, stick figure animation, disaster stories, trapped, rescue, countdown, documentary
+survival stories, true stories, real events, animated history, illustrated documentary, disaster stories, trapped, rescue, countdown, documentary
 
 ## Specs used
 

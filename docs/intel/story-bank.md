@@ -196,6 +196,11 @@ already measures. [Certain for the counts below]
 
 ## TOP 5 and the episode 10 pick
 
+> **Status, 17 Dec 2026** (docs/decisions.md): Burke and Wills DROPPED (failed saturation at production, 15 Dec);
+> Mawson FAILS for now (Spanish faceless 35k); Barge T-36 USED (ep10); Karluk DROPPED (failed the 16 Dec
+> multi-language check); Stolpas USED (ep11). Rickenbacker USED (ep12); Nakamura FAILED (16 Dec); Polaris IGNORE
+> (2026-12-17.md). Verdicts in this section predate the 16 Dec multi-language rule and are unverified.
+
 | Rank | Story | Outcome | Score | Why it ranks here |
 |---|---|---|---|---|
 | 1 | **Burke and Wills, Australia 1860-61** | mixed (7 died, King survived) | 31 | Best demand signal of any story that passes the rule (Trends 3x Mawson; 5 videos over 100k, all over 1 year old; no faceless version over 3k). Best A/B in the bank: the dig tree, missed by about nine hours. News in Nov 2026. Desert heat gives variety after ep9's snow. |
@@ -234,7 +239,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
 
 ## The bank (17 candidates)
 
-### 1. Burke and Wills: the dig tree, missed by nine hours (score 31)
+### 1. Burke and Wills: the dig tree, missed by nine hours (score 31) [DROPPED]
 - **Hook:** They crossed Australia, came back to the depot and found it had been abandoned that morning.
 - **Date/place:** 16 Dec 1860 - 15 Sep 1861; Cooper Creek to the Gulf of Carpentaria and back (Queensland/SA).
 - **Day count:** Day 0 = 16 Dec 1860 (the dash leaves Cooper Creek). Gulf about day 57 (about 11 Feb 1861; Wiki says
@@ -257,7 +262,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
 - **A/B:** Brahe on day 126: stay or leave? / Burke at the tree: Mount Hopeless or follow Brahe?
 - **Graphic/ad risk:** low-moderate (starvation; Aboriginal representation needs care).
 
-### 2. Douglas Mawson: alone with half a sledge (score 31)
+### 2. Douglas Mawson: alone with half a sledge (score 31) [FAILS for now]
 - **Hook:** His two companions died. He was 100 miles from the hut, so he sawed his sledge in half and kept walking.
 - **Date/place:** Far Eastern Party, 10 Nov 1912 - 8 Feb 1913; King George V Land, Antarctica.
 - **Day count:** Day 0 = 14 Dec 1912 (Ninnis and the main food sledge lost in a crevasse, 311 miles out).
@@ -283,7 +288,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
   quotes Robert Service in *Home of the Blizzard*].
 - **Graphic/ad risk:** moderate. Eating the dogs, and the soles of his feet coming off. Say it once, don't show it.
 
-### 3. Barge T-36: four soldiers, 49 days, and a US carrier (score 28)
+### 3. Barge T-36: four soldiers, 49 days, and a US carrier (score 28) [USED: ep10]
 - **Hook:** A storm carried four Soviet soldiers out into the Pacific. They ate their boots and refused to give up the barge.
 - **Date/place:** 17 Jan - 7 Mar 1960; Kuril Islands (Kasatka Bay, Iturup) to the mid-Pacific.
 - **Day count:** Day 0 = 17 Jan (the storm breaks the mooring). Rescue on day 49 (7 Mar) by USS *Kearsarge*.
@@ -303,7 +308,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
   keep the barge? [Verify: accounts differ on whether they hesitated].
 - **Graphic/ad risk:** low.
 
-### 4. Karluk: the captain walked 700 miles (score 27)
+### 4. Karluk: the captain walked 700 miles (score 27) [DROPPED]
 - **Hook:** Their ship was crushed in the Arctic ice. Four men ignored the captain and set off on their own; the captain walked to Siberia.
 - **Date/place:** Aug 1913 - 7 Sep 1914; Chukchi Sea, Wrangel Island, Siberia.
 - **Day count:** Day 0 = 11 Jan 1914 (*Karluk* sinks; holed on 10 Jan). Bartlett leaves Wrangel Island about
@@ -325,7 +330,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
 - **Graphic/ad risk:** moderate. One death on Wrangel Island is a disputed shooting [Verify]; keep it out
   or state it once, factually.
 
-### 5. The Stolpas: a snow cave, a baby and a 50-mile walk (score 27)
+### 5. The Stolpas: a snow cave, a baby and a 50-mile walk (score 27) [USED: ep11]
 - **Hook:** On the way to a family funeral, a young couple and their 5-month-old were trapped in the Nevada snow for eight days.
 - **Date/place:** 29 Dec 1992 - 6 Jan 1993; near Vya, north-west Nevada.
 - **Day count:** Day 0 = 29 Dec 1992; truck stuck about day 1; five nights in the truck, then the cave; found
@@ -345,7 +350,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
 - **Graphic/ad risk:** moderate (frostbite amputations). **The family is living**: keep to the public record,
   no likenesses, and don't speculate about their marriage or later life.
 
-### 6. Polaris: 19 people on an ice floe, including a baby (score 25)
+### 6. Polaris: 19 people on an ice floe, including a baby (score 25) [IGNORE]
 - **Hook:** Their ship broke away in a storm. Nineteen people, including Inuit families and a newborn, drifted 1,500 miles on the ice. All of them lived.
 - **Date/place:** 15 Oct 1872 - 30 Apr 1873; Smith Sound to off Labrador.
 - **Day count:** Day 0 = night of 15 Oct 1872 (separation); rescued by the sealer *Tigress* about day 196-197.
@@ -363,7 +368,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
 - **A/B:** spring, with the floe breaking up: take to the overloaded boat in open water, or stay on the shrinking ice?
 - **Graphic/ad risk:** low. Tyson's suspicions about the crew are not graphic but are one-sided, so check them.
 
-### 7. Teruo Nakamura: the last holdout, found 18 Dec 1974 (score 25)
+### 7. Teruo Nakamura: the last holdout, found 18 Dec 1974 (score 25) [FAILED 16 Dec]
 - **Hook:** He hid in the Morotai jungle for 30 years. When he came out, the country he had fought for no longer counted him as its own.
 - **Date/place:** 1944/45 - 18 Dec 1974; Morotai, Indonesia.
 - **Day count:** about 10,900 days. A counter in years and days; the day-level record is thin.
@@ -396,7 +401,7 @@ description. Mawson is the runner-up. Schedule it for late January or early Febr
 - **A/B:** stay by the ruins and signal, or snowshoe 20 miles to Skwentna in deep snow?
 - **Graphic/ad risk:** low-moderate (the dog's death). A recent, living person: public record only.
 
-### 9. Eddie Rickenbacker: 24 days, four oranges (score 27, no window)
+### 9. Eddie Rickenbacker: 24 days, four oranges (score 27, no window) [USED: ep12]
 - **Hook:** A WWI fighter ace's B-17 ditched in the Pacific. Eight men, three rafts, four oranges.
 - **Date/place:** 21 Oct - 13 Nov 1942; central Pacific (WWII).
 - **Outcome:** mixed (one man, Sgt Alex Kaczmarczyk, died on the rafts).

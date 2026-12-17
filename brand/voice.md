@@ -38,5 +38,5 @@ agree on.
 ## Format
 
 6–8 minutes (first three episodes), a cold open on the most striking day, a day counter on screen
-throughout, illustrated backgrounds with stick-figure characters, generated narration (for now), no
+throughout, painted documentary frames (stick figures until episode 5; docs/style-painted.md), real maps, generated narration, no
 face, no burned-in captions (an .srt is uploaded instead), sources in the description.
