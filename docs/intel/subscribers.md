@@ -235,6 +235,21 @@ Top 5 ADOPTs by expected effect: 1 (end-screen Subscribe), 3 (Shorts bridge), 2 
 Every proposal here is free in outside spend. Narration adds about 300 characters per episode on the existing
 ElevenLabs plan.
 
+## Update, 17 Dec 2026
+
+New evidence since 15 Dec (details in 2026-12-17.md). Nothing here changes experiments 16 or 17.
+
+| # | Evidence | Tag | Verdict |
+|---|---|---|---|
+| U1 | **Shorts cadence.** Metricool's 2026 study (published 14 Dec 2026): channels posting about 5 Shorts a month get about 2x the views per long video of channels posting none; at **35+ Shorts a month the lift disappears** and long videos fall back to the no-Shorts level. The study notes that Shorts-posting channels are also more consistent, so this is not causal, and the methodology is not described ([Metricool](https://metricool.com/youtube-trends/)). We post about 30 a month. | Likely (correlational, vendor) | **TEST (T1 in 2026-12-17.md)**: every other day vs daily, after exp 17 closes on 31 Jan, so the two don't confound. |
+| U2 | **Returning viewers matter early.** In the same study, subscribers drove 11% of organic views (Feb 2026), more than YouTube search. | Likely | **ADOPT (already running)**: supports exp 16's NEXT CLOCK end plate, which names the next story. |
+| U3 | **Size-group odds.** About 1 in 8 channels with 2k-10k subscribers moved up a size group in 2026; under 2k, about 6%. | Likely | **IGNORE**: a benchmark, not a lever. |
+| U4 | **A faceless channel's first 1,000 subscribers** took about 60 videos and about 6 months ([Kapwing](https://kapwing.com/resources/we-grew-a-faceless-youtube-channel-to-1000-subscribers)). | Guessing (one channel) | **IGNORE**: in line with the owner's 12-18 month horizon. |
+| U5 | **Cadence of the December survival outliers**: Gaspyre Stories posts about daily (median 2.3k, hits at 156k and 51k); Atlas One every 2-3 days (median 54k). Both keep long-form cadence steady. | Certain (counts) / Guessing (cause) | **IGNORE**: our cadence decision is paused until about 5 Jan; resume at the planned rate. |
+
+No new subscriber-specific evidence from r/NewTubers or r/PartneredYoutube turned up this run. Hard limits unchanged:
+no bought engagement, sub4sub, link spam or paid ads.
+
 ## Spend
 
 GetAnyAPI via Composio (instant account): 1 channel lookup, 2 searches and 13 transcript calls billed in confirmed

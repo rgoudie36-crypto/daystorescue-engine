@@ -1,8 +1,111 @@
-# Story bank, 15 Dec 2026
+# Story bank, 15 Dec 2026 (updated 17 Dec 2026)
 
 Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 Dec). These are ideas with
 evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
 data, [Verify] = a fact the script writer must check against a primary source before recording.
+
+## Story screen, 17 Dec 2026 (research only; production paused, no episode 15 pick)
+
+Method: the 16 Dec rule. Name, 2-3 generic English phrasings, Spanish, Portuguese and Russian (plus Italian or German
+where the story is from there), GetAnyAPI YouTube search, 17 Dec 2026 21:38-21:50 UTC; 67 searches in all.
+Pageviews = English Wikipedia, Sep-Nov 2026 monthly totals / 91 days, user agents only (fetched through the web
+fetcher; the sandbox IP was rate-limited). Settings not used recently were preferred (eps 11-14: snow, ocean raft,
+jungle, desert). Score out of 35 as before (demand, gap, dashboard fit, A/B, timing, sources, risk). [Certain] for
+the counts below.
+
+### Re-checks
+
+| Story | Result |
+|---|---|
+| Lost '49ers, Death Valley (ep14) | **Still passes.** Faceless max 542 views (Whispered History 3.0, 2 d). Watch: "Proof of Life", 2 d, 50 views, titled "2 Young Men Walked Out of Death Valley. Then They Went Back", close to our hook; change our hook wording before voicing (2026-12-17.md, A1). |
+| Beaconsfield (backup) | **Still passes.** Greggo 7.0k (3 wk) unchanged; the 9 News funeral report (28.8k) is news, not a story video. Pageviews 389/day, mostly a November spike after Todd Russell's death. |
+| Polaris (#6 below) | **Treat as failed.** JustTheJay 8.1k in 5 d and still rising; about 25 faceless uploads in a month. |
+| Low's Gully (ep13 backup) | Still passes; nothing new uploaded this month. |
+
+### New candidates
+
+| Rank | Story | Setting | Outcome | Over 100k | Recent faceless/non-English max (60 d) | Pageviews/day | Window (17 Dec-17 Mar) | Score | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Low's Gully, Mt Kinabalu, 1994** | jungle gorge / mountain | survived (all 10) | 0 (top: *The Place of the Dead* clip, 15.5k, 8 y) | none over 1k; ES/PT/RU searches returned nothing | 9 (film article) | 21 Feb (start) | 29 | **Pass** |
+| 2 | **Alpazat cave, Mexico, 2004** | flooded cave | survived (all 6) | 0 (top: Alien Truth 38.6k, 3 y; netcasv 12k, 16 y) | Hullfall 23 (6 d) | 39 | 17-24 Mar (edge) | 26 | **Pass** |
+| 3 | Beaconsfield, 2006 | mine | survived | 2 | Greggo 7.0k | 389 | none | 26 | Pass (backup) |
+| 4 | **Bergemoletto avalanche, 1755** | buried stable | mixed (3 of 4) | 0 (The History Guy 40k, 1 y) | 11 (Unchartedtrails, IT, 3 wk) | none | 19 Mar (2 d outside) | 24 | **Pass** |
+| 5 | **Hushan gold mine, Qixia, 2021** | mine | mixed (11 rescued, 10 died, 1 missing) | 0 (Al Jazeera news 12.6k) | 1 (No Light Below) | 2 | 10 Jan | 22 | **Pass** |
+| — | Mark Inglis and Phil Doole, Mt Cook 1982 | ice cave | survived (both lost legs to frostbite) | 1 (The Infographics Show 1.03M, 7 y) | 1.8k (Korean, 5 d) | 60 | none (Nov) | 21 | Pass; low priority (snow, amputation, no window) |
+| — | Lengede, 1963 | mine | mostly survived | 3 | **Letzte Stunden 40.4k, 1 mo**, English title | — | none | — | **Fail** (recent) |
+| — | Lost Boys of 'Ata, 1965-66 | island | survived | 8+ | **Landfall 894k, 1 mo**; True Survival Stories 105k; Achados Vivos 66k, 2 wk | — | — | — | **Fail** |
+| — | Klaben and Flores, Yukon 1963 | snow, plane | survived | 1 (Adventures Gone Wrong 417k) | **Atlas Story 52k, 1 mo** | — | 4 Feb | — | **Fail** (recent) |
+| — | Hasenbosch, Ascension 1725 | island | died | 2 | **Atlas One 118k, 1 mo** | — | — | — | **Fail** (recent; also fatal) |
+| — | Salyut 7, 1985 | space station | survived | 2 | **OORTEX 118k, 2 wk**; Señal Perdida (es) 29.6k | — | — | — | **Fail** (recent) |
+| — | Floyd Collins, 1925 | cave | died | 11+ | — | — | 30 Jan | — | **Fail** (saturated, fatal) |
+| — | Silkyara tunnel, 2023 | tunnel | survived | 20 | — | — | — | — | **Fail** (saturated) |
+| — | Sheppton mine, 1963 | mine | mixed | 1 | The Tape Library 454k, 6 mo | — | — | — | Not pursued |
+
+Pattern: the faceless flood now reaches stories within days of each other (Lengede has about 15 uploads from the last
+four weeks; most are under 100 views, three are between 500 and 1,100, and Letzte Stunden has 40.4k). A pass is still only good for about a week.
+
+### 1. Low's Gully: the party that split (score 29)
+- **Hook:** Ten soldiers went down an unexplored gorge on Borneo's highest mountain for a training exercise of about a
+  week. Five came out after about three weeks to raise the alarm; the other five were still in the gorge.
+- **Date/place:** started 21 Feb 1994; Low's Gully, Mt Kinabalu, Sabah, Malaysia. British Army officers plus soldiers
+  from the Hong Kong Military Service Corps.
+- **Day count:** Day 0 = 21 Feb 1994. The advance party walks out about mid-March [Verify]; the last five (including
+  Lt Col Robert Neill and Maj Ron Foster) are lifted out about 19 Mar [Verify]. Sources disagree on the total (a
+  "six-day exercise that became a 31-day ordeal" vs other counts) [Certain that they disagree].
+- **Outcome:** survived (all ten).
+- **Dashboard:** food (rations planned for the shorter exercise), ropes, days, the two groups' positions as two dots
+  (sourced from the inquiry and the books), rain and river level where the sources give them.
+- **Decision point:** the group splits. A: the stronger five push on down the gorge. B: stay together with the slower
+  group. Both happened and both groups lived, and who was right is still argued, which is the original analysis.
+- **Sources:** British Army Board of Inquiry (1994; check what is public); Rich Mayfield and Ian Shearer, *Kinabalu
+  Escape* (1995, the advance party's account); Richard Connaughton, *Descent into Chaos* (1996); South China Morning
+  Post coverage, Feb-Mar 1994; Alpine Journal 1995 ("New Kinabalu" article). Two independent accounts exist (the
+  advance party's book and Connaughton's), plus contemporary press. [Likely: titles seen in search; Verify editions]
+- **Demand:** weak (9/day on the film article; no standalone article found). Lead source: the scout's own setting search.
+- **Risks:** the people are living, and blame was public (the inquiry criticised the leaders). Stick to the record; no
+  likenesses; no verdict on individuals beyond what the inquiry says. Jungle setting straight after ep13's Shangri-La,
+  so not the next episode in any case.
+
+### 2. Alpazat: six soldiers on a ledge above a flooded cave (score 26)
+- **Hook:** A flash flood sealed six British servicemen inside a Mexican cave. The divers who got them out did it again
+  fourteen years later in Thailand.
+- **Date/place:** 17 or 18 Mar 2004 (flood) to 24 or 25 Mar 2004 (all out); Alpazat cave system near Cuetzalan, Puebla.
+- **Day count:** 8 or 9 days [Certain that sources disagree: Wikipedia timeline vs wire reports].
+- **Outcome:** survived (all six). Rescue by Rick Stanton and Jason Mallinson (Cave Rescue Organisation).
+- **Dashboard:** food carried in, lamp batteries, water level in the sump, days, distance to the entrance.
+- **Decision point:** [Verify] wait on the ledge for specialist divers, or let local rescuers try the sump sooner?
+  If the sources don't support a real choice, use the diplomatic angle instead (Mexico objected to an unannounced
+  military expedition on tourist visas), which delayed and shaped the rescue.
+- **Sources:** AP/NBC News (Mar 2004), CBS News, VOA and China Daily wires (26 Mar 2004); Rick Stanton, *Aquanaut*
+  (2021); Wikipedia "Alpazat cave rescue" (background). At least two independent wire reports plus a first-hand memoir.
+- **Demand:** 39/day, plus a natural link to the Thai cave rescue (our ep04) without repeating it.
+- **Risks:** low (no deaths). Living people; no likenesses. Keep the Mexican authorities' complaint factual, not snide.
+- **Window:** 17-24 Mar, at the edge of the 90 days; a mid-March slot would land on the anniversary.
+
+### 4. Bergemoletto: 37 days in a buried stable (score 24)
+- **Hook:** An avalanche buried a stable with four people and their goats inside. Thirty-seven days later, three of them
+  were dug out alive.
+- **Date/place:** 19 Mar - 25 Apr 1755; Bergemoletto, Valle Stura, Piedmont (then Kingdom of Sardinia).
+- **Day count:** Day 0 = 19 Mar 1755; rescued day 37.
+- **Outcome:** mixed. Two women and a girl survived; a boy died [Certain that the 2022 paper says so; the Italian press
+  account says "three women", so check the ages].
+- **Dashboard:** goat's milk, a few chestnuts, a few kg of raw kid meat, meltwater: the ration list comes from the
+  record, which suits the sourcing rule.
+- **Sources:** Ignazio Somis (the king's physician), 1758 account of the case (primary; Italian); *Wilderness &
+  Environmental Medicine* 2022 paper on the case (Bolzano/unibz authors); Cuneodice local-history article. Two
+  independent sources plus the primary.
+- **Risks:** a child's death; tell it once. Snow outside, but the story happens inside a dark stable, which is new
+  for us. Anniversary 19 Mar, two days outside the window.
+
+### 5. Hushan, Qixia: notes up the borehole (score 22)
+- 10-24 Jan 2021, Shandong; 22 trapped after an explosion; the mine reported it about 30 hours late; contact with 11
+  men through a borehole around day 7 [Verify the date]; 11 rescued on 24 Jan; 10 dead, 1 missing. Sources: Reuters,
+  Al Jazeera, SCMP, Sixth Tone, Caixin (45 people held to account). Demand 2/day. Mixed and fatal-heavy, the
+  living survivors are private people, and the record is mostly state media. Bank only.
+
+### Inglis and Doole, Mt Cook 1982 (score 21)
+- 15-28 Nov 1982 [Verify]; 13 days in an ice cave ("Middle Peak Hotel") in a storm; both survived and lost both legs
+  below the knee. Inglis later climbed Everest (2006). 60 pageviews/day. Snow, amputation and no window, so low priority.
 
 ## Episode 14 screen, 16 Dec 2026 (publishes 6 Jan 2027)
 
