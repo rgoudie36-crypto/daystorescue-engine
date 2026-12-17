@@ -571,6 +571,15 @@
       },
       "video_id": "cWmUEXDH1CM"
     },
+    "short-ep09-chain": {
+      "at": "2026-12-17T17:20:57Z",
+      "publish_at": "2027-01-07T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "d9D775nDHzo"
+    },
     "short-ep09-choice": {
       "at": "2026-12-16T01:32:15Z",
       "publish_at": "2027-01-05T17:00:00Z",
