@@ -424,20 +424,25 @@
       "video_id": "iTGFw1BpKGg"
     },
     "short-ep06-utah": {
-      "at": "2026-12-10T01:44:05Z",
+      "at": "2026-12-19T06:28:27Z",
       "publish_at": "2026-12-23T17:00:00Z",
       "replaced": [
         {
           "deleted_at": "2026-12-10T02:22:45Z",
           "publish_at": "2026-12-23T17:00:00Z",
           "video_id": "OwEl4772wC4"
+        },
+        {
+          "deleted_at": "2026-12-19T06:58:13Z",
+          "publish_at": "2026-12-23T17:00:00Z",
+          "video_id": "mIKpftBUYv4"
         }
       ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "mIKpftBUYv4"
+      "video_id": "ykeKJ0gjQGA"
     },
     "short-ep07-coldopen": {
       "at": "2026-12-10T21:20:52Z",
