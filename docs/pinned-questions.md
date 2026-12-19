@@ -1,0 +1,26 @@
+# Pinned questions (council review 19 Dec 2026)
+
+Each episode's pinned comment already holds the sources list. Add the question as the **first line** of
+that same comment (one pin slot per video), once the episode is public. Rules from the council:
+
+- All of eps 9-13 get one, so both arms of experiment 16 are treated the same. No subscribe ask in the
+  question or in replies, on any episode.
+- Reply to comments within about a day, the same way on every episode.
+- ep11 involves a living family with a child: keep the talk about the plan, not the parents; hold for
+  review or remove comments that blame them.
+- Not on Shorts until experiment 17 closes (it would confound that test).
+
+| Episode | Public | Question (first line of the pinned sources comment) |
+|---|---|---|
+| ep09, 70 Strangers Got Him to Sweden | 22 Dec | Hunted after Toftefjord, Baalsrud sees two girls on a path. A: show yourself and ask for help, or B: stay hidden? |
+| ep10, 4 Soviet Soldiers and the Enemy Carrier | 25 Dec | Seven weeks adrift, a US carrier overhead. A: get in the sling, or B: ask for fuel and food and sail home yourselves? |
+| ep11, Why Did a Family of 3 Leave Their Truck? | 28 Dec | Day five, food nearly gone. The rule says stay with the vehicle. A: stay with the truck, or B: walk out for help? |
+| ep12, Why Did 8 Men Untie Their Rafts? | 31 Dec | Day 20, planes have flown past for three days. A: stay tied together and wait, or B: untie the rafts and spread out? |
+| ep13, Why Did 3 Survivors Leave the Wreck? | 3 Jan | The morning after the crash. A: stay at the wreck, where a search starts, or B: climb down to the clearing to be seen? |
+
+## Channel trailer
+The council (Scout) found the trailer slot still exists but plays once, to non-subscribers, on a page
+that gets about 87 visits in 28 days. So no custom cut for now: set the best-holding existing episode,
+"Trapped by a Boulder" (ep06, 72% average viewed), as the trailer for people who haven't subscribed, and put
+the "Survival, Day by Day" playlist first on the home tab. A 40-45 s text-card cut (Viewer's shot list,
+in the 19 Dec decisions row) is parked until channel-page traffic grows.

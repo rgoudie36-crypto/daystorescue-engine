@@ -5,7 +5,7 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 
 ## How to post a Short
 1. Upload the vertical file. Title from the table (40 characters or fewer; no #shorts needed).
-2. Audience: "No, it's not made for kids". Altered content: No.
+2. Audience: "No, it's not made for kids". Altered content: Yes for painted-style Shorts (realistic AI frames of a real event; the publisher sets it from `contains_synthetic_media`), No only for the old stick-figure Shorts.
 3. **Related video**: set it to the full episode. This is the only link a Short can carry, and it is how
    Short viewers become episode viewers. So post a Short only once its episode is public.
 4. Description (paste): "From our full day-by-day episode on @DayCountFiles. Every fact is sourced;
