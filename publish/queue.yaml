@@ -346,9 +346,9 @@ items:
   - id: short-ep06-utah
     kind: short
     parent: ep06
-    segments: "87.07-96.42,381.84-385.48,397.39-412.4"
+    segments: "381.84-385.48,87.07-96.42,397.39-412.4"  # opens on the missing-person report (19 Dec audit)
     hook: "NOBODY KNEW WHERE TO LOOK"
-    replaces: OwEl4772wC4  # re-cut with the new opening
+    replaces: mIKpftBUYv4  # re-cut to open on the stakes, not the roommates (19 Dec audit)
     crop_x: 0.5
     title: "The Only Clue Was 1 Word: Utah"
     publish_at: 2026-12-23T17:00:00Z
@@ -602,7 +602,8 @@ items:
   - id: short-ep11-anniversary
     kind: short
     parent: ep11
-    segments: "32.575-34.539,52.247-67.304,93.467-100.865,112.542-115.993"
+    segments: "93.467-100.865,52.247-67.304,112.542-115.993"  # opens on the truck stuck in the drifts (19 Dec audit)
+    replaces: b59cIjriJJE  # first cut opened on a biography line
     hook: "34 YEARS AGO TODAY"
     crop_x: 0.5
     title: "29 Dec 1992: Snowbound in Nevada"
@@ -614,7 +615,7 @@ items:
   - id: short-ep10-coldopen
     kind: short
     parent: ep10
-    segments: "0.6-21.59"
+    segments: "4.497-21.59"  # opens on the barge breaking loose, not the date (19 Dec audit)
     hook: "A STORM CUT THEM LOOSE"
     crop_x: 0.5
     title: "4 Soldiers, a Barge, and No Fuel in 1960"
@@ -637,7 +638,7 @@ items:
   - id: short-ep10-ration
     kind: short
     parent: ep10
-    segments: "156.673-159.427,200.8-225.363"
+    segments: "200.8-225.363"  # opens on "Four men. No idea how long." (19 Dec audit)
     hook: "HOW LONG MUST IT LAST?"
     crop_x: 0.5
     title: "One Pot of Soup a Day for 4 Men"
@@ -718,7 +719,7 @@ items:
   - id: short-ep10-missiles
     kind: short
     parent: ep10
-    segments: "244.742-277.714"
+    segments: "251.379-277.714"  # opens on "It carries a notice. The waters... are closed to shipping.", not "finds something too" (19 Dec audit)
     hook: "WHO SEARCHES A MISSILE ZONE?"
     crop_x: 0.5
     title: "4 Men Adrift in Waters Closed to Ships"
