@@ -643,6 +643,15 @@
         "playlist": "done"
       },
       "video_id": "200COqc39vk"
+    },
+    "short-ep11-coldopen": {
+      "at": "2026-12-20T05:44:04Z",
+      "publish_at": "2027-01-09T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "zqn4m2mmBR4"
     }
   }
 }
