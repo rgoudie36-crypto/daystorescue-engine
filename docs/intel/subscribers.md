@@ -1,4 +1,4 @@
-# Subscribers: what acquires and keeps them (15 Dec 2026)
+# Subscribers: what acquires and keeps them (15 Dec 2026, updated 21 Dec 2026)
 
 Question: what actually wins and keeps subscribers for a small faceless documentary channel in late 2026, and which
 of those methods can Day Count Files use inside its rules?
@@ -249,6 +249,20 @@ New evidence since 15 Dec (details in 2026-12-17.md). Nothing here changes exper
 
 No new subscriber-specific evidence from r/NewTubers or r/PartneredYoutube turned up this run. Hard limits unchanged:
 no bought engagement, sub4sub, link spam or paid ads.
+
+## Update, 21 Dec 2026
+
+New since 17 Dec (details in 2026-12-21.md). Nothing here changes experiments 6, 16 or 17 before they close.
+
+| # | Evidence | Tag | Verdict |
+|---|---|---|---|
+| U6 | **Reusing our own episodes in Shorts is not penalised.** YouTube's "Video clips and Shorts in YouTube Studio" page: "You won't be penalized for using your content in a video clip or Short." Shorts made with Studio's own clip tool get the source episode added as the related video automatically (not for private, unlisted or Made for Kids Shorts) ([YouTube Help](https://support.google.com/youtube/answer/15824265?hl=en)). | Certain (YouTube's own page) | **ADOPT (no change)**: our Shorts already carry a manually set related video (exp 6). The Studio tool reframes 16:9 automatically and would lose our hand-made 9:16 crops, so we keep our own render. |
+| U7 | **Shorts series** (rolling out since 23 Sep 2026) and **custom Shorts thumbnails for every creator** (23 Nov 2026). Secondary sources only ([youseo.app](https://youseo.app/blogs/made-on-youtube-2026)). | Likely | Series: **TEST (T3 in 2026-12-21.md)** after exp 6 closes. Thumbnails: already exp 13; check in Studio that the option now shows for our channel. |
+| U8 | **Channel subscriber engines among the December outliers are story-dense, not ask-dense.** The fastest-growing survival channels (Mas Aconteceu, median 79.5k; JustTheJay, median 1.2k with three videos over 190k in three weeks) post 9-13 minute single-story videos every 2-3 days with no visible subscribe segment in titles or descriptions. | Certain (counts) / Guessing (cause) | **IGNORE as new**: consistent with our earned-ask approach (exp 16); nothing to change before it reads out. |
+| U9 | **Faceless channels report reach pressure.** The Next Web (15 Jun 2026) reports that YouTube tunes recommendations towards on-camera faces and since March 2026 tests a viewer survey rating how much a video "resembles AI slop" ([TNW](https://thenextweb.com/news/youtube-ai-slop-crackdown-faceless-creators-collateral-damage)). | Likely (one outlet; YouTube has not confirmed the weighting) | **ADOPT (watch)**: one more reason for the 5 Jan reviewer-view audit (2026-12-21.md, A2). Showing a face or the owner's voice stays off the table. |
+
+Still not found: r/PartneredYoutube or r/NewTubers threads with numbers. Reddit refused both direct and fetcher requests
+this run.
 
 ## Spend
 

@@ -1,8 +1,134 @@
-# Story bank, 15 Dec 2026 (updated 17 Dec 2026)
+# Story bank, 15 Dec 2026 (updated 21 Dec 2026)
 
 Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 Dec). These are ideas with
 evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
 data, [Verify] = a fact the script writer must check against a primary source before recording.
+
+## Story screen, 21 Dec 2026 (research only; production paused, no pick)
+
+Method: the 16 Dec rule (decisions.md). For each story: the name, 1-3 generic English phrasings without the name,
+and Spanish, Portuguese and Russian queries, GetAnyAPI YouTube search (popular sort; generic and foreign queries
+filtered to this year so recent uploads surface), 21 Dec 2026 21:38-22:05 UTC. FAIL if more than 5 story videos over
+100k, or any faceless/non-English version from the last 60 days over 10k. Pageviews = English Wikipedia, Sep-Nov 2026
+monthly totals / 91 days, user agents only, fetched through the web fetcher (the sandbox IP is still refused).
+Score out of 35 as before. Counts are [Certain] (seen in the search results); facts marked [Verify] are for the
+script writer. View counts after August 2026 may be inflated (2026-12-17.md, A3); none of the verdicts below sits
+within 20% of a line except Minerva Reef (12.9k vs 10k).
+
+Pattern: famous survival classics now fail almost on sight. Of 14 new stories screened, 10 failed, and 7 of the 10
+failed on a video from the last month. Big channels (Mas Aconteceu, Atlas One, JustTheJay, Historical Oddities,
+Last Entry) are working through the same classics list we draw from, a few days apart.
+
+### Re-checks
+
+| Story | Result |
+|---|---|
+| Lost '49ers, Death Valley (ep14) | **Still passes.** Faceless max 862 (Whispered History 3.0, 2 h sleep video, 6 d). **Title clear**: no recent video uses "Why Did 2 Families Stay..."; the nearest is "Why Did This Family Walk Into Death Valley?" (Deadly Campsites, 12 views, 5 d, a different story). **Hook crowded**: four faceless uploads in 2-6 weeks lead on the "two men walked out, then came back" beat: Proof of Life (216 views, 6 d; 50 on 17 Dec), Decided to Live (18, 2 wk), Lighthouse Ledger (7, 2 wk), Zero Odds (4, 1 mo). Our cold open's first line is that beat. See 2026-12-21.md, A1. |
+| Low's Gully | Still passes: nothing uploaded in 2026 under its name. |
+| Alpazat | Still passes: Hullfall 37 and Zero Margin Caves 20 (both 10 d). |
+| Beaconsfield (backup) | Still passes: Greggo 7.1k (4 wk), now flat; about 15 new faceless uploads, all under 200. |
+| Bergemoletto | Still passes: two uploads, 15 and 6 views. Its 19 Mar anniversary is now inside the 90-day window. |
+
+### New candidates
+
+| Rank | Story | Setting | Outcome | Over 100k | Recent faceless/non-English max (60 d) | Pageviews/day | Window (21 Dec-21 Mar) | Score | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Chelyuskin ice camp, Chukchi Sea, 1934** | drifting sea ice | survived (one man killed as the ship sank) | 0 | 1.1k (Stokewell, 1 d; rising) | 12 (SS Chelyuskin) | **13 Feb** (sinking) | 29 | **Pass** |
+| 2 | **Bligh's launch voyage, 1789** | open boat, tropical Pacific | mixed (one man killed on Tofua) | 1 story video (Кладезь Экспедиций, ru, 177k, 3 mo, just outside 60 d) | АТЛАС ИСТОРИИ НА НОЧЬ (ru) 7.2k, 1 mo | 501 (William Bligh, the person) | none (28 Apr) | 25 | **Pass, narrow** |
+| 3 | **Duff children, Wimmera, 1864** | Australian bush | survived (all three) | 1 (The Incredible Journey 170k, 1 y) | 840 (a tracker video, 1 mo); 39; 22 | 9 (Dick-a-Dick) | none (12 Aug) | 21 | **Pass** |
+| 4 | **Zaandam raft, South Atlantic, 1942-43** | raft | mixed (3 of 5 lived) | 0 | 4 (9 d) | no article found | **24 Jan** (rescue) | 20 | Pass; demand unproven |
+| — | James Scott, Nepal 1991-92 | snow | survived | 6+ (Scary Interesting 5.3M; vak'a belgesel (tr) 578k, 3 mo; Infographics 291k...) | **Грань спасения (ru) 65.9k, 1 mo**; TELLUS 12.6k, 3 wk | — | 22 Dec | — | **Fail** |
+| — | Maurice and Maralyn Bailey, 1973 | raft | survived | 6+ | **Mas Aconteceu 600k, 2 wk**; Atlas One 397k, 1 mo; Ciencia Desarmada 74k, 2 d | — | 4 Mar | — | **Fail** |
+| — | Rose-Noëlle, 1989 | capsized trimaran | survived | 3 (Be The Captain 1.6M, 4 mo) | **Days Adrift 36k, 2 mo**; Survival Record 13.9k, 1 mo | — | none | — | **Fail** |
+| — | Scott's Northern Party, Inexpressible Island 1912 | snow cave | survived | 1 | **Last Entry 130k, 1 mo**; One Winter Inside 13.2k | — | Feb | — | **Fail** |
+| — | Augustine Courtauld, Greenland 1930-31 | ice-cap station | survived | 1 | **JustTheJay 194k, 3 wk** | — | in window | — | **Fail** |
+| — | Dundonald, Disappointment Island 1907 | subantarctic island | mixed | 1 | **Instantes de Caos 97k, 11 d**; Obscura Legends 32k; Atlas One 31k | — | 7 Mar | — | **Fail** |
+| — | Tuaikaepau, Minerva Reef 1962 | reef | mixed | 0 | **Stranded Stories 12.9k, 6 d** | — | none | — | **Fail** (just over the line) |
+| — | Aldi Novel Adilang, 2018 | fishing hut at sea | survived | 6+ news clips (ABC 18.4M...) | **The Incident Journal (si) 37.6k, 8 d** | — | none | — | **Fail** |
+| — | Antonio Sena, Amazon 2021 | jungle | survived | 4+ | **Mas Aconteceu 282k, 2 wk**; Серёга Етти (ru) 232k, 2 wk | — | 28 Jan | — | **Fail** |
+| — | Alain Bombard, Atlantic 1952 | raft (voluntary) | survived | 1 | **Historical Oddities 844k, 2 wk** | — | 23 Dec | — | **Fail** |
+
+Spanish and Portuguese queries returned nothing on Chelyuskin, Duff and Zaandam beyond the videos listed; the
+Russian Chelyuskin query found seven uploads from the last month, all under 400 views.
+
+### 1. Chelyuskin: 104 people on a drifting floe (score 29)
+- **Hook:** The ice crushed their ship in two hours. A hundred and four people, two of them small children, walked
+  onto the floe with what they had thrown overboard. The only way home was a plane that could land on ice.
+- **Date/place:** ship crushed and sunk 13 Feb 1934 near Kolyuchin Island, Chukchi Sea; camp on the drifting ice
+  until the last flight out on 13 Apr 1934.
+- **Day count:** Day 0 = 13 Feb 1934; DAY 59 = 13 Apr, camp empty. A second counter fits the dashboard rule
+  exactly: **people still on the ice**, 104 falling to 0 flight by flight (first flight 5 Mar, women and children
+  [Verify the date and the number carried]). Headcount 103 vs 104 differs between sources [Certain that they differ].
+- **Outcome:** survived. One crew member, Boris Mogilevich, was killed by a falling load as the ship went down
+  [Certain per Wikipedia and Soviet accounts; Verify the wording].
+- **Decision point:** wait on the drifting ice and keep rebuilding the runway the ice kept breaking, or walk over
+  pack ice towards the Chukotka coast (about 140 km). [Verify that walking was seriously proposed and by whom.]
+- **Sources (independent):** contemporary foreign press (New Zealand papers via Papers Past: 15 Feb 1934 sinking
+  report; 13 Apr 1934 "Adrift on icefloe"); *Arctic* journal (AINA) articles on the expedition; Presidential Library
+  (prlib.ru) record of the rescue's completion; Schmidt et al. (1935), the expedition's own account [Verify the
+  English edition]; John McCannon, *Red Arctic* (1998), for the propaganda context [Verify]. Wikipedia is background only.
+- **Demand:** 12 pageviews/day. The cold-season outliers (2026-12-21.md, F1: "How 2 Men Survived an Arctic Winter
+  Under a Roof of Walrus Skin", 650k; "How 100 People Sleep... Inside a Ship Frozen in the Arctic", 25k) suggest the
+  angle is in demand this winter.
+- **News hook:** weak. A Northern Fleet unit reportedly surveyed the wreck in July 2026 (Profile.ru, 15 Jul 2026)
+  [Verify]; Russian icebreakers freeing trapped cargo ships this season (gCaptain).
+- **Risks:** Soviet sources were written as propaganda (the rescue pilots became the first Heroes of the Soviet
+  Union), so the script must name that and lean on the foreign press for times. A fourth cold story after eps 9-12,
+  but ep13 is jungle and ep14 desert. **The pass will not last**: Stokewell got 1.1k in its first day and two other
+  uploads landed this week. Re-check before any pick.
+
+### 2. Bligh's launch: 47 days, 3,618 miles (score 25, narrow pass)
+- **Hook:** Mutineers put nineteen men into a 23-foot boat with a few days' food. Their captain rationed bread by
+  weighing it against a musket ball, and sailed them to Timor.
+- **Date/place:** 28 Apr 1789 (mutiny, off Tofua) to 14 Jun 1789 (Coupang, Timor).
+- **Day count:** DAY 47. Dashboard: bread ration (Bligh's log gives the weights), water, miles, men alive.
+- **Outcome:** mixed. John Norton was killed on Tofua; the rest reached Timor; several died later in Batavia,
+  outside the clock [Verify the count].
+- **Decision point:** after Tofua, stop at the next islands for food, or run 3,600 miles for a European port with
+  almost nothing? Bligh refused to land in Fiji.
+- **Sources (independent):** Bligh, *A Narrative of the Mutiny* (1790, public domain; his log); John Fryer's journal
+  (the master's account, which disputes Bligh in places, a real "sources disagree"); Greg Dening, *Mr Bligh's Bad
+  Language* (1992).
+- **Demand:** 501/day, but that is the person's article; the voyage itself is a fraction of it.
+- **Risks:** the Tofua killing must not be framed as "savage islanders"; say what the log says, once. The Bounty
+  story as a whole is saturated: about ten faceless voyage videos in two months (all under 7.2k), and a Russian one
+  at 177k is three months old. This passes only on the 60-day line.
+
+### 3. Duff children: nine days in the Wimmera (score 21)
+- **Hook:** Three children went out to gather broom near their home and walked the wrong way. Nine days later two
+  Wotjobaluk trackers found them alive.
+- **Date/place:** 12-20 Aug 1864, near Natimuk, western Victoria. Isaac (9), Jane (7), Frank (almost 4)
+  [Verify surnames: Isaac is given as Cooper in some sources].
+- **Day count:** 9 days. Short, but the dashboard works: nights, distance walked, water, what they ate (the
+  reports name quandong and wild plants [Verify]).
+- **Outcome:** survived, all three.
+- **Decision point:** the search: keep searching with neighbours, or send for the Aboriginal trackers at the
+  station? Jane covering her brother with her dress at night is the remembered detail [Verify].
+- **Sources (independent):** State Library Victoria (Ergo, "Duff children lost for 9 days in bush"); *La Trobe
+  Journal* no. 63 (SLV); Monument Australia; contemporary press via Trove (1864) [Verify]. Dick-a-Dick's Wikipedia
+  article for background.
+- **Demand:** 9/day (Dick-a-Dick). The Incredible Journey's 170k (1 y) shows people watch it.
+- **Risks:** the trackers are the heroes and must be named and credited, with no painted likenesses of real
+  Aboriginal people and the Australian deceased-persons note (as for Burke and Wills). Children in danger; nothing
+  graphic in the record. A strong candidate for a warm-setting, all-survive episode, but 9 days is a short clock.
+
+### 4. Zaandam raft: 83 days (score 20)
+- Torpedoed 2 Nov 1942 off Brazil; five men on a raft; three (Basil Izzi, George Beasley, Nicko Hoogendam) picked up
+  on 24 Jan 1943, day 83 [Verify all names and dates against Navy records]. Mixed. Almost nothing on YouTube (one
+  upload, 4 views) and no English article found, so demand is unproven. Bank only.
+
+### Ranking of the whole bank (passing stories, 21 Dec)
+
+| Rank | Story | Outcome | Score | Window | Why here |
+|---|---|---|---|---|---|
+| 1 | Chelyuskin ice camp, 1934 | survived | 29 | 13 Feb | New: best dashboard counter in the bank (people still on the ice), fixed anniversary, a cold-season format that is drawing views now. Pass is fragile. |
+| 2 | Low's Gully, 1994 | survived | 29 | 21 Feb | Unchanged, nobody has covered it; weak demand, jungle after ep13. |
+| 3 | Alpazat cave, 2004 | survived | 26 | 17-24 Mar | Unchanged; flood-cave setting is new for us. |
+| 4 | Beaconsfield mine, 2006 | survived | 26 | none | Backup; respectful framing after Todd Russell's death. |
+| 5 | Bligh's launch, 1789 | mixed | 25 | none | New: strongest demand and the best primary sources, but the narrowest pass. |
+
+Next: Bergemoletto (25 now its anniversary is in the window; mixed), Hushan (22), Duff children (21), Zaandam (20).
+Outcome mix of the top 5: four survived, one mixed, inside the 1-in-4 limit.
 
 ## Story screen, 17 Dec 2026 (research only; production paused, no episode 15 pick)
 
