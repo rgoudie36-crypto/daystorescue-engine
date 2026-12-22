@@ -1,7 +1,7 @@
 # Pinned questions (council review 19 Dec 2026)
 
 Each episode's pinned comment is meant to hold the sources list (checked 22 Dec: none had been posted on
-eps 4-8, so post the sources first). Add the question as the **first line** of
+eps 4-8; posted that day). Add the question as the **first line** of
 that same comment (one pin slot per video), once the episode is public. Rules from the council:
 
 - All of eps 9-13 get one, so both arms of experiment 16 are treated the same. No subscribe ask in the
@@ -18,6 +18,17 @@ that same comment (one pin slot per video), once the episode is public. Rules fr
 | ep11, Why Did a Family of 3 Leave Their Truck? | 28 Dec | Day five, food nearly gone. The rule says stay with the vehicle. A: stay with the truck, or B: walk out for help? |
 | ep12, Why Did 8 Men Untie Their Rafts? | 31 Dec | Day 20, planes have flown past for three days. A: stay tied together and wait, or B: untie the rafts and spread out? |
 | ep13, Why Did 3 Survivors Leave the Wreck? | 3 Jan | The morning after the crash. A: stay at the wreck, where a search starts, or B: climb down to the clearing to be seen? |
+
+## How to post the sources comment
+The owner approved this on 22 Dec for eps 4-13. The agent posts; the owner pins (the API cannot pin).
+1. Check the video is public. A scheduled video reports "comments are disabled"; if a public one does, tell the owner.
+2. List its comments (YOUTUBE_LIST_COMMENT_THREADS2). Skip if one already contains "Sources for this episode".
+3. Text: the question from the table, a blank line, then the block between the two `---` lines under
+   "Pinned comment" in `episodes/epNN-description.md`, word for word.
+4. Post once (YOUTUBE_POST_COMMENT), list again to confirm, then send the owner
+   `https://www.youtube.com/watch?v=<video>&lc=<comment id>` to pin.
+
+Posted 22 Dec: eps 4, 5, 6, 7 and 8 (sources only; ep07's starts with the "nearest land" correction).
 
 ## Channel trailer
 The council (Scout) found the trailer slot still exists but plays once, to non-subscribers, on a page
