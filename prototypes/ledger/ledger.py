@@ -1,4 +1,5 @@
 """Day-tally house style, version 3 (ep07 cold open). Not used by the publisher.
+Run audio.py first (it builds use/*.wav, not in git) and have cache/maps (make maps).
 usage: ledger.py wide|tall out.mp4 [still t ...]   |   ledger.py thumb out.jpg"""
 import sys, json, math, random, subprocess, os, numpy as np
 from multiprocessing import Pool
