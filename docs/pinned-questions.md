@@ -27,6 +27,8 @@ The owner approved this on 22 Dec for eps 4-13. The agent posts; the owner pins 
    "Pinned comment" in `episodes/epNN-description.md`, word for word.
 4. Post once (YOUTUBE_POST_COMMENT), list again to confirm, then send the owner
    `https://www.youtube.com/watch?v=<video>&lc=<comment id>` to pin.
+5. If the API quota is used up (seen on 22 Dec at 03:54 and 17:15 UTC), nothing was posted. Schedule one retry for
+   08:07 UTC the next day, just after the reset. If that fails too, give the owner the text to paste.
 
 Posted 22 Dec: eps 4, 5, 6, 7 and 8 (sources only; ep07's starts with the "nearest land" correction).
 
