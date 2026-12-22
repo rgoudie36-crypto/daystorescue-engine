@@ -1,6 +1,7 @@
 # Pinned questions (council review 19 Dec 2026)
 
-Each episode's pinned comment already holds the sources list. Add the question as the **first line** of
+Each episode's pinned comment is meant to hold the sources list (checked 22 Dec: none had been posted on
+eps 4-8, so post the sources first). Add the question as the **first line** of
 that same comment (one pin slot per video), once the episode is public. Rules from the council:
 
 - All of eps 9-13 get one, so both arms of experiment 16 are treated the same. No subscribe ask in the
