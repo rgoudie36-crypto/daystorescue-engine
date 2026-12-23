@@ -151,15 +151,23 @@
       "video_id": "c9629kGAHZc"
     },
     "ep13": {
-      "at": "2026-12-16T20:26:34Z",
+      "at": "2026-12-23T10:19:24Z",
       "publish_at": "2027-01-03T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-23T11:21:15Z",
+          "publish_at": "2027-01-03T17:00:00Z",
+          "replaced_by": "Tfm7a8JBxQs",
+          "video_id": "v7NWEd2K8yQ"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "captions": "done",
         "playlist": "done",
         "thumbnail": "done"
       },
-      "video_id": "v7NWEd2K8yQ"
+      "video_id": "Tfm7a8JBxQs"
     },
     "playlist-shorts": {
       "at": "2026-12-05T19:29:28Z",
