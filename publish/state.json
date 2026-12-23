@@ -107,7 +107,7 @@
       "video_id": "M7V9yTiVc3o"
     },
     "ep11": {
-      "at": "2026-12-16T12:41:45Z",
+      "at": "2026-12-23T08:44:54Z",
       "publish_at": "2026-12-28T17:00:00Z",
       "replaced": [
         {
@@ -115,6 +115,12 @@
           "publish_at": "2026-12-28T17:00:00Z",
           "replaced_by": "lAMlrUxavj4",
           "video_id": "0v-pzfd6vts"
+        },
+        {
+          "deleted_at": "2026-12-23T09:34:22Z",
+          "publish_at": "2026-12-28T17:00:00Z",
+          "replaced_by": "HzU4s5lnt6c",
+          "video_id": "lAMlrUxavj4"
         }
       ],
       "status": "uploaded",
@@ -123,7 +129,7 @@
         "playlist": "done",
         "thumbnail": "done"
       },
-      "video_id": "lAMlrUxavj4"
+      "video_id": "HzU4s5lnt6c"
     },
     "ep12": {
       "at": "2026-12-16T15:00:11Z",
@@ -671,29 +677,41 @@
       "video_id": "K5zuQKIzqLs"
     },
     "short-ep11-anniversary": {
-      "at": "2026-12-19T11:44:10Z",
+      "at": "2026-12-23T08:44:54Z",
       "publish_at": "2026-12-29T17:00:00Z",
       "replaced": [
         {
           "deleted_at": "2026-12-19T12:18:53Z",
           "publish_at": "2026-12-29T17:00:00Z",
           "video_id": "b59cIjriJJE"
+        },
+        {
+          "deleted_at": "2026-12-23T09:37:16Z",
+          "publish_at": "2026-12-29T17:00:00Z",
+          "video_id": "200COqc39vk"
         }
       ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "200COqc39vk"
+      "video_id": "6qpZ0_MjNbE"
     },
     "short-ep11-coldopen": {
-      "at": "2026-12-20T05:44:04Z",
+      "at": "2026-12-23T08:44:54Z",
       "publish_at": "2027-01-09T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-23T09:39:26Z",
+          "publish_at": "2027-01-09T17:00:00Z",
+          "video_id": "zqn4m2mmBR4"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "zqn4m2mmBR4"
+      "video_id": "9vUk64wxyBI"
     }
   }
 }
