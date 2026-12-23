@@ -31,6 +31,7 @@ The owner approved this on 22 Dec for eps 4-13. The agent posts; the owner pins 
    08:07 UTC the next day, just after the reset. If that fails too, give the owner the text to paste.
 
 Posted 22 Dec: eps 4, 5, 6, 7 and 8 (sources only; ep07's starts with the "nearest land" correction).
+Posted 23 Dec: ep09 (question + sources).
 
 ## Channel trailer
 The council (Scout) found the trailer slot still exists but plays once, to non-subscribers, on a page
