@@ -9,6 +9,7 @@ import pytest
 import yaml
 from PIL import Image
 
+from daystorescue.look import FPS
 from daystorescue import scenery
 from daystorescue.episode import load
 from daystorescue.plates import contact_sheet, dhash, find_bars, fit, hamming, import_plate, near_duplicates, trim_bars
@@ -242,6 +243,25 @@ def test_a_clip_never_opens_on_a_dissolve(plates, tmp_path):
         settled = np.asarray(frame(ep, late), dtype=np.float32)
     assert np.abs(clean - settled).mean() < np.abs(mixed - settled).mean()  # the new picture only
     assert [fr.get("fade") for s in ep.shots for fr in s.spec["frames"]] == fades  # the episode keeps its dissolve
+
+
+def test_render_range_opens_on_the_clean_picture(plates, tmp_path):
+    import subprocess
+    from daystorescue.render import clean_entry, render_range
+    doc, _ = painted.build(_shotlist(), SCRIPT)
+    p = tmp_path / "ep.yaml"
+    p.write_text(yaml.safe_dump(doc))
+    ep = load(p, tmp_path / "cache", tmp_path / "models", silent=True)
+    s1 = ep.shots[1]
+    t = int(((s1.start + s1.end) / 2 + 0.3) * FPS) / FPS + 1e-4
+    out = render_range(ep, tmp_path / "clip.mp4", t, t + 0.2)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(out), "-frames:v", "1", "-f", "rawvideo",
+                          "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    got = np.frombuffer(raw, np.uint8).reshape(1080, 1920, 3).astype(np.float32)
+    mixed = np.asarray(frame(ep, t), dtype=np.float32)
+    with clean_entry(ep, t):
+        clean = np.asarray(frame(ep, t), dtype=np.float32)
+    assert np.abs(got - clean).mean() < np.abs(got - mixed).mean() / 2
 
 
 def test_camera_moves_push_and_drift():

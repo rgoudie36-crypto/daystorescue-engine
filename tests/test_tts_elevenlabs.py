@@ -149,3 +149,31 @@ def test_quiet_lines_are_brought_up_to_the_same_level_as_the_rest():
     assert np.abs(level_line(spiky)).max() <= LINE_PEAK + 1e-6  # never clips
     silent = np.zeros(SR, np.float32)
     assert np.array_equal(level_line(silent), silent)
+
+
+def test_the_master_is_louder_and_never_clips():
+    from daystorescue.render import MASTER_CEILING, MASTER_GAIN_DB, master
+    from daystorescue.voice import SR
+    t = np.arange(SR * 2) / SR
+    quiet = (0.1 * np.sin(2 * np.pi * 200 * t)).astype(np.float32)
+    assert np.allclose(master(quiet), quiet * 10 ** (MASTER_GAIN_DB / 20), atol=1e-4)  # below the limit: gain only
+    burst = quiet.copy()
+    burst[SR:SR + 2400] *= 9
+    out = master(burst)
+    assert len(out) == len(burst) and np.abs(out).max() <= MASTER_CEILING + 0.02
+    assert np.allclose(out[: SR // 2], quiet[: SR // 2] * 10 ** (MASTER_GAIN_DB / 20), atol=1e-4)
+    assert np.abs(out[-2400:]).max() > 0.19  # recovered after the burst
+
+
+def test_load_levels_elevenlabs_lines(tmp_path, monkeypatch):
+    import daystorescue.episode as episode
+    t = np.arange(voice.SR) / voice.SR
+    clips = {"loud line": 0.2, "quiet line": 0.01}
+    monkeypatch.setattr(episode, "synth", lambda text, v, cache, models:
+                        (clips[text] * np.sin(2 * np.pi * 200 * t)).astype(np.float32))
+    ep = tmp_path / "ep.yaml"
+    ep.write_text(yaml.safe_dump({"voice": {"engine": "elevenlabs", "voice_id": "VID"},
+                                  "shots": [{"line": "loud line"}, {"line": "quiet line"}]}))
+    e = load(ep, tmp_path / "voice", tmp_path / "models")
+    levels = [voice.speech_level(e.audio[int(s.line_start * voice.SR):int(s.line_end * voice.SR)]) for s in e.shots]
+    assert levels == pytest.approx([voice.LINE_LEVEL_DB] * 2, abs=0.5)

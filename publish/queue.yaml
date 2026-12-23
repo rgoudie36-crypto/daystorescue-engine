@@ -116,7 +116,7 @@ items:
   - id: ep10
     kind: episode
     yaml: episodes/ep10-t36.yaml
-    replaces: wx5h_FXfvM8  # first upload reused 16 plates; this cut has every frame on its own plate
+    replaces: 6b9kjowzMe8  # the narration was too quiet in places (23 Dec)
     title: "4 Soviet Soldiers and the Enemy Carrier"
     description: {path: episodes/ep10-description.md, section: Description}
     tags: {path: episodes/ep10-description.md, section: Tags}
@@ -134,11 +134,12 @@ items:
     publish_at: 2026-12-28T17:00:00Z
     playlist: "Survival, Day by Day"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
-    replaces: 0v-pzfd6vts  # first upload named the Karluk on the NEXT CLOCK card; the Karluk failed saturation
+    replaces: lAMlrUxavj4  # the narration was too quiet in places (23 Dec)
 
   - id: ep12
     kind: episode
     yaml: episodes/ep12-rickenbacker.yaml
+    replaces: _qwVvlVusUo  # the narration was too quiet in places (23 Dec)
     title: "Why Did 8 Men Untie Their Rafts?"
     description: {path: episodes/ep12-description.md, section: Description}
     tags: {path: episodes/ep12-description.md, section: Tags}
@@ -150,6 +151,7 @@ items:
   - id: ep13
     kind: episode
     yaml: episodes/ep13-shangri-la.yaml
+    replaces: v7NWEd2K8yQ  # the narration was too quiet in places (23 Dec)
     title: "Why Did 3 Survivors Leave the Wreck?"
     description: {path: episodes/ep13-description.md, section: Description}
     tags: {path: episodes/ep13-description.md, section: Tags}
@@ -401,7 +403,7 @@ items:
     parent: ep08
     segments: "85.80-98.72,109.51-125.5"
     hook: "UPSIDE DOWN ON THE SEABED"
-    replaces: 4AgN8rNLtZY  # re-cut with the new opening
+    replaces: MppItzg9sRo  # the narration was too quiet in places (23 Dec)
     crop_x: 0.5
     title: "Trapped When His Tugboat Capsized"
     publish_at: 2026-12-27T17:00:00Z
@@ -635,6 +637,7 @@ items:
     segments: "0.6-24.98"
     hook: "STAY IN THE VEHICLE. THEY LEFT."
     crop_x: 0.5
+    replaces: zqn4m2mmBR4  # its description links to the replaced ep11 (23 Dec)
     title: "5 Nights in the Snow, Then a Long Walk"
     publish_at: 2027-01-09T17:00:00Z
     end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note

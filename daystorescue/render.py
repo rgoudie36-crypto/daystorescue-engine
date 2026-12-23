@@ -431,6 +431,30 @@ def _brown(n: int, seed: int) -> np.ndarray:
     return noise / (np.abs(noise).max() + 1e-9)
 
 
+MASTER_GAIN_DB = 6.0  # brings an episode from about -24 to -19 LUFS; YouTube never turns a quiet video up
+MASTER_CEILING = 0.79  # about -2 dBFS, so the AAC encode does not overshoot
+
+
+def master(a: np.ndarray, sr: int = SR, gain_db: float = MASTER_GAIN_DB, ceiling: float = MASTER_CEILING) -> np.ndarray:
+    """The finished mix, louder, with a look-ahead peak limiter: only the loudest syllables are held back
+    (over 3 dB about 0.5% of the time), smoothly, so nothing clips."""
+    hop, ahead, keep = max(1, sr // 1000), 5, math.exp(-1 / 120)  # 1 ms blocks, 5 ms look-ahead, 120 ms release
+    if len(a) == 0:
+        return a
+    x = a * 10 ** (gain_db / 20)
+    n = -(-len(x) // hop)
+    peak = np.abs(np.pad(x, (0, n * hop - len(x)))).reshape(n, hop).max(axis=1)
+    need = np.minimum(1.0, ceiling / np.maximum(peak, 1e-9))
+    held = np.lib.stride_tricks.sliding_window_view(np.pad(need, ahead, constant_values=1.0), 2 * ahead + 1).min(axis=1)
+    gain, g = np.empty(n), 1.0
+    for i, want in enumerate(held):  # down at once, back up slowly
+        g = min(want, 1 - (1 - g) * keep)
+        gain[i] = g
+    gain = np.convolve(np.pad(gain, ahead, mode="edge"), np.ones(ahead + 1) / (ahead + 1), mode="same")[ahead:-ahead]
+    curve = np.interp(np.arange(len(x)), (np.arange(n) + 0.5) * hop, gain)
+    return np.clip(x * curve, -0.9, 0.9).astype(np.float32)
+
+
 def mix_audio(ep: Episode) -> np.ndarray:
     aud = ep.audio.copy()
     n = len(aud)
@@ -451,7 +475,7 @@ def mix_audio(ep: Episode) -> np.ndarray:
         duck = 1.0 - 0.55 * np.clip(voice_env / 0.05, 0, 1)  # music dips under the voice
         fade = np.clip(tt / 2.0, 0, 1) * np.clip((tt[-1] - tt) / 3.0, 0, 1)
         aud += m * duck * fade * ep.music_gain
-    return np.clip(aud, -1, 1)
+    return master(aud)
 
 
 _EP: Episode | None = None

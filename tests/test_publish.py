@@ -676,7 +676,7 @@ def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
     state0 = copy.deepcopy(state)
     # one more run than replacements alone need: short-ep11-anniversary (29 Dec) is a first upload that
     # takes its date-order turn ahead of the 30 Dec - 3 Jan re-cuts
-    times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 20)]
+    times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 23)]
     runs = simulate_runs(q, state, times)
     stems = [p["stem"] for _, p in runs]
     assert stems[:7] == ["ep04-thai-cave", "ep03-amazon", "ep01-chile-mine", "ep02-adrift",
@@ -942,6 +942,20 @@ def test_a_failed_episode_upload_leaves_the_old_video_alone(tmp_path):
     yt, _ = episode_run(q, state, tmp_path, None, yt=Crash(yt_api.Budget(units=5000, inserts=12), old_episode()))
     assert yt.deleted == [] and state["items"]["e"]["video_id"] == OLD_EP and "replaced" not in state["items"]["e"]
     assert publish.plan(q, state, LATER)["replacing"] == {"e": OLD_EP}  # the next run tries again
+
+
+def test_the_old_episode_stays_when_the_new_one_comes_back_unscheduled(tmp_path, capsys):
+    q, state = episode_queue(tmp_path), episode_state()
+
+    class Locked(EpisodeYouTube):
+        def upload(self, path, meta):
+            video = super().upload(path, meta)
+            return {**video, "status": {"privacyStatus": "private"}}  # no publishAt: it would never go public
+
+    yt, _ = episode_run(q, state, tmp_path, None, yt=Locked(yt_api.Budget(units=5000, inserts=12), old_episode()))
+    assert yt.deleted == [] and state["items"]["e"]["warning"] == "locked_private"
+    assert state["items"]["e"]["replaced"][0]["delete_pending"] is True
+    assert "keeping the old one" in capsys.readouterr().out
 
 
 def test_a_delete_that_fails_after_the_upload_is_retried_next_run_without_a_render(tmp_path, capsys):

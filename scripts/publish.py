@@ -856,6 +856,11 @@ class Publisher:
         channel that is still private. One that cannot be read now is tried again on the next run; a
         public one or another channel's is never deleted (logged as an error, both stay up)."""
         e = self.entry(item.id)
+        if pending_deletes(e) and e.get("warning") == "locked_private":
+            # the new upload has no publish time, so the old one is the only video that will go public
+            print(f"::error::{item.id}: the new video {e.get('video_id')} is not scheduled; keeping the old one. "
+                  "Delete one of the two in YouTube Studio: if both are scheduled, both go public.", flush=True)
+            return
         for r in pending_deletes(e):
             old = r["video_id"]
             try:
