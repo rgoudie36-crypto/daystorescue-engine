@@ -225,6 +225,25 @@ def test_painted_episode_renders_every_frame_and_dissolve(plates, tmp_path):
     assert s0.spec["props"][0]["type"] == "note"
 
 
+def test_a_clip_never_opens_on_a_dissolve(plates, tmp_path):
+    from daystorescue.render import clean_entry, entry_dissolves
+    doc, _ = painted.build(_shotlist(), SCRIPT)
+    p = tmp_path / "ep.yaml"
+    p.write_text(yaml.safe_dump(doc))
+    ep = load(p, tmp_path / "cache", tmp_path / "models", silent=True)
+    s1 = ep.shots[1]
+    t = (s1.start + s1.end) / 2 + 0.3  # part-way through the slow dissolve into the title frame
+    late = (s1.start + s1.end) / 2 + 1.5  # after it
+    assert entry_dissolves(ep, t) and not entry_dissolves(ep, late)
+    fades = [fr.get("fade") for s in ep.shots for fr in s.spec["frames"]]
+    mixed = np.asarray(frame(ep, t), dtype=np.float32)
+    with clean_entry(ep, t):
+        clean = np.asarray(frame(ep, t), dtype=np.float32)
+        settled = np.asarray(frame(ep, late), dtype=np.float32)
+    assert np.abs(clean - settled).mean() < np.abs(mixed - settled).mean()  # the new picture only
+    assert [fr.get("fade") for s in ep.shots for fr in s.spec["frames"]] == fades  # the episode keeps its dissolve
+
+
 def test_camera_moves_push_and_drift():
     w0 = cam_box({"move": "push_in"}, 0.0, 5.0, 0.0)[2]
     w1 = cam_box({"move": "push_in"}, 5.0, 5.0, 0.0)[2]

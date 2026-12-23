@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 import random
 import subprocess
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -501,8 +502,43 @@ def render(ep: Episode, out: Path, stills: Path | None = None, stills_every: flo
     return out
 
 
+def entry_dissolves(ep: Episode, start: float, slack: float = 0.1) -> list[dict]:
+    """The painted frames still dissolving in at `start` (or starting within `slack` seconds after it)."""
+    found = []
+    for shot in ep.shots:
+        if not shot.spec.get("frames"):
+            continue
+        for fr, f0 in zip(shot.spec["frames"], frame_starts(shot)):
+            fade = float(fr.get("fade", shot.spec.get("plate_fade", FRAME_FADE)))
+            if fade > 0 and shot.start + f0 - slack <= start < shot.start + f0 + fade:
+                found.append(fr)
+    return found
+
+
+@contextmanager
+def clean_entry(ep: Episode, start: float):
+    """Cut straight to the picture at `start`. A clip taken from the middle of an episode would otherwise
+    open on a double image: its own picture blended with the last one of a scene the viewer never sees."""
+    frames = entry_dissolves(ep, start)
+    before = [dict(fr) for fr in frames]
+    for fr in frames:
+        fr["fade"] = 0.0
+    try:
+        yield
+    finally:
+        for fr, old in zip(frames, before):
+            fr.clear()
+            fr.update(old)
+
+
 def render_range(ep: Episode, out: Path, start: float, end: float, hud: bool = False) -> Path:
-    """Render only [start, end) seconds of an episode, by default without the on-screen text, with its audio."""
+    """Render only [start, end) seconds of an episode, by default without the on-screen text, with its audio.
+    The clip opens on a clean picture, never part-way through a dissolve."""
+    with clean_entry(ep, start):
+        return _render_range(ep, out, start, end, hud)
+
+
+def _render_range(ep: Episode, out: Path, start: float, end: float, hud: bool) -> Path:
     import soundfile as sf
 
     global HUD
