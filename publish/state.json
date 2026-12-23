@@ -482,20 +482,25 @@
       "video_id": "8dX1Aoo-qSA"
     },
     "short-ep07-sextant": {
-      "at": "2026-12-10T21:20:52Z",
+      "at": "2026-12-23T06:08:56Z",
       "publish_at": "2026-12-24T17:00:00Z",
       "replaced": [
         {
           "deleted_at": "2026-12-10T21:52:36Z",
           "publish_at": "2026-12-24T17:00:00Z",
           "video_id": "aLXHIDxUTYA"
+        },
+        {
+          "deleted_at": "2026-12-23T06:40:29Z",
+          "publish_at": "2026-12-24T17:00:00Z",
+          "video_id": "dj1dNQfwPW0"
         }
       ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "dj1dNQfwPW0"
+      "video_id": "hoFsHpxrDTI"
     },
     "short-ep07-ships": {
       "at": "2026-12-10T21:20:52Z",
