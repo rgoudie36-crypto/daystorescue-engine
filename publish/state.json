@@ -525,38 +525,57 @@
       "video_id": "l2OUf1_O83Y"
     },
     "short-ep08-after": {
-      "at": "2026-12-12T21:02:25Z",
+      "at": "2026-12-23T08:04:35Z",
       "publish_at": "2027-01-02T17:00:00Z",
-      "status": "uploaded",
-      "steps": {
-        "playlist": "done"
-      },
-      "video_id": "hmE75g3Cv5Y"
-    },
-    "short-ep08-breath": {
-      "at": "2026-12-11T04:43:26Z",
-      "publish_at": "2026-12-29T17:00:00Z",
-      "status": "uploaded",
-      "steps": {
-        "playlist": "done"
-      },
-      "video_id": "Gbm1_MQ8j5o"
-    },
-    "short-ep08-capsize": {
-      "at": "2026-12-11T04:43:26Z",
-      "publish_at": "2026-12-27T17:00:00Z",
       "replaced": [
         {
-          "deleted_at": "2026-12-11T05:12:01Z",
-          "publish_at": "2026-12-27T17:00:00Z",
-          "video_id": "4AgN8rNLtZY"
+          "deleted_at": "2026-12-23T08:42:16Z",
+          "publish_at": "2027-01-02T17:00:00Z",
+          "video_id": "hmE75g3Cv5Y"
         }
       ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "MppItzg9sRo"
+      "video_id": "uXGkIujktkE"
+    },
+    "short-ep08-breath": {
+      "at": "2026-12-23T08:04:35Z",
+      "publish_at": "2026-12-29T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-23T08:39:25Z",
+          "publish_at": "2026-12-29T17:00:00Z",
+          "video_id": "Gbm1_MQ8j5o"
+        }
+      ],
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "XbxlpxKFT_c"
+    },
+    "short-ep08-capsize": {
+      "at": "2026-12-23T08:04:35Z",
+      "publish_at": "2026-12-27T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-11T05:12:01Z",
+          "publish_at": "2026-12-27T17:00:00Z",
+          "video_id": "4AgN8rNLtZY"
+        },
+        {
+          "deleted_at": "2026-12-23T08:36:39Z",
+          "publish_at": "2026-12-27T17:00:00Z",
+          "video_id": "MppItzg9sRo"
+        }
+      ],
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "CY-AoUOtMF0"
     },
     "short-ep08-coldopen": {
       "at": "2026-12-11T04:43:26Z",
