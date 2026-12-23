@@ -625,13 +625,20 @@
       "video_id": "Y2jaDLCS8R4"
     },
     "short-ep09-avalanche": {
-      "at": "2026-12-16T01:32:15Z",
+      "at": "2026-12-23T11:23:43Z",
       "publish_at": "2027-01-04T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-23T11:59:36Z",
+          "publish_at": "2027-01-04T17:00:00Z",
+          "video_id": "cWmUEXDH1CM"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "cWmUEXDH1CM"
+      "video_id": "GEEFTPnUFug"
     },
     "short-ep09-chain": {
       "at": "2026-12-17T17:20:57Z",
@@ -643,13 +650,20 @@
       "video_id": "d9D775nDHzo"
     },
     "short-ep09-choice": {
-      "at": "2026-12-16T01:32:15Z",
+      "at": "2026-12-23T11:23:43Z",
       "publish_at": "2027-01-05T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-23T12:02:03Z",
+          "publish_at": "2027-01-05T17:00:00Z",
+          "video_id": "MnBa_DZ7F-g"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "MnBa_DZ7F-g"
+      "video_id": "FAVoJV3tIk0"
     },
     "short-ep09-coldopen": {
       "at": "2026-12-16T15:50:59Z",
@@ -668,13 +682,20 @@
       "video_id": "leUQVjbEnOE"
     },
     "short-ep09-snow": {
-      "at": "2026-12-17T11:55:57Z",
+      "at": "2026-12-23T11:23:43Z",
       "publish_at": "2027-01-06T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-23T12:04:42Z",
+          "publish_at": "2027-01-06T17:00:00Z",
+          "video_id": "T6WIuTJ1rGQ"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "T6WIuTJ1rGQ"
+      "video_id": "BanDIj_L7wM"
     },
     "short-ep10-coldopen": {
       "at": "2026-12-23T06:42:56Z",
