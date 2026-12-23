@@ -676,7 +676,7 @@ def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
     state0 = copy.deepcopy(state)
     # one more run than replacements alone need: short-ep11-anniversary (29 Dec) is a first upload that
     # takes its date-order turn ahead of the 30 Dec - 3 Jan re-cuts
-    times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 18)]
+    times = [LATER] + [datetime(2026, 12, d, 5, 37, tzinfo=UTC) for d in range(9, 20)]
     runs = simulate_runs(q, state, times)
     stems = [p["stem"] for _, p in runs]
     assert stems[:7] == ["ep04-thai-cave", "ep03-amazon", "ep01-chile-mine", "ep02-adrift",
@@ -708,6 +708,10 @@ def test_seed_replacements_run_one_episode_at_a_time_earliest_first():
 ROLLOUT = ["short-ep01-capsule", "short-ep02-fish", "short-ep06-coldopen", "short-ep07-coldopen",
            "short-ep06-son", "short-ep07-pole", "short-ep06-tapes", "short-ep07-ships",
            "short-ep06-utah", "short-ep07-sextant", "short-ep08-coldopen", "short-ep08-capsize"]
+# swapped on 23 Dec so they open on a clean picture (clean_entry); utah, sextant and the anniversary Short
+# were swapped for that too, a second or third time
+CLEAN_ENTRY = ["short-ep08-breath", "short-ep08-after", "short-ep09-avalanche", "short-ep09-choice",
+               "short-ep09-snow", "short-ep10-coldopen"]
 
 
 def test_every_scheduled_short_from_15_dec_gets_the_new_opening():
@@ -723,7 +727,7 @@ def test_every_scheduled_short_from_15_dec_gets_the_new_opening():
             assert item.get("replaces") == e["video_id"], item.id
         if item.id in ROLLOUT:
             assert item.publish_at >= cutoff
-    later = [i.id for i in q.items if i.get("replaces") and i.kind == "short" and i.publish_at >= cutoff
+    later = [i.id for i in q.items if i.get("replaces") and i.kind == "short" and i.publish_at >= cutoff and i.id not in CLEAN_ENTRY
              and not publish.wants_end_pointer(i)]  # experiment 17's re-cuts are a later, separate swap
     assert later == ROLLOUT
     # nothing publishing before 15 Dec is touched beyond the first six

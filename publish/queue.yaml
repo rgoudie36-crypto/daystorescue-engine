@@ -348,7 +348,7 @@ items:
     parent: ep06
     segments: "381.84-385.48,87.07-96.42,397.39-412.4"  # opens on the missing-person report (19 Dec audit)
     hook: "NOBODY KNEW WHERE TO LOOK"
-    replaces: mIKpftBUYv4  # re-cut to open on the stakes, not the roommates (19 Dec audit)
+    replaces: ykeKJ0gjQGA  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "The Only Clue Was 1 Word: Utah"
     publish_at: 2026-12-23T17:00:00Z
@@ -359,7 +359,7 @@ items:
     parent: ep07
     segments: "270.64-283.39,292.41-303.39,306.66-311.88"
     hook: "HER WATCH WAS STILL RUNNING"
-    replaces: aLXHIDxUTYA  # re-cut with the new opening
+    replaces: dj1dNQfwPW0  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "Finding Hawaii With a Watch in 1983"
     publish_at: 2026-12-24T17:00:00Z
@@ -431,6 +431,7 @@ items:
     parent: ep08
     segments: "231.0-238.26,263.02-281.84"
     hook: "HIS AIR WAS RUNNING OUT"
+    replaces: Gbm1_MQ8j5o  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "Hour 43: His Own Breath Became the Danger"
     publish_at: 2026-12-29T17:00:00Z
@@ -491,8 +492,9 @@ items:
   - id: short-ep08-after
     kind: short
     parent: ep08
-    segments: "456.17-462.84,465.78-485.34"
-    hook: "HE MADE ONE PROMISE DOWN THERE"
+    segments: "447.96-462.84,465.78-470.58,481.32-485.34"  # opens on the nightmare, not the promise (23 Dec)
+    hook: "THE BED IS SINKING, HE SAID"
+    replaces: hmE75g3Cv5Y  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "He Swore Never to Go Back to Sea"
     publish_at: 2027-01-02T17:00:00Z
@@ -518,6 +520,7 @@ items:
     parent: ep09
     segments: "359.0-386.1"
     hook: "FOG, SNOW, THEN AN AVALANCHE"
+    replaces: cWmUEXDH1CM  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "Arctic Norway, 1943: An Avalanche Took His Food"
     publish_at: 2027-01-04T17:00:00Z
@@ -546,6 +549,7 @@ items:
     parent: ep09
     segments: "206.2-211.0,219.0-234.5,241.9-243.6"
     hook: "A: SHOW YOURSELF. B: HIDE."
+    replaces: MnBa_DZ7F-g  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "Norway, 1943: Hide, or Ask Strangers for Help?"
     publish_at: 2027-01-05T17:00:00Z
@@ -557,6 +561,7 @@ items:
     parent: ep09
     segments: "504.2-508.2,514.1-529.4,533.9-538.4"
     hook: "A WEEK UNDER THE SNOW"
+    replaces: T6WIuTJ1rGQ  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "After 7 Days Under Snow, They Expected a Body"
     publish_at: 2027-01-06T17:00:00Z
@@ -603,7 +608,7 @@ items:
     kind: short
     parent: ep11
     segments: "93.467-100.865,52.247-67.304,112.542-115.993"  # opens on the truck stuck in the drifts (19 Dec audit)
-    replaces: b59cIjriJJE  # first cut opened on a biography line
+    replaces: 200COqc39vk  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     hook: "34 YEARS AGO TODAY"
     crop_x: 0.5
     title: "29 Dec 1992: Snowbound in Nevada"
@@ -617,6 +622,7 @@ items:
     parent: ep10
     segments: "4.497-21.59"  # opens on the barge breaking loose, not the date (19 Dec audit)
     hook: "A STORM CUT THEM LOOSE"
+    replaces: qPvRrIcN_sc  # opens on a clean picture, not part-way through a dissolve (23 Dec)
     crop_x: 0.5
     title: "4 Soldiers, a Barge, and No Fuel in 1960"
     publish_at: 2027-01-08T17:00:00Z
