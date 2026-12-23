@@ -82,7 +82,7 @@
       "video_id": "TULV1fDDpnM"
     },
     "ep10": {
-      "at": "2026-12-15T15:25:15Z",
+      "at": "2026-12-23T06:42:56Z",
       "publish_at": "2026-12-25T17:00:00Z",
       "replaced": [
         {
@@ -90,6 +90,12 @@
           "publish_at": "2026-12-25T17:00:00Z",
           "replaced_by": "6b9kjowzMe8",
           "video_id": "wx5h_FXfvM8"
+        },
+        {
+          "deleted_at": "2026-12-23T07:51:02Z",
+          "publish_at": "2026-12-25T17:00:00Z",
+          "replaced_by": "M7V9yTiVc3o",
+          "video_id": "6b9kjowzMe8"
         }
       ],
       "status": "uploaded",
@@ -98,7 +104,7 @@
         "playlist": "done",
         "thumbnail": "done"
       },
-      "video_id": "6b9kjowzMe8"
+      "video_id": "M7V9yTiVc3o"
     },
     "ep11": {
       "at": "2026-12-16T12:41:45Z",
@@ -630,13 +636,20 @@
       "video_id": "T6WIuTJ1rGQ"
     },
     "short-ep10-coldopen": {
-      "at": "2026-12-19T05:43:44Z",
+      "at": "2026-12-23T06:42:56Z",
       "publish_at": "2027-01-08T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-23T07:53:05Z",
+          "publish_at": "2027-01-08T17:00:00Z",
+          "video_id": "qPvRrIcN_sc"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "qPvRrIcN_sc"
+      "video_id": "K5zuQKIzqLs"
     },
     "short-ep11-anniversary": {
       "at": "2026-12-19T11:44:10Z",
