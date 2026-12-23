@@ -424,7 +424,7 @@
       "video_id": "iTGFw1BpKGg"
     },
     "short-ep06-utah": {
-      "at": "2026-12-19T06:28:27Z",
+      "at": "2026-12-23T05:36:59Z",
       "publish_at": "2026-12-23T17:00:00Z",
       "replaced": [
         {
@@ -436,13 +436,18 @@
           "deleted_at": "2026-12-19T06:58:13Z",
           "publish_at": "2026-12-23T17:00:00Z",
           "video_id": "mIKpftBUYv4"
+        },
+        {
+          "deleted_at": "2026-12-23T06:05:49Z",
+          "publish_at": "2026-12-23T17:00:00Z",
+          "video_id": "ykeKJ0gjQGA"
         }
       ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "ykeKJ0gjQGA"
+      "video_id": "foNCrgpGoZc"
     },
     "short-ep07-coldopen": {
       "at": "2026-12-10T21:20:52Z",
