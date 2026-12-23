@@ -38,6 +38,11 @@ match the episode end plate's leader line and ring (daystorescue/endplate.py), s
 one mark. It never draws
 in the player's right-hand action column (x >= ACTION_X) or in the bottom UI band; the source line and
 captions move up above it, as they do for the end note. Exclusive with --end-note.
+
+--pictures NAME draws the picture from daystorescue/heat_NAME.py (made for the vertical frame, no crop and no
+push-in) instead of cutting it from the episode; the narration, music and captions still come from the episode.
+--accent cream sets the gold line, tag and badges in cream for this Short only (publish/queue.yaml: per-item
+`pictures:` and `accent:`).
 """
 
 from __future__ import annotations
@@ -77,6 +82,7 @@ NOTE_X, NOTE_BOTTOM = 40, SH - UI_BOTTOM - 12
 NOTE_TEXT, NOTE_TEXT_SIZE, NOTE_H, NOTE_PAD, NOTE_ARROW = "FULL VIDEO", 50, 86, 26, 40
 NOTE_GAP = 26  # captions shown with the end note move up to clear the badge by this much
 GOLD = (250, 196, 46)
+ACCENTS = {"gold": GOLD, "cream": (252, 233, 205)}  # --accent: what GOLD is for one Short
 INK = (14, 11, 10)
 FPS = 24  # the engine's frame rate (daystorescue/look.py)
 ZOOM, ZOOM_SECONDS = 1.08, 1.5  # the opening push-in
@@ -679,9 +685,32 @@ def clean_segments(stem: str, segments, tmp: Path):
     return [render_range(ep, tmp / f"seg{i}.mp4", a, b) for i, (a, b) in enumerate(segments)]
 
 
+def picture_module(name: str):
+    """The module that draws a Short's own pictures (--pictures): daystorescue/heat_NAME.py."""
+    import importlib
+    if not name.isidentifier() or not (ROOT / "daystorescue" / f"heat_{name}.py").exists():
+        sys.exit(f"--pictures {name}: no daystorescue/heat_{name}.py")
+    return importlib.import_module(f"daystorescue.heat_{name}")
+
+
+def segment_audio(stem: str, segments, tmp: Path) -> list[Path]:
+    """Each segment's sound from the episode's own mix (narration, music, levels), without rendering its picture."""
+    import soundfile as sf
+    from daystorescue.episode import load
+    from daystorescue.render import mix_audio
+    from daystorescue.voice import SR
+    mix = mix_audio(load(ROOT / "episodes" / f"{stem}.yaml", ROOT / "cache" / "voice", ROOT / "models"))
+    out = []
+    for i, (a, b) in enumerate(segments):
+        out.append(tmp / f"seg{i}.wav")
+        sf.write(out[-1], mix[int(a * SR):int(b * SR)], SR)
+    return out
+
+
 def main() -> None:
+    global GOLD
     argv, opts = sys.argv[1:], {}
-    for name in ("--dashboard", "--source"):  # options that take a value
+    for name in ("--dashboard", "--source", "--pictures", "--accent"):  # options that take a value
         if name in argv:
             i = argv.index(name)
             opts[name] = argv[i + 1]
@@ -692,6 +721,10 @@ def main() -> None:
     if with_note and with_pointer:
         sys.exit("--end-note and --end-pointer share the end slot: give one")
     source = (opts.get("--source") or "").strip() or None
+    if opts.get("--accent", "gold") not in ACCENTS:
+        sys.exit(f"--accent: one of {', '.join(ACCENTS)}")
+    GOLD = ACCENTS[opts.get("--accent", "gold")]
+    pictures = picture_module(opts["--pictures"]) if opts.get("--pictures") else None
     stem, segs, hook, out = args[:4]
     crop_x = float(args[4]) if len(args) > 4 else 0.5
     segments = [tuple(ts(x) for x in s.split("-")) for s in segs.split(",")]
@@ -720,8 +753,8 @@ def main() -> None:
             end_note(tmp / "note.png")
         if source:
             source_line(source, tmp / "source.png", note_on=with_note, pointer=with_pointer)
-        clips = clean_segments(stem, segments, tmp)
-        gamma = lift_gamma(frame_luma(clips[0]) if clips else frame_luma(episode, segments[0][0]))
+        clips = segment_audio(stem, segments, tmp) if pictures else clean_segments(stem, segments, tmp)
+        gamma = 1.0 if pictures else lift_gamma(frame_luma(clips[0]) if clips else frame_luma(episode, segments[0][0]))
         if clips:  # one input per clean segment, each already trimmed
             inputs = [x for c in clips for x in ("-i", str(c))]
             parts = [f"[{i}:a]afade=t=in:d={0.02 if i == 0 else 0.08},"
@@ -745,6 +778,12 @@ def main() -> None:
               f"[p]scale=-2:{SH},crop={SW}:{SH},boxblur=30:2,eq=brightness=-0.32:saturation=0.75[bg];"
               f"[q]scale={pic_w}:{PIC_H},crop={SW}:{PIC_H}:{x}:0,{opening_filters(gamma)}[fg];"
               f"[bg][fg]overlay=0:{PIC_Y}[v1];[v1][{ov}:v]overlay=0:0[v2];")
+        if pictures:  # the sound of the segments under a picture track drawn for the whole vertical frame
+            inputs += ["-i", str(pictures.render(tmp / "pictures.mp4", dur, lead))]
+            ov += 1
+            vf = ("".join(parts) + "".join(f"[a{i}]" for i in range(len(segments)))
+                  + f"concat=n={len(segments)}:v=0:a=1[ca];"
+                  f"[{ov - 1}:v]trim=end={dur:.3f},setpts=PTS-STARTPTS[v1];[v1][{ov}:v]overlay=0:0[v2];")
         extra_in, nxt = [], ov + 1 + (1 if with_note else 0)
         if dash is not None:  # the dashboard sits on the picture, under the captions
             pattern = dashboard_frames(dash, dur, tmp / "dash")
@@ -786,6 +825,7 @@ def main() -> None:
     print(out, round(out.stat().st_size / 1e6, 1), "MB", round(dur, 1), "s",
           f"(lead trimmed {lead:.2f}s, opening gamma {gamma}, end note {'on' if with_note else 'off'}"
           + (", end pointer on" if with_pointer else "")
+          + (f", pictures {opts['--pictures']}" if pictures else "")
           + (", dashboard on" if opts.get("--dashboard") else "") + (", source line on" if source else "") + ")")
 
 

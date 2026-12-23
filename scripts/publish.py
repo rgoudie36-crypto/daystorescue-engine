@@ -264,6 +264,11 @@ def validate(q: Queue) -> None:
         if "source" in r and (item.kind != "short" or not isinstance(r["source"], str)
                               or not 0 < len(r["source"].strip()) <= SOURCE_MAX):
             raise QueueError(f"{qid}: source is a line of 1-{SOURCE_MAX} characters, on a short item")
+        for key, ok in (("pictures", r"\w+"), ("accent", "gold|cream")):
+            if key in r and (item.kind != "short" or not re.fullmatch(ok, str(r[key]))):
+                raise QueueError(f"{qid}: {key} goes on a short item (see scripts/shorts.py --{key})")
+        if "pictures" in r and not (ROOT / "daystorescue" / f"heat_{r['pictures']}.py").exists():
+            raise QueueError(f"{qid}: no daystorescue/heat_{r['pictures']}.py")
         if "replaces" in r and (item.kind not in REPLACEABLE or not re.fullmatch(r"[\w-]{11}", str(r["replaces"]))):
             raise QueueError(f"{qid}: replaces takes the 11-character video id of an episode or Short already up")
         if item.kind == "playlist":
@@ -631,12 +636,16 @@ def cut_short(q: Queue, item: Item, dst: Path) -> None:
 
 
 def short_options(item: Item) -> list[str]:
-    """shorts.py options for a Short's optional survival dashboard and source line (none when absent)."""
+    """shorts.py options for a Short's optional survival dashboard, source line, own pictures and accent colour
+    (none when absent)."""
     out = []
     if item.get("dashboard"):
         out += ["--dashboard", json.dumps(item.raw["dashboard"], default=str)]
     if item.get("source"):
         out += ["--source", str(item.raw["source"]).strip()]
+    for key in ("pictures", "accent"):
+        if item.get(key):
+            out += [f"--{key}", str(item.raw[key])]
     return out
 
 

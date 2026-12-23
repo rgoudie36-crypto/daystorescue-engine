@@ -206,13 +206,13 @@ the rule bending (tests/test_publish.py checks it for episode 10 on). Episodes 1
 | 8 Jan | short-ep10-coldopen | A STORM CUT THEM LOOSE | | note |
 | 9 Jan | short-ep11-coldopen | STAY IN THE VEHICLE. THEY LEFT. | | pointer |
 | 13 Jan | short-ep10-ration | HOW LONG MUST IT LAST? | DAY 1 | note |
-| 14 Jan | short-ep11-days | HOW LONG DO YOU WAIT? | DAY 1-5 | pointer |
+| 14 Jan | short-ep11-walk | IF HE STOPS, NOBODY FINDS THEM | | note; pilot of the Body heat look (`pictures: ep11_walk`, `accent: cream`) |
 | 18 Jan | short-ep10-choice | A: THE SLING. B: THE BARGE. | | note (A/B) |
 | 19 Jan | short-ep11-advice | IS STAYING PUT ALWAYS RIGHT? | | note |
 | 23 Jan | short-ep10-missiles | WHO SEARCHES A MISSILE ZONE? | DAY 2 | pointer |
 | 24 Jan | short-ep11-sled | WAIST-HIGH SNOW, LIGHT SHOES | DAY 5, cave | note |
 | 28 Jan | short-ep10-carrier | AFTER 49 DAYS, AN AIRCRAFT | | pointer |
-| 29 Jan | short-ep11-walk | WHO KNEW WHERE THE CAVE WAS? | | note |
+| 29 Jan | short-ep11-days | HOW LONG DO YOU WAIT? | DAY 1-5 | pointer |
 
 - Experiment 15: short-ep11-anniversary publishes on 29 Dec, 34 years to the day after the Stolpas set out and
   the truck stuck. It shares the day with short-ep08-breath; two Shorts that day are allowed for this one test. It

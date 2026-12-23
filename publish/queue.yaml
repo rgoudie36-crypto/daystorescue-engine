@@ -678,7 +678,7 @@ items:
     hook: "HOW LONG DO YOU WAIT?"
     crop_x: 0.5
     title: "New Year's 1993, Snowbound in a Pickup"
-    publish_at: 2027-01-14T17:00:00Z
+    publish_at: 2027-01-29T17:00:00Z  # swapped with short-ep11-walk (23 Dec)
     end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
     playlist: "Survival Shorts"
     source: "Sources: Los Angeles Times; AP, Jan 1993"
@@ -790,11 +790,13 @@ items:
   - id: short-ep11-walk
     kind: short
     parent: ep11
-    segments: "388.828-399.698,488.886-501.853,507.265-513.591"
-    hook: "WHO KNEW WHERE THE CAVE WAS?"
+    segments: "391.704-399.698,488.886-501.853,507.265-513.591"
+    hook: "IF HE STOPS, NOBODY FINDS THEM"
+    pictures: ep11_walk  # pilot of the Body heat look: drawn for the vertical frame (daystorescue/heat_ep11_walk.py)
+    accent: cream  # this Short only: no gold beside the one warm colour
     crop_x: 0.5
     title: "Day 6: He Walked Out Alone for Help"
-    publish_at: 2027-01-29T17:00:00Z
+    publish_at: 2027-01-14T17:00:00Z  # moved up from 29 Jan as the look pilot (23 Dec)
     playlist: "Survival Shorts"
     source: "Sources: Los Angeles Times; AP, Jan 1993"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
@@ -822,7 +824,7 @@ items:
              short-ep05-river, short-ep08-after,
              short-ep09-coldopen, short-ep09-avalanche, short-ep09-choice, short-ep09-snow,
              short-ep09-chain,
-             short-ep10-coldopen, short-ep11-coldopen, short-ep10-ration, short-ep11-days,
+             short-ep10-coldopen, short-ep11-coldopen, short-ep10-ration, short-ep11-walk,
              short-ep10-choice, short-ep11-advice, short-ep10-missiles, short-ep11-sled,
-             short-ep10-carrier, short-ep11-walk]
+             short-ep10-carrier, short-ep11-days]
 
