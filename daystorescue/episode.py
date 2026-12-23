@@ -19,7 +19,7 @@ import numpy as np
 import yaml
 
 from .look import ease
-from .voice import SR, Voice, synth
+from .voice import SR, Voice, level_line, synth
 
 LEAD_IN = 0.25  # the picture changes this long before the line starts
 
@@ -98,6 +98,8 @@ def load(path: Path, cache: Path, models: Path, silent: bool = False) -> Episode
             pre = float(s.spec["endplate"].get("pause", 1.2)) if s.spec.get("endplate") else 0.0
             t += pre  # the end plate's picture comes up in silence; its line follows
             a = synth(s.spec["line"], voice, cache, models)
+            if voice.engine == "elevenlabs":
+                a = level_line(a)  # its lines come back at very different volumes
             s.line_start, s.line_end = t, t + len(a) / SR
             s.start = t - LEAD_IN - pre
             clips.append((t, a))

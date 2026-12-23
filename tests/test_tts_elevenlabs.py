@@ -135,3 +135,17 @@ def test_kokoro_cache_names_unchanged(tmp_path):
     import hashlib
     want = hashlib.sha1("kokoro|am_michael|0.9|hi".encode()).hexdigest()[:16]
     assert voice.clip_path(tmp_path, "hi", v).name == f"{want}.wav"
+
+
+def test_quiet_lines_are_brought_up_to_the_same_level_as_the_rest():
+    from daystorescue.voice import LINE_LEVEL_DB, LINE_PEAK, SR, level_line, speech_level
+    t = np.arange(SR * 2) / SR
+    voice = np.sin(2 * np.pi * 180 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * t)) * (t % 1 < 0.7)
+    for scale in (0.5, 0.1, 0.007):  # normal, 14 dB down, 37 dB down (within LINE_MAX_GAIN)
+        out = level_line((voice * scale).astype(np.float32))
+        assert abs(speech_level(out) - LINE_LEVEL_DB) < 0.5 and out.dtype == np.float32
+    spiky = (voice * 0.01).astype(np.float32)
+    spiky[100] = 0.8
+    assert np.abs(level_line(spiky)).max() <= LINE_PEAK + 1e-6  # never clips
+    silent = np.zeros(SR, np.float32)
+    assert np.array_equal(level_line(silent), silent)

@@ -58,3 +58,31 @@ def synth(text: str, v: Voice, cache: Path, models: Path) -> np.ndarray:
     cache.mkdir(parents=True, exist_ok=True)
     sf.write(path, a, SR)
     return a.astype(np.float32)
+
+
+LINE_LEVEL_DB = -22.0  # where the speech in a line should sit; the first five episodes sit here naturally
+LINE_PEAK = 0.9
+LINE_MAX_GAIN = 25.0  # 28 dB; the quietest line so far needed 27
+
+
+def speech_level(a: np.ndarray, sr: int = SR) -> float:
+    """Level (dB) of the voiced parts of a line: 50 ms windows above 15% of the loudest, so pauses don't count."""
+    n = int(sr * 0.05)
+    if len(a) < n:
+        return float("-inf")
+    rms = np.sqrt((a[: len(a) // n * n].reshape(-1, n) ** 2).mean(axis=1))
+    if rms.max() < 1e-4:
+        return float("-inf")
+    voiced = rms[rms > rms.max() * 0.15]
+    return float(20 * np.log10(np.sqrt((voiced ** 2).mean())))
+
+
+def level_line(a: np.ndarray, sr: int = SR, target: float = LINE_LEVEL_DB) -> np.ndarray:
+    """The line at the target level. ElevenLabs reads each line on its own, and some (about 1 in 12) come
+    back 10-25 dB quieter than their neighbours: buried under the music, and fatal when a Short opens on one.
+    One gain for the whole line, so the delivery inside it is untouched; peaks stay under LINE_PEAK."""
+    level = speech_level(a, sr)
+    if not np.isfinite(level):
+        return a
+    gain = min(10 ** ((target - level) / 20), LINE_MAX_GAIN, LINE_PEAK / max(float(np.abs(a).max()), 1e-6))
+    return (a * gain).astype(np.float32)

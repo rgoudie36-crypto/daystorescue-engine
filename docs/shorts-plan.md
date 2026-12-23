@@ -63,13 +63,15 @@ YouTube has not shown the channel to anyone yet. Shorts are where it tests new c
 
 ## The first-3-seconds check (adopted 23 Dec)
 Look at the frames at 0, 0.5, 1, 2 and 3 s of every new cut, next to each other, before it is uploaded. For a
-public Short, `https://i.ytimg.com/vi/<id>/frame0.jpg` is its live first frame. Pass all five:
+public Short, `https://i.ytimg.com/vi/<id>/frame0.jpg` is its live first frame. Pass all six:
 1. Frame 0 is one clean picture: no dissolve, no black, no empty scene.
 2. A stranger can tell what it shows, and that something is wrong, with the sound off.
 3. The hook names a concrete danger, not a tease ("NO ENGINE. NO RADIO. NO MAST.", not "THE BOY HE HADN'T MET YET").
 4. The first spoken words are the danger or the person in it, not "that afternoon" or "and sometime in".
 5. The picture at 3 s differs clearly from the one at 0 s: a new shot, or a move that reveals something.
-Point 1 is enforced in code (`clean_entry` in daystorescue/render.py). The idea of comparing these frames comes from
+6. The first spoken line is as loud as the rest (`speech_level`), and nothing is spoken over a clipped word.
+
+Point 6 is enforced by `level_line`. Point 1 is enforced in code (`clean_entry` in daystorescue/render.py). The idea of comparing these frames comes from
 the MIT-licensed Ootto virality skill; its own numbers are for Instagram posts about AI tools, so they are not used.
 
 ## Calendar
