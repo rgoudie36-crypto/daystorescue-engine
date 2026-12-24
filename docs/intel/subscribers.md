@@ -1,4 +1,4 @@
-# Subscribers: what acquires and keeps them (15 Dec 2026, updated 21 Dec 2026)
+# Subscribers: what acquires and keeps them (15 Dec 2026, updated 24 Dec 2026)
 
 Question: what actually wins and keeps subscribers for a small faceless documentary channel in late 2026, and which
 of those methods can Day Count Files use inside its rules?
@@ -263,6 +263,45 @@ New since 17 Dec (details in 2026-12-21.md). Nothing here changes experiments 6,
 
 Still not found: r/PartneredYoutube or r/NewTubers threads with numbers. Reddit refused both direct and fetcher requests
 this run.
+
+## Update, 24 Dec 2026: public repos, checked against our own numbers
+
+91 GitHub repos came up in 12 searches; the 8 most credible were opened. None shows a method with evidence that it won
+subscribers. Our own Analytics (1-23 Dec, 3,899 views) says more than all of them.
+
+### What our numbers say
+
+| Finding | Numbers | Tag |
+|---|---|---|
+| **Long episodes are hardly watched.** Long-form is where the outside data puts most subscribers. | Shorts 3,830 views, long episodes 69 (1.8%). Nine public episodes, 86 public views in total on 24 Dec. | Certain |
+| **YouTube hardly passes them on.** | Of the 69: channel page 31, home and subscription feeds 14, suggested 13, search 5, other 6. We can't see impressions through the API, so "not shown" and "shown but not clicked" still look the same. | Certain (sources) / unknown (cause) |
+| **Shorts do not send viewers to episodes.** | 1 view from a Short's Related video link; 775 Shorts views since the links went on (16-23 Dec). Experiment 6 closes on 29 Dec. | Certain (few views) |
+| **All 5 subscribers gained from Shorts came from one story, the Thai cave.** | Found Alive 3, The Last Day 2: 5 from about 1,590 views of that story's four Shorts. The other Shorts: 0 from about 2,240 views, including Saved by Birds (1,006). | Certain (counts) / Guessing (cause: noticed after the fact, small numbers) |
+| **Rate is still normal.** | 5 subscribers now (7 gained, 2 lost), 1.3 per 1,000 views, against a median of 1.91. | Certain |
+
+### Repos
+
+| Repo | Licence | Verdict |
+|---|---|---|
+| YangGao2023/youtube-small-channel-skill | MIT | **BORROW one habit.** The most honest one: it labels official, reported and inferred claims, and says no case was found of a confirmed cause for near-zero impressions. Borrowed: log impressions, click rate and source for each long episode at day 3 and day 7. Its warning that deleting and re-uploading has no evidence behind it matches our rule. |
+| adityaarsharma/youtube-marketing-skills (108 stars) | MIT | **SKIP.** Built for selling plugins. Its "ask at 25% wins 3.2x more subscribers" cites YouTube Creator Academy with no link; experiment 16 already tests the early ask. |
+| udify-hq/unbox-channel | Apache-2.0 | **SKIP for now.** Careful outlier tool, but the intel scout already does this job. |
+| SimonTheSalesBooster/youtube-growth-agent | none | **SKIP the code (no licence).** Its order is right: clicks, then the first 30 seconds, then trust, then the ask. We are stuck before step one. |
+| sharbelxyz/nova-youtube-agent (407 stars) | none | **SKIP.** Idea and script workflow for one creator's AI-tools channel. |
+| Chetan-93/youtube-channel-analytics | none | **SKIP.** "60% of subscribers came from Shorts": one channel, no data shown. |
+| MoatazSamyy/ranker-youtube; ADII1205/Shorts-Lab | MIT; none | **SKIP.** Analytics dashboards; we read the same numbers directly. |
+| View bots, sub-for-sub servers, comment bots, "buy subscribers" (at least 6) | various | **NEVER.** Fake engagement; can end the channel. |
+
+Paid promotion is also out: YouTube's help page, as quoted by the first repo, says subscribers won through Promote do
+not count towards monetisation.
+
+### What changes
+
+1. **Find out which wall the long episodes hit.** Owner sends one Studio screenshot with impressions and click rate.
+   Under about 1,000 impressions in 28 days: they aren't being shown, so topic and length are the lever. Shown but under
+   about 2-3% clicked: titles and thumbnails are.
+2. **For the 5 Jan story pick:** add a preference for a rescue people already know, where a group they root for comes
+   out alive. This is a hunch from the Thai cave numbers, to be tested by the pick and not treated as proven.
 
 ## Spend
 
