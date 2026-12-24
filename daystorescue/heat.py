@@ -118,12 +118,12 @@ def press(im: Image.Image) -> Image.Image:
     return Image.fromarray(np.clip(np.asarray(im.convert("RGB"), np.float32) * _grain(), 0, 255).astype(np.uint8))
 
 
-@lru_cache(None)
+@lru_cache(8)
 def _source(path: str) -> np.ndarray:
     return np.asarray(Image.open(path))
 
 
-@lru_cache(64)
+@lru_cache(12)  # a walk has a new drawing every frame, and each is several megabytes
 def _classes(path: str, scale: float, flip: bool, rot: float):
     """Each ink of a figure at `scale`, as masks on a tight patch, and the patch's offset from the source's corner."""
     a = _source(path)
@@ -137,10 +137,23 @@ def _classes(path: str, scale: float, flip: bool, rot: float):
     pw = math.ceil(max(c[0] for c in corners) * scale + 4 - x0)
     ph = math.ceil(max(c[1] for c in corners) * scale + 4 - y0)
     k = 1 / (scale * SS)
+    soft = max(1.6, 0.45 / (scale * SS))
+    # only the part of the sheet with somebody on it, moved by whole pixels so that nothing shifts
+    ys, xs = np.nonzero(a.any(1))[0], np.nonzero(a.any(0))[0]
+    edge = math.ceil(4 * soft) + 3
+    l, u, r, d = max(0, xs[0] - edge), max(0, ys[0] - edge), min(w, xs[-1] + 1 + edge), min(h, ys[-1] + 1 + edge)
+    a, ax, ay = a[u:d, l:r], ax - l, ay - u
+    corners = [((x - ax) * co - (y - ay) * si, (x - ax) * si + (y - ay) * co) for x in (0, r - l) for y in (0, d - u)]
+    dx = max(0, math.floor(min(c[0] for c in corners) * scale - 4 - x0))
+    dy = max(0, math.floor(min(c[1] for c in corners) * scale - 4 - y0))
+    pw = min(pw - dx, math.ceil(max(c[0] for c in corners) * scale + 4 - x0 - dx))
+    ph = min(ph - dy, math.ceil(max(c[1] for c in corners) * scale + 4 - y0 - dy))
+    x0, y0 = x0 + dx, y0 + dy
     m = (co * k, si * k, ax + (x0 * co + y0 * si) / scale, -si * k, co * k, ay + (-x0 * si + y0 * co) / scale)
     best, idx = None, None
-    soft = max(1.6, 0.45 / (scale * SS))
     for i in range(7):
+        if i and not (a == i).any():
+            continue
         c = Image.fromarray(((a == i) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(soft))
         v = np.asarray(c.transform((pw * SS, ph * SS), Image.AFFINE, m, Image.BICUBIC, fillcolor=255 if i == 0 else 0))
         if best is None:

@@ -586,26 +586,26 @@ def shot(i: int) -> Shot:
     return SHOTS[i][1]()
 
 
-def cuts(dur: float, lead: float) -> list[tuple[float, float]]:
+def cuts(dur: float, lead: float, shots=None) -> list[tuple[float, float]]:
     """Each picture's start and end in the finished Short, whose first `lead` seconds were trimmed."""
-    a = [max(0.0, s - lead) for s, _ in SHOTS] + [dur]
+    a = [max(0.0, s - lead) for s, _ in shots or SHOTS] + [dur]
     return list(zip(a, a[1:]))
 
 
-def frame(n: int, dur: float, lead: float) -> Image.Image:
+def frame(n: int, dur: float, lead: float, shots=None, make=None) -> Image.Image:
     """Frame number `n` of the Short."""
     t = n / FPS
-    spans = cuts(dur, lead)
+    spans = cuts(dur, lead, shots)
     i = max(k for k, (a, _) in enumerate(spans) if t >= a - 1e-6)
     a, b = spans[i]
-    return shot(i).frame(t - a, min(1.0, (t - a) / (b - a)))
+    return (make or shot)(i).frame(t - a, min(1.0, (t - a) / (b - a)))
 
 
 def _raw(a) -> bytes:
     return frame(*a).tobytes()
 
 
-def render(out: Path, dur: float, lead: float = 0.0, workers: int = 2) -> Path:
+def render(out: Path, dur: float, lead: float = 0.0, workers: int = 2, raw_=None) -> Path:
     """The whole picture track, silent, 1080x1920."""
     import multiprocessing as mp
     n = math.ceil(dur * FPS) + 1
@@ -615,7 +615,7 @@ def render(out: Path, dur: float, lead: float = 0.0, workers: int = 2) -> Path:
            "-color_primaries", "bt709", "-color_trc", "bt709", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with mp.get_context("fork").Pool(workers) as pool:
-        for raw in pool.imap(_raw, [(i, dur, lead) for i in range(n)], chunksize=8):
+        for raw in pool.imap(raw_ or _raw, [(i, dur, lead) for i in range(n)], chunksize=8):
             p.stdin.write(raw)
     p.stdin.close()
     if p.wait():

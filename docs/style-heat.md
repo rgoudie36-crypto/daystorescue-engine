@@ -60,3 +60,13 @@ Brighten with sky, horizon, water planes, snow and window light. Never with haze
 - Paint every layer larger than the frame so no edge shows. Check 12 frames in a row from every shot.
 - Keep one person's clothes and hood the same in every picture.
 - Working code: `daystorescue/heat.py` and `heat_ep11_walk.py`.
+
+## 8. People who walk (second Short, 24 Jan 2027)
+Approved by the owner on 24 Dec as the one exception to "a person holds still".
+- One new drawing for every frame (24 a second), made from a posed 3D figure and flattened to our inks. Never a cut-out that slides or rocks.
+- A planted foot does not move. The ground, the footprints and the sled take their timing from the same `gait.Take`.
+- Weight first: sag, push, sag. Hips lead, chest a little later, head last. Coat hem and hair follow late.
+- One thing goes wrong in a walk (the snow gives way once). Never an even loop.
+- The baby is never shown while they walk: only the bag and its warmth.
+- The 3D script stays out of this repository (Blender is GPL); the drawings in `assets/heat/ep11-sled/` are ours.
+- Working code: `daystorescue/gait.py` and `heat_ep11_sled.py`.

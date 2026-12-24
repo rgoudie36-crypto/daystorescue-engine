@@ -1118,7 +1118,8 @@ def test_ep10_and_ep11_shorts_are_planned_as_agreed():
     for parent in ("ep10", "ep11"):
         mine = [i for i in items if i.raw["parent"] == parent and i.id not in ANNIVERSARY]
         assert len(mine) == 5
-        assert sum(1 for i in mine if i.get("dashboard")) == 2, parent  # experiment 8 pairs
+        # experiment 8 pairs; short-ep11-sled gave its dashboard up for its own pictures (experiment 19)
+        assert sum(1 for i in mine if i.get("dashboard")) == {"ep10": 2, "ep11": 1}[parent], parent
     assert [i.id for i in items if i.id.endswith("-choice")] == ["short-ep10-choice"]  # experiment 10
     anniv = q.by_id("short-ep11-anniversary")
     assert anniv.publish_at == datetime(2026, 12, 29, 17, tzinfo=UTC) and "YEARS AGO TODAY" in anniv.hook

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import publish  # noqa: E402
 import shorts  # noqa: E402
-from daystorescue import heat, heat_ep11_walk as walk  # noqa: E402
+from daystorescue import gait, heat, heat_ep11_sled as sled, heat_ep11_walk as walk  # noqa: E402
 
 WARM = (np.array(heat.GLOW), np.array(heat.GLOW2))
 
@@ -180,12 +180,11 @@ def test_cuts_follow_the_trimmed_lead():
     assert all(1.2 < b - a < 3.5 for a, b in spans)
 
 
-def test_the_queue_gives_the_look_to_one_short_and_the_rest_keep_gold():
+def test_the_queue_gives_the_look_to_two_shorts_and_the_rest_keep_gold():
     q = publish.load_queue()
-    using = [i.id for i in q.items if i.get("pictures") or i.get("accent")]
-    assert using == ["short-ep11-walk"]
-    opts = publish.short_options(next(i for i in q.items if i.id == "short-ep11-walk"))
-    assert opts[-4:] == ["--pictures", "ep11_walk", "--accent", "cream"]
+    using = {i.id: publish.short_options(i)[-4:] for i in q.items if i.get("pictures") or i.get("accent")}
+    assert using == {f"short-ep11-{k}": ["--pictures", f"ep11_{k}", "--accent", "cream"] for k in ("walk", "sled")}
+    assert q.by_id("short-ep11-sled").publish_at > q.by_id("short-ep11-walk").publish_at  # the pilot is read first
     assert shorts.GOLD == shorts.ACCENTS["gold"] == (250, 196, 46)
 
 
@@ -194,3 +193,62 @@ def test_unknown_options_stop_before_any_work(bad, tmp_path):
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "shorts.py"), "x", "0-1", "HOOK", str(tmp_path / "o.mp4"), *bad],
                        capture_output=True, text=True)
     assert r.returncode != 0 and "--" in r.stderr
+
+
+@pytest.mark.parametrize("take", [gait.HAUL, gait.WADE, gait.HERS])
+def test_a_planted_foot_never_slides_and_every_step_leaves_one_print(take):
+    n = np.arange(take.frames)
+    for off in (0.0, .5):
+        spots = {}
+        for i in n:
+            ph = take.phase(i) + off
+            if ph % 1 < gait.ON_GROUND:
+                spots.setdefault(int(ph // 1), []).append(take.way(i) + gait.foot(ph, take.step)[0])
+        assert spots and all(max(v) - min(v) < 0.002 for v in spots.values())  # metres
+    ahead = sorted(p[2] for p in take.prints())
+    assert np.allclose(np.diff(ahead), take.step)
+
+
+@pytest.mark.parametrize("take", [gait.HAUL, gait.WADE, gait.HERS])
+def test_the_walk_sags_and_pushes_but_never_stops_or_goes_back(take):
+    v = np.diff([take.way(i) for i in range(take.frames)])
+    assert v.min() > 0 and v.max() / v.min() > 1.5
+    lag = [take.way(i) - take.camera(i) for i in range(take.frames)]
+    assert max(map(abs, lag)) < 0.25  # they stay in the picture
+
+
+def test_every_frame_of_every_take_is_drawn():
+    for who, take in sled.TAKES.items():
+        for i in range(take.frames):
+            for name in (f"{i:03d}", f"t{i:03d}"):
+                assert (heat.ASSETS / "ep11-sled" / who / f"{name}.png").exists()
+
+
+@pytest.mark.parametrize("i", range(len(sled.SHOTS)))
+def test_the_family_s_pictures_are_bright_carry_a_little_warmth_and_stay_inside_their_take(i):
+    s = sled.SHOTS[i][1]()
+    end = (sled.SHOTS[i + 1][0] if i + 1 < len(sled.SHOTS) else 29.04) - sled.SHOTS[i][0]
+    for w in (q for q in s.parts if isinstance(q, sled.Walker) and q.who != "zip"):
+        assert w.first + end * sled.FPS <= w.take.frames  # nobody freezes in mid-step
+    im = s.frame(1.0, 0.4)
+    assert im.size == (heat.W, heat.H)
+    pic = np.asarray(im)[600:1500].astype(int)
+    assert heat.lstar(im)[600:1500].mean() > 28
+    warm = np.minimum(*(np.abs(pic - c).sum(-1) for c in WARM)) < 60
+    assert 0.0004 < warm.mean() < 0.15
+    for t in (0.0, end):  # the country reaches both sides of the frame wherever the camera has got to
+        a = np.asarray(s.frame(t, t / end))[1500:1900].astype(int)
+        assert np.abs(a[:, :6] - heat.BLUE["ink"]).sum(-1).min() > 30 and np.abs(a[:, -6:] - heat.BLUE["ink"]).sum(-1).min() > 30
+
+
+def test_the_sled_follows_late_and_its_rope_never_shrinks_to_nothing():
+    him = sled.Walker("haul", 655, 1326, .60, sled.coats(heat.BLUE)[0])
+    s = sled.Sled(him, heat.BLUE)
+    way = np.array([s.way(k / 24) for k in range(80)])
+    assert np.diff(way).min() > -0.5
+    assert all(abs(him.way(k / 24) - way[k]) < .12 * s.m for k in range(80))
+
+
+def test_the_sled_s_cuts_are_short_and_in_order():
+    spans = sled.cuts(29.03, 0.0)
+    assert all(1.2 < b - a < 3.8 for a, b in spans)

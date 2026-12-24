@@ -754,27 +754,14 @@ items:
     parent: ep11
     segments: "333.652-351.299,365.813-377.197"
     hook: "WAIST-HIGH SNOW, LIGHT SHOES"
+    pictures: ep11_sled  # second Body heat Short, with people who really walk (daystorescue/heat_ep11_sled.py)
+    accent: cream
     crop_x: 0.5
     title: "Day 5: A Garment Bag Became Their Sled"
-    publish_at: 2027-01-24T17:00:00Z
+    publish_at: 2027-01-24T17:00:00Z  # hold back if the 14 Jan pilot flops on 21 Jan (experiment 19)
     playlist: "Survival Shorts"
     source: "Sources: Los Angeles Times; AP, Jan 1993; UPI, 1993"
     contains_synthetic_media: true  # painted style: realistic AI frames of a real event (docs/style-painted.md)
-    dashboard:           # keys from episodes/ep11-stolpa.yaml; no SHELTER until the cave (they have left the truck)
-      counter: DAY
-      day1: 1992-12-30
-      gauges: [FOOD, WATER, SHELTER]
-      keys:
-      - at: 0
-        day: 5
-        levels:
-          FOOD: {level: 0.1, says: "nearly gone", est: true}
-          WATER: {level: 0.3, says: "snow only", est: true}
-        fact: "3 Jan 1993 [CALC]; they walked on Sunday [LAT1][LAT2][AP1]; food nearly gone by Sunday [LAT2][AP1]; snow for water [LAT1][UPI]"
-      - at: "they find a small cave"
-        levels:
-          SHELTER: {level: 0.3, says: "a small cave under a ledge", est: true}
-        fact: "Small cave [LAT2][UPI]; under a ledge [AP1]"
   - id: short-ep10-carrier
     kind: short
     parent: ep10
