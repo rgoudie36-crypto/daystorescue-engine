@@ -29,7 +29,7 @@ payoff.
 
 "Day [n]." as a scene opener. "Here is what happened." "The clock kept running."
 
-## Three checks before voicing (from episode 14 and the next Shorts)
+## Four checks before voicing (from episode 14 and the next Shorts)
 
 1. **But or therefore.** List the story beats. Between each two, the honest link should be "but" or "therefore".
    Where only "and then" fits, cut the beat, move it, or find the consequence in the sources. Never invent a
@@ -40,6 +40,10 @@ payoff.
    "Here's the logistics", "Here's what they did" and "Here's our reading"; 10, 11 and 13 close on "the part that
    matters" or "So why did...". Say the thing itself, and let the story pick the order. "Our reading" stays wherever a
    claim is ours, worded differently. "That was day N" stays: it is the signature.
+
+4. **Back in danger by 0:50.** After the cold open, give at most about 20 seconds of who and where, then return to
+   the danger. Put the rest of the backstory where the story needs it. Episodes 6-13 took 46 to 118 seconds, and on
+   the two episodes with a retention curve only about a third of viewers were left at one minute (experiment 22).
 
 Do not simplify further: episodes 7-13 already read at about 4th grade, with 9-10 words a sentence. Vary the
 length instead. (Adapted from artemnovitckii/content-skills, MIT, 24 Dec 2026.)

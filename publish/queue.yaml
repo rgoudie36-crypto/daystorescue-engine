@@ -31,7 +31,7 @@ defaults:                # for episode and short items
   category: 27           # Education
   default_language: en
   made_for_kids: false
-  contains_synthetic_media: false  # stylised stick-figure animation; a stock synthetic voice, not a real person's
+  contains_synthetic_media: false  # stylised drawings, not realistic footage; a stock synthetic voice, not a real person's
 
 items:
   # -- one-time fixes to the three public episodes -----------------------------------------------

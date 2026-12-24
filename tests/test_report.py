@@ -100,10 +100,29 @@ def test_related_rate_bands():
 def test_queries_filter_episodes_from_state(tmp_path):
     cat = _setup(tmp_path)
     qs = rp.queries("2026-12-29", "2027-01-05", cat)
-    assert qs[-1]["filters"] == "video==V10,V11,V12,V13"
+    assert qs[3]["filters"] == "video==V10,V11,V12,V13"
+    assert [q["filters"] for q in qs[4:]] == ["video==V10", "video==V11", "video==V12", "video==V13"]
     assert all(q["ids"] == "channel==MINE" for q in qs)
 
 
 def test_report_renders_on_the_real_queue_without_rows():
     out = rp.report([], rp.catalogue())
     assert "## Experiments" in out and "| 16 |" in out
+
+
+def test_opening_reads_the_share_left_at_each_early_mark(tmp_path):
+    chapters = tmp_path / "c.txt"
+    chapters.write_text("0:00 Cold open\n0:20 Backstory\n1:30 The storm\n1:01:00 Late\n")
+    got = rp.chapter_starts(chapters.read_text())
+    assert got == [(0, "Cold open"), (20, "Backstory"), (90, "The storm"), (3660, "Late")]
+    pull = tmp_path / "r.json"
+    pull.write_text(json.dumps({"columnHeaders": [{"name": "elapsedVideoTimeRatio"}, {"name": "audienceWatchRatio"}],
+                                "rows": [[0.3, 0.4], [0.1, 0.8], [0.2, 0.6]]}))  # a 300 s video: 90, 30, 60 s
+    out = rp.opening(rp.load_table(pull), 300, got)
+    assert [line.split("|")[1:3] for line in out.splitlines()[2:]] == [
+        [" 0:20 ", " 80% "], [" 1:00 ", " 60% "], [" 1:30 ", " 40% "], [" 61:00 ", " - "]]
+    assert rp.main(["opening", "--retention", str(pull), "--length", "300", "--chapters", str(chapters)]) == 0
+
+
+def test_opening_says_so_when_youtube_has_no_curve():
+    assert "No retention data" in rp.opening([], 300, [(0, "Cold open")])

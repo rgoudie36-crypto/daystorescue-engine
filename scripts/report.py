@@ -1,6 +1,6 @@
 """Turn a YouTube Analytics pull into the weekly scorecard and the per-experiment table.
 
-Two subcommands, no network and no keys:
+Three subcommands, no network and no keys:
 
   python scripts/report.py queries --start 2026-12-10 --end 2026-12-17
       Prints the YOUTUBE_QUERY_ANALYTICS argument sets (Composio) for one pull: by video, by
@@ -12,6 +12,11 @@ Two subcommands, no network and no keys:
       one) and prints Markdown: a data audit, the per-video table, Shorts vs episodes, and one row
       per running experiment with its arms, its sample against the pre-registered minimum, and the
       pass line from docs/experiments.md.
+
+  python scripts/report.py opening --retention ep07.json --length 554 --chapters out/ep07-oldham.chapters.txt
+      Reads one episode's audience retention (the last queries `queries` prints, one per episode) and
+      prints the share still watching at the end of the cold open, at 60 s and at each of the first
+      chapters (experiment 22).
 
 Pulls hold channel numbers: save them under out/ (git-ignored), never in docs. The verdicts are
 mechanical reads of the pass lines; keep, drop or extend is still decided in the retro.
@@ -283,7 +288,36 @@ def queries(start: str, end: str, cat: dict[str, Video]) -> list[dict]:
          "sort": "day"},
         {**base, "dimensions": "insightTrafficSourceType", "metrics": "views,estimatedMinutesWatched",
          "filters": "video==" + ",".join(episode_ids(cat)), "sort": "-views"},
+    ] + [
+        {**base, "dimensions": "elapsedVideoTimeRatio", "metrics": "audienceWatchRatio", "filters": f"video=={v}"}
+        for v in episode_ids(cat)
     ]
+
+
+def chapter_starts(text: str) -> list[tuple[int, str]]:
+    """The `m:ss name` (or `h:mm:ss name`) lines of a chapters file, in seconds."""
+    out = []
+    for line in filter(str.strip, text.splitlines()):
+        clock, _, name = line.strip().partition(" ")
+        sec = 0
+        for part in clock.split(":"):
+            sec = sec * 60 + int(part)
+        out.append((sec, name))
+    return out
+
+
+def opening(rows: list[dict], length: float, chapters: list[tuple[int, str]], first: int = 4) -> str:
+    """Share still watching at 60 s and at the start of the first chapters. YouTube gives one reading per
+    1% of the video, so each time takes the first reading at or after it."""
+    curve = sorted((float(r["elapsedVideoTimeRatio"]) * length, float(r["audienceWatchRatio"])) for r in rows)
+    if not curve:
+        return "No retention data: YouTube shows none for videos with very few views.\n"
+    marks = sorted([(s, f"starts: {n}") for s, n in chapters[1:first]] + [(60, "one minute")])
+    out = ["| At | Still watching | What happens |", "|---|---|---|"]
+    for sec, what in marks:
+        got = next((w for s, w in curve if s >= sec), None)
+        out.append(f"| {sec // 60}:{sec % 60:02d} | {'-' if got is None else f'{got:.0%}'} | {what} |")
+    return "\n".join(out) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -296,10 +330,17 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--videos", type=Path, required=True)
     t.add_argument("--episode-sources", type=Path)
     t.add_argument("--days", type=Path)
+    o = sub.add_parser("opening")
+    o.add_argument("--retention", type=Path, required=True)
+    o.add_argument("--length", type=float, required=True, help="seconds")
+    o.add_argument("--chapters", type=Path, required=True)
     for p in (q, t):
         p.add_argument("--queue", type=Path, default=QUEUE)
         p.add_argument("--state", type=Path, default=STATE)
     args = ap.parse_args(argv)
+    if args.cmd == "opening":
+        sys.stdout.write(opening(load_table(args.retention), args.length, chapter_starts(args.chapters.read_text())))
+        return 0
     cat = catalogue(args.queue, args.state)
     if args.cmd == "queries":
         print(json.dumps([{"tool_slug": "YOUTUBE_QUERY_ANALYTICS", "arguments": a}
