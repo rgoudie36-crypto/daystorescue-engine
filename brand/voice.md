@@ -29,6 +29,17 @@ payoff.
 
 "Day [n]." as a scene opener. "Here is what happened." "The clock kept running."
 
+## Two checks before voicing (from episode 14 and the next Shorts)
+
+1. **But or therefore.** List the story beats. Between each two, the honest link should be "but" or "therefore".
+   Where only "and then" fits, cut the beat, move it, or find the consequence in the sources. Never invent a
+   cause to make the link work.
+2. **A Short's last line leads back to its first.** Shorts replay, so end on a line that makes the opening mean
+   more. The end note stays on screen, not in the narration.
+
+Do not simplify further: episodes 7-13 already read at about 4th grade, with 9-10 words a sentence. Vary the
+length instead. (Adapted from artemnovitckii/content-skills, MIT, 24 Dec 2026.)
+
 ## What we will not claim
 
 Any fact without a source in the episode script; any number we cannot cite; how anyone felt
