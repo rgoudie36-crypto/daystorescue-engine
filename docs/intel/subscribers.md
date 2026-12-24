@@ -303,6 +303,17 @@ not count towards monetisation.
 2. **For the 5 Jan story pick:** add a preference for a rescue people already know, where a group they root for comes
    out alive. This is a hunch from the Thai cave numbers, to be tested by the pick and not treated as proven.
 
+## Update, 24 Dec 2026 (evening): what the scout run adds
+
+Details in 2026-12-24.md. No new method with evidence was found.
+
+| # | Evidence | Tag | Verdict |
+|---|---|---|---|
+| U10 | **The Shorts feed has nearly stopped showing us**: 110, 24 and 2 feed views on 20, 21 and 22 Dec. YouTube confirmed a Shorts fault on 21 Dec and says it is fixed; creators still report it ([thread](https://support.google.com/youtube/thread/482113939?hl=en)). | Certain (counts) / Likely (same cause) | **ADOPT**: leave Shorts posted during the stall out of experiment 17's subscriber rate. |
+| U11 | **Known group rescues are not a sure thing.** On channels under 1,000 subscribers, long videos on six household-name stories had a median of 25 views, against 72 for little-known ones (one story supplies most of the little-known successes). Our Chile Shorts, also a known group rescue, brought no subscribers. | Certain (counts) / Likely (reading) | **TEST** (T2 in 2026-12-24.md): known group rescues against other stories, judged on subscribers. |
+
+The preference for known rescues in "What changes" above stays a hunch.
+
 ## Spend
 
 GetAnyAPI via Composio (instant account): 1 channel lookup, 2 searches and 13 transcript calls billed in confirmed

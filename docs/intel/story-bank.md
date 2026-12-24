@@ -1,8 +1,72 @@
-# Story bank, 15 Dec 2026 (updated 21 Dec 2026)
+# Story bank, 15 Dec 2026 (updated 24 Dec 2026)
 
 Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 Dec). These are ideas with
 evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
 data, [Verify] = a fact the script writer must check against a primary source before recording.
+
+## Story screen, 24 Dec 2026 (research only; production paused, no pick)
+
+Method: the refined rule (decisions.md, 15-16 Dec). Name plus generic phrasings in English, Spanish, Portuguese and Russian
+where useful (German, Chinese, Japanese for some), GetAnyAPI YouTube search, 24 Dec. Counts are [Certain]; scores are
+judgement. **This replaces the 21 Dec ranking below.**
+
+| Rank | Story | Outcome | Over 100k | Largest recent faceless or non-English rival (60 d) | Window to 24 Mar | Score | Verdict |
+|---|---|---|---|---|---|---|---|
+| 1 | **Hansa ice floe, 1869-70** (new) | survived, all 14 | 0 | Sekunden Davor (de) 2.6k, 1 mo; about 8 small uploads, one a day old | 11-15 Jan | 29 | **Pass** |
+| 2 | Low's Gully, 1994 | survived | 0 | none found | 21 Feb | 29 | Pass |
+| 3 | Alpazat, 2004 | survived | 0 | 23 (13 d) | 17-24 Mar | 26 | Pass |
+| 4 | Beaconsfield, 2006 | 2 rescued, 1 died | 2 | Greggo 7.1k (21 Dec); the rest is TV news | none | 26 | Pass, backup |
+| 5 | **Trevessa lifeboats, 1923** (new) | mixed, about 33 of 44 | 0 | 72 | none | 23 | Pass, demand unproven |
+| - | Tony Bullimore, 1997 (new) | survived | 0 long videos (a Short has 1.66M) | 743, 8 d | 5-9 Jan, 30 years | 22 | Pass; one man, 4 days, close to ep8 |
+| - | Strathmore, Crozet Islands 1875-76 (new) | mixed, about 44-49 of 88 | 0 | Last Entry 5.0k, 1 mo | 21-22 Jan | 22 | Pass; half died, so it uses a fatal slot |
+| - | Duff children, 1864 | survived | 1 | 871 | none | 21 | Pass |
+| - | HMS Guardian, 1789-90 (new) | mixed; most of those in the boats were lost [Verify] | 0 | 1.4k (pt), 12 d | 21 Feb [Verify] | 19 | Pass; bank only |
+| - | Dunedin Star, 1942 (new) | castaways survived; two rescuers died [Verify] | 0 on the story | Mas Aconteceu 480, 1 mo | none | 19 | Pass; bank only |
+| - | Akademik Shokalskiy, 2013 (new) | survived, all | 0 | 330 | 24 Dec-2 Jan | 16 | Pass; 10 days, low danger |
+| - | Wangjialing mine, 2010 (new) | 115 rescued, 38 died | 0 | 6 | none (28 Mar) | 16 | Pass; thin English sources |
+| - | **Chelyuskin, 1934** | survived | 3 | **Russian: 39.5k, 8 d; 139.5k, about 2 mo; 18.4k, about 2 mo** | 13 Feb | - | **Fail**. Passes the looser rule proposed 23 Dec |
+| - | **Bligh's launch, 1789** | mixed | 1 | **Nauvo 98k and Voyagery 25k, 3 wk** | none | - | **Fail** |
+| - | Papanin, North Pole-1, 1938 (new) | survived | 0 | **Russian 17.5k, 2 wk** | 19 Feb | - | **Fail** |
+| - | Grafton, 1864 (new) | survived | 0 | **THE GEO VIBE 19.9k, 1 mo**; Russian 42k, about 2 mo | 3 Jan [Verify] | - | **Fail** |
+| - | Nordenskjöld, Antarctica 1903 (new) | nearly all survived | 0 | **Polar Survival 17.0k, 1 mo**; 95k, about 2 mo | 12 Feb [Verify] | - | **Fail** |
+| - | Robertson family, 1972 (new) | survived | 0 found | **Spanish 32k, Portuguese 29k, 1 mo** | none | - | **Fail** |
+| - | Jukichi, 484 days, 1813 (new) | mixed | 1 | **Japanese 288k, about 2 mo; Atlas One 36k, 1 mo** | none | - | **Fail** |
+
+Not re-checked today: Bergemoletto, Hushan, Zaandam (passed 21 Dec). Bligh and Chelyuskin's rivals were already public on
+21 Dec and that search missed them, so treat every pass here as provisional until a second clean run. Two borderline "about
+2 months" dates (Grafton, Nordenskjöld) do not decide those verdicts; the one-month-old videos do.
+
+### Hansa: 14 men on an ice floe (score 29)
+- **Hook:** The ice was crushing their ship, so fourteen men built a house on a floating slab of ice, out of coal. In January the
+  slab broke up around the house.
+- **Dates:** ship lost about 19-22 Oct 1869 off East Greenland (sources differ); house destroyed in the storms of 11-15 Jan
+  1870; floe left after "200 days"; German mission at Friedrichsthal reached in June 1870, about the 13th or 14th [Verify].
+- **Outcome:** all 14 reached the mission. The book lists 6, 3 and 5 men in the three boats and mentions "fourteen famished
+  stomachs" at the mission table. [Certain, primary source] One man's mental health is said to have suffered: leave it out or
+  handle with care [Verify].
+- **Decision point:** stay on the shrinking floe or take to the boats. The captain would not decide alone and asked everyone;
+  only Dr Laube hesitated. [Certain, primary source]
+- **Counter:** days on the ice, latitude drifting south, and the size of the floe [Verify the measurements].
+- **Sources:** Koldewey and Hegemann, *The German Arctic Expedition of 1869-70*, English edition
+  ([Project Gutenberg](https://www.gutenberg.org/ebooks/79056)); *Arctic* 43(1)
+  ([AINA](https://pubs.aina.ucalgary.ca//arctic/Arctic43-1-83.pdf)); the 1870 report at
+  [German History in Documents](https://germanhistorydocs.org/forging-an-empire-bismarckian-germany-1866-1890/germany-s-second-north-polar-expedition-september-11-1870).
+  The last two were seen only as search extracts. Much rests on the crew's own account.
+- **Demand:** weak by name (5 Wikipedia views a day). The situation is proven: Yoreed Unveiled's 1871 ice-floe video has 773k
+  in 13 days.
+- **Risks:** another cold story; German channels are arriving. Greenlanders must not be drawn or described the way the 1874
+  book does.
+
+### Trevessa: two lifeboats, 1,700 miles (score 23)
+- **Hook:** The ship sank at night in the Indian Ocean. The captain chose to sail for land rather than wait to be found.
+- **Dates:** sank June 1923; the captain's boat reached Rodrigues after about 23 days, the mate's reached Mauritius after 25.
+- **Outcome:** mixed. About 33 of 44 lived [Verify both numbers]. **Decision point:** wait near the wreck or sail.
+- **Sources (seen only as search extracts; read them in full first):** 1923 newspapers on
+  [Papers Past](https://paperspast.natlib.govt.nz/newspapers/WC19240328.2.49);
+  [Press and Journal](https://www.pressandjournal.co.uk/fp/past-times/5797831/how-braemar-wireless-operator-and-aberdeen-master-became-national-heroes-after-23-days-at-sea-in-a-lifeboat/)
+  (44 aboard). The number of deaths is not settled between them.
+- **Demand:** unproven; the best video has 1.5k. **Risk:** old reports describe the crew by race; name the men who died where the
+  record allows.
 
 ## Story screen, 21 Dec 2026 (research only; production paused, no pick)
 
