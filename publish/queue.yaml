@@ -590,10 +590,11 @@ items:
   - id: short-ep09-chain
     kind: short
     parent: ep09
-    segments: "732.5-753.5"
-    hook: "9 DAYS OUT OF 63"
+    segments: "419.26-424.95,429.65-434.08,663.70-670.75,747.23-753.45"  # opens on the German garrison, not a count (24 Dec)
+    replaces: d9D775nDHzo  # re-cut with the danger first
+    hook: "CARRIED PAST THE GERMANS"
     crop_x: 0.5
-    title: "He Moved Alone for Only 9 of 63 Days"
+    title: "70 People Risked Their Lives for Him"
     publish_at: 2027-01-07T17:00:00Z
     end_pointer: true  # experiment 17: subscribe pointer instead of the FULL VIDEO note
     playlist: "Survival Shorts"

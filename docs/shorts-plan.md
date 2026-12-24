@@ -180,7 +180,7 @@ above the label, as they do for the note. QA stills: out/qa/exp17/ (not in git).
 | short-ep05-river | 1 Jan | re-cut, `replaces: a_9ucj3lnF8` (the 16 Dec arrow cut, which replaced Hxk-qqWng6I) |
 | short-ep09-coldopen | 3 Jan | re-cut, `replaces: FS5mfWG938s` (the run after ep05's) |
 | short-ep09-snow | 6 Jan | first cut |
-| short-ep09-chain | 7 Jan | first cut |
+| short-ep09-chain | 7 Jan | re-cut 24 Dec: opens on the stretcher passing the German garrison, not on a count |
 | short-ep11-anniversary | 29 Dec | first cut |
 | short-ep11-coldopen | 9 Jan | first cut |
 | short-ep11-days | 14 Jan | first cut |
