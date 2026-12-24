@@ -732,6 +732,12 @@ above; re-cut from the real voice. Titles to run through title.py before posting
 
 ## Notes
 
+- **Rewrite before voicing (full-script audit, 24 Dec 2026; brand/voice.md check 3):** six "Here's..." signposts, the
+  same three as episodes 10-13; "Manly wrote/writes" and similar about 15 times (use a map, card or on-screen quote
+  for some, keep the source tags); the date dispute interrupts the story in sections 4 and 6 (tell it once, near the
+  end); the cold open's last line only announces the story (end on "Two families don't."); section 13 repeats what
+  sections 9 and 12 already told. Facts and sources do not change.
+
 - Spend for this file: $0. No Composio, no GetAnyAPI, no paid scrapes, no ElevenLabs, no image calls. Manly from
   Project Gutenberg (free); NPS, govinfo and Wikipedia via the session's fetch and search tools (no cost). The
   saturation re-check is still to run before voicing (see above).
