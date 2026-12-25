@@ -765,6 +765,15 @@
         "playlist": "done"
       },
       "video_id": "9vUk64wxyBI"
+    },
+    "short-ep11-walk": {
+      "at": "2026-12-25T11:44:13Z",
+      "publish_at": "2027-01-14T17:00:00Z",
+      "status": "uploaded",
+      "steps": {
+        "playlist": "done"
+      },
+      "video_id": "arkTaKaYqjY"
     }
   }
 }
