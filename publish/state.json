@@ -641,13 +641,20 @@
       "video_id": "GEEFTPnUFug"
     },
     "short-ep09-chain": {
-      "at": "2026-12-17T17:20:57Z",
+      "at": "2026-12-25T05:43:34Z",
       "publish_at": "2027-01-07T17:00:00Z",
+      "replaced": [
+        {
+          "deleted_at": "2026-12-25T06:30:02Z",
+          "publish_at": "2027-01-07T17:00:00Z",
+          "video_id": "d9D775nDHzo"
+        }
+      ],
       "status": "uploaded",
       "steps": {
         "playlist": "done"
       },
-      "video_id": "d9D775nDHzo"
+      "video_id": "r_T-Nj7QnIo"
     },
     "short-ep09-choice": {
       "at": "2026-12-23T11:23:43Z",
