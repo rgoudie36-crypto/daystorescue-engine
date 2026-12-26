@@ -32,6 +32,7 @@ The owner approved this on 22 Dec for eps 4-13. The agent posts; the owner pins 
 
 Posted 22 Dec: eps 4, 5, 6, 7 and 8 (sources only; ep07's starts with the "nearest land" correction).
 Posted 23 Dec: ep09 (question + sources).
+Posted 26 Dec: ep10 (question + sources; the 25 Dec try hit the quota).
 
 ## Channel trailer
 The council (Scout) found the trailer slot still exists but plays once, to non-subscribers, on a page
