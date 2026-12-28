@@ -1,4 +1,4 @@
-# Subscribers: what acquires and keeps them (15 Dec 2026, updated 24 Dec 2026)
+# Subscribers: what acquires and keeps them (15 Dec 2026, updated 28 Dec 2026)
 
 Question: what actually wins and keeps subscribers for a small faceless documentary channel in late 2026, and which
 of those methods can Day Count Files use inside its rules?
@@ -313,6 +313,10 @@ Details in 2026-12-24.md. No new method with evidence was found.
 | U11 | **Known group rescues are not a sure thing.** On channels under 1,000 subscribers, long videos on six household-name stories had a median of 25 views, against 72 for little-known ones (one story supplies most of the little-known successes). Our Chile Shorts, also a known group rescue, brought no subscribers. | Certain (counts) / Likely (reading) | **TEST** (T2 in 2026-12-24.md): known group rescues against other stories, judged on subscribers. |
 
 The preference for known rescues in "What changes" above stays a hunch.
+
+## Update, 28 Dec 2026
+
+No new method with evidence. Still 5 subscribers: the last gain was on 21 Dec, and none lost since (Analytics, data to 26 Dec) [Certain]. **IGNORE** (nothing to add).
 
 ## Spend
 

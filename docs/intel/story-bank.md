@@ -1,8 +1,73 @@
-# Story bank, 15 Dec 2026 (updated 24 Dec 2026)
+# Story bank, 15 Dec 2026 (updated 28 Dec 2026)
 
 Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 Dec). These are ideas with
 evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
 data, [Verify] = a fact the script writer must check against a primary source before recording.
+
+## Story screen, 28 Dec 2026 (second run; for the 5 Jan review, no pick)
+
+Same rule as 24 Dec, run again with more languages. **This replaces the 24 Dec ranking below.** Pitches are in `2026-12-28.md`.
+Runs = clean runs so far; a story needs two before scripting (proposed). **None of the four ranked stories has been searched in Japanese, Korean or Hindi
+by name yet, so all passes are provisional.**
+
+| Rank | Story | Outcome | Days | Over 100k | Largest recent rival (60 d) | Next date | Runs | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Low's Gully, 1994 | all 10 lived | 33 | 0 | none | 21 Feb | 2 | **Pass** |
+| 2 | **Bonnievale mine (Varischetti), 1907** (new) | lived | 9 | 0 | 92 (a Hindi video has 7.5k, 4 mo) | 19-28 Mar, 120 years | 1 | Pass, needs a second run |
+| 3 | Alpazat, 2004 | all 6 lived | 8 | 1 (Spanish, 333k, Jan 2023) | tiny | 17-25 Mar | 2 | **Pass** |
+| 4 | Trevessa, 1923 | mixed, 33 of 44 lived | 23 and 25 | 0 | 673 | none | 2 | **Pass**; uses the fatal slot |
+| - | Strathmore, 1875-76 | mixed, about half died | - | 0 | 5.0k | 21-22 Jan | 2 | Pass; uses the fatal slot |
+| - | Duff, Guardian, Dunedin Star, Shokalskiy, Wangjialing | see 24 Dec | - | 0-1 | under 1k | - | 2 | Pass; bank only |
+| - | Bergemoletto, Hushan, Zaandam | see 21 Dec | - | 0 to 1 (news clip) | under 1k | 24 Jan (Zaandam) | 2 | Pass; bank only |
+| - | Moose River mine, 1936 (new) | mixed, 1 of 3 died | - | 0 | 16 | none | 1 | Pass; bank only |
+| - | Overland Relief, 1897-98 (new) | reindeer driven to trapped whalers | - | 0 | 118 | none | 1 | Pass; bank only |
+| - | Pisces III, 1973 (new) | both lived | 3 | 2 | 5.9k | none | 1 | Pass; only three days |
+| - | **Hansa, 1869-70** | all 14 lived | 237 | 0 | **Russian 22.5k, about 3 Dec** | 11-15 Jan | - | **Fail**; passes the looser rule proposed 23 Dec |
+| - | **Beaconsfield, 2006** | 2 rescued, 1 died | 14 | 3 | **Japanese 45.4k, about 27 Nov** | none | - | **Fail** |
+| - | **Bullimore, 1997** | lived | 4 | 0 | **Russian 13.1k, about 24 Dec** | 5-9 Jan | - | **Fail** |
+| - | Bertram and Klausmann, 1932 (new) | both lived | - | - | **German 46k, 1 mo; Korean 33k, 6 d** | none | - | **Fail** |
+| - | Chelyuskin, Bligh, Grafton, Robertson, Jukichi | - | - | - | same or bigger rivals | - | - | **Fail**, both runs |
+| - | Papanin, Nordenskjöld | - | - | - | rivals from 24 Dec not found this time | - | - | **Fail** kept; a search miss |
+
+### Facts now read in the sources (corrects the older entries)
+
+**Low's Gully, 1994**
+- 21 Feb: ten men start (seven British, three from Hong Kong). The five at the back were last seen on 26 Feb. The first two of the front group got out
+  after 18 days. No finishing date had been left and there was no radio, so no alarm was raised.
+- Found by helicopter on 25 Mar, thanks to an SOS in pebbles and mirrors. Two men lifted that day, the last three on 26 Mar. **Day 33**; the older "19 Mar" and "27-31 days" are wrong.
+- Why the group split is disputed between the officers and the men. Name spellings vary; check them.
+- Read: South China Morning Post reports of March-June 1994 (opening paragraphs only, paywalled);
+  [KajoMag](https://kajomag.com/the-1994-failed-british-army-expedition-down-lows-gully/), which draws on the *Independent*.
+- **Not read:** *Kinabalu Escape*, *Descent into Chaos*, the Board of Inquiry. Read at least one book from each side before scripting.
+
+**Bonnievale (Modesto Varischetti), 1907**
+- 19 Mar: a storm floods the Westralia mine. About 160 men are below; all but one get out. Tapping shows he is alive in an air pocket, roughly 15 m
+  under the water level and 300 m down.
+- A special train brings divers and gear about 560 km from Fremantle. Diver Frank Hughes, a miner, reaches him. First contact is day 4, 5 or 6 depending on the source.
+- 28 Mar: led out through water and sludge after about 206 hours. **Day 9.**
+- Read: [WA Museum](https://museum.wa.gov.au/explore/wa-goldfields/dangerous-life/miraculous-rescue);
+  [AMSJ](https://www.amsj.com.au/a-great-survival/), which reprints the diver's own 1907 newspaper account; Wikipedia.
+- Treat as hearsay: the diver idea coming from an inspector's 7-year-old son, and Herbert Hoover's part.
+
+**Alpazat, 2004**
+- 17 Mar: six men (five from the forces, one civilian guide) retreat from a flood to a camp prepared in advance. They have a phone link.
+- They turn down several Mexican offers and wait for two British divers, who arrive on 23 Mar. Out on 25 Mar (Wikipedia: by the end of the 24th).
+- Those on the surface waited five nights before telling the authorities (one source). A visa row followed.
+- Read: [AP](https://www.nbcnews.com/id/wbna4587306); [Washington Post copy](https://www.latinamericanstudies.org/mexico/cavers.htm); VOA; Wikipedia.
+- Care: four people died in a flood in another cave in the same district in July 2026 (one report, *Vanguardia*).
+
+**Trevessa, 1923**
+- Sank at about 02:45 on 4 June with 44 aboard. **33 lived, 11 died:** two in the captain's boat, nine in or soon after the mate's. One source counts 34, probably because one
+  man died after landing.
+- Captain's boat: 20 men, 22 days 19 hours, 1,556 miles, Rodrigues. Mate's boat: 24 men, 24 days 20 hours, 1,747 miles, Mauritius.
+- Two choices: wait at the wreck or sail; then on 9 June, let the faster boat go or stay together. Counter: a third of a cigarette tin of water a day.
+- Read: [Shipping Wonders of the World](https://shippingwondersoftheworld.com/trevessa.html);
+  [RNLI journal](https://lifeboatmagazinearchive.rnli.org/volume/25/280/the-story-of-the-trevessas-boats?page=121); Penwith Local History Group.
+
+**Hansa, 1869-70**
+- Coal house built 27 Sept to 3 Oct. Ship crushed 19 Oct, sank on the night of 21-22 Oct. House split on 14 Jan; five nights in the boats. Left the floe
+  7 May (day 200 from 19 Oct). Mission reached 13 June (**day 237**). All 14 lived.
+- Read: the 1874 book, chapters on the *Hansa*; the *Arctic* 43(1) profile; German History in Documents. The article draws on the book, so this is one account, not two.
 
 ## Story screen, 24 Dec 2026 (research only; production paused, no pick)
 
