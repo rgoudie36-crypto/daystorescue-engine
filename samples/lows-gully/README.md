@@ -14,3 +14,4 @@ flat inks, a route line, and a board of ten figures that shows who is out and wh
   Empire State Buildings (1,250 ft to the roof) drawn at true size for that distance. Run `scene.py` first, then
   `mkdir fr2` and `python v2.py K 4` for K = 0 to 3; the last two shots reuse the frames in `fr`, 9.9 seconds later.
   The 5,600 ft drop is measured from the terrain data to where we placed the lights, so it is approximate too.
+- **Do not reuse the 5,600 ft or 4½ towers.** They rest on our guess of where the group stopped. See docs/decisions.md, 29 Dec.

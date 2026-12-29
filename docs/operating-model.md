@@ -34,7 +34,9 @@ The owner's rule, 29 Dec 2026. It runs on every script before voicing, and again
   Not everything needs a comparison: aim for one or two an episode, at most one in a Short.
 - **A good fix** uses something most people know, and shows what it means for the people in the story. "Two spoonfuls of
   tuna" is only an amount; beside what a person normally eats in two days, it is hunger. Show it on screen if we can.
-- **Then the Critic** checks each comparison like any other fact: the sum, the source, and "about" where it is a rough one.
+- **Then the Critic** checks each comparison like any other fact: the sum, "about" where it is a rough one, and
+  above all the numbers that go in: each needs a source, not our own estimate. Compare like with like (height above sea
+  level or above the ground, roof or tip, straight down or distance walked). Never make suffering sound cute.
 - **Pass:** no *fix* items left, and the Viewer can say in their own words where the people are, what they have and
   what stands in their way.
 
