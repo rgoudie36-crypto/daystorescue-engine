@@ -10,3 +10,7 @@ flat inks, a route line, and a board of ten figures that shows who is out and wh
   `python -m daystorescue.maps fetch`, `mkdir fr`, then `python scene.py K 4` for K = 0 to 3 from this folder.
 - The route south of the summit and the five lights are approximate. Check both against the books before any real use.
 - Figures: drawn by the image model as plain silhouettes, nobody's likeness. The code removes a rifle no source mentions.
+- `v2.py` is the 31-second version with scale: the summit height as a skydiver's jump height, then the drop measured in
+  Empire State Buildings (1,250 ft to the roof) drawn at true size for that distance. Run `scene.py` first, then
+  `mkdir fr2` and `python v2.py K 4` for K = 0 to 3; the last two shots reuse the frames in `fr`, 9.9 seconds later.
+  The 5,600 ft drop is measured from the terrain data to where we placed the lights, so it is approximate too.
