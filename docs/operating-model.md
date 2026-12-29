@@ -23,6 +23,7 @@ final calls. The owner is told about larger expenses before they happen and gets
 
 Seats are hired and dropped as the work needs. Reviewers get the material, not the agent's opinion, so
 their reads are not anchored.
+Every review ends with proposals: a seat that finds a problem also pitches a way to fix it.
 
 ### The context check ("what does that even mean?")
 The owner's rule, 29 Dec 2026. It runs on every script before voicing, and again on the finished cut, for Shorts too.

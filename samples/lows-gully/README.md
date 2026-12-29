@@ -15,3 +15,7 @@ flat inks, a route line, and a board of ten figures that shows who is out and wh
   `mkdir fr2` and `python v2.py K 4` for K = 0 to 3; the last two shots reuse the frames in `fr`, 9.9 seconds later.
   The 5,600 ft drop is measured from the terrain data to where we placed the lights, so it is approximate too.
 - **Do not reuse the 5,600 ft or 4½ towers.** They rest on our guess of where the group stopped. See docs/decisions.md, 29 Dec.
+- `v4.py` (29 Dec) is the version made after the council: 33 seconds, opens on "10 went in, 5 got out", drawn scenes with
+  people between the map and the mountain, forest on the slopes. Needs `cop.npy` and `scene.py` as above. "Over 4 Empire
+  State Buildings" now rests on a reported gorge depth of 1,800 m (KajoMag, 2019), not on our guess; "between two giant
+  waterfalls", no radio and no finishing date are from the same article. Check all of it in the books before real use.
