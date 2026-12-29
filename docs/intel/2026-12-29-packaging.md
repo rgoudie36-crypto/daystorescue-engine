@@ -50,3 +50,14 @@ decision by a separate advisor. Simulated viewers are weak evidence: some refuse
 - Biggest risk: this is a reach problem. Free step: cut the opening as a Short that ends on the open question.
 - Would reverse this: real click rates at about 2,500 impressions a version, or two painted openings that hold fewer viewers
   at 30 seconds than the flat ones did.
+
+## The look, again (29 Dec): sharp paintings are our old look
+- Draft 8 and 9 of the Low's Gully opening used moving water made from our own paintings (image-to-video, about $0.10 a second at
+  1080p; ask for a file link, because replies over 10 MB are lost after we have paid). The water was fixed, but the owner said
+  the sharp images look like our current videos, which are not performing. Side by side, that is true: detailed, dark, realistic.
+- Recoloring those pictures to blue and orange (draft 10) was rejected as "an instagram filter". Style has to be in the drawing.
+- Four styles painted from nothing, two scenes each (`samples/lows-gully/styles/`): A flat poster, B cut paper, C storybook ink,
+  D bold poster shapes with layered jungle and strained people up close. Council before D existed: art director A; a simulated
+  cold viewer would click B but said all three were too pretty for a survival story. D answers both. Not reviewed by them yet.
+- Known faults in D: all-orange uniforms can read as prison jumpsuits, some faces show, ropes and head counts need checking.
+- Process rule: agree the look on two stills before animating anything. Judge motion from consecutive frames, never stills.
