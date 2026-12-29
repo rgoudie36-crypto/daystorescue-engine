@@ -27,7 +27,26 @@ Seven channels, mostly island stories, and winners are easier to find than failu
 so paid promotion is possible. Telling a 3% click rate from 4.5% takes about 2,500 impressions per version; we had 43 in 28
 days on 3 Dec. Better packaging raises clicks per showing; nobody has shown it makes YouTube show a tiny channel more.
 
-## Mock-ups (samples/packaging)
+## First mock-ups (samples/packaging), replaced by the decision below
 Low's Gully: A "Trapped in a Jungle Gorge With No Way Out"; B "5 Soldiers Stuck Between Two Giant Waterfalls";
 C "Lost in a Jungle Gorge, and No One Was Looking". Episode 10: "4 Soldiers, 1 Loaf of Bread, Lost at Sea" with NO FUEL, NO RADIO.
 Episode 9: "Hunted Through Arctic Snow for 63 Days" with 1 OF 12 GOT AWAY. Not live: waiting for the owner.
+
+## Council debate and decision (29 Dec)
+Two rounds between the Growth lead, Art director and Retention editor, with four rounds of simulated blind viewers, then a
+decision by a separate advisor. Simulated viewers are weak evidence: some refused a drawn rival that has 2.5M views.
+
+- The flat plum-and-navy thumbnails lost to our own old ones ("blur together"). All three seats then chose the painted
+  waterfall, and all three viewers ranked it last or fifth of six. The seats changed their minds.
+- "DAY 32" alone meant nothing. "10-DAY TRIP / DAY 33" was understood at once: a number needs something to measure it against.
+- Final: "5 Soldiers Trapped in a Jungle Gorge", painted SOS boulder, "10-DAY TRIP / DAY 33" (`samples/packaging/gully_final.jpg`).
+  Ranked 2nd and 4th of six against outside winners, two viewers.
+- Look: paint people and places; keep facts flat (map, route line, towers, line-up, counter). First shot = thumbnail.
+- Opening: start inside the trap, then how they got there. A cold viewer said they would leave during ten seconds of maps, so
+  a rope shot and a reason they cannot climb out were added.
+- Episode 9 stays as it is ("63 DAYS HUNTED" tested well). Episode 10 may change once, to `ep10_painted.jpg`, when Low's Gully
+  is published, if the owner agrees.
+- Withdrawn as untrue or overstated: "No One Was Looking", "No Way Out", "Hunted Through Arctic Snow for 63 Days".
+- Biggest risk: this is a reach problem. Free step: cut the opening as a Short that ends on the open question.
+- Would reverse this: real click rates at about 2,500 impressions a version, or two painted openings that hold fewer viewers
+  at 30 seconds than the flat ones did.

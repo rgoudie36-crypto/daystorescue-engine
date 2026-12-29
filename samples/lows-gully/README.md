@@ -19,3 +19,8 @@ flat inks, a route line, and a board of ten figures that shows who is out and wh
   people between the map and the mountain, forest on the slopes. Needs `cop.npy` and `scene.py` as above. "Over 4 Empire
   State Buildings" now rests on a reported gorge depth of 1,800 m (KajoMag, 2019), not on our guess; "between two giant
   waterfalls", no radio and no finishing date are from the same article. Check all of it in the books before real use.
+- `v7.py` and `mix7.py` (29 Dec) are the draft after the council debate: 40 seconds, painted scenes (`p6/`) with the flat map,
+  route line, towers, line-up and day counter. It reads `v4.py` and `p4/`; the voice clips are not in git. Source for the words
+  is KajoMag (2019): SOS in pebbles on a boulder in a river, two giant waterfalls, "a point of no return", a ten-day trip, no
+  radio or flares, no finishing date given. Day 33 (found 25 Mar, started 21 Feb) comes from our earlier notes. The pictures
+  are our own illustrations. Check everything in the books first.
