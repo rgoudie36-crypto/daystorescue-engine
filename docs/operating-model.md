@@ -16,13 +16,27 @@ final calls. The owner is told about larger expenses before they happen and gets
 |---|---|---|
 | Scout | What is working now on other channels; benchmarks our videos against them | fast model |
 | Critic | Attacks each episode and Short before release: facts, sensitivity, policy | strongest model |
-| Viewer | Watches as a stranger, second by second: hook, pacing, clarity, drop-off | strongest model |
+| Viewer | Watches as a stranger, second by second: hook, pacing, clarity, drop-off. Also runs the context check below | strongest model |
 | Art director | Owns the look; runs style tests against competitors | strongest model |
 | Growth lead | Titles, thumbnails, Shorts, analytics, schedule | strongest model |
 | Advisor | Second opinion on big decisions only: niche or format changes, spend over $25, publishing policy risk, anything hard to reverse. Gets the evidence, not the agent's conclusion | Fable 5.2 |
 
 Seats are hired and dropped as the work needs. Reviewers get the material, not the agent's opinion, so
 their reads are not anchored.
+
+### The context check ("what does that even mean?")
+The owner's rule, 29 Dec 2026. It runs on every script before voicing, and again on the finished cut, for Shorts too.
+- **Who:** a new Viewer each time, who has not worked on the story. They get only the script or the video: no research
+  notes, no sources, no hint about what to look for.
+- **What:** they list each moment where a normal person would not feel what it means: size, distance, height, food, water,
+  cold, time, weight, money, odds, jobs, tools, places and special words. For each one they write what they pictured.
+- **Sort each one:** *fix* if the story turns on it, *simplify* if a plainer word is enough, *leave* if it does not matter.
+  Not everything needs a comparison: aim for one or two an episode, at most one in a Short.
+- **A good fix** uses something most people know, and shows what it means for the people in the story. "Two spoonfuls of
+  tuna" is only an amount; beside what a person normally eats in two days, it is hunger. Show it on screen if we can.
+- **Then the Critic** checks each comparison like any other fact: the sum, the source, and "about" where it is a rough one.
+- **Pass:** no *fix* items left, and the Viewer can say in their own words where the people are, what they have and
+  what stands in their way.
 
 ### Big decisions: sealed counter-plan, bets, clean data
 Adopted 2026-12-03 from the Did The AI Work? lane, which ran it first.
