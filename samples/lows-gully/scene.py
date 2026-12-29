@@ -135,13 +135,13 @@ def board(t):
         im.paste(body,(0,0),full); im.paste(GLOW,(0,0),rim.point(lambda v:int(v*on*fade)))
     f=ease((t-.15)/.4); 
     text(im,96,84,'TEN WENT IN',84,f*(1-ease((t-1.75)/.3)))
-    a=ease((t-2.25)/.4); text(im,500,905,'5 OUT',72,a,anchor='ma'); b=ease((t-3.3)/.4); text(im,1422,905,'5 NO WORD',72,b,fill=heat.mix(CREAM,heat.BLUE['foam'],.5),anchor='ma')
+    a=ease((t-2.25)/.4); text(im,500,905,'5 OUT',72,a,anchor='ma'); b=ease((t-3.3)/.4); text(im,1422,905,'5 STILL MISSING',72,b,fill=heat.mix(CREAM,heat.BLUE['foam'],.5),anchor='ma')
     return im
 def gorge(t):
     u=t/5; p=np.array([250,5000,2950.])+(np.array([-150,7400,4250.])-np.array([250,5000,2950.]))*(ease(u)*.6+u*.4); c=Cam(p,(-120,500,2620),50); im,dep=land(c,t+30,level=1450); im=Image.blend(im,Image.new('RGB',(W,H),heat.BLUE['ink']),.12)
     n=int(.545*len(WAY)); x,y,d=c.proj(WAY[n,0],WAY[n,1],WZ[n]); r=5200/d*13
     for i,(a,b) in enumerate(((-2.4,.2),(-1.1,-.5),(.2,.3),(1.3,-.3),(2.5,.4))): ember(im,x+a*r*1.5,y+b*r,r*.55,(.8+.2*math.sin(t*2.1+i*1.9)))
-    shade(im,ease((t-.2)/.4)); text(im,96,84,'5 STILL MISSING',84,ease((t-.2)/.4)); text(im,100,184,'last seen 26 February',36,ease((t-.2)/.4),b=500); return im
+    shade(im,ease((t-.2)/.4)); text(im,96,84,'SOMEWHERE DOWN HERE',84,ease((t-.2)/.4)); text(im,100,184,'last seen 26 February',36,ease((t-.2)/.4),b=500); return im
 SHOTS=[(0,3.7,chart),(3.3,11.9,over_top),(11.6,17.0,board),(16.7,T,gorge)]
 def frame(n):
     t=n/FPS; out=None
