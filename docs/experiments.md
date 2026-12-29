@@ -41,7 +41,7 @@ Each experiment changes one thing, names a success metric and a decision date, a
 - 2026-12-29 (owner, Studio; reported done, not checked by us). Related video set on short-ep11-anniversary. End screens set on eps 11 and 12. Episode 10's end screen corrected: from 25 Dec its video box covered the NEXT CLOCK card and the Subscribe circle sat below the ring. Its question comment is pinned.
 | # | Started | Change | Metric | Decide by | Result |
 |---|---|---|---|---|---|
-| 6 | 2026-12-15 | Related video links from Shorts to episodes | Related-video clicks / Short views (Studio), 14 days | 2026-12-29 | <1%: Shorts stay mainly a reach tool; >=2%: add a second daily Short |
+| 6 | 2026-12-15 | Related video links from Shorts to episodes | Related-video clicks / Short views (Studio), 14 days | 2026-12-29 | <1%: Shorts stay mainly a reach tool; >=2%: add a second daily Short. **CLOSED 29 Dec:** sources we can see cover 94.9% of the 97 long-video views, so Shorts sent at most about 5 from 3.9K Short views (about 0.13%). Shorts stay mainly a reach tool; no second daily Short |
 | 7 | ep09 | Survival dashboard + one decision point in long-form | Average view % and 30 s retention vs eps 6-8 | 14 days after ep09 | keep if >= +5 points |
 | 8 | next Shorts batch | Dashboard overlaid on Shorts, 3 pairs vs matched non-dashboard Shorts | Stayed-to-watch %, related-video clicks; each Short >= 500 views | after 3 pairs | keep if stayed % >= +3 points across pairs |
 | 9 | ep09 | Thumbnail: count plus one word ("N DAYS ALONE") vs current, Studio Test & Compare | Watch-time share (Test & Compare winner) | Test & Compare result | adopt if it wins on ep09 and ep10 |
