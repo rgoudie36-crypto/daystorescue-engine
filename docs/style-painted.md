@@ -159,6 +159,8 @@ Drawn by the engine (`daystorescue/endplate.py`); the only generated part is one
   and the controls band stay empty, and the block's rules.
 - End-screen setup in Studio (the owner, once, then "Import from video"): Subscribe element on the ring
   (layout px 90-250 x 330-490 of 1280x720), video element over the slot (668-1212 x 322-628), from the plate's start.
+  Studio stops the box a little higher than the slot: drag it down until it touches the bottom of the striped
+  area, and check that the whole card can be read before importing it into other episodes.
 
 ## Survival dashboard (the channel's signature, December 2026 on)
 
