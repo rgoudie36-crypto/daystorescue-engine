@@ -39,7 +39,9 @@ kept 74% and 63% and were hardly shown, and the feed dropped for every Short at 
 
 ## Head to head (owner's proposal, 30 Dec 2026)
 Two sides, one channel. **Owner's side:** the owner picks the topic and shapes it, Claude builds it. **Claude's side:** Claude and
-Fable pick and shape it with no input from the owner. Start date waits for the owner's OK to hold the older scheduled Shorts.
+Fable pick and shape it with no input from the owner. **Starts Monday 11 Jan 2027** (owner, 30 Dec: Claude picks the start, and the finished Shorts still get used). Week 1 runs
+Mon 11 to Sat 16 Jan: owner's side Mon, Wed, Fri; Claude's side Tue, Thu, Sat. Last Short read Sat 23 Jan. The older Shorts run
+daily to 9 Jan, then one each Sunday from 17 Jan to 7 Mar. Sunday Shorts score for nobody.
 
 - **Shorts:** one a day, sides alternating, three each a week, Sunday off. The side that opens the week swaps every week.
 - **Full videos:** sides take turns, owner first. A story earns one by doing well as a Short.

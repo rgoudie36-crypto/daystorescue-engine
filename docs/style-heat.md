@@ -1,6 +1,6 @@
 # Style: Body heat (pilot)
 
-Piloted by short-ep11-walk, 14 Jan 2027 (experiment 18 in docs/experiments.md). Not the channel's look until that test and its follow-ups say so.
+Piloted by short-ep11-walk, 17 Jan 2027 (experiment 18 in docs/experiments.md). Not the channel's look until that test and its follow-ups say so.
 
 "Brightness" means average perceived lightness (L*), 0 black to 100 white. `lstar()` in `daystorescue/heat.py` measures it. Targets are working choices, not proven to lift views.
 
@@ -61,7 +61,7 @@ Brighten with sky, horizon, water planes, snow and window light. Never with haze
 - Keep one person's clothes and hood the same in every picture.
 - Working code: `daystorescue/heat.py` and `heat_ep11_walk.py`.
 
-## 8. People who walk (second Short, 24 Jan 2027)
+## 8. People who walk (second Short, 31 Jan 2027)
 Approved by the owner on 24 Dec as the one exception to "a person holds still".
 - One new drawing for every frame (24 a second), made from a posed 3D figure and flattened to our inks. Never a cut-out that slides or rocks.
 - A planted foot does not move. The ground, the footprints and the sled take their timing from the same `gait.Take`.

@@ -28,3 +28,5 @@ The 3D scripts are not in this public repo, because the 3D tool's scripting lice
 ## Fire (30 Dec, after "the fire doesn't look good")
 The first flame came out pink and smooth. Now the 3D flame gives only its heat, and `comp.py` colors it: deep red edges, orange
 body, yellow heart, smoke behind, sparks along the wind. The 2.5 s moving test took about 6 minutes to render, so draft at 60% size.
+Then the owner saw it look wrong at the left tail: the plume ran behind the fin, was cut to a hard edge and came out the other
+side. It now ends before the tail and only lights it (3D plume 9.5 long instead of 17).

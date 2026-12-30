@@ -1078,19 +1078,21 @@ def test_experiment_17_shorts_carry_the_pointer_and_swap_the_upload():
     assert not publish.wants_end_pointer(q.by_id("short-ep09-choice"))  # experiment 10's A/B ending
     assert not publish.wants_end_pointer(q.by_id("short-ep10-choice"))
     # from episodes 10 and 11 on, every other Short in the order planned on 16 Dec, the A/B Short left out of the
-    # count. The look pilot (experiment 18) traded dates with short-ep11-days on 23 Dec; both keep their endings.
-    walk, days = q.by_id("short-ep11-walk"), q.by_id("short-ep11-days")
-    planned = {walk.id: days.publish_at, days.id: walk.publish_at}
-    new = sorted((i for i in q.items if i.kind == "short" and i.raw["parent"] in ("ep10", "ep11")
-                  and not i.id.endswith("-choice")), key=lambda i: planned.get(i.id, i.publish_at))
+    # count. Dates have moved since (23 and 30 Dec); every Short keeps the ending it was given.
+    planned = ["short-ep11-anniversary", "short-ep10-coldopen", "short-ep11-coldopen", "short-ep10-ration",
+               "short-ep11-days", "short-ep11-advice", "short-ep10-missiles", "short-ep11-sled",
+               "short-ep10-carrier", "short-ep11-walk"]
+    assert set(planned) == {i.id for i in q.items if i.kind == "short" and i.raw["parent"] in ("ep10", "ep11")
+                            and not i.id.endswith("-choice")}
+    new = [q.by_id(qid) for qid in planned]
     assert [publish.wants_end_pointer(i) for i in new] == [k % 2 == 0 for k in range(len(new))]
 
 
 # -- episodes 10 and 11 (queued 16 Dec) -------------------------------------------------------------
 
-EP10_11 = ["short-ep11-anniversary", "short-ep10-coldopen", "short-ep11-coldopen", "short-ep10-ration",
-           "short-ep11-walk", "short-ep10-choice", "short-ep11-advice", "short-ep10-missiles",
-           "short-ep11-sled", "short-ep10-carrier", "short-ep11-days"]
+EP10_11 = ["short-ep11-anniversary", "short-ep10-coldopen", "short-ep11-coldopen", "short-ep11-walk",
+           "short-ep10-ration", "short-ep11-sled", "short-ep10-choice", "short-ep11-days",
+           "short-ep10-missiles", "short-ep11-advice", "short-ep10-carrier"]  # Sundays from 17 Jan (30 Dec)
 
 
 def parent_number(item):
