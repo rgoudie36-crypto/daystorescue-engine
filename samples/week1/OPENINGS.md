@@ -29,14 +29,23 @@ Opens on day 3 (8 March), anchored at Kangean Island.
 ## Barrel (Jean-Jacques Savin, Atlantic, 2018-19). Teller: a cheerful man of 71 who is completely fine with this
 - 0-3 s: "I'm 71, and I'm crossing the Atlantic in a barrel."
 - 3-6 s: "No engine. The ocean is driving."
-- 6-9 s: "Also, that oil tanker is coming straight at me."
-- 9-14 s: "It has right of way. It has everything of way." The waving stops, the arm sinks inside, the ship's horn sounds.
+- 6-9 s: "Also, that ship is coming straight at me."
+- 9-14 s: "It has right of way. It has everything of way." The bow stops just short of him, the ship's horn sounds.
 - The three-months-of-food joke moves to just after the opening.
-- Picture: overcast morning, three shots: close on the swell, high and wide, then low under the bow. Arm and hand only.
+- Picture: real footage seen from straight above. The barrel is the only modelled object, small enough to hold up; no close-ups,
+  no arm. The ship was at anchor: the clip runs backward and flipped so it comes toward him, the chain is painted out and
+  bow spray is added. Say "that ship", never "tanker": the footage shows a cargo ship.
+- Clips (Pexels license, not stored in git): https://www.pexels.com/video/huge-cargo-ship-on-the-water-7687569/ and Pexels
+  video 13657096 (rough water). Not used: 5784926, a river barge with a city behind it.
+- Rest of the script: "Day one. I packed food for three months." / "Nobody told the ocean." / "New Year's Eve. No meal and no
+  celebration." (tag: His real words, translated) / "So, that ship. I called it on the radio, and it turned." / "Then came
+  another one. I fired a flare." / "It missed me by 65 feet." / "Day sixty-two. A ship stopped and gave me groceries." /
+  "127 days." / "The ocean is a wonderful driver. Terrible with time."
+- The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so it also shows "DAY ??".
 - Next beats, all sourced (New York Times interview, NZ Herald reprint): a New Year storm with "no meal and no celebration" (real
   words); a second ship misses by about 20 m after he fires a flare; the foie gras goes early; a research ship resupplies him
   around day 62; the wine bottle has a message inside.
-- The tanker scare has no recorded date: show "DAY ??" in the opening, then go back to DAY 1. Say so in the description.
+- The first ship scare has no recorded date: show "DAY ??" in the opening, then go back to DAY 1. Say so in the description.
 - Counter: 26 Dec 2018 to 2 May 2019 is 127 days, the figure he and the Telegraph give. 122 counts to his arrival in the
   Caribbean on 27 April. Use 127.
 - Care: he died in January 2022 on a solo row. Warm, never mocking; no likeness, orange barrel and hands only.
