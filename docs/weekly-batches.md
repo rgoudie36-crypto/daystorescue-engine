@@ -54,4 +54,4 @@ daily to 9 Jan, then one each Sunday from 17 Jan to 7 Mar. Sunday Shorts score f
 
 | Week | Owner's side | Claude's side | Score |
 |---|---|---|---|
-| 1 | Grand Canyon; two to pick | three locked, sealed as sha256 114e9d5dc27b69afc33eb6f8aa6cec668874a1c054aae5431033e54d2128989a | |
+| 1 | Grand Canyon; island ship; Atlantic barrel (drafts in samples/week1/OPENINGS.md) | three locked, sealed as sha256 114e9d5dc27b69afc33eb6f8aa6cec668874a1c054aae5431033e54d2128989a | |
