@@ -23,3 +23,17 @@ YouTube Analytics audienceWatchRatio (1 Nov to 30 Dec), top seven Shorts, times 
 - "5 YouTube Intro Mistakes Killing Your Views" (Adam Ivy, hdGYWMNuxyg, 10,166 views in a day): aims for 70% still watching at 30 s. His own rule, and he sells coaching.
 - "I Analysed 2,609 Small YouTube Channels That Are BLOWING UP" (Ethan, -bF2lcY79Tw, 60,878 views in 4 days): 623 of the 2,609 were under two months old;
   advice is to learn patterns, then combine unrelated niches into a new one. He sells a niche tool. His data is unchecked.
+
+## Third linked video: Tim Runia, "How to Tell Better Stories than 99% of People"
+- ZhWJ7QgMc3E, 23 Dec, 182,237 views in a week, 11:33, 168K subscribers. Not watched: read from its chapters, stills and comments.
+- Chapters: trust your audience, start with desire, keep asking why, less is more, contrast, plant questions, time the
+  reveal, focus on moments. Useful to us: want first, question next, answer late.
+
+## Grand Canyon opening with picture (30 Dec)
+- The owner's point: the first cut never said why to care. The turn was in our sources and we had not used it. NPS: the
+  engines restarted and the two pilots nursed the plane to Kingman Army Air Field. Sharlot Hall Museum agrees. They
+  differ on the date (20 or 21 June) and on how many engines failed.
+- `opening2.py` plus `mix4.py`: 25 s. Canyon shots are National Park Service b-roll, stated public domain; do not imply
+  NPS endorsement or show its arrowhead. Clips used: 08_4cf27085, 08_042a6d87, 10_44f52145 (not in git).
+- Cost: voice lines only, on the existing plan. No Google credit used.
+- Dramatized lines are invented. The pilot's order is close to the reported one.
