@@ -37,10 +37,13 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   bow spray is added. Say "that ship", never "tanker": the footage shows a cargo ship.
 - Clips (Pexels license, not stored in git): https://www.pexels.com/video/huge-cargo-ship-on-the-water-7687569/ and Pexels
   video 13657096 (rough water). Not used: 5784926, a river barge with a city behind it.
-- Rest of the script: "Day one. I packed food for three months." / "Nobody told the ocean." / "New Year's Eve. No meal and no
-  celebration." (tag: His real words, translated) / "So, that ship. I called it on the radio, and it turned." / "Then came
-  another one. I fired a flare." / "It missed me by 65 feet." / "Day sixty-two. A ship stopped and gave me groceries." /
-  "127 days." / "The ocean is a wonderful driver. Terrible with time."
+- Rest of the script (44 s, after review): "Day one. I packed food for three months." / "Nobody told the ocean." / "So, that ship.
+  I called it on the radio, and it turned." / "Another ship. I fired a flare." / "It missed me by 65 feet." / "Day sixty-two. A
+  ship stopped and gave me groceries." / "127 days. I made it across." / "The ocean is a wonderful driver. Terrible with time."
+- Review (viewer, picture, editor; Fable decided): the barrel must travel with the water, or it looks anchored; the bow shows by
+  about 4 s; the New Year storm is cut (dark, no barrel, delays the ship); "Another ship", because the order of the two scares is
+  not sourced; "I made it across", because the ending never said so. Waiting for the owner's OK on the cut storm and new lines.
+- "It has right of way" is a joke, not a sourced fact: a craft that cannot steer may have priority. The owner approved the line.
 - The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so it also shows "DAY ??".
 - Next beats, all sourced (New York Times interview, NZ Herald reprint): a New Year storm with "no meal and no celebration" (real
   words); a second ship misses by about 20 m after he fires a flare; the foie gras goes early; a research ship resupplies him
