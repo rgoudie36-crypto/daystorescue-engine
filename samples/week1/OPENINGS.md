@@ -42,7 +42,13 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   ship stopped and gave me groceries." / "127 days. I made it across." / "The ocean is a wonderful driver. Terrible with time."
 - Review (viewer, picture, editor; Fable decided): the barrel must travel with the water, or it looks anchored; the bow shows by
   about 4 s; the New Year storm is cut (dark, no barrel, delays the ship); "Another ship", because the order of the two scares is
-  not sourced; "I made it across", because the ending never said so. Waiting for the owner's OK on the cut storm and new lines.
+  not sourced; "I made it across", because the ending never said so. Rejected by the owner the same day: the
+  overhead angle is "so blah" and the voice sounds like someone reading a newspaper.
+- Next version (30 Dec; devil's advocate and director reviews, Fable decided): the viewer sits inside the barrel, looking out a dim, uneven
+  window at real water. Overhead only twice: the size reveal and the 65-foot miss. The man is delighted and stubborn, recorded in one take:
+  laughs, one shout, one whisper. About 38 s. New lines: "Also... is that a ship?" / "Hello, big ship! Small barrel here!" / "They have not
+  seen me." (dramatized). Test the first 15 s; if neither the window nor an eye-level version works, the 64-day plane replaces the barrel.
+  Waiting for: the owner's choice of voice and three free clips.
 - "It has right of way" is a joke, not a sourced fact: a craft that cannot steer may have priority. The owner approved the line.
 - The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so it also shows "DAY ??".
 - Next beats, all sourced (New York Times interview, NZ Herald reprint): a New Year storm with "no meal and no celebration" (real

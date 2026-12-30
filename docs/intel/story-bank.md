@@ -4,11 +4,25 @@ Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 D
 evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
 data, [Verify] = a fact the script writer must check against a primary source before recording.
 
+## Second saturation run, 30 Dec 2026 (22:00 UTC): all four pass
+
+Four stories, 56 search phrases in all, each run by most viewed and by relevance, in English, Russian, Japanese, Korean, Hindi, Spanish and German (plus
+Malay for Low's Gully). Titles were sorted by keyword and read by eye, so counts are approximate. One search returned nothing on both tries
+("Kinabalu soldiers lost", relevance).
+
+| Story | Over 100k | Largest faceless rival, last 60 days | What changed | Verdict |
+|---|---|---|---|---|
+| Low's Gully, 1994 | 1 likely (Malay, 347k, 3 mo) | none | **First sign of demand.** ML Studios, "Even the British Army got torn up by our jungle", 5 min. Title only: not confirmed as this story | **Pass**, second clean run |
+| Bonnievale, 1907 | 0 | 97 | Two new videos in four days (English 29 min, Korean 19 min), both under 10 views | **Pass**, second clean run; window closing |
+| Alpazat, 2004 | 1 (Spanish, 333k, 2023) | 73 | Five small channels in about two weeks, all under 100 views. Three people died in a cave in the same area about July 2026: the recent news now fills the results | **Pass**, but lowest interest and a fresh tragedy next to it |
+| Trevessa, 1923 | 0 | none (German, 1.5k, 6 mo) | Nothing | **Pass**; no sign that anyone wants it |
+
+Open check: whether video -IOdgWe1xBQ is about Low's Gully. YouTube limited both our search page and the API that evening; look again after 08:00 UTC.
+
 ## Story screen, 28 Dec 2026 (second run; for the 5 Jan review, no pick)
 
 Same rule as 24 Dec, run again with more languages. **This replaces the 24 Dec ranking below.** Pitches are in `2026-12-28.md`.
-Runs = clean runs so far; a story needs two before scripting (proposed). **None of the four ranked stories has been searched in Japanese, Korean or Hindi
-by name yet, so all passes are provisional.**
+Runs = clean runs so far; a story needs two before scripting (proposed). The Japanese, Korean and Hindi searches were done on 30 Dec (section above).
 
 | Rank | Story | Outcome | Days | Over 100k | Largest recent rival (60 d) | Next date | Runs | Verdict |
 |---|---|---|---|---|---|---|---|---|
