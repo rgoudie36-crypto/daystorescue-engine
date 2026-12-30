@@ -36,3 +36,20 @@ kept 74% and 63% and were hardly shown, and the feed dropped for every Short at 
 - Grand Canyon: "They jumped out of the plane. Then it landed safely without them."
 - The turn comes inside the first 10 seconds, then a new danger opens straight away.
 - The person it happened to tells it, with a point of view. Real footage where it exists; drawings for the rest.
+
+## Head to head (owner's proposal, 30 Dec 2026)
+Two sides, one channel. **Owner's side:** the owner picks the topic and shapes it, Claude builds it. **Claude's side:** Claude and
+Fable pick and shape it with no input from the owner. Start date waits for the owner's OK to hold the older scheduled Shorts.
+
+- **Shorts:** one a day, sides alternating, three each a week, Sunday off. The side that opens the week swaps every week.
+- **Full videos:** sides take turns, owner first. A story earns one by doing well as a Short.
+- **Score, best of three points,** read when each Short is 7 days old: (1) most-viewed Short; (2) higher middle Short of the
+  three; (3) more of the second-5 audience kept to second 10. A Short shown to fewer than 100 people does not count.
+- **Fair play:** same time of day, same finish, same effort. Claude builds both, so the owner's side gets the first build slot,
+  and Claude's picks are locked before the owner's remaining picks are in.
+- **After each week:** write down what the winner did, and each side changes one thing.
+- **What it cannot tell us:** three Shorts a side is a small sample. One week is bragging rights; look for a pattern over four.
+
+| Week | Owner's side | Claude's side | Score |
+|---|---|---|---|
+| 1 | Grand Canyon; two to pick | three locked, sealed as sha256 114e9d5dc27b69afc33eb6f8aa6cec668874a1c054aae5431033e54d2128989a | |
