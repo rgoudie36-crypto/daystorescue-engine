@@ -15,6 +15,7 @@ Final, 45 s, approved 31 Dec. Every day shown comes from the Sharlot Hall Museum
 - Real words: the note and the ranger's line. Everything the airman says is ours.
 - Sources disagree: NPS dates the jump 20 June; NPS says four engines restarted, Arizona Highways three. We say no number.
 - Ours, not sourced: the campfire, the streamer on the note, how the crates look, the runway and town layout.
+- Run `python scripts/short_check.py <video>` on every finished Short before review.
 - Learned: small backlit people hold up, close ones do not. A plane facing us must grow, never shrink. Under half a second of black.
 
 ## Island ship (Dutch minesweeper Abraham Crijnssen, March 1942). Teller: a sailor, whispering and deadpan
