@@ -8,6 +8,15 @@ Rule for this side: "Day 1 of a terrible idea". Nobody has to be dying, but each
 Lines are dramatized unless marked real. The day counter is on screen throughout. Look: samples/grand-canyon/one-look/LOOK.md.
 Posting: Mon 11 Jan Grand Canyon, Wed 13 Jan island ship, Fri 15 Jan barrel.
 
+## Grand Canyon (three airmen, June 1944). Teller: one of the three, amazed and deadpan
+Final, 45 s, approved 31 Dec. Every day shown comes from the Sharlot Hall Museum account (day 1 is 21 June 1944, about 2 a.m.).
+- Order: bail out, three jump, engines restart, plane lands without them (by 9 s), town lights vanish, crash, sunrise, ledge,
+  crew (day 2), note (day 5), steak (between days 5 and 9), ranger (day 9), out (day 10), last line leads back to the start.
+- Real words: the note and the ranger's line. Everything the airman says is ours.
+- Sources disagree: NPS dates the jump 20 June; NPS says four engines restarted, Arizona Highways three. We say no number.
+- Ours, not sourced: the campfire, the streamer on the note, how the crates look, the runway and town layout.
+- Learned: small backlit people hold up, close ones do not. A plane facing us must grow, never shrink. Under half a second of black.
+
 ## Island ship (Dutch minesweeper Abraham Crijnssen, March 1942). Teller: a sailor, whispering and deadpan
 Opens on day 3 (8 March), anchored at Kangean Island.
 - "Nobody move. Islands don't move."
