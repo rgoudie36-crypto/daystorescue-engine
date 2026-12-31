@@ -48,17 +48,25 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   window at real water. Overhead only twice: the size reveal and the 65-foot miss. The man is delighted and stubborn, recorded in one take:
   laughs, one shout, one whisper. About 38 s. New lines: "Also... is that a ship?" / "Hello, big ship! Small barrel here!" / "They have not
   seen me." (dramatized). Test the first 15 s; if neither the window nor an eye-level version works, the 64-day plane replaces the barrel.
+- Window version built (31 Dec, 44 s): the owner saw the first 18 s and said "Yeah that's different". Real wet-glass sea clip (Pexels 3184534)
+  behind a wall of photographed wood; the approaching ship is our model, kept behind the glass, never clear and close. "They have not
+  seen me" uses a clip filmed from a container ship's bridge (Pexels 14896224) with a tiny barrel ahead: the only shot outside.
+- Council on the full cut (viewer, director; Fable decided): one ship model per scene; the turn must keep the bow and sky in view; the near
+  miss is the ship's side passing the window in flare light, not the overhead; the overhead ending is gone; the ship is visible from
+  the first frame; two seconds of dead air cut; the counter shows only days we know (1, 5, 62, 127), because it had run
+  backwards. Day 5 = 31 Dec: he left on 26 Dec, and day 127 is 2 May by the same count.
+- Food: he was resupplied about day 62; what was in the crate is our invention, so never claim it.
   Voice: Julien, library voice 3sABmxWSRHe5KmdsgKZJ, the owner's choice (31 Dec: new to the channel, upbeat but clear).
   Full soundtrack recorded, 46 s: opening above / "It heard me! It's turning! Merci, big ship!" / "New Year's Eve. No meal and no celebration."
   (real words, translated; mark on screen) / "Another ship! I fire a flare! It missed me by 65 feet." / "Day 62! A ship stopped and gave me
   groceries!" / "127 days. I made it across! The ocean is a wonderful driver. Terrible with time." The ship must be seen by about 6 s,
-  before he mentions it. Waiting for: three free clips.
+  before he mentions it..
 - "It has right of way" is a joke, not a sourced fact: a craft that cannot steer may have priority. The owner approved the line.
-- The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so it also shows "DAY ??".
+- The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so the counter hides there too.
 - Next beats, all sourced (New York Times interview, NZ Herald reprint): a New Year storm with "no meal and no celebration" (real
   words); a second ship misses by about 20 m after he fires a flare; the foie gras goes early; a research ship resupplies him
   around day 62; the wine bottle has a message inside.
-- The first ship scare has no recorded date: show "DAY ??" in the opening, then go back to DAY 1. Say so in the description.
+- The first ship scare has no recorded date: the counter hides. Say so in the description.
 - Counter: 26 Dec 2018 to 2 May 2019 is 127 days, the figure he and the Telegraph give. 122 counts to his arrival in the
   Caribbean on 27 April. Use 127.
 - Care: he died in January 2022 on a solo row. Warm, never mocking; no likeness, orange barrel and hands only.
