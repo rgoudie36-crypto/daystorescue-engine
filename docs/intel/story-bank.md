@@ -1,8 +1,59 @@
-# Story bank, 15 Dec 2026 (updated 28 Dec 2026)
+# Story bank, 15 Dec 2026 (updated 31 Dec 2026)
 
 Candidate stories for Day Count Files after episode 9 (Baalsrud, publishing 22 Dec). These are ideas with
 evidence attached, not decisions. Tags: [Certain] = I saw the data (source given), [Likely] = inferred from
 data, [Verify] = a fact the script writer must check against a primary source before recording.
+
+## New candidates, 31 Dec 2026 (first run only)
+
+Test: a "wait, what?" sentence, and days that count. It need not be survival. **Weaker check than usual:** web search limited to YouTube plus public channel feeds, so rivals'
+views are known only for each channel's latest 15 videos. English for all three; Spanish and Japanese for the balloon, Russian for the balloon and the airship, a single
+Japanese try for the cow and the airship. A second full run is needed before scripting. Wikipedia views are September to November, per day.
+
+| Rank | Story | Outcome | Days | Rivals found | Wiki/day | Next date | Verdict |
+|---|---|---|---|---|---|---|---|
+| 1 | **Small World balloon, 1958-59** | all 4 lived | 24 | newsreels only | not read | none (12 Dec) | Provisional pass |
+| 2 | **Grady the cow, 1949** | she lived; her calf had died at birth | about 4 | two small-looking videos, views not read | 4 | **22-26 Feb** | Provisional pass; demand unproven |
+| 3 | **Airship America, 1910** | all 6 and the cat lived | 3 | EverydayAero 5.5k (2024); The History Guy, views not read | 34 | none (15 Oct) | Provisional pass |
+
+**Small World balloon**
+- **Sentence:** Their balloon came down in the middle of the Atlantic, so they put up a mast and sailed the basket to Barbados.
+- 12 Dec 1958, about 01:07: four people leave Tenerife. About 94 hours in the air. Ditched 15 or 16 Dec. The basket had been designed to work as a boat. Towed in at Crane Beach on
+  5 Jan 1959: **day 24**, counting from 12 Dec.
+- **Choice:** cut the balloon away at about 900 ft, or ride it down [Verify].
+- Water was half a pint a person a day. They saw two ships and a submarine; none saw them.
+- Read: [BajanThings](https://www.bajanthings.com/the-small-world-crossing-of-the-atlantic-dec-1958/), quoting the *Barbados Advocate* of 6 Jan 1959 and Rosemary Mudie's own article;
+  [StratoCat](https://stratocat.com.ar/fichas-e/1958/MED-19581212.htm). Not read: Eiloart and Elstob, *The Flight of the Small World* (1959).
+- **Conflicts:** BajanThings prints 5 Dec for the ditching, which cannot be right. Days at sea are given as 20, 21 or "about three weeks".
+- Care: families are probably living. One adult was the captain's son.
+
+**Grady the cow**
+- **Sentence:** A 1,200-pound cow dived through a tiny door into a silo, and nobody could work out how to get her out.
+- 22 Feb 1949, Yukon, Oklahoma. The opening was about 17 by 25 inches. Thousands of letters came with ideas. A Denver Post farm editor used a ramp, grease and ropes. Out about 26 Feb [Verify].
+- **Choice:** tear down the silo, or find another way.
+- Read: Wikipedia, which cites *Life* and *Time* (7 Mar 1949), *The Oklahoman* and *The Tulsa Tribune* (26 Feb 1949). Seen as search extracts:
+  [Yukon Progress](https://yukonprogressnews.com/2019/02/21/celebrating-70-years-of-grady-the-cow-silo-story/) and an
+  [Oklahoma school lesson](https://oklahoma.agclassroom.org/lessons/sub_grady/). Read the 1949 papers first.
+
+**Airship America**
+- **Sentence:** Six men and a cat set off to fly the Atlantic, and one of the first radio messages from the air was about the cat.
+- 15 Oct 1910: leaves Atlantic City. Engines fail after about 38 hours; the airship drifts about 33 more. 18 Oct: the steamer *Trent* picks everyone up. The airship floats off and is never seen again.
+- **Choice:** when to drop into the lifeboat in a strong wind.
+- Read: [Wikipedia](https://en.wikipedia.org/wiki/America_(airship)), citing Jack Irwin's 1924 account. Seen as search extracts: [Papers Past, 20 Oct 1910](https://paperspast.natlib.govt.nz/newspapers/DOM19101020.2.47);
+  a [Smithsonian photo](https://www.si.edu/newsdesk/photos/wellman-vaniman-america-airship) taken from the *Trent*, rights not checked.
+- Care: the cat message contains a swear word. Sources differ on five or six men. Three days is a short clock.
+
+**Screened out the same day** (a faceless-style Short over 10k in the last 60 days; I did not watch them)
+
+| Story | Rival |
+|---|---|
+| Submarine R-14 sails home on blankets, 1921 | [159k, 27 Dec](https://www.youtube.com/shorts/KLUHeEYAlhE); [29k, 27 Dec](https://www.youtube.com/shorts/O3lb-Dw_PU0) |
+| Captain Carlsen, *Flying Enterprise*, 1952 (one passenger died; 75 years on 10 Jan) | Chinese, [199k, 29 Dec](https://www.youtube.com/shorts/dCBc0Z4oR4g) |
+| Pacific Clipper flies home the long way, 1941-42 | [63k, 19 Dec](https://www.youtube.com/shorts/XFxEiL3ZXQw) |
+| Yellow Fleet, eight years in Suez, 1967-75 | [49k, 26 Dec](https://www.youtube.com/shorts/Wx0NJXp1KZY) |
+| Michel Siffre, two months without a clock, 1962 | [12k, 28 Dec](https://www.youtube.com/shorts/ln9qqBiRhDQ) |
+
+If the owner decides that other channels' Shorts should not fail a story, R-14 and the Pacific Clipper are the two to look at again.
 
 ## Second saturation run, 30 Dec 2026 (22:00 UTC): all four pass
 
@@ -17,7 +68,7 @@ Malay for Low's Gully). Titles were sorted by keyword and read by eye, so counts
 | Alpazat, 2004 | 1 (Spanish, 333k, 2023) | 73 | Five small channels in about two weeks, all under 100 views. Three people died in a cave in the same area about July 2026: the recent news now fills the results | **Pass**, but lowest interest and a fresh tragedy next to it |
 | Trevessa, 1923 | 0 | none (German, 1.5k, 6 mo) | Nothing | **Pass**; no sign that anyone wants it |
 
-Open check: whether video -IOdgWe1xBQ is about Low's Gully. YouTube limited both our search page and the API that evening; look again after 08:00 UTC.
+Open check: whether video -IOdgWe1xBQ is about Low's Gully. YouTube limited both our search page and the API that evening; look again after 08:00 UTC. **31 Dec:** still open. Title and channel confirmed; the page returned 429, so the story is not.
 
 ## Story screen, 28 Dec 2026 (second run; for the 5 Jan review, no pick)
 
