@@ -53,8 +53,8 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   seen me" uses a clip filmed from a container ship's bridge (Pexels 14896224) with a tiny barrel ahead: the only shot outside.
 - Council on the full cut (viewer, director; Fable decided): one ship model per scene; the turn must keep the bow and sky in view; the near
   miss is the ship's side passing the window in flare light, not the overhead; the overhead ending is gone; the ship is visible from
-  the first frame; two seconds of dead air cut; the counter shows only days we know (1, 5, 62, 127), because it had run
-  backwards. Day 5 = 31 Dec: he left on 26 Dec, and day 127 is 2 May by the same count.
+  the first frame; two seconds of dead air cut; the counter no longer runs
+  backwards: 1, ??, 5, ??, 62, 127, on screen throughout (owner), with "Exact day not recorded" under each "??". Day 5 = 31 Dec: he left on 26 Dec, and day 127 is 2 May by the same count.
 - Food: he was resupplied about day 62; what was in the crate is our invention, so never claim it.
   Voice: Julien, library voice 3sABmxWSRHe5KmdsgKZJ, the owner's choice (31 Dec: new to the channel, upbeat but clear).
   Full soundtrack recorded, 46 s: opening above / "It heard me! It's turning! Merci, big ship!" / "New Year's Eve. No meal and no celebration."
@@ -62,11 +62,11 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   groceries!" / "127 days. I made it across! The ocean is a wonderful driver. Terrible with time." The ship must be seen by about 6 s,
   before he mentions it..
 - "It has right of way" is a joke, not a sourced fact: a craft that cannot steer may have priority. The owner approved the line.
-- The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so the counter hides there too.
+- The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so it also shows "DAY ??".
 - Next beats, all sourced (New York Times interview, NZ Herald reprint): a New Year storm with "no meal and no celebration" (real
   words); a second ship misses by about 20 m after he fires a flare; the foie gras goes early; a research ship resupplies him
   around day 62; the wine bottle has a message inside.
-- The first ship scare has no recorded date: the counter hides. Say so in the description.
+- The first ship scare has no recorded date: the counter shows "DAY ??". Say so in the description.
 - Counter: 26 Dec 2018 to 2 May 2019 is 127 days, the figure he and the Telegraph give. 122 counts to his arrival in the
   Caribbean on 27 April. Use 127.
 - Care: he died in January 2022 on a solo row. Warm, never mocking; no likeness, orange barrel and hands only.
