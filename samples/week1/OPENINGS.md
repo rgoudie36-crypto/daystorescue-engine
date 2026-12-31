@@ -48,7 +48,11 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   window at real water. Overhead only twice: the size reveal and the 65-foot miss. The man is delighted and stubborn, recorded in one take:
   laughs, one shout, one whisper. About 38 s. New lines: "Also... is that a ship?" / "Hello, big ship! Small barrel here!" / "They have not
   seen me." (dramatized). Test the first 15 s; if neither the window nor an eye-level version works, the 64-day plane replaces the barrel.
-  Waiting for: the owner's choice of voice and three free clips.
+  Voice: Julien, library voice 3sABmxWSRHe5KmdsgKZJ, the owner's choice (31 Dec: new to the channel, upbeat but clear).
+  Full soundtrack recorded, 46 s: opening above / "It heard me! It's turning! Merci, big ship!" / "New Year's Eve. No meal and no celebration."
+  (real words, translated; mark on screen) / "Another ship! I fire a flare! It missed me by 65 feet." / "Day 62! A ship stopped and gave me
+  groceries!" / "127 days. I made it across! The ocean is a wonderful driver. Terrible with time." The ship must be seen by about 6 s,
+  before he mentions it. Waiting for: three free clips.
 - "It has right of way" is a joke, not a sourced fact: a craft that cannot steer may have priority. The owner approved the line.
 - The 65 feet is drawn to scale against the ship's width. The second scare has no date either, so it also shows "DAY ??".
 - Next beats, all sourced (New York Times interview, NZ Herald reprint): a New Year storm with "no meal and no celebration" (real
