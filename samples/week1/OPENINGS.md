@@ -89,3 +89,12 @@ Opens on day 3 (8 March), anchored at Kangean Island.
 - Learned: something lost must be seen being lost. A cut from "there" to "not there" reads as an error. Cause, damage, darkness, and it stays in the picture.
 - Council and Fable: crew mugs on hooks, then bare hooks; the sister ship burns, leans and goes dark without leaving the frame. Stills are judged before any motion is rendered.
 - Not used: a searchlight (no source records one) and men leaving by boat (they left before the ship sailed).
+
+### Island ship, drafts 4 and 5 (1 Jan 2027)
+
+- Draft 4 replaced the modelled crew with mugs on hooks, then bare hooks. A cold viewer understood that many left.
+- Draft 4 held back after review: a burning ship whose fire goes dark reads as "fire put out", so a loss must still be
+  happening at the cut. A flash that lights a whole model for three frames reads as a render glitch. Ships never fade in;
+  uncover them from behind something.
+- Draft 5 fixes all three, adds "Sunk by gunfire. 21 men lost." (Jones 2001), and passes `scripts/short_check.py`.
+  Sent to the owner 1 Jan; not approved yet.
