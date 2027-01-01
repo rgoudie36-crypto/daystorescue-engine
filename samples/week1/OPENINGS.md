@@ -98,3 +98,7 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   uncover them from behind something.
 - Draft 5 fixes all three, adds "Sunk by gunfire. 21 men lost." (Jones 2001), and passes `scripts/short_check.py`.
   Sent to the owner 1 Jan; not approved yet.
+- Draft 5 rejected by the owner (1 Jan): the ship does not move with the water. Cause: one still ship picture slid over a
+  separately rendered sea, so no bow wave, no wake, a flat waterline. Reviews had checked stills, not motion against the
+  water. New rule: a vessel on water is rendered in the same scene as the sea, and every review compares ship motion with
+  water motion near the hull. One test shot is being rebuilt that way before anything else.

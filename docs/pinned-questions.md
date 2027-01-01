@@ -34,6 +34,7 @@ Posted 22 Dec: eps 4, 5, 6, 7 and 8 (sources only; ep07's starts with the "neare
 Posted 23 Dec: ep09 (question + sources).
 Posted 26 Dec: ep10 (question + sources; the 25 Dec try hit the quota).
 Posted 29 Dec 08:08 UTC: ep11 (question + sources), comment UgyldlOP1RnT2PIco-14AaABAg, confirmed by listing: 2,642 characters, the only comment on the video.
+Posted 1 Jan 08:07 UTC: ep12 (question + sources), comment Ugzq1odvK-YdF-X8k1t4AaABAg. Owner asked to pin it.
 
 The quota is usually gone by the 17:00 UTC publish, so comments go up at 08:07 UTC the next day: ep12 on 1 Jan, ep13 on 4 Jan.
 
