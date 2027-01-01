@@ -81,3 +81,11 @@ Opens on day 3 (8 March), anchored at Kangean Island.
   Caribbean on 27 April. Use 127.
 - Care: he died in January 2022 on a solo row. Warm, never mocking; no likeness, orange barrel and hands only.
 - Real quotes are translated and condensed by the paper: mark them as translated.
+
+## Island ship: owner's notes on draft 3 (31 Dec 2026)
+
+- Not approved: "the people look cheaply made and the island that says sister ship disappears".
+- Learned: modelled people fail even at small size once light shows their faces and clothes. Show that people are gone with their things, or use pure black figures.
+- Learned: something lost must be seen being lost. A cut from "there" to "not there" reads as an error. Cause, damage, darkness, and it stays in the picture.
+- Council and Fable: crew mugs on hooks, then bare hooks; the sister ship burns, leans and goes dark without leaving the frame. Stills are judged before any motion is rendered.
+- Not used: a searchlight (no source records one) and men leaving by boat (they left before the ship sailed).
